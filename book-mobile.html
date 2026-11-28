@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+<meta name="theme-color" content="#6366f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>පරිමාණ රූප සහ ත්‍රිකෝණමිතිය - අන්තර්ක්‍රියාකාරී පොත</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/book-icon.svg">
+<link rel="apple-touch-icon" href="./images/call.jpg">
+<script src="js/showModalDialog.js"></script>
+<script src="js/main.js"></script>
+<script src="js/kids-sound.js"></script>
+<link type="text/css" rel="stylesheet" href="css/book.css">
+<style>
+	.app-shell {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+		padding: 12px 10px 24px 10px;
+		gap: 12px;
+	}
+
+	.top-banner {
+		width: 100%;
+		max-width: 980px;
+		background: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #f59e0b 100%);
+		color: #ffffff;
+		border-radius: 20px;
+		padding: 10px 16px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+	}
+
+	.top-title {
+		font-size: clamp(14px, 3.2vw, 17px);
+		font-weight: 700;
+		text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.mode-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		align-items: center;
+	}
+
+	.book-stage {
+		background: rgba(255, 255, 255, 0.72);
+		backdrop-filter: blur(8px);
+		border: 3px solid #ffffff;
+		border-radius: 24px;
+		padding: 14px;
+		box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14);
+		max-width: 100%;
+	}
+
+	.desktop-table {
+		width: 945px;
+		border-collapse: collapse;
+		margin: 0 auto;
+	}
+
+	.page-num-badge {
+		position: absolute;
+		top: 6px;
+		background: linear-gradient(135deg, #38bdf8, #818cf8);
+		color: #fff;
+		font-weight: 700;
+		font-size: 13px;
+		padding: 2px 10px;
+		border-radius: 12px;
+		box-shadow: 0 2px 6px rgba(56, 189, 248, 0.35);
+		z-index: 5;
+	}
+
+	.zoom-fab {
+		position: absolute;
+		bottom: 10px;
+		left: 50%;
+		transform: translateX(-50%);
+		background: linear-gradient(180deg, #fef08a, #facc15);
+		color: #713f12;
+		border: 2px solid #f97316;
+		border-radius: 14px;
+		padding: 5px 14px;
+		font-size: 12px;
+		font-weight: 700;
+		cursor: pointer;
+		box-shadow: 0 3px 0 #ea580c;
+		z-index: 6;
+	}
+	.zoom-fab:hover {
+		background: linear-gradient(180deg, #fbcfe8, #f472b6);
+		color: #fff;
+	}
+
+	.toc-list {
+		margin: 0;
+		padding: 0 18px 0 32px;
+		list-style-type: decimal;
+	}
+	.toc-list li {
+		cursor: pointer;
+		padding: 5px 10px;
+		margin: 4px 0;
+		border-radius: 10px;
+		font-size: 13.5px;
+		font-weight: 600;
+		background: #f8fafc;
+		border: 1px solid #e2e8f0;
+		color: #1e293b;
+		transition: transform 0.15s ease, background 0.15s ease;
+	}
+	.toc-list li:hover {
+		background: linear-gradient(90deg, #fef08a, #fde68a);
+		transform: translateX(4px);
+		border-color: #f59e0b;
+	}
+
+	.toolbar-wrap {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 10px 12px;
+		background: linear-gradient(90deg, #e0f2fe, #fce7f3, #fef3c7);
+		border-radius: 18px;
+		border: 2px solid #ffffff;
+		margin-top: 10px;
+	}
+
+	/* Mobile Reader View (automatically shown on phones < 980px) */
+	.mobile-reader {
+		display: none;
+		width: 100%;
+		max-width: 520px;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.mobile-card {
+		background: #ffffff;
+		border-radius: 20px;
+		border: 3px solid #bae6fd;
+		box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mobile-card-header {
+		background: linear-gradient(90deg, #38bdf8, #818cf8);
+		color: #ffffff;
+		padding: 8px 14px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-weight: 700;
+		font-size: 14px;
+	}
+
+	.mobile-frame-wrap {
+		width: 100%;
+		height: 68vh;
+		min-height: 460px;
+		max-height: 660px;
+		position: relative;
+		background: #fffdf5;
+	}
+
+	.mobile-frame-wrap iframe {
+		width: 100%;
+		height: 100%;
+		border: none;
+		display: block;
+	}
+
+	.mobile-cover, .mobile-toc {
+		padding: 20px 16px;
+		min-height: 460px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		background: linear-gradient(160deg, #fffbeb 0%, #eff6ff 100%);
+	}
+
+	.mobile-toc {
+		align-items: stretch;
+		justify-content: flex-start;
+		text-align: left;
+		overflow-y: auto;
+	}
+
+	.modal-overlay {
+		position: fixed;
+		inset: 0;
+		background: rgba(15, 23, 42, 0.72);
+		backdrop-filter: blur(4px);
+		display: none;
+		align-items: center;
+		justify-content: center;
+		padding: 12px;
+		z-index: 9999;
+	}
+	.modal-overlay.open {
+		display: flex;
+	}
+	.modal-box {
+		width: 100%;
+		max-width: 900px;
+		height: 90vh;
+		background: #ffffff;
+		border-radius: 22px;
+		border: 3px solid #facc15;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+	}
+	.modal-header {
+		background: linear-gradient(90deg, #6366f1, #ec4899);
+		color: #ffffff;
+		padding: 10px 16px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-weight: 700;
+	}
+	.modal-body {
+		flex: 1;
+		overflow: hidden;
+	}
+	.modal-body iframe {
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+
+	@media (max-width: 980px) {
+		.desktop-stage {
+			display: none !important;
+		}
+		.mobile-reader {
+			display: flex;
+		}
+		.book-stage {
+			width: 100%;
+			max-width: 540px;
+			padding: 10px;
+			border-radius: 20px;
+		}
+		.toolbar-btn {
+			padding: 7px 10px;
+			font-size: 12.5px;
+		}
+	}
+</style>
+</head>
+<body onload="lod()">
+<div class="app-shell">
+	<div class="top-banner">
+		<div class="top-title">📘 පරිමාණ රූප සහ ත්‍රිකෝණමිතිය</div>
+		<div class="mode-pills">
+			<button class="toolbar-btn btn-success" onclick="openKidsPreview()">🌟 වර්ණවත් පිටු</button>
+			<button class="toolbar-btn btn-primary" id="installBtn" onclick="installBookApp()">📲 Install කරන්න</button>
+			<button class="toolbar-btn" id="topSoundBtn" onclick="fsound2()">🔊 හඬ ඇතිව</button>
+		</div>
+	</div>
+
+	<div class="book-stage desktop-stage">
+		<table class="desktop-table" border="0">
+			<tr>
+				<td>
+					<div class="fbook" style="float:right">
+						<div id="box32" style="box-shadow: 2px 6px 8px 0px #aaa;backface-visibility: hidden;">
+							<div class="fpage-front" style="box-shadow: 6px 6px 8px 0 #aaa;">
+								<img src="images/pag.png" style="position:absolute;left:438px;top:6px;" id="pag1" />
+								<div class="fpage-front" style="top:10px;width:455px;height:605px">
+									<div style="position:absolute;top:90px;left:50px;right:40px;text-align:center;">
+										<img src="images/call.jpg" style="max-width:100%;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,0.15);" />
+									</div>
+								</div>
+							</div>
+							<div class="fpage-back" style="background-image:url(images/back2.jpg)"></div>
+						</div>
+
+						<span id="mypag"></span>
+
+						<div id="box2">
+							<div class="fpage-front" id="pages1" style="padding:24px 28px;overflow-y:auto;">
+								<h2 style="text-align:center;color:#4f46e5;margin:10px 0 14px 0;">📖 පටුන</h2>
+								<ol id="cont" class="toc-list"></ol>
+							</div>
+							<div class="fpage-back" id="pages2"></div>
+						</div>
+
+						<div id="box1" style="backface-visibility: hidden;box-shadow: 0 6px 8px 0 #aaa;">
+							<div class="fpage-front" style="background-image:url(images/back.jpg)"></div>
+							<div class="fpage-back" style="box-shadow: 0 6px 8px 0 #aaa;">
+								<img src="images/pag.png" style="position:absolute;left:20px;top:6px;" id="pag2" />
+								<div class="page-back" style="top:10px;width:455px;height:605px;left:15px;padding:40px;display:flex;align-items:center;justify-content:center;">
+									<p style="font-size:19px;text-align:justify;line-height:1.7;color:#1e293b;background:#fffbeb;padding:24px;border-radius:18px;border:2px solid #fde047;">
+										6 - 11 ශ්‍රේණිවල ගණිතයට අදාළ පරිමාණ රූප සහ ත්‍රිකෝණමිතිය පාඩම් සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස ඇතුළත් කර ඇත.<br><br>
+										<strong>උපාලි ජිනතිස්ස.</strong>
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<div class="toolbar-wrap">
+						<button class="toolbar-btn" onclick="first()" title="මුලට">⏮ මුලට</button>
+						<button class="toolbar-btn btn-primary" onclick="bac()" title="ආපසු">◀ ආපසු</button>
+						<button class="toolbar-btn btn-primary" onclick="nxt()" title="ඉදිරියට">ඉදිරියට ▶</button>
+						<button class="toolbar-btn" onclick="last()" title="අගට">අගට ⏭</button>
+						<button class="toolbar-btn btn-success" onclick="test()" title="අළුත් පොතක්">🔄 අළුත් පොතක්</button>
+						<button class="toolbar-btn" id="s2" onclick="fsound2()" title="හඬ">🔊 හඬ ඇතිව</button>
+						<button class="toolbar-btn btn-danger" id="clsBtn" onclick="cls()" title="ඉවත්වීම">✖ ඉවත්වීම</button>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div class="book-stage mobile-reader" id="mobileReader">
+		<div class="mobile-card">
+			<div class="mobile-card-header">
+				<span id="mobilePageTitle">📘 කවරය</span>
+				<span id="mobilePageBadge">මුල් පිටුව</span>
+			</div>
+			<div id="mobileContentArea"></div>
+		</div>
+		<div class="toolbar-wrap">
+			<button class="toolbar-btn" onclick="mGoCover()">⏮ මුලට</button>
+			<button class="toolbar-btn btn-primary" onclick="mPrev()">◀ ආපසු</button>
+			<button class="toolbar-btn btn-success" onclick="mGoToc()">📖 පටුන</button>
+			<button class="toolbar-btn btn-primary" onclick="mNext()">ඉදිරියට ▶</button>
+			<button class="toolbar-btn" onclick="mZoomCurrent()">🔍 විශාල</button>
+		</div>
+	</div>
+</div>
+
+<div class="modal-overlay" id="zoomModal">
+	<div class="modal-box">
+		<div class="modal-header">
+			<span id="zoomTitle">🔍 පිටුව විශාල කර බලන්න</span>
+			<button class="toolbar-btn btn-danger" onclick="closeZoom()" style="min-height:34px;padding:4px 12px;">✖ වසන්න</button>
+		</div>
+		<div class="modal-body">
+			<iframe id="zoomFrame" src="about:blank"></iframe>
+		</div>
+	</div>
+</div>
+
+<!-- Install Guide Modal -->
+<div class="modal-overlay" id="installModal">
+	<div class="modal-box" style="height:auto;max-width:440px;">
+		<div class="modal-header">
+			<span>📲 පොත App එකක් ලෙස Install කරන්න</span>
+			<button class="toolbar-btn btn-danger" onclick="closeInstallModal()" style="min-height:32px;padding:4px 10px;">✖ වසන්න</button>
+		</div>
+		<div style="padding:16px;font-size:14px;line-height:1.6;color:#1e293b;background:#fffdf5;">
+			<p style="margin:0 0 10px 0;"><strong>Android / Chrome / Edge:</strong><br>
+			Browser මෙනුව (<strong>⋮</strong>) ඔබා <strong>"Install app"</strong> හෝ <strong>"Add to Home screen"</strong> තෝරන්න.</p>
+			<p style="margin:0 0 10px 0;"><strong>iPhone / iPad (Safari):</strong><br>
+			පහළ ඇති <strong>Share (⬆️)</strong> බටනය ඔබා <strong>"Add to Home Screen"</strong> තෝරන්න.</p>
+			<p style="margin:0;color:#475569;font-size:12.5px;">💡 GitHub Pages හරහා HTTPS සබැඳියෙන් විවෘත කළ විට <strong>📲 Install කරන්න</strong> බටනය එබූ සැණින් ස්වයංක්‍රීයව install වේ.</p>
+		</div>
+	</div>
+</div>
+
+<script>
+var bnum;
+var n = 0;
+var z = 0;
+var TOTAL_CONTENT_PAGES = 60;
+var mobilePage = 0;
+
+var tocItems = [
+	{ name: 'දිශා.', page: 3 },
+	{ name: 'තිරස් හා සිරස්තල.', page: 11 },
+	{ name: 'දිගංශය.', page: 17 },
+	{ name: 'පරිමාණ රූප.', page: 23 },
+	{ name: 'ආරෝහණ හා අවරෝහණ කෝණ.', page: 27 },
+	{ name: 'ත්‍රිකෝණමිතිය.', page: 31 },
+	{ name: 'ටෑන් අනුපාතය.', page: 34 },
+	{ name: 'සයින් අනුපාතය.', page: 40 },
+	{ name: 'කෝසයින් අනුපාතය.', page: 46 },
+	{ name: 'ගැටළු විසඳීම.', page: 57 }
+];
+
+function attachIframeSounds(frame) {
+	try {
+		var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+		if (!doc || doc.__kidsSoundAttached) return;
+		doc.__kidsSoundAttached = true;
+
+		if (doc.head && !doc.querySelector('meta[name="viewport"]')) {
+			var mv = doc.createElement('meta');
+			mv.name = 'viewport';
+			mv.content = 'width=device-width, initial-scale=1.0';
+			doc.head.appendChild(mv);
+		}
+
+		var stepCount = 0;
+		doc.addEventListener('click', function (e) {
+			var t = e.target;
+			if (!t) return;
+			var btn = t.closest ? t.closest('button, input[type="button"], .btn1, .btn2') : null;
+			if (btn) {
+				var txt = (btn.textContent || '').trim();
+				if (txt === '' || btn.querySelector('div')) {
+					stepCount++;
+					KidsSound.draw(stepCount);
+				} else {
+					KidsSound.click();
+				}
+			}
+		}, true);
+
+		doc.addEventListener('change', function (e) {
+			if (e.target && e.target.tagName === 'SELECT') {
+				KidsSound.pop();
+			}
+		}, true);
+	} catch (err) {}
+}
+
+function lod() {
+	var s = '';
+	var num = 30;
+	bnum = num + 2;
+
+	for (var i = (num + 1); i > 2; i--) {
+		var frontPg = i + (i - 3);
+		var backPg = i + (i - 2);
+		s += "<div id='box" + i + "'>"
+			+ "<div class='fpage-front' id='pages1'>"
+			+ "<span class='page-num-badge' style='right:14px;'>" + frontPg + "</span>"
+			+ "<iframe onload='attachIframeSounds(this)' style='position:absolute;top:28px;left:22px;width:415px;height:536px;border:none;border-radius:10px;background:#fff;' src='pages/page" + frontPg + ".html'></iframe>"
+			+ "<button class='zoom-fab' onclick='zooPage(" + frontPg + ")'>🔍 විශාල කරන්න</button>"
+			+ "</div>"
+			+ "<div class='fpage-back' id='pages2'>"
+			+ "<span class='page-num-badge' style='left:14px;'>" + backPg + "</span>"
+			+ "<iframe onload='attachIframeSounds(this)' style='position:absolute;top:28px;left:18px;width:415px;height:536px;border:none;border-radius:10px;background:#fff;' src='pages/page" + backPg + ".html'></iframe>"
+			+ "<button class='zoom-fab' onclick='zooPage(" + backPg + ")'>🔍 විශාල කරන්න</button>"
+			+ "</div></div>";
+	}
+
+	document.getElementById('mypag').innerHTML = s;
+
+	var contEl = document.getElementById('cont');
+	contEl.innerHTML = '';
+	for (var j = 0; j < tocItems.length; j++) {
+		var li = document.createElement('li');
+		li.textContent = tocItems[j].name + ' (පිටුව ' + tocItems[j].page + ')';
+		li.setAttribute('data-page', tocItems[j].page);
+		li.onclick = function () {
+			contclick(parseInt(this.getAttribute('data-page'), 10));
+		};
+		contEl.appendChild(li);
+	}
+
+	if (!gui) {
+		var clsBtn = document.getElementById('clsBtn');
+		if (clsBtn) clsBtn.style.display = 'none';
+	}
+
+	updateSoundButtons();
+	renderMobilePage();
+}
+
+function getBox(idNum) { return document.getElementById('box' + idNum); }
+
+function nxt() {
+	if (n >= bnum) return;
+	KidsSound.flip();
+	n += 1; z += 1;
+	var el = getBox(n);
+	if (el) { el.setAttribute('class', 'flip-next'); el.style.zIndex = z; }
+	var p1 = document.getElementById('pag1');
+	var p2 = document.getElementById('pag2');
+	p2.style.left = (parseFloat(p2.style.left) - 0.5) + 'px';
+	p1.style.left = (parseFloat(p1.style.left) - 0.5) + 'px';
+}
+
+function bac() {
+	if (n <= 0) return;
+	KidsSound.flip();
+	n -= 1; z += 1;
+	var el = getBox(n + 1);
+	if (el) { el.setAttribute('class', 'flip-back'); el.style.zIndex = z; }
+	var p1 = document.getElementById('pag1');
+	var p2 = document.getElementById('pag2');
+	p2.style.left = (parseFloat(p2.style.left) + 0.5) + 'px';
+	p1.style.left = (parseFloat(p1.style.left) + 0.5) + 'px';
+}
+
+function last() {
+	if (n === bnum) return;
+	KidsSound.flip();
+	n = bnum; z = 0;
+	for (var i = 1; i <= bnum; i++) {
+		z++;
+		var el = getBox(i);
+		if (el) { el.setAttribute('class', 'flip-next'); el.style.zIndex = z; }
+	}
+	document.getElementById('pag2').style.left = '0px';
+	document.getElementById('pag1').style.left = '425px';
+}
+
+function first() {
+	if (n === 0) return;
+	KidsSound.flip();
+	n = 0; z = 0;
+	for (var i = bnum; i > 0; i--) {
+		z++;
+		var el = getBox(i);
+		if (el) { el.setAttribute('class', 'flip-back'); el.style.zIndex = z; }
+	}
+	document.getElementById('pag2').style.left = '10px';
+	document.getElementById('pag1').style.left = '438px';
+}
+
+function contclick(pageNum) {
+	KidsSound.flip();
+	var targetFlip = Math.floor(pageNum / 2) + 1;
+	for (var i = bnum; i > targetFlip; i--) {
+		z++;
+		var backEl = getBox(i);
+		if (backEl) { backEl.setAttribute('class', 'flip-back'); backEl.style.zIndex = z; }
+	}
+	for (var j = 1; j <= targetFlip; j++) {
+		z++;
+		var frontEl = getBox(j);
+		if (frontEl) { frontEl.setAttribute('class', 'flip-next'); frontEl.style.zIndex = z; }
+	}
+	n = targetFlip;
+}
+
+function zooPage(pageNum) {
+	KidsSound.click();
+	openModal('pages/page' + pageNum + '.html', '🔍 පිටුව ' + pageNum);
+}
+
+function openKidsPreview() {
+	KidsSound.pop();
+	openModal('pages-kids/index.html', '🌟 වර්ණවත් අන්තර්ක්‍රියාකාරී පිටු (දරුවන් සඳහා)');
+}
+
+function openModal(url, titleText) {
+	document.getElementById('zoomTitle').textContent = titleText;
+	var f = document.getElementById('zoomFrame');
+	f.src = url;
+	f.onload = function () { attachIframeSounds(f); };
+	document.getElementById('zoomModal').classList.add('open');
+}
+
+function closeZoom() {
+	KidsSound.click();
+	document.getElementById('zoomModal').classList.remove('open');
+	document.getElementById('zoomFrame').src = 'about:blank';
+}
+
+function test() { KidsSound.click(); location.reload(); }
+
+function updateSoundButtons() {
+	var muted = KidsSound.isMuted();
+	var label = muted ? '🔇 හඬ නැතිව' : '🔊 හඬ ඇතිව';
+	var b1 = document.getElementById('s2');
+	var b2 = document.getElementById('topSoundBtn');
+	if (b1) b1.textContent = label;
+	if (b2) b2.textContent = label;
+}
+
+function fsound2() { KidsSound.toggleMute(); updateSoundButtons(); }
+function cls() { if (gui) gui.App.quit(); }
+
+/* ---------- PWA Install & Service Worker ---------- */
+var deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function (e) {
+	e.preventDefault();
+	deferredInstallPrompt = e;
+	var btn = document.getElementById('installBtn');
+	if (btn) btn.textContent = '📲 App Install කරන්න';
+});
+
+window.addEventListener('appinstalled', function () {
+	deferredInstallPrompt = null;
+	var btn = document.getElementById('installBtn');
+	if (btn) btn.textContent = '✅ Install කර ඇත';
+	KidsSound.win();
+});
+
+function installBookApp() {
+	KidsSound.click();
+	if (deferredInstallPrompt) {
+		deferredInstallPrompt.prompt();
+		deferredInstallPrompt.userChoice.then(function () {
+			deferredInstallPrompt = null;
+		});
+	} else {
+		document.getElementById('installModal').classList.add('open');
+	}
+}
+
+function closeInstallModal() {
+	KidsSound.click();
+	document.getElementById('installModal').classList.remove('open');
+}
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+	window.addEventListener('load', function () {
+		navigator.serviceWorker.register('./sw.js').catch(function () {});
+	});
+}
+
+function renderMobilePage() {
+	var area = document.getElementById('mobileContentArea');
+	var title = document.getElementById('mobilePageTitle');
+	var badge = document.getElementById('mobilePageBadge');
+	if (!area) return;
+
+	if (mobilePage === 0) {
+		title.textContent = '📘 කවරය';
+		badge.textContent = 'මුල් පිටුව';
+		area.innerHTML = "<div class='mobile-cover'>"
+			+ "<img src='images/call.jpg' style='max-width:240px;width:75%;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,0.15);margin-bottom:16px;' />"
+			+ "<h3 style='color:#4f46e5;margin:0 0 8px 0;'>පරිමාණ රූප සහ ත්‍රිකෝණමිතිය</h3>"
+			+ "<p style='color:#475569;font-size:14px;margin:0 0 16px 0;'>6 - 11 ශ්‍රේණි සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස</p>"
+			+ "<div style='display:flex;flex-wrap:wrap;gap:10px;justify-content:center;'>"
+			+ "<button class='toolbar-btn btn-primary' onclick='mGoToc()'>📖 පටුන බලන්න</button>"
+			+ "<button class='toolbar-btn btn-success' onclick='openKidsPreview()'>🌟 වර්ණවත් පිටු</button>"
+			+ "<button class='toolbar-btn' onclick='installBookApp()'>📲 Install</button>"
+			+ "</div></div>";
+	} else if (mobilePage === 1) {
+		title.textContent = '📖 පටුන';
+		badge.textContent = 'පාඩම්';
+		var listHtml = "<div class='mobile-toc'><ol class='toc-list'>";
+		for (var i = 0; i < tocItems.length; i++) {
+			listHtml += "<li onclick='mJump(" + tocItems[i].page + ")'>" + tocItems[i].name + " (පිටුව " + tocItems[i].page + ")</li>";
+		}
+		listHtml += "</ol></div>";
+		area.innerHTML = listHtml;
+	} else if (mobilePage > TOTAL_CONTENT_PAGES) {
+		title.textContent = '📕 අවසන් පිටුව';
+		badge.textContent = 'සටහන';
+		area.innerHTML = "<div class='mobile-cover'>"
+			+ "<p style='font-size:16px;line-height:1.8;color:#1e293b;background:#fffbeb;padding:18px;border-radius:16px;border:2px solid #fde047;'>"
+			+ "6 - 11 ශ්‍රේණිවල ගණිතයට අදාළ පරිමාණ රූප සහ ත්‍රිකෝණමිතිය පාඩම් සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස ඇතුළත් කර ඇත.<br><br><strong>උපාලි ජිනතිස්ස.</strong></p>"
+			+ "<button class='toolbar-btn btn-primary' style='margin-top:12px;' onclick='mGoCover()'>⏮ මුලට යන්න</button>"
+			+ "</div>";
+	} else {
+		title.textContent = '📄 පිටුව ' + mobilePage;
+		badge.textContent = mobilePage + ' / ' + TOTAL_CONTENT_PAGES;
+		area.innerHTML = "<div class='mobile-frame-wrap'><iframe id='mFrame' src='pages/page" + mobilePage + ".html'></iframe></div>";
+		var mf = document.getElementById('mFrame');
+		mf.onload = function () { attachIframeSounds(mf); };
+	}
+}
+
+function mGoCover() { KidsSound.flip(); mobilePage = 0; renderMobilePage(); }
+function mGoToc() { KidsSound.flip(); mobilePage = 1; renderMobilePage(); }
+function mJump(p) { KidsSound.flip(); mobilePage = p; renderMobilePage(); }
+function mPrev() {
+	KidsSound.flip();
+	if (mobilePage === 3) mobilePage = 1;
+	else if (mobilePage > 0) mobilePage--;
+	renderMobilePage();
+}
+function mNext() {
+	KidsSound.flip();
+	if (mobilePage === 1) mobilePage = 3;
+	else if (mobilePage <= TOTAL_CONTENT_PAGES) mobilePage++;
+	renderMobilePage();
+}
+function mZoomCurrent() {
+	if (mobilePage >= 3 && mobilePage <= TOTAL_CONTENT_PAGES) zooPage(mobilePage);
+	else openKidsPreview();
+}
+
+(function () {
+	var startX = 0;
+	document.addEventListener('touchstart', function (e) {
+		if (e.touches && e.touches.length === 1) startX = e.touches[0].clientX;
+	}, { passive: true });
+	document.addEventListener('touchend', function (e) {
+		if (window.innerWidth > 980 || !e.changedTouches) return;
+		var dx = e.changedTouches[0].clientX - startX;
+		if (Math.abs(dx) > 75) {
+			if (dx < 0) mNext(); else mPrev();
+		}
+	}, { passive: true });
+})();
+</script>
+</body>
+</html>

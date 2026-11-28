@@ -1,0 +1,138 @@
+﻿<html>
+<head>
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+</head>
+<body onload='lod()'>
+
+<style>span{font-family:Courier New</style>
+<p class='div1'>&nbsp; &nbsp; &nbsp; 0&deg; - 90&deg; කෝණවල සයින් අගය.</p>
+<svg width=230 height=420> 
+
+ 
+<g id='grid'></g>
+<script>
+for(i=1;i<260; i=i+30){
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",0);
+b.setAttribute("x2",i);
+b.setAttribute("y2",400);
+b.setAttribute("stroke","#eee");
+grid.appendChild(b);
+}
+for(i=1;i<400; i=i+30){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",0);
+a.setAttribute("y1",i);
+a.setAttribute("x2",360);
+a.setAttribute("y2",i);
+a.setAttribute("stroke","#eee");
+grid.appendChild(a);
+}
+//-----------------------------------
+
+
+</script>
+
+<line x1=30 y1=390 x2=180 y2=390 stroke='blue' id='base'/>
+
+<line x1=30 y1=390 x2=180 y2=360 stroke='blue'  id='hypot'/>
+
+<line x1=180 y1=390 x2=180 y2=360 stroke='blue' id='hei' />
+
+<text x=15 y=410 fill='black' >A</text>
+<text x=175 y=410 fill='black'  >B</text>
+<text x=175 y=350 fill='black' id='ct' >C</text>
+<text x=80 y=370 fill='black' id='baset' font-family='arial' font-size=10>5.1cm</text>
+<text x=185 y=375 fill='black' id='ht' font-family='arial' font-size=10 >1cm</text>
+</svg>
+<script>
+
+var l=0;var dig, tn;var n=11;var m=0; var ka;
+function nxt(){
+
+n=n+1;if(n>68){
+n=11;angt.style.left=120
+}
+
+
+
+
+dig=(3.14159265358979) / 180 ;
+
+tn=Math.tan(n*dig);
+
+
+hei.setAttribute('y2', 390-(150*tn));
+
+hypot.setAttribute('y2',hei.getAttribute('y2'));
+
+angt.innerHTML = n+ "<sup>0</sup>" ;
+if(n>16){angt.style.left=80;}
+if(n>30){angt.style.left=60;}
+if(n>50){angt.style.left=50;}
+at.innerHTML = "sin " + n + "<sup>0</sup>";
+ht.innerHTML=((390-hei.getAttribute('y2'))/30).toFixed(1) +'cm';
+htx.innerHTML=((390-hei.getAttribute('y2'))/30).toFixed(1);
+
+ans.innerHTML=(((390-hei.getAttribute('y2'))/30)/(Math.sqrt(5*5 + ((390-hei.getAttribute('y2'))/30)*((390-hei.getAttribute('y2'))/30)))).toFixed(2);
+
+ka=((((390-hei.getAttribute('y2'))/30)).toFixed(1))*((((390-hei.getAttribute('y2'))/30)).toFixed(1));
+
+karna.innerHTML=(Math.sqrt(5*5 + ((390-hei.getAttribute('y2'))/30)*((390-hei.getAttribute('y2'))/30))).toFixed(1) ;
+
+baset.innerHTML=(Math.sqrt(5*5 + ((390-hei.getAttribute('y2'))/30)*((390-hei.getAttribute('y2'))/30))).toFixed(1)+"cm";
+
+baset.setAttribute('y',370-(150*tn)/2);
+ct.setAttribute('y', 390-(150*tn)-10);
+ht.setAttribute('y', 390-(150*tn)/2); 
+tand.scrollTop=n*22;
+}
+
+
+function lod(){
+dig=(3.14159265358979) / 180 ;
+s="<table border=0 width=100><tr><th colspan=2>සයින් වගුව</th></tr>";
+for(d=1; d<90; d++){
+s += "<tr><th>"+d+"</th><td >"+Math.sin(d*dig).toFixed(4)+"</td></tr>"  ;
+}
+tand.innerHTML=s +"</table>";
+tand.scrollTop=n*22;
+}
+
+</script>
+
+
+
+
+
+<table border=0 width=140 style='position:absolute;top:260;left:240' >
+
+<tr>
+<th rowspan=2><span id='at'>sin 11<sup>0</sup></span></th><th rowspan=2>=</th><th style='border-bottom:solid thin' >BC</th>
+</tr>
+<tr>
+<th >AC</th>
+</tr>
+<tr>
+<th rowspan=3>&nbsp;</th><th rowspan=2>=</th><th style='border-bottom:solid thin' ><span id='htx'>1</span></th>
+</tr>
+<tr>
+<th ><span id='karna'>5.1</span></th>
+</tr>
+<tr>
+<th>=</th><th ><span id='ans'>0.19<span></th>
+</tr>
+
+
+
+</table>
+                
+ <span id='angt' style='position:absolute;top:428;left:120'>11<sup>0</sup></span>   
+<h4 style='position:absolute; top:20px;left:240px;'>සයින් වගුව </h4>
+ <div id='tand' style='position:absolute; top:80px;left:240px;width:120px;height:80px;overflow:scroll;font-family:Courier New;border:solid thin'></div>
+ <button onclick='nxt()' class='btn2' >සයින්  අගය</button>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/mystyle.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.grid-stage {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		background: rgba(255, 255, 255, 0.9);
+		border: 2px solid #bae6fd;
+		border-radius: 18px;
+		padding: 12px;
+		margin-bottom: 10px;
+	}
+	.svg-grid-wrap {
+		width: 210px;
+		height: 210px;
+		border-radius: 12px;
+		overflow: hidden;
+		border: 2px solid #38bdf8;
+		background: #fff;
+		box-shadow: 0 4px 10px rgba(56, 189, 248, 0.18);
+	}
+	.dpad-4 {
+		display: grid;
+		grid-template-columns: repeat(3, 44px);
+		grid-template-rows: repeat(3, 44px);
+		gap: 6px;
+		align-items: center;
+		justify-items: center;
+	}
+	.score-badge {
+		display: inline-block;
+		padding: 4px 14px;
+		border-radius: 14px;
+		background: linear-gradient(90deg, #f43f5e, #f97316);
+		color: #ffffff;
+		font-weight: 700;
+		font-size: 18px;
+		box-shadow: 0 3px 8px rgba(244, 63, 94, 0.3);
+	}
+	#bt {
+		transition: transform 0.18s ease-out;
+	}
+</style>
+</head>
+<body>
+<p class="div1">🟡 ප්‍රධාන දිශා හතර අනුව ගමන් කරමු.</p>
+
+<div class="grid-stage">
+	<div class="svg-grid-wrap">
+		<svg viewBox="0 0 200 200" width="210" height="210">
+			<rect x="100" y="100" width="20" height="20" fill="#fbcfe8" />
+			<g id="g1"></g>
+			<g id="trail"></g>
+			<g id="bt">
+				<circle cx="110" cy="110" r="8" fill="#facc15" stroke="#ef4444" stroke-width="3" />
+			</g>
+			<text x="22" y="54" fill="#dc2626" font-weight="bold" font-size="13" id="txt1" style="display:none">25</text>
+			<text x="142" y="194" fill="#dc2626" font-weight="bold" font-size="13" id="txt2" style="display:none">25</text>
+			<text x="2" y="14" fill="#dc2626" font-weight="bold" font-size="13" id="txt3" style="display:none">25</text>
+			<text x="182" y="94" fill="#dc2626" font-weight="bold" font-size="13" id="txt4" style="display:none">25</text>
+		</svg>
+	</div>
+
+	<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+		<svg width="44" height="48">
+			<text x="16" y="12" fill="#1d4ed8" font-weight="bold" font-size="13">උ</text>
+			<path d="M22,16 L17,27 L27,27 Z" fill="#ef4444" />
+			<line x1="22" y1="25" x2="22" y2="44" stroke="#1e293b" stroke-width="2" />
+		</svg>
+		<div class="dpad-4">
+			<div></div>
+			<button class="dpad-btn" onclick="moveBall(0, -20)" title="උතුරට">▲</button>
+			<div></div>
+			<button class="dpad-btn" onclick="moveBall(-20, 0)" title="බස්නාහිරට">◀</button>
+			<button class="dpad-btn" style="background:#fef08a;border-color:#f59e0b;font-size:13px;" onclick="resetBall()" title="මැදට">●</button>
+			<button class="dpad-btn" onclick="moveBall(20, 0)" title="නැගෙනහිරට">▶</button>
+			<div></div>
+			<button class="dpad-btn" onclick="moveBall(0, 20)" title="දකුණට">▼</button>
+			<div></div>
+		</div>
+		<span id="mark" class="score-badge" style="display:none;">0%</span>
+	</div>
+</div>
+
+<p style="color:#0369a1;font-weight:700;font-size:14px;text-align:center;">
+	👆 බටන ඔබා පහත දී ඇති ආකාරයට බෝලය නියමිත ස්ථානයට ගෙන යන්න.
+</p>
+
+<table class="quiz-table">
+	<tr>
+		<td>1. උතුරට කොටු 3ක් ගොස් කොටු 4ක් බස්නාහිරට යන්න.</td>
+		<td id="box1" style="width:32px;text-align:center;"></td>
+		<td><button class="btn2" onclick="checkTask(1, -60, -80, this)">✓ හරිවැරදි</button></td>
+	</tr>
+	<tr>
+		<td>2. නැගෙනහිරට කොටු 2ක් ගොස් කොටු 4ක් දකුණට යන්න.</td>
+		<td id="box2" style="width:32px;text-align:center;"></td>
+		<td><button class="btn2" onclick="checkTask(2, 80, 40, this)">✓ හරිවැරදි</button></td>
+	</tr>
+	<tr>
+		<td>3. බටහිරට කොටු 5ක් ගොස් කොටු 5ක් උතුරට යන්න.</td>
+		<td id="box3" style="width:32px;text-align:center;"></td>
+		<td><button class="btn2" onclick="checkTask(3, -100, -100, this)">✓ හරිවැරදි</button></td>
+	</tr>
+	<tr>
+		<td>4. දකුණට කොටු 1ක් ගොස් කොටු 4ක් නැගෙනහිරට ගොස් කොටු 2ක් උතුරට යන්න.</td>
+		<td id="box4" style="width:32px;text-align:center;"></td>
+		<td><button class="btn2" onclick="checkTask(4, -20, 80, this)">✓ හරිවැරදි</button></td>
+	</tr>
+</table>
+
+<script>
+var g1 = document.getElementById('g1');
+var trail = document.getElementById('trail');
+var bt = document.getElementById('bt');
+
+for (var i = 0; i < 11; i++) {
+	var vl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+	vl.setAttribute('x1', i * 20); vl.setAttribute('y1', 0);
+	vl.setAttribute('x2', i * 20); vl.setAttribute('y2', 200);
+	vl.setAttribute('stroke', '#cbd5e1');
+	g1.appendChild(vl);
+
+	var hl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+	hl.setAttribute('x1', 0); hl.setAttribute('y1', i * 20);
+	hl.setAttribute('x2', 200); hl.setAttribute('y2', i * 20);
+	hl.setAttribute('stroke', '#cbd5e1');
+	g1.appendChild(hl);
+}
+
+var okSvg = "<svg width='26' height='26'><circle cx='13' cy='13' r='11' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><path d='M7,13 L11,17 L19,9' fill='none' stroke='#16a34a' stroke-width='2.5' stroke-linecap='round'/></svg>";
+var errSvg = "<svg width='26' height='26'><circle cx='13' cy='13' r='11' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><path d='M8,8 L18,18 M18,8 L8,18' fill='none' stroke='#ef4444' stroke-width='2.5' stroke-linecap='round'/></svg>";
+
+var upn = 0, leftn = 0, steps = 0, ma = 0, checked = 0;
+
+function moveBall(dx, dy) {
+	var oldX = 110 + leftn;
+	var oldY = 110 + upn;
+
+	leftn += dx;
+	upn += dy;
+	if (upn < -100) upn = 80;
+	if (upn > 80) upn = -100;
+	if (leftn < -100) leftn = 80;
+	if (leftn > 80) leftn = -100;
+
+	var newX = 110 + leftn;
+	var newY = 110 + upn;
+	if (Math.abs(newX - oldX) <= 20 && Math.abs(newY - oldY) <= 20) {
+		var seg = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+		seg.setAttribute('x1', oldX); seg.setAttribute('y1', oldY);
+		seg.setAttribute('x2', newX); seg.setAttribute('y2', newY);
+		seg.setAttribute('stroke', '#38bdf8');
+		seg.setAttribute('stroke-width', '3');
+		seg.setAttribute('stroke-linecap', 'round');
+		seg.setAttribute('stroke-dasharray', '4,4');
+		trail.appendChild(seg);
+	}
+
+	bt.setAttribute('transform', 'translate(' + leftn + ',' + upn + ')');
+	steps++;
+	KidsSound.draw(steps);
+}
+
+function resetBall() {
+	KidsSound.pop();
+	upn = 0; leftn = 0;
+	trail.innerHTML = '';
+	bt.setAttribute('transform', 'translate(0,0)');
+}
+
+function checkTask(taskId, expectedUp, expectedLeft, btn) {
+	checked++;
+	btn.disabled = true;
+	var box = document.getElementById('box' + taskId);
+	if (upn === expectedUp && leftn === expectedLeft) {
+		document.getElementById('txt' + taskId).style.display = 'block';
+		box.innerHTML = okSvg;
+		ma += 25;
+		upn = 0; leftn = 0;
+		trail.innerHTML = '';
+		bt.setAttribute('transform', 'translate(0,0)');
+		KidsSound.correct();
+	} else {
+		box.innerHTML = errSvg;
+		KidsSound.wrong();
+	}
+	if (checked === 4) {
+		var m = document.getElementById('mark');
+		m.style.display = 'inline-block';
+		m.textContent = 'ලකුණු: ' + ma + '%';
+		if (ma === 100) KidsSound.win();
+	}
+}
+</script>
+</body>
+</html>

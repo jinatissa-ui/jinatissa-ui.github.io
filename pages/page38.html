@@ -1,0 +1,386 @@
+﻿<html>
+<head>
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+</head>
+<body onload='lod()'>
+
+<style>span{font-family:Courier New}
+.txt{font-family:Courier New}
+.tt{
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;background:#ddd;
+}
+.dd{
+  position: -webkit-sticky;
+  position: sticky;
+  left: 0;background:#efe;
+}
+
+</style>
+<p class='div0'>&nbsp; &nbsp; &nbsp; ටැංජන වගුව භාවිතයෙන් ගැටළු විසඳීම.</p>
+
+<script>
+
+var l=0;var dig, tn;
+
+var col=0;var s='';var s2='';
+function lod(){
+dig=(3.14159265358979) / 180 ;
+s="<table border=1 id='tab' style='border-collapse : collapse;font-size:12px'   ><tr><th class='tt'></th>";
+for(i=0; i<7;i++){
+s+="<th style='cursor:pointer' onclick='kala(this)' title='"+(i)+"' class='tt' >"+(i*10)+"&prime; </th>";
+
+
+}
+for(i=1; i<10;i++){
+
+s+="<th class='tt'>"+(i)+"&prime;</th>";
+
+}
+s+="</tr>";
+for(d=0; d<90; d++){
+
+s += "<tr id='tr"+d+"'><th  class='dd' style='cursor:pointer' onclick='ang(this)' id='td"+d+"'>"+d+"</th><td >"+Math.tan(d*dig).toFixed(4)+"</td><td >"+Math.tan((d+1/6)*dig).toFixed(4)+"</td><td >"+Math.tan((d+1/3)*dig).toFixed(4)+"</td><td >"+Math.tan((d+1/2)*dig).toFixed(4)+"</td><td >"+Math.tan((d+2/3)*dig).toFixed(4)+"</td><td >"+Math.tan((d+5/6)*dig).toFixed(4)+"</td><td id='c"+d+"'>"+Math.tan((d+1/1)*dig).toFixed(4)+"</td><td id='p1"+d+"'>"+((Math.tan((d+1/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p2"+d+"'>"+((Math.tan((d+2/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p3"+d+"'>"+((Math.tan((d+3/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p4"+d+"'>"+((Math.tan((d+4/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p5"+d+"'>"+((Math.tan((d+5/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p6"+d+"'>"+((Math.tan((d+6/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p7"+d+"'>"+((Math.tan((d+7/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p8"+d+"'>"+((Math.tan((d+8/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p9"+d+"'>"+((Math.tan((d+9/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td></tr>"  ;
+
+}
+
+tan.innerHTML=s +"</table>";
+c89.innerHTML="&infin;";
+for(i=80;i<90;i++){
+eval('p1'+i).innerHTML="";
+eval('p2'+i).innerHTML="";
+eval('p3'+i).innerHTML="";
+eval('p4'+i).innerHTML="";
+eval('p5'+i).innerHTML="";
+eval('p6'+i).innerHTML="";
+eval('p7'+i).innerHTML="";
+eval('p8'+i).innerHTML="";
+eval('p9'+i).innerHTML="";
+
+}
+
+//tan.scrollTop=n*22;
+
+
+
+
+}
+
+
+
+
+
+
+function nxt1(){
+table1.style.display="block";
+table2.style.display="none";
+table3.style.display="none";
+but1.style.background="#eee";
+but2.style.background="yellow";
+but3.style.background="yellow";
+}
+function nxt2(){
+table2.style.display="block";
+table1.style.display="none";
+table3.style.display="none";
+but2.style.background="#eee";
+but1.style.background="yellow";
+but3.style.background="yellow";
+}
+function nxt3(){
+table3.style.display="block";
+table1.style.display="none";
+table2.style.display="none";
+but3.style.background="#eee";
+but1.style.background="yellow";
+but2.style.background="yellow";
+}
+var n1=17;var n2=12;
+
+function ex1(){
+bt2.disabled=false;bt1.disabled=true;
+n1=5+Math.floor(Math.random()*16);
+n2=5+Math.floor(Math.random()*12);
+sp.innerHTML=n1+"cm";
+bp.innerHTML=n2+"cm";
+pq.setAttribute("y2",230-(n1*10));
+qr.setAttribute("x2",20+(n2*10));
+pr.setAttribute("y1",230-(n1*10));
+pr.setAttribute("x2",20+(n2*10));
+pp.setAttribute("y",230-(n1*10)-5);
+rr.setAttribute("x",20+(n2*10)-6);
+t1.innerHTML="";t2.innerHTML="";
+t3.innerHTML="";t4.innerHTML="";
+box1.style.display='none';
+dat1.innerHTML="PQ = "+n1+"cm";
+dat2.innerHTML="QR = "+n2+"cm";
+}
+function ans1(){
+
+bt1.disabled=false;bt2.disabled=true;
+
+box1.style.display='block';
+t1.innerHTML=n1;t2.innerHTML=n2;
+var ta=(n1/n2).toFixed(4);
+t3.innerHTML=ta;
+var ata=(Math.atan(ta)*(180/3.14159265358979)).toFixed(4);
+var deg=parseInt(ata);
+var kal=(((ata + "").split(".")[1])*60/10000).toFixed(0);
+
+t4.innerHTML=deg+"&deg; "+kal+"&prime;";
+
+tan.scrollTop=deg*18;
+
+}
+
+//------------------
+
+var nn1=17;var nn2=12;
+
+function ex2(){
+btt2.disabled=false;btt1.disabled=true;
+nn1=5+Math.floor(Math.random()*16);
+nn2=5+Math.floor(Math.random()*12);
+//sp2.innerHTML=nn1+"cm";
+bp2.innerHTML=nn2+"cm";
+pq2.setAttribute("y2",230-(nn1*10));
+qr2.setAttribute("x2",20+(nn2*10));
+pr2.setAttribute("y1",230-(nn1*10));
+pr2.setAttribute("x2",20+(nn2*10));
+pp2.setAttribute("y",230-(nn1*10)-5);
+rr2.setAttribute("x",20+(nn2*10)-6);
+tt1.innerHTML="";tt2.innerHTML="";
+tt3.innerHTML="";tt4.innerHTML="";
+box2.style.display='none';
+
+datt2.innerHTML="QR = "+nn2+"cm";
+var ta2=(nn1/nn2).toFixed(4);
+
+var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
+var deg2=parseInt(ata2);
+var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
+datt1.innerHTML="PRQ&ang; = "+deg2+"&deg; "+kal2+"&prime;";
+
+}
+function ans2(){
+
+btt1.disabled=false;btt2.disabled=true;
+
+box2.style.display='block';
+
+var ta2=(nn1/nn2).toFixed(4);
+
+var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
+var deg2=parseInt(ata2);
+var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
+tt1.innerHTML="= tan"+deg2+"&deg; "+kal2+"&prime;";tt2.innerHTML=nn2;
+
+
+tan.scrollTop=deg2*18;
+var num1=parseInt(kal2/10);
+var num2=(kal2%10);
+var num3=eval(tab.rows[deg2+1].cells[num1+1].innerHTML);
+var num4=tab.rows[deg2+1].cells[num2+7].innerHTML;
+var num5=eval(num4/10000);
+tt3.innerHTML="= "+(num3+num5).toFixed(4)+"&times;"+nn2;
+
+tt4.innerHTML="= "+((num3+num5)*nn2).toFixed(1)+"cm";
+
+}
+//------------------
+
+
+
+var nnn1=17;var nnn2=12;
+
+function ex3(){
+bttt2.disabled=false;bttt1.disabled=true;
+nnn1=5+Math.floor(Math.random()*16);
+nnn2=5+Math.floor(Math.random()*12);
+sp3.innerHTML=nnn1+"cm";
+
+pq3.setAttribute("y2",230-(nnn1*10));
+qr3.setAttribute("x2",20+(nnn2*10));
+pr3.setAttribute("y1",230-(nnn1*10));
+pr3.setAttribute("x2",20+(nnn2*10));
+pp3.setAttribute("y",230-(nnn1*10)-5);
+rr3.setAttribute("x",20+(nnn2*10)-6);
+ttt1.innerHTML="";ttt2.innerHTML="";
+ttt3.innerHTML="";ttt4.innerHTML="";
+box3.style.display='none';
+
+dattt2.innerHTML="PQ = "+nnn1+"cm";
+var ta2=(nnn1/nnn2).toFixed(4);
+
+var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
+var deg2=parseInt(ata2);
+var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
+dattt1.innerHTML="PRQ&ang; = "+deg2+"&deg; "+kal2+"&prime;";
+
+}
+function ans3(){
+
+bttt1.disabled=false;bttt2.disabled=true;
+
+box3.style.display='block';
+
+var ta2=(nnn1/nnn2).toFixed(4);
+
+var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
+var deg2=parseInt(ata2);
+var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
+ttt1.innerHTML="= tan"+deg2+"&deg; "+kal2+"&prime;";ttt2.innerHTML=nnn1;
+
+
+tan.scrollTop=deg2*18;
+var num1=parseInt(kal2/10);
+var num2=(kal2%10);
+var num3=eval(tab.rows[deg2+1].cells[num1+1].innerHTML);
+var num4=tab.rows[deg2+1].cells[num2+7].innerHTML;
+var num5=eval(num4/10000);
+ttt3.innerHTML="= "+nnn1+"&divide;"+(num3+num5).toFixed(4);
+
+ttt4.innerHTML="= "+(nnn1/(num3+num5)).toFixed(1)+"cm";
+
+}
+
+
+</script>
+
+              
+ 
+ <div id='tan' style=' width:370px;height:160px;overflow:scroll;font-family:Courier New;border:solid thin'></div>
+<button onclick='nxt1()' style='background:#eee' class='btn2' id='but1'>කෝණය සෙවීම</button><button onclick='nxt2()' class='btn2' id='but2'>සම්මුඛ පාදය සෙවීම</button><button onclick='nxt3()' class='btn2' id='but3' >බද්ධ පාදය  සෙවීම</button>
+
+
+ <table id='table1' style=''>
+ <tr><td rowspan=2>
+ <svg width='180px' height='250px' style=''>
+ <line x1=20 y1=230 x2=20 y2=60 stroke='black' id='pq' />
+ <line x1=20 y1=230 x2=140 y2=230 stroke='black' id='qr' />
+ <line x1=20 y1=60 x2=140 y2=230 stroke='black' id='pr' />
+ <text x=20 y=50 id='pp'  class='txt'>P</text>
+ <text x=8 y=240 class='txt'>Q</text>
+  <text x=143 y=242 id='rr' class='txt'>R</text>
+  <text x=35 y=245 id='bp' class='txt' >12cm</text> 
+  <text x=20 y=200 id='sp' class='txt' >17cm</text> 
+ <line x1=20 y1=220 x2=30 y2=220 stroke='black'  />
+  <line x1=30 y1=220 x2=30 y2=230 stroke='black'  />
+  
+  
+  
+ </svg>
+ 
+ </td>
+ <td style='vertical-align: top '><br>
+ <span id='dat1'>PQ = 17cm</span><br>
+ <span id='dat2'>QR = 12cm</span><br>
+ <span >PRQ&ang; සොයන්න.</span>
+ </td></tr><tr>
+ <td style='vertical-align: top ' >
+ <table class='txt' id='box1' style='display:none'>
+ <tr><td rowspan=2 style='text-align:right'>tan PRQ&ang; =</td><td ><span style='border-bottom:solid thin'>PQ</span></td></tr>
+ <tr><td >QR</td></tr>
+ 
+ <tr><td rowspan=2 style='text-align:right'>=</td><td ><span id='t1'style='border-bottom:solid thin'>17</span></td></tr>
+ <tr><td id='t2'>12</td></tr>
+ 
+ <tr><td style='text-align:right'>=</td><td id='t3'>1.4167</td></tr>
+ <tr><td style='text-align:right'>&therefore;PRQ&ang; =</td><td id='t4' style='border-bottom:double'>54&deg; 47&prime;</td></tr>
+ </table>
+ </td></tr>
+ <tr><th colspan=2><button onclick='ex1()' class='btn2' id='bt1' disabled>උදාහරණ</button>&nbsp; &nbsp;<button onclick='ans1()' class='btn2' id='bt2'>අගය සෙවීම</button</th></tr>
+ </table>
+ 
+ 
+ 
+
+ <table id='table2' style='display:none'>
+ <tr><td rowspan=2>
+ <svg width='180px' height='250px' style=''>
+ <line x1=20 y1=230 x2=20 y2=60 stroke='black' id='pq2' />
+ <line x1=20 y1=230 x2=140 y2=230 stroke='black' id='qr2' />
+ <line x1=20 y1=60 x2=140 y2=230 stroke='black' id='pr2' />
+ <text x=20 y=50 id='pp2'  class='txt'>P</text>
+ <text x=8 y=240 class='txt'>Q</text>
+  <text x=143 y=242 id='rr2' class='txt'>R</text>
+  <text x=35 y=245 id='bp2' class='txt' >12cm</text> 
+  
+ <line x1=20 y1=220 x2=30 y2=220 stroke='black'  />
+  <line x1=30 y1=220 x2=30 y2=230 stroke='black'  />
+  
+  
+  
+ </svg>
+ 
+ </td>
+ <td style='vertical-align: top '><br>
+ <span id='datt1'>PRQ&ang; = 54&deg; 47&prime;</span><br>
+ <span id='datt2'>QR = 12cm</span><br>
+ <span >PQ දිග  සොයන්න.</span>
+ </td></tr><tr>
+ <td style='vertical-align: top ' >
+ <table class='txt' id='box2' style='display:none'>
+ <tr><td style='text-align:right'><span style='border-bottom:solid thin;'>PQ</span></td><td rowspan=2 > = tan PRQ&ang;</td></tr>
+ <tr><td style='text-align:right'>QR</td></tr>
+ 
+ <tr><td style='text-align:right'><span style='border-bottom:solid thin'>PQ</span></td><td id='tt1' rowspan=2 >= tan 54&deg; 47&prime;</td></tr>
+ <tr><td id='tt2'style='text-align:right'>12</td></tr>
+ 
+ <tr><td style='text-align:right'>PQ</td><td id='tt3'>= 1.4165 &times; 12</td></tr>
+ <tr><td style='text-align:right'>&therefore; PQ</td><td id='tt4' style='border-bottom:double'></td></tr>
+ </table>
+ </td></tr>
+ <tr><th colspan=2><button onclick='ex2()' class='btn2' id='btt1' disabled>උදාහරණ</button>&nbsp; &nbsp;<button onclick='ans2()' class='btn2' id='btt2'>අගය සෙවීම</button</th></tr>
+ </table>
+
+
+
+
+
+ <table id='table3' style='display:none'>
+ <tr><td rowspan=2>
+ <svg width='180px' height='250px' style=''>
+ <line x1=20 y1=230 x2=20 y2=60 stroke='black' id='pq3' />
+ <line x1=20 y1=230 x2=140 y2=230 stroke='black' id='qr3' />
+ <line x1=20 y1=60 x2=140 y2=230 stroke='black' id='pr3' />
+ <text x=20 y=50 id='pp3'  class='txt'>P</text>
+ <text x=8 y=240 class='txt'>Q</text>
+  <text x=143 y=242 id='rr3' class='txt'>R</text>
+  
+  <text x=20 y=200 id='sp3' class='txt' >17cm</text> 
+ <line x1=20 y1=220 x2=30 y2=220 stroke='black'  />
+  <line x1=30 y1=220 x2=30 y2=230 stroke='black'  />
+  
+  
+  
+ </svg>
+ 
+ </td>
+ <td style='vertical-align: top '><br>
+ <span id='dattt1'>PRQ&ang; = 54&deg; 47&prime;</span><br>
+ <span id='dattt2'>PQ = 17cm</span><br>
+ <span >QR දිග  සොයන්න.</span>
+ </td></tr><tr>
+ <td style='vertical-align: top ' >
+ <table class='txt' id='box3' style='display:none'>
+ <tr><td style='text-align:center'><span style='border-bottom:solid thin;'>PQ</span></td><td rowspan=2 > = tan PRQ&ang;</td></tr>
+ <tr><td style='text-align:center'>QR</td></tr>
+ 
+ <tr><td style='text-align:center'><span style='border-bottom:solid thin' id='ttt2'>17</span></td><td id='ttt1' rowspan=2 >= tan 54&deg; 47&prime;</td></tr>
+ <tr><td style='text-align:center'>QR</td></tr>
+ 
+ <tr><td style='text-align:center'>QR</td><td id='ttt3'>= 17&divide;1.4165  </td></tr>
+ <tr><td style='text-align:center'>&therefore; QR &nbsp; </td><td id='ttt4' style='border-bottom:double'></td></tr>
+ </table>
+ </td></tr>
+ <tr><th colspan=2><button onclick='ex3()' class='btn2' id='bttt1' disabled>උදාහරණ</button>&nbsp; &nbsp;<button onclick='ans3()' class='btn2' id='bttt2'>අගය සෙවීම</button</th></tr>
+ </table>
+
+
+
+</body>
+</html>

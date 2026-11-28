@@ -1,0 +1,88 @@
+﻿<html>
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body >
+<p class='div0'>&nbsp; &nbsp; &nbsp; ඍජුකෝණික ත්‍රිකෝණය.</p>
+
+<svg width='380px' height='240px'>
+<text x=50 y=12 >ත්‍රිකෝණයේ කෝණ අසළට මවුස් හිස ගෙන යන්න.</text>
+<g transform="translate(0,-50)">
+<circle cx=262 cy=253 r=10 fill='white' style='cursor:pointer' onmousemove='move1()' onmouseout='out1()'/>
+
+<circle cx=112 cy=113 r=10 fill='white' style='cursor:pointer' onmousemove='move2()' onmouseout='out2()'/>
+<rect x=100 y=240 width=20 height=20 fill='white' style='cursor:pointer' onmousemove='move3()' onmouseout='out3()'/>
+ 
+<line fill="none" id="svg_1" stroke="#000000" x1="100" x2="100" y1="100" y2="262.5"/>
+  <line fill="none" id="svg_2" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="100" x2="270" y1="100" y2="260"/>
+  <line fill="none" id="svg_3" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="100" x2="270" y1="260" y2="260"/>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="85.5" xml:space="preserve" y="95.5">P</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="75.5" xml:space="preserve" y="262.5">Q</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_6" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="279.5" xml:space="preserve" y="264.5">R</text>
+  <line fill="none" id="svg_7" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="99.5" x2="109.5" y1="249.5" y2="249.5"/>
+  <line fill="none" id="svg_8" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="110.5" x2="110.5" y1="249.5" y2="259.5"/>
+  <path d=" M 114 114 A 20 20 0 0 1 101 120" stroke='black' fill='none'/>
+  
+  <text x=85 y=220 id='txt1' fill='blue' transform='rotate(-90, 85,220)'></text>
+   <text x=140 y=275 id='txt2' fill='blue' ></text>
+  <text x=175 y=150 id='txt3' fill='blue' transform='rotate(45, 175,150)' ></text>
+  
+  <path d="  M 250 261 A 20 20 0 0 1 257 245" stroke='black' fill='none'/>
+  </g>
+</svg>
+<p id='t1' >PQR ඍජුකෝණයට(90&deg;) ඉදිරියෙන් ඇති පාදය  කර්ණය  PR වේ.</p>
+
+<p id='t2' >PRQ&#8737; ට සම්මුඛ පාදය  PQ වේ.</p>
+<p id='t3' >PRQ&#8737; ට බද්ධ පාදය  QR වේ.</p>
+<p id='t4' >QPR&#8737; ට සම්මුඛ පාදය  QR වේ.</p>
+<p id='t5' >QPR&#8737; ට බද්ධ පාදය  PQ වේ.</p>
+
+
+<script>
+function move1(){
+txt1.innerHTML="සම්මුඛ පාදය";
+txt2.innerHTML="බද්ධ පාදය";
+txt3.innerHTML="කර්ණය";
+t2.style.color="red";
+t3.style.color="red";
+
+}
+function out1(){
+txt1.innerHTML="";
+txt2.innerHTML="";
+txt3.innerHTML="";
+t2.style.color="black";
+t3.style.color="black";
+}
+
+function move2(){
+txt1.innerHTML="බද්ධ පාදය";
+txt2.innerHTML="සම්මුඛ පාදය";
+txt3.innerHTML="කර්ණය";
+t4.style.color="red";
+t5.style.color="red";
+}
+function out2(){
+txt1.innerHTML="";
+txt2.innerHTML="";
+txt3.innerHTML="";
+t4.style.color="black";
+t5.style.color="black";
+}
+
+function move3(){
+txt3.innerHTML="කර්ණය";
+t1.style.color="red";
+}
+function out3(){
+
+txt3.innerHTML="";
+t1.style.color="black";
+}
+
+</script>
+</body></html>

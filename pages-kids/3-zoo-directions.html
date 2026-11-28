@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/mystyle.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.zoo-stage {
+		position: relative;
+		width: 100%;
+		max-width: 340px;
+		height: 240px;
+		margin: 8px auto 12px auto;
+		background: radial-gradient(circle at center, #dcfce7 0%, #f0fdf4 65%, #bae6fd 100%);
+		border: 3px solid #4ade80;
+		border-radius: 22px;
+		box-shadow: 0 8px 18px rgba(34, 197, 94, 0.18);
+		overflow: hidden;
+	}
+	.zoo-item {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.zoo-boy { top: 92px; left: 50%; transform: translateX(-50%); width: 54px; height: 54px; border: 3px solid #f59e0b; border-radius: 50%; background: #fff; }
+	.zoo-tiger { top: 14px; left: 50%; transform: translateX(-50%); height: 60px; }
+	.zoo-elephant { bottom: 10px; left: 50%; transform: translateX(-50%); height: 62px; }
+	.zoo-deer { top: 88px; right: 14px; height: 60px; }
+	.zoo-monkey { top: 84px; left: 14px; height: 66px; }
+	.north-mini { position: absolute; top: 8px; right: 10px; }
+
+	.ans-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 10px;
+		max-width: 400px;
+		margin: 0 auto;
+	}
+	.ans-card {
+		background: #ffffff;
+		border: 2px solid #bae6fd;
+		border-radius: 14px;
+		padding: 8px;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		box-shadow: 0 3px 8px rgba(14, 165, 233, 0.1);
+	}
+	.ans-card label {
+		font-weight: 700;
+		font-size: 14px;
+		color: #0369a1;
+	}
+	.ans-card select {
+		width: 100%;
+	}
+</style>
+</head>
+<body>
+<p class="div1">🦁 ප්‍රධාන දිශා හතර අනුව දෙයක් හෝ කෙනෙක් තිබෙන හෝ සිටින දිශාව කියමු.</p>
+<p>සත්තු වත්තේ සතුන් සිටින්නේ ළමයාට කුමන දිශාවෙන් දැයි තෝරන්න.</p>
+
+<div class="zoo-stage">
+	<svg class="north-mini" width="40" height="52">
+		<text x="14" y="13" fill="#1d4ed8" font-weight="bold" font-size="14">උ</text>
+		<path d="M20,18 L15,30 L25,30 Z" fill="#ef4444" />
+		<line x1="20" y1="28" x2="20" y2="48" stroke="#1e293b" stroke-width="2" />
+	</svg>
+	<img src="../images/boy1.gif" id="pic" class="zoo-item zoo-boy" alt="ළමයා" />
+	<img src="../images/tiger1.gif" id="pic1" class="zoo-item zoo-tiger" alt="කොටියා" />
+	<img src="../images/deer31.gif" id="pic2" class="zoo-item zoo-deer" alt="මුවා" />
+	<img src="../images/monkey1.gif" id="pic3" class="zoo-item zoo-monkey" alt="වඳුරා" />
+	<img src="../images/elephant1.gif" id="pic4" class="zoo-item zoo-elephant" alt="අලියා" />
+</div>
+
+<div class="ans-grid">
+	<div class="ans-card">
+		<label for="sel1">උතුරින්</label>
+		<select id="sel1" onchange="checkZoo(1, 2, 'pic1', '../images/tiger.gif', '../images/tiger1.gif')">
+			<option>?</option><option>අලියා</option><option>කොටියා</option><option>මුවා</option><option>වඳුරා</option>
+		</select>
+		<div id="box1"></div>
+	</div>
+	<div class="ans-card">
+		<label for="sel2">දකුණින්</label>
+		<select id="sel2" onchange="checkZoo(2, 1, 'pic4', '../images/elephant.gif', '../images/elephant1.gif')">
+			<option>?</option><option>අලියා</option><option>කොටියා</option><option>මුවා</option><option>වඳුරා</option>
+		</select>
+		<div id="box2"></div>
+	</div>
+	<div class="ans-card">
+		<label for="sel3">නැගෙනහිරින්</label>
+		<select id="sel3" onchange="checkZoo(3, 3, 'pic2', '../images/deer3.gif', '../images/deer31.gif')">
+			<option>?</option><option>අලියා</option><option>කොටියා</option><option>මුවා</option><option>වඳුරා</option>
+		</select>
+		<div id="box3"></div>
+	</div>
+	<div class="ans-card">
+		<label for="sel4">බස්නාහිරින්</label>
+		<select id="sel4" onchange="checkZoo(4, 4, 'pic3', '../images/monkey.gif', '../images/monkey1.gif')">
+			<option>?</option><option>අලියා</option><option>කොටියා</option><option>මුවා</option><option>වඳුරා</option>
+		</select>
+		<div id="box4"></div>
+	</div>
+</div>
+
+<script>
+var okSvg = "<svg width='28' height='28'><circle cx='14' cy='14' r='12' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><path d='M8,14 L12,18 L20,10' fill='none' stroke='#16a34a' stroke-width='3' stroke-linecap='round'/></svg>";
+var errSvg = "<svg width='28' height='28'><circle cx='14' cy='14' r='12' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><path d='M9,9 L19,19 M19,9 L9,19' fill='none' stroke='#ef4444' stroke-width='3' stroke-linecap='round'/></svg>";
+var solved = { 1: false, 2: false, 3: false, 4: false };
+
+function checkZoo(slot, expectedIdx, imgId, winSrc, idleSrc) {
+	var sel = document.getElementById('sel' + slot);
+	var box = document.getElementById('box' + slot);
+	var img = document.getElementById(imgId);
+	if (sel.selectedIndex === 0) {
+		box.innerHTML = '';
+		solved[slot] = false;
+		img.src = idleSrc;
+		return;
+	}
+	if (sel.selectedIndex === expectedIdx) {
+		box.innerHTML = okSvg;
+		img.src = winSrc;
+		solved[slot] = true;
+		if (solved[1] && solved[2] && solved[3] && solved[4]) {
+			document.getElementById('pic').src = '../images/boy.gif';
+			KidsSound.win();
+		} else {
+			KidsSound.correct();
+		}
+	} else {
+		box.innerHTML = errSvg;
+		img.src = idleSrc;
+		solved[slot] = false;
+		KidsSound.wrong();
+	}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body onmousemove="mmov(event)">
+
+
+<p class='div1'>  &nbsp &nbsp &nbsp දිශා අනුව ගමන් කරමු.</p>
+<p id='box'></p>
+
+
+<svg width='50px' height='60px' style='position:absolute;top:100px;left:260px'>
+<text x=20 y=10 stroke='blue'>උ</text>
+<path d="M25,20 22,30 28,30Z" stroke:'none'/>
+<line x1=25 y1=28 x2=25 y2=50 stroke='black' />
+</svg>
+<br><br>
+<svg width='200px' height='200px' style=';border:solid thin gray'>
+<g id='g1'></g>
+<circle cx=100 cy=100 r=2 stroke='red' fill='black' />
+
+<script>
+
+</script>
+</svg>
+<button style="position:absolute;height:30px;width:30px;top:200px;left:240px;"  onclick='nw()' id='bleft'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(135deg);
+"></div></button>
+
+
+<button style="position:absolute;height:30px;width:30px;top:200px;left:270px"  onclick='north()' id='bup'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(-180deg);
+"></div></button>
+
+<button style="position:absolute;height:30px;width:30px;top:200px;left:300px"  onclick='ne()'  id='bup'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(-135deg);
+"></div></button>
+
+<button style="position:absolute;height:30px;width:30px;top:230px;left:240px"  onclick='west()'  id='bdown'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(90deg);
+"></div></button>
+
+
+
+<button style="position:absolute;height:30px;width:30px;top:230px;left:300px;"  onclick='east()' id='bright'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(-90deg);
+"></div></button>
+
+<button style="position:absolute;height:30px;width:30px;top:260px;left:240px"  onclick='sw()' id='bdown'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(45deg);
+"></div></button>
+
+<button style="position:absolute;height:30px;width:30px;top:260px;left:270px"  onclick='south()' id='bup'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(0deg);
+"></div></button>
+
+<button style="position:absolute;height:30px;width:30px;top:260px;left:300px"  onclick='se()' id='bup'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 8px solid red ; 
+   		border-left: 8px solid transparent; 
+		border-right: 8px solid transparent;
+transform:rotate(-45deg);
+"></div></button>
+
+<img id='pic' src='../images/flower2.jpg' style='position:absolute;left:55px;top:155px;border:solid thin;border-radius:50px;display:none'/>
+
+<br><br>
+<table style="font-size:18px"> 
+<tr><th colspan=2>පහත දී ඇති දිශා අනුව ගමන් කර දිනන්න.</th></tr>
+<tr><td style='text-align:justify;'> ඊසාන දෙසට ඒකක 2ක් ගොස් ඒකක  2ක් වයඹට යන්න.නැගෙනහිරට ඒකක 4ක් ගොස් නිරිත දෙසට ඒකක 2ක් යන්න. ගිණිකොන දෙසට ඒකක 2ක් ගොස් බස්නාහිරට ඒකක 1ක් ගොස් දකුණට ඒකක 2ක් හා බස්නාහිරට ඒකක 2ක් යන්න.උතුරට ඒකක 2ක් පැමිණ බස්නාහිරට ඒකක 1ක් ගොස් නවතින්න.</td></tr>
+<tr><th colspan=2><button class='btn2' onclick='agn()'>නැවත</button></th></tr>
+
+</table>
+<script>
+var x=100; var y=100; var num=0;
+function nw(){num++;
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+x=x-Math.sqrt(200);
+y=y-Math.sqrt(200);
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+g1.appendChild(b);
+
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+
+
+}
+
+function north(){num++;
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+y=y-20;
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+}
+function ne(){num++;
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+x=x+Math.sqrt(200);
+y=y-Math.sqrt(200);
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+
+
+
+}
+function west(){num++;
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+x=x-20
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+if(num==20 && x==100 && y==100){pic.style.display='block';}
+
+}
+
+
+
+function east(){num++;
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+x=x+20
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+
+
+}
+function sw(){num++;
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+x=x-Math.sqrt(200);
+y=y+Math.sqrt(200);
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+
+
+}
+
+function south(){num++;
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+y=y+20;
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+
+
+}
+function se(){num++;
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",x);
+b.setAttribute("y1",y);
+x=x+Math.sqrt(200);
+y=y+Math.sqrt(200);
+b.setAttribute("x2",x);
+b.setAttribute("y2",y);
+b.setAttribute("stroke","red");
+b.setAttribute("stroke-width","1");
+g1.appendChild(b);
+var a=document.createElementNS('http://www.w3.org/2000/svg','circle');
+a.setAttribute("cx",x);
+a.setAttribute("cy",y);
+a.setAttribute("r",2);
+a.setAttribute("stroke","red");
+a.setAttribute("fill","black");
+g1.appendChild(a);
+
+
+}
+function agn(){
+pic.style.display='none';
+
+x=100;
+y=100;
+for(i=0;i<(num*2);i++){
+g1.removeChild(g1.lastChild);
+
+}
+num=0;
+}
+</script>
+</body>

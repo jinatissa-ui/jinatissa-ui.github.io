@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/mystyle.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.draw-stage {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 14px;
+		background: rgba(255, 255, 255, 0.92);
+		border: 2px solid #c084fc;
+		border-radius: 20px;
+		padding: 12px;
+		margin-bottom: 10px;
+	}
+	.canvas-box {
+		position: relative;
+		width: 210px;
+		height: 210px;
+		border: 3px solid #818cf8;
+		border-radius: 16px;
+		background: #ffffff;
+		overflow: hidden;
+		box-shadow: 0 6px 14px rgba(99, 102, 241, 0.16);
+	}
+	.dpad-8 {
+		display: grid;
+		grid-template-columns: repeat(3, 44px);
+		grid-template-rows: repeat(3, 44px);
+		gap: 6px;
+	}
+	.dpad-8 .dpad-btn {
+		font-size: 13px;
+		flex-direction: column;
+		line-height: 1.05;
+	}
+	.win-flower {
+		position: absolute;
+		inset: 0;
+		background: rgba(255, 255, 255, 0.9);
+		display: none;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		animation: popIn 0.45s ease;
+	}
+	.win-flower img {
+		width: 110px;
+		height: 110px;
+		object-fit: cover;
+		border-radius: 50%;
+		border: 4px solid #f59e0b;
+		box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+	}
+	@keyframes popIn {
+		0% { transform: scale(0.4); opacity: 0; }
+		100% { transform: scale(1); opacity: 1; }
+	}
+	.draw-line-anim {
+		stroke-dasharray: 40;
+		stroke-dashoffset: 40;
+		animation: dashDraw 0.25s ease-out forwards;
+	}
+	@keyframes dashDraw {
+		to { stroke-dashoffset: 0; }
+	}
+</style>
+</head>
+<body>
+<p class="div1">✏️ දිශා අනුව ගමන් කරමු.</p>
+
+<div class="draw-stage">
+	<div class="canvas-box">
+		<svg viewBox="0 0 200 200" width="204" height="204">
+			<g id="gridBg"></g>
+			<g id="g1"></g>
+			<circle cx="100" cy="100" r="4" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+		</svg>
+		<div class="win-flower" id="picWrap">
+			<img src="../images/flower2.jpg" alt="දිනුම!" />
+			<span style="font-weight:700;color:#db2777;font-size:15px;">🎉 දිනුම්! ලස්සනයි!</span>
+		</div>
+	</div>
+
+	<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+		<svg width="44" height="44">
+			<text x="16" y="12" fill="#1d4ed8" font-weight="bold" font-size="13">උ</text>
+			<path d="M22,15 L17,25 L27,25 Z" fill="#ef4444" />
+			<line x1="22" y1="24" x2="22" y2="41" stroke="#1e293b" stroke-width="2" />
+		</svg>
+
+		<div class="dpad-8">
+			<button class="dpad-btn" onclick="step(-DIAG, -DIAG)" title="වයඹ">↖<span style="font-size:10px;">ව</span></button>
+			<button class="dpad-btn" onclick="step(0, -20)" title="උතුර">⬆<span style="font-size:10px;">උ</span></button>
+			<button class="dpad-btn" onclick="step(DIAG, -DIAG)" title="ඊසාන">↗<span style="font-size:10px;">ඊ</span></button>
+
+			<button class="dpad-btn" onclick="step(-20, 0)" title="බස්නාහිර">⬅<span style="font-size:10px;">බ</span></button>
+			<div style="display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#6366f1;" id="stepCounter">0</div>
+			<button class="dpad-btn" onclick="step(20, 0)" title="නැගෙනහිර">➡<span style="font-size:10px;">නැ</span></button>
+
+			<button class="dpad-btn" onclick="step(-DIAG, DIAG)" title="නිරිත">↙<span style="font-size:10px;">නි</span></button>
+			<button class="dpad-btn" onclick="step(0, 20)" title="දකුණ">⬇<span style="font-size:10px;">ද</span></button>
+			<button class="dpad-btn" onclick="step(DIAG, DIAG)" title="ගිණිකොන">↘<span style="font-size:10px;">ගි</span></button>
+		</div>
+	</div>
+</div>
+
+<div class="card-panel">
+	<p style="font-weight:700;color:#4f46e5;text-align:center;margin:0 0 6px 0;">
+		පහත දී ඇති දිශා අනුව ගමන් කර රූපය ඇඳ දිනන්න!
+	</p>
+	<p style="margin:0 0 10px 0;">
+		ඊසාන දෙසට ඒකක 2ක් ගොස් ඒකක 2ක් වයඹට යන්න. නැගෙනහිරට ඒකක 4ක් ගොස් නිරිත දෙසට ඒකක 2ක් යන්න. ගිණිකොන දෙසට ඒකක 2ක් ගොස් බස්නාහිරට ඒකක 1ක් ගොස් දකුණට ඒකක 2ක් හා බස්නාහිරට ඒකක 2ක් යන්න. උතුරට ඒකක 2ක් පැමිණ බස්නාහිරට ඒකක 1ක් ගොස් නවතින්න.
+	</p>
+	<div style="text-align:center;">
+		<button class="btn2" onclick="agn()">🔄 නැවත අඳින්න</button>
+	</div>
+</div>
+
+<script>
+var DIAG = Math.sqrt(200);
+var COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+var gridBg = document.getElementById('gridBg');
+var g1 = document.getElementById('g1');
+
+for (var i = 0; i <= 10; i++) {
+	var vl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+	vl.setAttribute('x1', i * 20); vl.setAttribute('y1', 0);
+	vl.setAttribute('x2', i * 20); vl.setAttribute('y2', 200);
+	vl.setAttribute('stroke', '#f1f5f9');
+	gridBg.appendChild(vl);
+
+	var hl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+	hl.setAttribute('x1', 0); hl.setAttribute('y1', i * 20);
+	hl.setAttribute('x2', 200); hl.setAttribute('y2', i * 20);
+	hl.setAttribute('stroke', '#f1f5f9');
+	gridBg.appendChild(hl);
+}
+
+var x = 100, y = 100, num = 0;
+
+function step(dx, dy) {
+	var nx = x + dx;
+	var ny = y + dy;
+	var color = COLORS[num % COLORS.length];
+
+	var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+	line.setAttribute('x1', x);
+	line.setAttribute('y1', y);
+	line.setAttribute('x2', nx);
+	line.setAttribute('y2', ny);
+	line.setAttribute('stroke', color);
+	line.setAttribute('stroke-width', '3');
+	line.setAttribute('stroke-linecap', 'round');
+	line.setAttribute('class', 'draw-line-anim');
+	g1.appendChild(line);
+
+	var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+	dot.setAttribute('cx', nx);
+	dot.setAttribute('cy', ny);
+	dot.setAttribute('r', '3');
+	dot.setAttribute('fill', '#1e293b');
+	dot.setAttribute('stroke', color);
+	dot.setAttribute('stroke-width', '1.5');
+	g1.appendChild(dot);
+
+	x = nx;
+	y = ny;
+	num++;
+	document.getElementById('stepCounter').textContent = num;
+	KidsSound.draw(num);
+
+	// Tolerance check avoids IEEE-754 sqrt rounding error
+	if (num === 20 && Math.abs(x - 100) < 1 && Math.abs(y - 100) < 1) {
+		document.getElementById('picWrap').style.display = 'flex';
+		KidsSound.win();
+	}
+}
+
+function agn() {
+	KidsSound.pop();
+	document.getElementById('picWrap').style.display = 'none';
+	x = 100; y = 100; num = 0;
+	document.getElementById('stepCounter').textContent = '0';
+	g1.innerHTML = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+﻿
+<html>
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script>
+
+
+
+
+</script>
+</head>
+<body >
+
+
+
+<p class='div1'>&nbsp; &nbsp; &nbsp; ආනතිමානය(Clynometer).</p>
+
+<svg width='380px' height='380px' >
+<text x=100 y=40 >ආරෝහණ අවරෝහණ කෝණ මැනීම සඳහා </text>
+<text x=100 y=60 >යොදා ගත හැකි උපකරණයකි.</text>
+
+<line x1=0 y1=198 x2=380 y2=198 stroke="#ccc" />
+
+<g id="ang" style='' transform="translate(0,-50)scale(0.75)rotate(180,250,330)">
+
+<script>
+
+for(i=0;i<190; i=i+10){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",200);
+a.setAttribute("y1",330);
+a.setAttribute("x2",54);
+a.setAttribute("y2",330);
+a.setAttribute("stroke","gray");
+a.setAttribute("transform","rotate("+i+",250,330)");
+ang.appendChild(a);
+}
+
+for(i=0;i<180; i=i+5){
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",70);
+b.setAttribute("y1",330);
+b.setAttribute("x2",54);
+b.setAttribute("y2",330);
+b.setAttribute("stroke","gray");
+b.setAttribute("transform","rotate("+i+",250,330)");
+ang.appendChild(b);
+}
+
+for(i=0;i<180; i=i+1){
+var c=document.createElementNS('http://www.w3.org/2000/svg','line');
+c.setAttribute("x1",60);
+c.setAttribute("y1",330);
+c.setAttribute("x2",54);
+c.setAttribute("y2",330);
+c.setAttribute("stroke","gray");
+c.setAttribute("transform","rotate("+i+",250,330)");
+ang.appendChild(c);
+}
+</script>
+<path d="M50 330 A30,30 0 1,1 450,330Z "  style='stroke:gray;fill:none'/>
+<defs>
+<path d="M80 330 A30,30 0 1,1 420,330Z " id="tp" />
+</defs>
+
+<text x="0px" y="0px" style="font-size:12px">
+      <textPath xlink:href="#tp" >
+      &nbsp; &nbsp; &nbsp; &nbsp; 80 &nbsp;&nbsp;&nbsp; &nbsp;70&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;60&nbsp;&nbsp;&nbsp;&nbsp; 50&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; 40&nbsp; &nbsp;&nbsp; 30 &nbsp;&nbsp;&nbsp;&nbsp; 20 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10&nbsp; &nbsp;&nbsp; &nbsp; 0 &nbsp; &nbsp; &nbsp; 10&nbsp; &nbsp; &nbsp; 20 &nbsp;  &nbsp;&nbsp; 30&nbsp; &nbsp;&nbsp; &nbsp; 40&nbsp;  &nbsp; &nbsp; 50 &nbsp;&nbsp; &nbsp; 60&nbsp; &nbsp; &nbsp; 70 &nbsp;&nbsp; &nbsp; 80
+     
+ </textPath>
+    </text>
+
+
+
+<path d="M200 330 A30,30 0 1,1 300,330Z "  style='stroke:gray;fill:none'/>
+<line x1=250 y1=330 x2=250 y2=280 style='stroke:gray;fill:none' />
+
+<path d="M35,330 460,330 460,320 35,320 " stroke="black" fill="#ccc" />
+
+<line x1=250 y1=330 x2=250 y2=320 stroke="#888" />
+<image x="0" y="0"  xlink:href="../images/eye.png" transform ="translate(-100,300)scale(0.2)rotate(90,250,330)"/>
+</g>
+<rect x=183 y=370 height=10 width=10 stroke='black' fill="#ccc" />
+<line x1=188 y1=198 x2=188 y2=380 stroke='black' id="lam"/>
+
+
+</svg>
+
+<center>
+<h3 id='txt'></h3>
+<button onclick="nxt1()" class='btn2' style='width:100px'>ඉහළ</button>
+&nbsp; &nbsp; <button onclick="nxt2()" class='btn2' style='width:100px'>පහළ </button>
+</center>
+<script>
+//m=(Math.tan((30+n)*Math.PI/180)*120);
+var n=0;var m=0;
+function nxt1(){
+n++;
+if(n>40){n=40}
+
+ang.setAttribute("transform","translate(0,-50)scale(0.75)rotate("+(180+n)+",250,330)");
+
+
+if(n>0){txt.innerHTML="ආරෝහණ කෝණය " + n + "&deg;";}
+if(n<0){txt.innerHTML="අවරෝහණ කෝණය " + (n*-1) + "&deg;";}
+if(n==0){txt.innerHTML="ඇස් මට්ටම " + n + "&deg;";}
+
+}
+
+
+function nxt2(){
+n--;
+if(n<-40){n=-40}
+
+ang.setAttribute("transform","translate(0,-50)scale(0.75)rotate("+(180+n)+",250,330)");
+
+if(n>0){txt.innerHTML="ආරෝහණ කෝණය " + n + "&deg;";}
+if(n<0){txt.innerHTML="අවරෝහණ කෝණය " + (n*-1) + "&deg;";}
+if(n==0){txt.innerHTML="ඇස් මට්ටම " + n + "&deg;";}
+
+
+}
+
+</script>
+
+
+</body>

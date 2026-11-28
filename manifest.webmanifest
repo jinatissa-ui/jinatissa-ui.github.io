@@ -1,0 +1,19 @@
+{
+  "name": "පරිමාණ රූප සහ ත්‍රිකෝණමිතිය - අන්තර්ක්‍රියාකාරී පොත",
+  "short_name": "ගණිත පොත",
+  "description": "6 - 11 ශ්‍රේණිවල ගණිතය සඳහා වර්ණවත්, ශබ්ද සහිත අන්තර්ක්‍රියාකාරී පොත",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bae6fd",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "./icons/book-icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

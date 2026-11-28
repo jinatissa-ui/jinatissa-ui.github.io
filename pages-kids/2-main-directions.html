@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/mystyle.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.compass-box {
+		position: relative;
+		width: 210px;
+		height: 210px;
+		margin: 0 auto;
+		background: radial-gradient(circle, #ffffff 0%, #e0f2fe 100%);
+		border-radius: 50%;
+		border: 3px solid #38bdf8;
+		box-shadow: 0 6px 16px rgba(56, 189, 248, 0.22);
+		flex-shrink: 0;
+	}
+	.dir-btn {
+		position: absolute;
+		width: 36px;
+		height: 36px;
+		border-radius: 50%;
+		border: 2px solid #ffffff;
+		color: #ffffff;
+		font-weight: 700;
+		font-size: 15px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+		transition: transform 0.15s ease;
+	}
+	.dir-btn:hover, .dir-btn:active {
+		transform: scale(1.18);
+	}
+	.btn-n { top: 4px; left: 87px; background: #ef4444; }
+	.btn-s { bottom: 4px; left: 87px; background: #22c55e; }
+	.btn-e { right: 4px; top: 87px; background: #f59e0b; }
+	.btn-w { left: 4px; top: 87px; background: #8b5cf6; }
+
+	.dir-pill-output {
+		text-align: center;
+		padding: 6px 12px;
+		margin: 6px 0;
+		border-radius: 12px;
+		background: linear-gradient(90deg, #fef08a, #fde68a);
+		border: 2px solid #f59e0b;
+		color: #78350f;
+		font-weight: 700;
+		font-size: 14px;
+	}
+</style>
+</head>
+<body>
+<p class="div0">🧭 ප්‍රධාන දිශා හතර හඳුනා ගනිමු.</p>
+<p>හිරු නැගෙන දිශාව නැගෙනහිරයි. ඒ දෙසට මුහුණ ලා ගෙන දකුණු අත පැත්ත දකුණු දිශාව ලෙසත්, වම් අත පැත්ත උතුරු දිශාව ලෙසත්, පිටුපස බස්නාහිර දිශාව ලෙසත් නම් කරනු ලැබේ.</p>
+
+<div class="flex-center card-panel" style="margin-bottom:10px;">
+	<div class="compass-box">
+		<svg viewBox="0 0 210 210" width="210" height="210">
+			<line x1="105" y1="44" x2="105" y2="166" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+			<line x1="44" y1="105" x2="166" y2="105" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
+			<polygon points="105,40 99,54 111,54" fill="#ef4444" />
+			<polygon points="105,170 99,156 111,156" fill="#22c55e" />
+			<polygon points="170,105 156,99 156,111" fill="#f59e0b" />
+			<polygon points="40,105 54,99 54,111" fill="#8b5cf6" />
+			<circle cx="105" cy="105" r="7" fill="#facc15" stroke="#ea580c" stroke-width="2" />
+		</svg>
+		<button class="dir-btn btn-n" onclick="showD(0, 'උතුර / North (උ / N)')" onmouseover="showD(0, 'උතුර / North (උ / N)')">N</button>
+		<button class="dir-btn btn-e" onclick="showD(2, 'නැගෙනහිර / East (නැ / E)')" onmouseover="showD(2, 'නැගෙනහිර / East (නැ / E)')">E</button>
+		<button class="dir-btn btn-s" onclick="showD(4, 'දකුණ / South (ද / S)')" onmouseover="showD(4, 'දකුණ / South (ද / S)')">S</button>
+		<button class="dir-btn btn-w" onclick="showD(6, 'බස්නාහිර / West (බ / W)')" onmouseover="showD(6, 'බස්නාහිර / West (බ / W)')">W</button>
+	</div>
+	<p style="flex:1;min-width:170px;margin:0;">
+		උතුර දැක්වීමට <strong>උතුර</strong> හෝ <strong>උ</strong> හෝ <strong>N</strong> යෙදේ.
+		නැගෙනහිර සඳහා <strong>නැගෙනහිර</strong> හෝ <strong>නැ</strong> හෝ <strong>E</strong> යෙදේ.
+		දකුණ දැක්වීමට <strong>දකුණ</strong> හෝ <strong>ද</strong> හෝ <strong>S</strong> යෙදේ.
+		බස්නාහිර දැක්වීමට <strong>බස්නාහිර</strong> හෝ <strong>බ</strong> හෝ <strong>W</strong> යෙදේ.
+	</p>
+</div>
+
+<div class="dir-pill-output" id="dirBanner">👆 N, E, S, W අකුරු මත තට්ටු කර දිශා හඳුනා ගන්න!</div>
+
+<div class="flex-center card-panel" style="background:linear-gradient(135deg,#fff,#fefce8);">
+	<img width="105" src="../images/compas.png" alt="මාලිමාව" style="border-radius:12px;" />
+	<p style="flex:1;min-width:170px;margin:0;font-weight:600;color:#1e293b;">
+		උතුරු දිශාව සොයා ගැනීමට <strong>මාලිමාව (කොම්පාසුව)</strong> භාවිතා කෙරේ.
+	</p>
+</div>
+
+<script>
+function showD(noteIdx, text) {
+	KidsSound.draw(noteIdx);
+	document.getElementById('dirBanner').textContent = '🧭 ' + text;
+}
+</script>
+</body>
+</html>

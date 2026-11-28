@@ -1,0 +1,108 @@
+﻿<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+</head>
+<body onload='lod()'>
+
+<p class='div2'>&nbsp &nbsp &nbsp ඇගයීම.</p>
+<table border=0 width='370px' >
+<tr><td colspan=3>
+<form name='f2'>
+
+
+<span id='lesson' style='font-size:18px'></span></td></tr>
+
+<tr><td colspan=2><p>නිවැරදි පිළිතුර තෝරන්න.</p></td><td  colspan=3 ><span id='mark' style='font-size:20px;color:red'></span></td></tr>
+<tr><td rowspan=8>
+
+<table border=0 width='170px' height='190px'>
+<tr><td colspan=3>O සිට A,C,D,G,F,H,E,B හි දිශාව කියන්න.</td><th style='color:red'>උ<br>&uarr;</th></tr>
+<tr><th>A</th><th>B</th><th>C</th><th>&nbsp</th></tr>
+<tr><th>D</th><th bgcolor='pink'>O</th><th>E</th><th>&nbsp</th></tr>
+<tr><th>F</th><th>G</th><th>H</th><th>&nbsp</th></tr>
+</table>
+
+
+
+</td><th>A</th><td><select id='sel1' style='font-size:16px'><option>?</option><option>උතුර</option>
+<option>වයඹ</option>
+<option>නිරිත</option>
+</select></td><td width='40px'><span id='box1'></span></td></tr>
+<tr><th>C</th><td><select id='sel2' style='font-size:16px;'><option>?</option><option>වයඹ</option>
+<option>නිරිත</option>
+<option>ඊසාන</option>
+
+</select></td><td><span id='box2'></span></td></tr>
+<tr><th>D</th><td><select id='sel3' style='font-size:16px'><option>?</option><option>බස්නාහිර</option>
+<option>නැගෙනහිර</option>
+<option>ගිණිකොණ</option>
+
+</select></td><td><span id='box3'></span></td></tr>
+<tr><th>G</th><td><select id='sel4' style='font-size:16px'><option>?</option><option>නිරිත</option>
+<option>වයඹ</option>
+<option>දකුණ</option>
+</select></td><td><span id='box4'></span></td></tr>
+<tr><th>F</th><td><select id='sel5' style='font-size:16px'><option>?</option><option>නිරිත</option>
+<option>දකුණ</option>
+<option>ඊසාන</option>
+</select></td><td><span id='box5'></span></td></tr>
+<tr><th>H</th><td><select id='sel6' style='font-size:16px'><option>?</option><option>ගිණිකොන</option>
+<option>දකුණ</option>
+<option>ඊසාන</option>
+</select></td><td><span id='box6'></span></td></tr>
+<tr><th>E</th><td><select id='sel7' style='font-size:16px'><option>?</option><option>ගිණිකොන</option>
+<option>බස්නාහිර</option>
+<option>නැගෙනහිර</option>
+</select></td><td><span id='box7'></span></td></tr>
+<tr><th>B</th><td><select id='sel8' style='font-size:16px'><option>?</option><option>දකුණ</option>
+<option>උතුර</option>
+<option>නැගෙනහිර</option>
+</select></td><td><span id='box8'></span></td></tr>
+
+<tr><td colspan=2>තිරස් පෘෂ්ඨයක් වන්නේ</td><td><select id='sel9' style='font-size:16px'><option>?</option><option>උළු වහලය</option>
+<option>ගෙබිම</option>
+<option>දොර පියන</option>
+</select></td><td><span id='box9'></span></td></tr>
+<tr><td colspan=2>සිරස් පෘෂ්ඨයක් වන්නේ</td><td><select id='sel10' style='font-size:16px'><option>?</option><option>ගෙබිම</option>
+<option>උළු වහලය</option>
+<option>දොර පියන</option>
+</select></td><td><span id='box10'></span></td></tr>
+</table>
+<br><br>
+<table id="tab">
+<tr><td ><button title="" class='btn2' onclick='nxt()' id='but1' style='' disabled>නැවත</button>
+<button title="Check" class='btn2' onclick='check()' id='but2' style=''>හරි වැරදි</button></td>
+</tr>
+
+</table>
+
+
+<script>
+var c,w; var m=0
+c="<svg width='20px' height='20px'><g transform='scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
+w="<svg width='20px' height='20px'><g transform='scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
+//-------------
+
+
+
+
+function check(){m=0;
+but2.disabled='disabled';
+but1.disabled=false;
+sel1.disabled='disabled';sel2.disabled='disabled';sel3.disabled='disabled';sel4.disabled='disabled';sel5.disabled='disabled';
+sel6.disabled='disabled';sel7.disabled='disabled';sel8.disabled='disabled';sel9.disabled='disabled';sel10.disabled='disabled';
+if(sel1.selectedIndex==2){box1.innerHTML=c;m+=10;}else{box1.innerHTML=w}
+if(sel2.selectedIndex==3){box2.innerHTML=c;m+=10;}else{box2.innerHTML=w}
+if(sel3.selectedIndex==1){box3.innerHTML=c;m+=10;}else{box3.innerHTML=w}
+if(sel4.selectedIndex==3){box4.innerHTML=c;m+=10;}else{box4.innerHTML=w}
+if(sel5.selectedIndex==1){box5.innerHTML=c;m+=10;}else{box5.innerHTML=w}
+if(sel6.selectedIndex==1){box6.innerHTML=c;m+=10;}else{box6.innerHTML=w}
+if(sel7.selectedIndex==3){box7.innerHTML=c;m+=10;}else{box7.innerHTML=w}
+if(sel8.selectedIndex==2){box8.innerHTML=c;m+=10;}else{box8.innerHTML=w}
+if(sel9.selectedIndex==2){box9.innerHTML=c;m+=10;}else{box9.innerHTML=w}
+if(sel10.selectedIndex==3){box10.innerHTML=c;m+=10;}else{box10.innerHTML=w}
+mark.innerHTML=m+'%';
+
+
+}
+function nxt(){window.location.reload();}
+</script>

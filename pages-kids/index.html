@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>වර්ණවත් අන්තර්ක්‍රියාකාරී පිටු</title>
+<link rel="stylesheet" href="../css/mystyle.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.nav-strip {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		justify-content: center;
+		margin-bottom: 10px;
+	}
+	.frame-shell {
+		width: 100%;
+		max-width: 520px;
+		height: 78vh;
+		min-height: 480px;
+		margin: 0 auto;
+		border: 3px solid #38bdf8;
+		border-radius: 18px;
+		overflow: hidden;
+		background: #fff;
+		box-shadow: 0 8px 20px rgba(56, 189, 248, 0.16);
+	}
+	.frame-shell iframe {
+		width: 100%;
+		height: 100%;
+		border: none;
+	}
+</style>
+</head>
+<body>
+<div class="nav-strip">
+	<button class="btn2" onclick="go('1-poem.html')">1. කවිය</button>
+	<button class="btn2" onclick="go('2-main-directions.html')">2. දිශා 4</button>
+	<button class="btn2" onclick="go('3-zoo-directions.html')">3. සත්තු වත්ත</button>
+	<button class="btn2" onclick="go('4-grid-walk.html')">4. කොටු ගමන</button>
+	<button class="btn2" onclick="go('5-sub-directions.html')">5. අනු දිශා</button>
+	<button class="btn2" onclick="go('6-school-map.html')">6. පාසල් සිතියම</button>
+	<button class="btn2" onclick="go('7-draw-8way.html')">7. රූප අඳිමු</button>
+</div>
+<div class="frame-shell">
+	<iframe id="pv" src="1-poem.html"></iframe>
+</div>
+<script>
+function go(page) {
+	KidsSound.flip();
+	document.getElementById('pv').src = page;
+}
+</script>
+</body>
+</html>

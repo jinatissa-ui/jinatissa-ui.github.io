@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/mystyle.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.map-layout {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		margin: 8px 0;
+	}
+	.school-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 84px);
+		grid-template-rows: repeat(3, 72px);
+		gap: 6px;
+		background: linear-gradient(145deg, #ecfeff, #fefce8);
+		border: 3px solid #38bdf8;
+		border-radius: 20px;
+		padding: 10px;
+		position: relative;
+	}
+	.map-slot {
+		border: 2px dashed #94a3b8;
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.85);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		font-size: 12px;
+		font-weight: 700;
+		padding: 3px;
+		cursor: pointer;
+		transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+	}
+	.map-slot.active-slot {
+		border-color: #f59e0b;
+		background: #fef08a;
+		transform: scale(1.05);
+	}
+	.map-slot.solved-slot {
+		border: 2px solid #22c55e;
+		background: #dcfce7;
+		color: #14532d;
+		cursor: default;
+	}
+	.center-room {
+		border: 3px solid #6366f1;
+		border-radius: 50%;
+		background: linear-gradient(135deg, #818cf8, #6366f1);
+		color: #ffffff;
+		font-weight: 700;
+		font-size: 13px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 4px;
+		box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+	}
+	.places-pool {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		justify-content: center;
+		max-width: 220px;
+	}
+	.place-chip {
+		font-family: inherit;
+		font-size: 13px;
+		font-weight: 700;
+		padding: 7px 12px;
+		border-radius: 14px;
+		border: 2px solid #f43f5e;
+		background: linear-gradient(180deg, #ffe4e6, #fecdd3);
+		color: #881337;
+		cursor: pointer;
+		box-shadow: 0 3px 0 #e11d48;
+		transition: transform 0.15s ease;
+	}
+	.place-chip.selected {
+		background: linear-gradient(180deg, #fef08a, #facc15);
+		border-color: #ea580c;
+		color: #713f12;
+		transform: scale(1.07);
+	}
+	.place-chip.used {
+		display: none;
+	}
+	.clue-box {
+		background: #ffffff;
+		border: 2px solid #c084fc;
+		border-radius: 14px;
+		padding: 8px 12px;
+		font-size: 13.5px;
+		text-align: justify;
+		line-height: 1.5;
+	}
+	.status-msg {
+		text-align: center;
+		font-weight: 700;
+		font-size: 14px;
+		color: #0369a1;
+		min-height: 24px;
+		margin: 4px 0;
+	}
+</style>
+</head>
+<body>
+<p class="div1">🏫 අට දිශාව ම දැන තහවුරු කරගනිමු.</p>
+<p style="color:#0369a1;font-weight:700;font-size:14px;">
+	පළමුව ස්ථානයක් (රෝස බටනය) තෝරා, පසුව සිතියමේ අදාළ කොටුව මත තට්ටු කරන්න!
+</p>
+
+<div class="status-msg" id="mapStatus">👇 ස්ථානයක් තෝරන්න</div>
+
+<div class="map-layout">
+	<div class="school-grid">
+		<div class="map-slot" data-dir="nw" onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">වයඹ</span></div>
+		<div class="map-slot" data-dir="n"  onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">උතුර</span></div>
+		<div class="map-slot" data-dir="ne" onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">ඊසාන</span></div>
+
+		<div class="map-slot" data-dir="w"  onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">බස්නාහිර</span></div>
+		<div class="center-room">6<br>ශ්‍රේණිය</div>
+		<div class="map-slot" data-dir="e"  onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">නැගෙනහිර</span></div>
+
+		<div class="map-slot" data-dir="sw" onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">නිරිත</span></div>
+		<div class="map-slot" data-dir="s"  onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">දකුණ</span></div>
+		<div class="map-slot" data-dir="se" onclick="tapSlot(this)">⚫<br><span style="font-size:10px;color:#64748b;">ගිණිකොන</span></div>
+	</div>
+
+	<div class="places-pool" id="pool">
+		<button class="place-chip" data-ans="e"  onclick="pickPlace(this)">💧 ළිඳ</button>
+		<button class="place-chip" data-ans="w"  onclick="pickPlace(this)">🏢 කාර්යාලය</button>
+		<button class="place-chip" data-ans="nw" onclick="pickPlace(this)">🚪 ගේට්ටුව</button>
+		<button class="place-chip" data-ans="ne" onclick="pickPlace(this)">📚 පුස්තකාලය</button>
+		<button class="place-chip" data-ans="n"  onclick="pickPlace(this)">⚽ ක්‍රීඩා පිටිය</button>
+		<button class="place-chip" data-ans="sw" onclick="pickPlace(this)">🔬 විද්‍යාගාරය</button>
+		<button class="place-chip" data-ans="se" onclick="pickPlace(this)">🥭 අඹගස</button>
+		<button class="place-chip" data-ans="s"  onclick="pickPlace(this)">🚻 වැසිකිළිය</button>
+	</div>
+</div>
+
+<div class="clue-box">
+	6 පන්ති කාමරයට <strong>උතුරින්</strong> ක්‍රීඩාපිටියද, <strong>දකුණින්</strong> වැසිකිළියද, <strong>නැගෙනහිරින්</strong> ළිඳ ද, <strong>බස්නාහිරින්</strong> කාර්යාලයද, <strong>වයඹින්</strong> ගේට්ටුවද, <strong>ඊසානින්</strong> පුස්තකාලයද, <strong>ගිණිකොනින්</strong> අඹගසද, <strong>නිරිතෙන්</strong> විද්‍යාගාරයද පිහිටා තිබේ.
+</div>
+
+<script>
+var selectedChip = null;
+var solvedCount = 0;
+
+function pickPlace(btn) {
+	KidsSound.click();
+	var chips = document.querySelectorAll('.place-chip');
+	for (var i = 0; i < chips.length; i++) chips[i].classList.remove('selected');
+	selectedChip = btn;
+	btn.classList.add('selected');
+	document.getElementById('mapStatus').textContent = '📍 "' + btn.textContent + '" තැබිය යුතු කොටුව තට්ටු කරන්න';
+}
+
+function tapSlot(slot) {
+	if (slot.classList.contains('solved-slot')) return;
+	if (!selectedChip) {
+		KidsSound.pop();
+		document.getElementById('mapStatus').textContent = '⚠️ පළමුව රෝස බටන වලින් ස්ථානයක් තෝරන්න!';
+		return;
+	}
+	var expected = selectedChip.getAttribute('data-ans');
+	var chosen = slot.getAttribute('data-dir');
+	if (expected === chosen) {
+		slot.classList.add('solved-slot');
+		slot.innerHTML = '✅<br>' + selectedChip.textContent;
+		selectedChip.classList.add('used');
+		selectedChip.classList.remove('selected');
+		selectedChip = null;
+		solvedCount++;
+		if (solvedCount === 8) {
+			document.getElementById('mapStatus').textContent = '🎉 විශිෂ්ටයි! සියලුම ස්ථාන නිවැරදිව තැබුවා!';
+			KidsSound.win();
+		} else {
+			document.getElementById('mapStatus').textContent = '👍 හරි! (' + solvedCount + '/8)';
+			KidsSound.correct();
+		}
+	} else {
+		KidsSound.wrong();
+		document.getElementById('mapStatus').textContent = '❌ වැරදියි, විස්තරය නැවත කියවා උත්සාහ කරන්න!';
+	}
+}
+</script>
+</body>
+</html>

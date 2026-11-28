@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../css/my.css" />
+<script src="../js/kids-sound.js"></script>
+<style>
+	.poem-card {
+		max-width: 420px;
+		margin: 24px auto;
+		padding: 24px 18px;
+		border-radius: 24px;
+		background: linear-gradient(145deg, #fffbeb 0%, #fce7f3 50%, #e0f2fe 100%);
+		border: 3px solid #f472b6;
+		box-shadow: 0 10px 25px rgba(244, 114, 182, 0.22);
+		text-align: center;
+	}
+	.poem-line {
+		font-size: clamp(16px, 4vw, 19px);
+		font-weight: 600;
+		color: #334155;
+		line-height: 1.85;
+		margin: 6px 0;
+	}
+	.dir-chip {
+		display: inline-block;
+		padding: 2px 9px;
+		margin: 0 2px;
+		border-radius: 12px;
+		color: #ffffff;
+		font-weight: 700;
+		cursor: pointer;
+		box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+		transition: transform 0.15s ease;
+	}
+	.dir-chip:hover, .dir-chip:active {
+		transform: scale(1.15) translateY(-2px);
+	}
+	.c0 { background: #ef4444; }
+	.c1 { background: #f97316; }
+	.c2 { background: #eab308; color: #422006; }
+	.c3 { background: #22c55e; }
+	.c4 { background: #06b6d4; }
+	.c5 { background: #3b82f6; }
+	.c6 { background: #8b5cf6; }
+	.c7 { background: #ec4899; }
+
+	.hint-banner {
+		margin-top: 12px;
+		min-height: 38px;
+		padding: 6px 12px;
+		border-radius: 12px;
+		background: #ffffff;
+		border: 2px dashed #38bdf8;
+		color: #0369a1;
+		font-weight: 700;
+		font-size: 14px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+</style>
+</head>
+<body>
+<div class="poem-card">
+	<div style="font-size:36px;margin-bottom:6px;">🧭✨</div>
+	<div class="div1" style="margin-bottom:14px;">අට දිශාව මතක තබා ගැනීමේ කවිය</div>
+
+	<p class="poem-line">
+		<span class="dir-chip c0" onclick="pickDir(0, 'උතුර (North)')">උ</span>පාලි
+		<span class="dir-chip c1" onclick="pickDir(1, 'ඊසාන (North-East)')">ඊ</span>ළඟ
+		<span class="dir-chip c2" onclick="pickDir(2, 'නැගෙනහිර (East)')">නැ</span>වෙන්
+		<span class="dir-chip c3" onclick="pickDir(3, 'ගිණිකොන (South-East)')">ගි</span>හින්
+	</p>
+	<p class="poem-line">
+		<span class="dir-chip c4" onclick="pickDir(4, 'දකුණ (South)')">ද</span>යා
+		<span class="dir-chip c5" onclick="pickDir(5, 'නිරිත (South-West)')">නි</span>දිද
+		<span class="dir-chip c6" onclick="pickDir(6, 'බස්නාහිර (West)')">බ</span>ලා
+		<span class="dir-chip c7" onclick="pickDir(7, 'වයඹ (North-West)')">ව</span>රෙන්.
+	</p>
+
+	<div class="hint-banner" id="dirHint">👆 පාට අකුරු මත තට්ටු කර දිශාව අසන්න!</div>
+</div>
+
+<script>
+function pickDir(idx, label) {
+	KidsSound.draw(idx);
+	var el = document.getElementById('dirHint');
+	el.textContent = '🧭 ' + label;
+	el.style.background = '#fef9c3';
+}
+</script>
+</body>
+</html>
