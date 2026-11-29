@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132a28">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>දශම, භාග හා ප්‍රතිශත — සාධක පොත</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./images/app-icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./images/app-icon-192.png">
+  <style>
+    :root {
+      --bg-top: #183632;
+      --bg-bottom: #091817;
+      --paper: #fffdf5;
+      --ink: #eaf5f1;
+      --muted: #a9c5bd;
+      --accent: #ffd45c;
+      --accent-deep: #d39a1d;
+      --control: #244b45;
+      --control-edge: #46766d;
+      --page-w: 420px;
+      --page-h: 580px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      color: var(--ink);
+      font-family: "Noto Sans Sinhala", "Iskoola Pota", system-ui, -apple-system, sans-serif;
+    }
+
+    body { min-height: 100dvh; }
+    button, iframe { -webkit-tap-highlight-color: transparent; }
+
+    .app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding:
+        max(10px, env(safe-area-inset-top, 0px))
+        max(10px, env(safe-area-inset-right, 0px))
+        max(12px, env(safe-area-inset-bottom, 0px))
+        max(10px, env(safe-area-inset-left, 0px));
+    }
+
+    .topbar {
+      width: min(100%, 900px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 212, 92, 0.5);
+      border-radius: 11px;
+      background: linear-gradient(145deg, #ffdf78, #dca52d);
+      color: #2d2a17;
+      font-size: 21px;
+      font-weight: 800;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-text strong {
+      display: block;
+      overflow: hidden;
+      color: #f7fbf9;
+      font-size: 16px;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .brand-text small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    .sound-btn {
+      min-height: 38px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid var(--control-edge);
+      border-radius: 10px;
+      background: rgba(36, 75, 69, 0.88);
+      color: #eff9f5;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .sound-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8ee0ad;
+      box-shadow: 0 0 0 3px rgba(142, 224, 173, 0.12);
+    }
+
+    .sound-btn.off .sound-dot { background: #9aaca7; box-shadow: none; }
+    .sound-btn:hover { filter: brightness(1.12); }
+    .sound-btn:active { transform: translateY(1px); }
+
+    .install-btn[hidden] { display: none; }
+
+    .book-wrap {
+      position: relative;
+      flex: 0 0 auto;
+      width: 840px;
+      height: 580px;
+    }
+
+    .book {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 840px;
+      height: 580px;
+      perspective: 1800px;
+      transform: scale(1);
+      transform-origin: top left;
+      transform-style: preserve-3d;
+      isolation: isolate;
+    }
+
+    .desk {
+      position: absolute;
+      inset: -22px -26px -28px;
+      z-index: -1;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(78, 112, 101, 0.2), transparent 64%),
+        linear-gradient(180deg, rgba(4, 13, 12, 0.12), rgba(2, 8, 7, 0.48));
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    .spread {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .base-page {
+      position: absolute;
+      top: 0;
+      width: 420px;
+      height: 580px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1px rgba(116, 104, 76, 0.13), 0 12px 26px rgba(0, 0, 0, 0.3);
+      backface-visibility: hidden;
+    }
+
+    .left-base {
+      left: 0;
+      border-radius: 12px 0 0 12px;
+      background-image: linear-gradient(90deg, #f1ead9, #fffdf5 8%, #fffdf5 94%, #e8dfca);
+    }
+
+    .right-base {
+      left: 420px;
+      border-radius: 0 12px 12px 0;
+      background-image: linear-gradient(90deg, #e8dfca, #fffdf5 6%, #fffdf5 94%, #f1ead9);
+    }
+
+    .base-page iframe,
+    .stand iframe,
+    .leaf-face iframe {
+      display: block;
+      width: 420px;
+      height: 580px;
+      border: 0;
+      background: var(--paper);
+    }
+
+    .gutter {
+      position: absolute;
+      left: 404px;
+      top: 0;
+      z-index: 30;
+      width: 32px;
+      height: 580px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(74, 62, 39, 0.05) 36%, rgba(53, 43, 25, 0.2) 49%, rgba(255, 255, 255, 0.34) 52%, rgba(53, 43, 25, 0.16) 58%, transparent 100%);
+    }
+
+    .stand {
+      position: absolute;
+      left: 210px;
+      top: 0;
+      z-index: 70;
+      display: none;
+      width: 420px;
+      height: 580px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--paper);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.46), inset 0 0 0 1px rgba(116, 104, 76, 0.18);
+      backface-visibility: hidden;
+    }
+
+    .stand.active { display: block; }
+    .cover-stand { transition: left 260ms ease; }
+
+    .back-stand img {
+      display: block;
+      width: 420px;
+      height: 580px;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .book.closed .spread { visibility: hidden; }
+    .book.end-closed .back-stand { left: 0; border-radius: 12px 0 0 12px; }
+    .book.end-closed .cover-stand { display: none; }
+
+    .turn-leaf {
+      position: absolute;
+      right: 0;
+      top: 0;
+      z-index: 200;
+      display: none;
+      width: 420px;
+      height: 580px;
+      transform: rotateY(0deg) translateZ(0);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .turn-leaf.prev { right: auto; left: 0; transform-origin: right center; }
+    .turn-leaf.visible { display: block; }
+
+    .leaf-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+      backface-visibility: hidden;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .leaf-face.front {
+      background-image: linear-gradient(90deg, #e8dfca, #fffdf5 6%, #fffdf5 94%, #f1ead9);
+    }
+
+    .leaf-face.back {
+      transform: rotateY(180deg);
+      background-image: linear-gradient(90deg, #f1ead9, #fffdf5 8%, #fffdf5 94%, #e8dfca);
+    }
+
+    .leaf-face iframe { pointer-events: none; }
+
+    .leaf-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: var(--shade, 0);
+      background: linear-gradient(90deg, rgba(20, 17, 10, 0.56), transparent 58%);
+    }
+
+    .leaf-face.back::after { background: linear-gradient(270deg, rgba(20, 17, 10, 0.56), transparent 58%); }
+    .book.animating .base-page iframe { pointer-events: none; }
+
+    .corner {
+      position: absolute;
+      bottom: 0;
+      z-index: 260;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      background: linear-gradient(135deg, rgba(126, 110, 75, 0.03), rgba(126, 110, 75, 0.2));
+      cursor: pointer;
+      pointer-events: none;
+      touch-action: manipulation;
+      transition: opacity 160ms ease, filter 160ms ease;
+    }
+
+    .corner.next { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+    .corner.prev {
+      left: 0;
+      background: linear-gradient(225deg, rgba(126, 110, 75, 0.03), rgba(126, 110, 75, 0.2));
+      clip-path: polygon(0 0, 100% 100%, 0 100%);
+    }
+
+    .book.can-next .corner.next,
+    .book.can-prev .corner.prev { opacity: 1; pointer-events: auto; }
+    .corner:hover { filter: brightness(1.25); }
+    .corner:focus-visible { outline: 3px solid var(--accent); outline-offset: -6px; }
+    .book.animating .corner,
+    .book.closed .corner { opacity: 0; pointer-events: none; }
+
+    .book.single { width: 420px; }
+    .book.single .left-base { visibility: hidden; }
+    .book.single .right-base { left: 0; border-radius: 12px; }
+    .book.single .gutter { display: none; }
+    .book.single .stand { left: 0; }
+    .book.single .turn-leaf { left: 0; right: 0; }
+    .book.single .corner.next { right: 0; }
+    .book.single .corner.prev { left: 0; }
+
+    .controls {
+      width: min(100%, 900px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .progress-row {
+      width: min(100%, 420px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-info {
+      min-width: 112px;
+      color: #d7e8e2;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 5px;
+      flex: 1;
+      overflow: hidden;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #77c6a5, #ffd45c);
+      transition: width 220ms ease;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      border: 1px solid var(--control-edge);
+      border-radius: 11px;
+      background: linear-gradient(180deg, #2d5b53, #20443e);
+      color: #f1faf6;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #071512, 0 6px 14px rgba(0, 0, 0, 0.24);
+      touch-action: manipulation;
+      transition: transform 90ms ease, filter 140ms ease, box-shadow 90ms ease;
+    }
+
+    .btn:hover:not(:disabled) { filter: brightness(1.13); }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #071512, 0 3px 8px rgba(0, 0, 0, 0.2); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.primary {
+      border-color: #ffe998;
+      background: linear-gradient(180deg, #ffdf75, #dca62b);
+      color: #2c270f;
+      box-shadow: 0 3px 0 #70520d, 0 6px 14px rgba(0, 0, 0, 0.24);
+    }
+    .btn.primary:active:not(:disabled) { box-shadow: 0 1px 0 #70520d, 0 3px 8px rgba(0, 0, 0, 0.2); }
+
+    .keyboard-hint { margin: 0; color: #8fac9f; font-size: 11.5px; text-align: center; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 700px) {
+      .app { gap: 8px; }
+      .brand-text strong { font-size: 14px; }
+      .brand-text small { font-size: 10.5px; }
+      .brand-mark { width: 34px; height: 34px; flex-basis: 34px; font-size: 19px; }
+      .sound-btn { min-height: 36px; padding: 0 10px; font-size: 12px; }
+      .btn { min-height: 40px; padding: 0 11px; font-size: 13px; }
+      .btn-row { gap: 6px; }
+      .keyboard-hint { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .brand-text small { display: none; }
+      .sound-btn { padding: 0 8px; }
+      .btn { padding: 0 9px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">½</div>
+        <div class="brand-text">
+          <strong>දශම, භාග හා ප්‍රතිශත</strong>
+          <small>සාධක පොත</small>
+        </div>
+      </div>
+      <button class="sound-btn install-btn" id="installBtn" type="button">දුරකථනයට දාගන්න</button>
+    </header>
+
+    <div class="book-wrap" id="bookWrap">
+      <div class="book closed" id="book" role="region" aria-label="දශම, භාග හා ප්‍රතිශත සාධක පොත">
+        <div class="desk" aria-hidden="true"></div>
+
+        <div class="spread" id="spread">
+          <div class="base-page left-base" id="leftBase">
+            <iframe id="leftFrame" src="pages/toc.html" title="වම් පිටුව"></iframe>
+          </div>
+          <div class="base-page right-base" id="rightBase">
+            <iframe id="rightFrame" src="pages/page3.html" title="දකුණු පිටුව"></iframe>
+          </div>
+          <div class="gutter" aria-hidden="true"></div>
+        </div>
+
+        <div class="stand cover-stand active" id="coverStand">
+          <iframe id="coverFrame" src="pages/cover.html" title="හැඳිනිලි ඇරඹුම"></iframe>
+        </div>
+
+        <div class="stand back-stand" id="backStand">
+          <img src="images/back12.jpg" alt="">
+        </div>
+
+        <div class="turn-leaf" id="turnLeaf" aria-hidden="true">
+          <div class="leaf-face front">
+            <iframe id="turnFrontFrame" src="pages/cover.html" title="පෙරලන පිටුව"></iframe>
+          </div>
+          <div class="leaf-face back">
+            <iframe id="turnBackFrame" src="pages/toc.html" title="පෙරලන පිටුවේ පිටුපස"></iframe>
+          </div>
+        </div>
+
+        <button class="corner prev" id="prevCorner" type="button" aria-label="ආපසු යන්න" title="ආපසු"></button>
+        <button class="corner next" id="nextCorner" type="button" aria-label="ඉදිරියට යන්න" title="ඉදිරියට"></button>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="පොතේ පාලන බටන">
+      <div class="progress-row">
+        <span class="page-info" id="pageInfo">හැඳිනිලි ඇරඹුම</span>
+        <span class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></span>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="prevBtn" type="button">← ආපසු</button>
+        <button class="btn" id="tocBtn" type="button">පටුන</button>
+        <button class="btn" id="homeBtn" type="button">අරඹුම</button>
+        <button class="btn primary" id="nextBtn" type="button">ඉදිරියට →</button>
+      </div>
+      <p class="keyboard-hint">ඉදිරියට හා ආපසු යාමට ← → යතුරු පුවරුව භාවිත කරන්න</p>
+    </section>
+
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TOTAL_PAGES = 103;
+      var PAGE_W = 420;
+      var PAGE_H = 580;
+      var TURN_MS = 920;
+      var state = 'cover';
+      var current = 3;
+      var animating = false;
+      var frameVersion = 0;
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var book = document.getElementById('book');
+      var bookWrap = document.getElementById('bookWrap');
+      var spread = document.getElementById('spread');
+      var leftBase = document.getElementById('leftBase');
+      var rightBase = document.getElementById('rightBase');
+      var leftFrame = document.getElementById('leftFrame');
+      var rightFrame = document.getElementById('rightFrame');
+      var coverStand = document.getElementById('coverStand');
+      var coverFrame = document.getElementById('coverFrame');
+      var backStand = document.getElementById('backStand');
+      var turnLeaf = document.getElementById('turnLeaf');
+      var turnFrontFrame = document.getElementById('turnFrontFrame');
+      var turnBackFrame = document.getElementById('turnBackFrame');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var tocBtn = document.getElementById('tocBtn');
+      var homeBtn = document.getElementById('homeBtn');
+      var soundBtn = document.getElementById('soundBtn');
+      var prevCorner = document.getElementById('prevCorner');
+      var nextCorner = document.getElementById('nextCorner');
+      var pageInfo = document.getElementById('pageInfo');
+      var progressFill = document.getElementById('progressFill');
+      var liveRegion = document.getElementById('liveRegion');
+
+      var frames = [leftFrame, rightFrame, coverFrame, turnFrontFrame, turnBackFrame];
+
+      var sfx = (function () {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var ctx = null;
+        var enabled = true;
+        var flipAudio = new Audio('images/flip.wav');
+        flipAudio.preload = 'auto';
+        flipAudio.volume = 0.34;
+
+        try {
+          if (localStorage.getItem('frac-book-sound') === 'off') enabled = false;
+        } catch (error) {}
+
+        function ensureContext() {
+          if (!enabled || !AC) return null;
+          if (!ctx) {
+            try { ctx = new AC(); } catch (error) { return null; }
+          }
+          if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+          return ctx;
+        }
+
+        function tone(startFreq, endFreq, duration, volume, delay, type) {
+          var audio = ensureContext();
+          if (!audio) return;
+          var start = audio.currentTime + (delay || 0);
+          var oscillator = audio.createOscillator();
+          var gain = audio.createGain();
+          oscillator.type = type || 'sine';
+          oscillator.frequency.setValueAtTime(startFreq, start);
+          if (endFreq && endFreq !== startFreq) oscillator.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume || 0.06, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(audio.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.03);
+        }
+
+        function pageTurn(direction) {
+          if (!enabled) return;
+          ensureContext();
+          try {
+            flipAudio.pause();
+            flipAudio.currentTime = 0;
+            flipAudio.playbackRate = direction === 'prev' ? 0.9 : 1;
+            flipAudio.play().catch(function () {});
+          } catch (error) {}
+          tone(direction === 'prev' ? 150 : 110, 65, 0.16, 0.07, 0.58, 'sine');
+        }
+
+        return {
+          unlock: ensureContext,
+          page: pageTurn,
+          tap: function () { if (enabled) tone(620, 760, 0.055, 0.035, 0, 'sine'); },
+          edge: function () { if (enabled) tone(180, 120, 0.11, 0.045, 0, 'triangle'); },
+          home: function () {
+            if (!enabled) return;
+            tone(740, 740, 0.08, 0.05, 0, 'sine');
+            tone(554, 554, 0.08, 0.05, 0.08, 'sine');
+            tone(370, 370, 0.14, 0.055, 0.16, 'sine');
+          },
+          toggle: function () { if (enabled) tone(660, 880, 0.07, 0.045, 0, 'sine'); },
+          isEnabled: function () { return enabled; },
+          setEnabled: function (value) {
+            enabled = value;
+            try { localStorage.setItem('frac-book-sound', value ? 'on' : 'off'); } catch (error) {}
+          }
+        };
+      })();
+
+      function isSingleMode() { return window.innerWidth <= 700; }
+      function pageSource(page) { return page === 2 ? 'pages/toc.html' : 'pages/page' + page + '.html'; }
+      function leftSource(page) { return page === 3 ? 'pages/toc.html' : pageSource(page - 1); }
+
+      function setFrameSource(frame, source, force) {
+        var target = source;
+        if (force) target += (source.indexOf('?') === -1 ? '?' : '&') + 'turn=' + (++frameVersion);
+        if (frame.getAttribute('src') !== target) {
+          frame.setAttribute('src', target);
+          frame.dataset.source = target;
+        }
+      }
+
+      function prepareFrame(frame) {
+        var doc = frame.contentDocument;
+        if (!doc || !doc.documentElement) return;
+        var win = frame.contentWindow;
+        var root = doc.documentElement;
+
+        root.style.overflowX = 'hidden';
+        root.style.overflowY = root.scrollHeight > root.clientHeight + 3 ? 'auto' : 'hidden';
+        if (doc.body) {
+          doc.body.style.overflowX = 'hidden';
+          doc.body.style.overflowY = root.style.overflowY;
+        }
+
+        frame.dataset.readySource = frame.dataset.source || frame.getAttribute('src') || '';
+
+        doc.addEventListener('click', function (event) {
+          var target = event.target;
+          if (target && target.closest && target.closest('button, input[type="button"], input[type="submit"], [onclick]')) sfx.tap();
+        }, true);
+
+        doc.addEventListener('keydown', function (event) {
+          var target = event.target;
+          var editing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || ''));
+          if (editing || animating) return;
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            win.parent.postMessage({ type: 'frac-book', action: 'next' }, '*');
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            win.parent.postMessage({ type: 'frac-book', action: 'prev' }, '*');
+          }
+        }, true);
+
+        if (win) {
+          win.addEventListener('pointerdown', function () { sfx.unlock(); }, { passive: true });
+          win.addEventListener('keydown', function () { sfx.unlock(); }, { passive: true });
+        }
+      }
+
+      function frameReady(frame, source, force) {
+        return new Promise(function (resolve) {
+          var settled = false;
+          function finish() {
+            if (settled) return;
+            settled = true;
+            frame.removeEventListener('load', finish);
+            resolve();
+          }
+          frame.addEventListener('load', finish);
+          setFrameSource(frame, source, force);
+          if (frame.dataset.readySource && frame.dataset.readySource === frame.dataset.source) finish();
+          window.setTimeout(finish, 1400);
+        });
+      }
+
+      function fitBook() {
+        var single = isSingleMode();
+        var baseWidth = single ? PAGE_W : PAGE_W * 2;
+        var topbarEl = document.querySelector('.topbar');
+        var controlsEl = document.querySelector('.controls');
+        var topbarHeight = topbarEl ? topbarEl.offsetHeight : 0;
+        var controlsHeight = controlsEl ? controlsEl.offsetHeight : 0;
+        var availableHeight = Math.max(300, window.innerHeight - topbarHeight - controlsHeight - 42);
+        var availableWidth = Math.max(280, window.innerWidth - 24);
+        var scale = Math.min(1.12, availableWidth / baseWidth, availableHeight / PAGE_H);
+        if (!(scale > 0)) scale = 1;
+        bookWrap.style.width = (baseWidth * scale) + 'px';
+        bookWrap.style.height = (PAGE_H * scale) + 'px';
+        book.style.transform = 'scale(' + scale + ')';
+      }
+
+      function updateUI(announce) {
+        book.classList.toggle('single', isSingleMode());
+
+        if (state === 'cover') {
+          pageInfo.textContent = 'හැඳිනිලි ඇරඹුම';
+          progressFill.style.width = '0%';
+        } else if (state === 'back') {
+          pageInfo.textContent = 'පොතේ අවසානය';
+          progressFill.style.width = '100%';
+        } else if (current === 2) {
+          pageInfo.textContent = 'පටුන';
+          progressFill.style.width = '0%';
+        } else {
+          pageInfo.textContent = 'පිටුව ' + current + ' / ' + TOTAL_PAGES;
+          progressFill.style.width = Math.max(0, (current - 3) / (TOTAL_PAGES - 3) * 100) + '%';
+        }
+
+        prevBtn.disabled = animating || state === 'cover';
+        nextBtn.disabled = animating || state === 'back';
+        tocBtn.disabled = animating;
+        homeBtn.disabled = animating || state === 'cover';
+
+        if (state === 'back') nextBtn.textContent = 'නැවත බලන්න';
+        else if (state === 'book' && current >= TOTAL_PAGES) nextBtn.textContent = 'පොත වසන්න';
+        else if (state === 'cover') nextBtn.textContent = 'පොත අරින්න';
+        else nextBtn.textContent = 'ඉදිරියට →';
+
+        book.classList.toggle('can-prev', !animating && state !== 'cover');
+        book.classList.toggle('can-next', !animating && state !== 'back');
+
+        if (soundBtn) {
+          soundBtn.classList.toggle('off', !sfx.isEnabled());
+          soundBtn.setAttribute('aria-pressed', String(sfx.isEnabled()));
+          soundBtn.title = sfx.isEnabled() ? 'සවුන්ඩ් නවතවන්න' : 'සවුන්ඩ් ඇරඹීම';
+        }
+
+        if (announce) liveRegion.textContent = pageInfo.textContent;
+        fitBook();
+      }
+
+      function render() {
+        var single = isSingleMode();
+        book.classList.toggle('single', single);
+        book.classList.toggle('closed', state !== 'book');
+        book.classList.toggle('end-closed', state === 'back');
+        coverStand.classList.toggle('active', state === 'cover');
+        backStand.classList.toggle('active', state === 'back');
+        spread.style.visibility = state === 'book' ? 'visible' : 'hidden';
+
+        if (state === 'book') {
+          leftBase.style.visibility = single ? 'hidden' : 'visible';
+          rightBase.style.left = single ? '0px' : '420px';
+          setFrameSource(leftFrame, leftSource(current));
+          setFrameSource(rightFrame, pageSource(current));
+          leftFrame.title = current === 3 ? 'පටුන' : 'පිටුව ' + (current - 1);
+          rightFrame.title = current === 2 ? 'පටුන' : 'පිටුව ' + current;
+        }
+        updateUI(true);
+      }
+
+      function animateLeaf(direction, onMiddle) {
+        return new Promise(function (resolve) {
+          var duration = reducedMotion ? 1 : TURN_MS;
+          var start = performance.now();
+          var crossedMiddle = false;
+          var sign = direction === 'next' ? -1 : 1;
+
+          turnLeaf.classList.toggle('prev', direction === 'prev');
+          turnLeaf.classList.add('visible');
+          turnLeaf.style.transition = 'none';
+          turnLeaf.style.transform = 'rotateY(0deg) translateZ(0px)';
+          turnLeaf.style.setProperty('--shade', '0');
+          book.classList.add('animating');
+          updateUI();
+
+          function frame(now) {
+            var progress = Math.min(1, (now - start) / duration);
+            var eased = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+            var angle = sign * 180 * eased;
+            var lift = Math.sin(Math.PI * progress) * 26;
+            turnLeaf.style.transform = 'translateZ(' + lift.toFixed(2) + 'px) rotateY(' + angle.toFixed(2) + 'deg)';
+            turnLeaf.style.setProperty('--shade', (Math.sin(Math.PI * progress) * 0.24).toFixed(3));
+
+            if (progress >= 0.5 && !crossedMiddle) {
+              crossedMiddle = true;
+              if (onMiddle) onMiddle();
+            }
+            if (progress < 1) requestAnimationFrame(frame);
+            else {
+              turnLeaf.classList.remove('visible');
+              turnLeaf.style.transform = '';
+              turnLeaf.style.setProperty('--shade', '0');
+              book.classList.remove('animating');
+              resolve();
+            }
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      function fadeChange(applyChange, soundKind, direction) {
+        if (animating) return;
+        animating = true;
+        updateUI();
+        sfx.unlock();
+        if (soundKind === 'home') sfx.home();
+        else sfx.page(direction || 'next');
+
+        function apply() { applyChange(); render(); }
+
+        if (reducedMotion || !book.animate) {
+          apply();
+          animating = false;
+          updateUI(true);
+          return;
+        }
+
+        var outgoing = book.animate([{ opacity: 1 }, { opacity: 0.16 }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+        outgoing.finished.then(function () {
+          apply();
+          outgoing.cancel();
+          var incoming = book.animate([{ opacity: 0.16 }, { opacity: 1 }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
+          return incoming.finished.then(function () {
+            incoming.cancel();
+            animating = false;
+            updateUI(true);
+          });
+        }).catch(function () {
+          outgoing.cancel();
+          apply();
+          animating = false;
+          updateUI(true);
+        });
+      }
+
+      function openBook() {
+        if (animating || state !== 'cover') return;
+        sfx.unlock();
+        if (isSingleMode() || reducedMotion) {
+          state = 'book';
+          current = 2;
+          render();
+          sfx.page('next');
+          return;
+        }
+
+        animating = true;
+        updateUI();
+        setFrameSource(leftFrame, 'pages/toc.html');
+        setFrameSource(rightFrame, 'pages/page3.html');
+        setFrameSource(turnFrontFrame, 'pages/cover.html', true);
+        setFrameSource(turnBackFrame, 'pages/toc.html', true);
+
+        Promise.all([
+          frameReady(leftFrame, 'pages/toc.html', false),
+          frameReady(rightFrame, 'pages/page3.html', false),
+          frameReady(turnFrontFrame, 'pages/cover.html', true),
+          frameReady(turnBackFrame, 'pages/toc.html', true)
+        ]).then(function () {
+          state = 'book';
+          current = 3;
+          book.classList.remove('closed');
+          coverStand.classList.remove('active');
+          spread.style.visibility = 'visible';
+          leftBase.style.visibility = 'hidden';
+          rightBase.style.left = '420px';
+          sfx.page('next');
+          return animateLeaf('next', function () { leftBase.style.visibility = 'visible'; });
+        }).then(function () {
+          animating = false;
+          render();
+        }).catch(function () {
+          animating = false;
+          state = 'book';
+          current = 3;
+          render();
+        });
+      }
+
+      function closeCover() {
+        if (animating || state !== 'book') return;
+        sfx.unlock();
+        if (isSingleMode() || reducedMotion) {
+          state = 'cover';
+          current = 3;
+          render();
+          sfx.page('prev');
+          return;
+        }
+
+        animating = true;
+        updateUI();
+        setFrameSource(leftFrame, 'pages/toc.html');
+        setFrameSource(rightFrame, 'pages/page3.html');
+        setFrameSource(turnFrontFrame, 'pages/toc.html', true);
+        setFrameSource(turnBackFrame, 'pages/cover.html', true);
+
+        Promise.all([
+          frameReady(turnFrontFrame, 'pages/toc.html', true),
+          frameReady(turnBackFrame, 'pages/cover.html', true)
+        ]).then(function () {
+          sfx.page('prev');
+          return animateLeaf('prev', function () { leftBase.style.visibility = 'hidden'; });
+        }).then(function () {
+          state = 'cover';
+          current = 3;
+          render();
+          coverStand.style.left = '420px';
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { coverStand.style.left = ''; });
+          });
+          animating = false;
+          updateUI(true);
+        }).catch(function () {
+          animating = false;
+          state = 'cover';
+          render();
+        });
+      }
+
+      function animateNextTo(target) {
+        var oldPage = current;
+        animating = true;
+        updateUI();
+        setFrameSource(leftFrame, pageSource(oldPage));
+        setFrameSource(rightFrame, pageSource(target));
+        setFrameSource(turnFrontFrame, pageSource(oldPage), true);
+        setFrameSource(turnBackFrame, pageSource(oldPage), true);
+
+        Promise.all([
+          frameReady(leftFrame, pageSource(oldPage), false),
+          frameReady(rightFrame, pageSource(target), false),
+          frameReady(turnFrontFrame, pageSource(oldPage), true),
+          frameReady(turnBackFrame, pageSource(oldPage), true)
+        ]).then(function () {
+          current = target;
+          updateUI();
+          sfx.page('next');
+          return animateLeaf('next');
+        }).then(function () {
+          animating = false;
+          render();
+        }).catch(function () {
+          animating = false;
+          current = target;
+          render();
+        });
+      }
+
+      function animatePrevTo(target) {
+        var oldLeft = current === 3 ? 'pages/toc.html' : pageSource(current - 1);
+        animating = true;
+        updateUI();
+        setFrameSource(leftFrame, leftSource(target));
+        setFrameSource(rightFrame, pageSource(target));
+        setFrameSource(turnFrontFrame, oldLeft, true);
+        setFrameSource(turnBackFrame, oldLeft, true);
+
+        Promise.all([
+          frameReady(leftFrame, leftSource(target), false),
+          frameReady(rightFrame, pageSource(target), false),
+          frameReady(turnFrontFrame, oldLeft, true),
+          frameReady(turnBackFrame, oldLeft, true)
+        ]).then(function () {
+          current = target;
+          updateUI();
+          sfx.page('prev');
+          return animateLeaf('prev');
+        }).then(function () {
+          animating = false;
+          render();
+        }).catch(function () {
+          animating = false;
+          current = target;
+          render();
+        });
+      }
+
+      function nextPage() {
+        if (animating) return;
+        sfx.unlock();
+        if (state === 'cover') { openBook(); return; }
+        if (state === 'back') {
+          fadeChange(function () { state = 'book'; current = TOTAL_PAGES; }, 'page', 'prev');
+          return;
+        }
+        if (current >= TOTAL_PAGES) { closeBack(); return; }
+        var target = current + 1;
+        if (isSingleMode() || reducedMotion) {
+          fadeChange(function () { state = 'book'; current = target; }, 'page', 'next');
+        } else animateNextTo(target);
+      }
+
+      function prevPage() {
+        if (animating) return;
+        sfx.unlock();
+        if (state === 'cover') { sfx.edge(); return; }
+        if (state === 'back') {
+          fadeChange(function () { state = 'book'; current = TOTAL_PAGES; }, 'page', 'prev');
+          return;
+        }
+        if (current <= (isSingleMode() ? 2 : 3)) { closeCover(); return; }
+        var target = current - 1;
+        if (isSingleMode() || reducedMotion) {
+          fadeChange(function () { state = 'book'; current = target; }, 'page', 'prev');
+        } else animatePrevTo(target);
+      }
+
+      function jumpTo(page) {
+        page = Math.max(3, Math.min(TOTAL_PAGES, Number(page) || 3));
+        if (animating) return;
+        sfx.unlock();
+        if (state === 'cover') {
+          state = 'book';
+          current = page;
+          render();
+          sfx.page('next');
+          return;
+        }
+        if (state === 'book' && current === page) return;
+        fadeChange(function () { state = 'book'; current = page; }, 'page', 'next');
+      }
+
+      function showContents() {
+        if (animating) return;
+        sfx.unlock();
+        if (state === 'cover') { openBook(); return; }
+        var target = isSingleMode() ? 2 : 3;
+        if (state === 'book' && current === target) { sfx.tap(); return; }
+        fadeChange(function () { state = 'book'; current = target; }, 'page', 'prev');
+      }
+
+      function goHome() {
+        if (animating || state === 'cover') return;
+        fadeChange(function () { state = 'cover'; current = 3; }, 'home', 'prev');
+      }
+
+      function closeBack() {
+        if (animating || state !== 'book' || current < TOTAL_PAGES) return;
+        sfx.unlock();
+        if (isSingleMode() || reducedMotion) {
+          state = 'back';
+          render();
+          sfx.page('next');
+          return;
+        }
+
+        animating = true;
+        updateUI();
+        setFrameSource(turnFrontFrame, 'pages/page103.html', true);
+        setFrameSource(turnBackFrame, 'pages/backcover.html', true);
+
+        Promise.all([
+          frameReady(turnFrontFrame, 'pages/page103.html', true),
+          frameReady(turnBackFrame, 'pages/backcover.html', true)
+        ]).then(function () {
+          sfx.page('next');
+          return animateLeaf('next', function () { rightBase.style.visibility = 'hidden'; });
+        }).then(function () {
+          state = 'back';
+          rightBase.style.visibility = '';
+          render();
+          animating = false;
+          updateUI(true);
+        }).catch(function () {
+          rightBase.style.visibility = '';
+          animating = false;
+          state = 'back';
+          render();
+        });
+      }
+
+      function toggleSound() {
+        var nextState = !sfx.isEnabled();
+        sfx.setEnabled(nextState);
+        if (nextState) { sfx.unlock(); sfx.toggle(); }
+        updateUI();
+      }
+
+      function knownFrame(source) {
+        return frames.some(function (frame) { return frame.contentWindow === source; });
+      }
+
+      window.addEventListener('message', function (event) {
+        if (!event.data || event.data.type !== 'frac-book' || !knownFrame(event.source)) return;
+        var action = event.data.action;
+        if (action === 'open') openBook();
+        else if (action === 'go') jumpTo(event.data.page);
+        else if (action === 'next') nextPage();
+        else if (action === 'prev') prevPage();
+      });
+
+      frames.forEach(function (frame) {
+        frame.addEventListener('load', function () { prepareFrame(frame); });
+      });
+
+      prevBtn.addEventListener('click', prevPage);
+      nextBtn.addEventListener('click', nextPage);
+      tocBtn.addEventListener('click', showContents);
+      homeBtn.addEventListener('click', goHome);
+      if (soundBtn) soundBtn.addEventListener('click', toggleSound);
+      prevCorner.addEventListener('click', prevPage);
+      nextCorner.addEventListener('click', nextPage);
+
+      document.addEventListener('keydown', function (event) {
+        var target = event.target;
+        if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName || '')) return;
+        if (event.key === 'ArrowRight') { event.preventDefault(); nextPage(); }
+        else if (event.key === 'ArrowLeft') { event.preventDefault(); prevPage(); }
+        else if (event.key === 'Home') { event.preventDefault(); goHome(); }
+        else if (event.key.toLowerCase() === 't') { event.preventDefault(); showContents(); }
+        else if (event.key.toLowerCase() === 'm') { event.preventDefault(); toggleSound(); }
+      });
+
+      document.addEventListener('pointerdown', function () { sfx.unlock(); }, { passive: true });
+
+      var resizeFrame = 0;
+      window.addEventListener('resize', function () {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(function () {
+          if (!animating) render();
+          else fitBook();
+        });
+      });
+
+      render();
+    })();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      var installButton = document.getElementById('installBtn');
+      var installPrompt = null;
+      var installed = window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+      function hideInstallButton() {
+        installButton.hidden = true;
+      }
+
+      if (installed) hideInstallButton();
+
+      window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        installPrompt = event;
+      });
+
+      window.addEventListener('appinstalled', function () {
+        installPrompt = null;
+        hideInstallButton();
+      });
+
+      installButton.addEventListener('click', function () {
+        if (installPrompt) {
+          installPrompt.prompt();
+          installPrompt.userChoice.then(function (choice) {
+            if (choice.outcome === 'accepted') hideInstallButton();
+            installPrompt = null;
+          }).catch(function (error) {
+            console.error('App installation prompt failed:', error);
+            alert('ස්ථාපනය කිරීමට browser මෙනුවේ “Install app” තෝරන්න.');
+          });
+          return;
+        }
+
+        if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+          alert('Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.');
+        } else {
+          alert('Chrome මෙනුව (⋮) විවෘත කර “Install app” හෝ “Add to Home screen” තෝරන්න.');
+        }
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
+            console.error('Offline reading setup failed:', error);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
