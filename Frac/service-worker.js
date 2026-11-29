@@ -1,23 +1,25 @@
 'use strict';
 
-var CACHE_NAME = 'frac-book-v1';
+var CACHE_NAME = 'frac-book-v2';
 var PRECACHE_URL = new URL('./precache.json', self.registration.scope);
+var CORE_ASSETS = [
+  './index.html',
+  './manifest.webmanifest',
+  './precache.json',
+  './images/app-icon-192.png',
+  './images/app-icon-512.png',
+  './images/back.jpg',
+  './images/back12.jpg',
+  './pages/cover.html',
+  './pages/toc.html',
+  './pages/page3.html',
+  './pages/backcover.html'
+];
 
 self.addEventListener('install', function (event) {
   event.waitUntil(
-    fetch(PRECACHE_URL)
-      .then(function (response) {
-        if (!response.ok) throw new Error('Unable to load the offline file list.');
-        return response.json();
-      })
-      .then(function (files) {
-        return caches.open(CACHE_NAME).then(function (cache) {
-          var urls = files.map(function (file) {
-            return new URL(file, self.registration.scope).href;
-          });
-          return cache.addAll(urls);
-        });
-      })
+    caches.open(CACHE_NAME)
+      .then(function (cache) { return cache.addAll(CORE_ASSETS); })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -33,6 +35,59 @@ self.addEventListener('activate', function (event) {
         }));
       })
       .then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('message', function (event) {
+  if (!event.data || event.data.type !== 'CACHE_BOOK') return;
+
+  event.waitUntil(
+    fetch(PRECACHE_URL)
+      .then(function (response) {
+        if (!response.ok) throw new Error('Unable to load the offline file list.');
+        return response.json();
+      })
+      .then(function (files) {
+        return caches.open(CACHE_NAME).then(function (cache) {
+          var nextFile = 0;
+          var failedFiles = [];
+
+          function cacheNextFile() {
+            if (nextFile >= files.length) return Promise.resolve();
+            var file = files[nextFile++];
+            var url = new URL(file, self.registration.scope).href;
+
+            return cache.match(url, { ignoreSearch: true })
+              .then(function (cached) {
+                if (cached) return;
+                return fetch(url).then(function (response) {
+                  if (!response.ok) throw new Error('HTTP ' + response.status);
+                  return cache.put(url, response.clone());
+                });
+              })
+              .catch(function (error) {
+                failedFiles.push(file);
+                console.error('Offline book file failed to cache:', file, error);
+              })
+              .then(cacheNextFile);
+          }
+
+          var workers = [];
+          for (var index = 0; index < 8; index++) workers.push(cacheNextFile());
+          return Promise.all(workers).then(function () {
+            if (event.source) {
+              event.source.postMessage({
+                type: failedFiles.length ? 'BOOK_CACHE_FAILED' : 'BOOK_CACHE_COMPLETE',
+                failedCount: failedFiles.length
+              });
+            }
+          });
+        });
+      })
+      .catch(function (error) {
+        console.error('Offline book download failed:', error);
+        if (event.source) event.source.postMessage({ type: 'BOOK_CACHE_FAILED' });
+      })
   );
 });
 

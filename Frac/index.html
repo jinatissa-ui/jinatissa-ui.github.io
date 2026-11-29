@@ -133,6 +133,13 @@
 
     .install-btn[hidden] { display: none; }
 
+    .offline-status {
+      margin: 0;
+      color: #a9c5bd;
+      font-size: 11px;
+      text-align: center;
+    }
+
     .book-wrap {
       position: relative;
       flex: 0 0 auto;
@@ -516,6 +523,7 @@
         <button class="btn primary" id="nextBtn" type="button">ඉදිරියට →</button>
       </div>
       <p class="keyboard-hint">ඉදිරියට හා ආපසු යාමට ← → යතුරු පුවරුව භාවිත කරන්න</p>
+      <p class="offline-status" id="offlineStatus" aria-live="polite" hidden></p>
     </section>
 
     <div class="sr-only" id="liveRegion" aria-live="polite"></div>
@@ -1149,6 +1157,7 @@
       'use strict';
 
       var installButton = document.getElementById('installBtn');
+      var offlineStatus = document.getElementById('offlineStatus');
       var installPrompt = null;
       var installed = window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
@@ -1167,6 +1176,19 @@
       window.addEventListener('appinstalled', function () {
         installPrompt = null;
         hideInstallButton();
+      });
+
+      navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', function (event) {
+        if (!event.data) return;
+        if (event.data.type === 'BOOK_CACHE_COMPLETE') {
+          offlineStatus.textContent = 'අන්තර්ජාලය නොමැතිව කියවීමට පොත සූදානම්.';
+        } else if (event.data.type === 'BOOK_CACHE_FAILED') {
+          offlineStatus.textContent = 'Offline සුරැකීම සම්පූර්ණ නොවීය. අන්තර්ජාලය සමඟ නැවත විවෘත කරන්න.';
+          console.error('Some book files could not be saved for offline reading:', event.data.failedCount);
+        } else {
+          return;
+        }
+        offlineStatus.hidden = false;
       });
 
       installButton.addEventListener('click', function () {
@@ -1191,9 +1213,18 @@
 
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
-          navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
-            console.error('Offline reading setup failed:', error);
-          });
+          navigator.serviceWorker.register('./service-worker.js')
+            .then(function () { return navigator.serviceWorker.ready; })
+            .then(function (registration) {
+              offlineStatus.textContent = 'Offline කියවීමට පොත බාගත වෙමින් පවතී...';
+              offlineStatus.hidden = false;
+              registration.active.postMessage({ type: 'CACHE_BOOK' });
+            })
+            .catch(function (error) {
+              offlineStatus.textContent = 'Offline කියවීම සකස් කළ නොහැකි විය.';
+              offlineStatus.hidden = false;
+              console.error('Offline reading setup failed:', error);
+            });
         });
       }
     })();
