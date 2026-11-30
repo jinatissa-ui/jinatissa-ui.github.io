@@ -1,4 +1,4 @@
-var CACHE_NAME = 'trgno-book-v1';
+var CACHE_NAME = 'trgno-book-v2';
 var PRECACHE_URL = './precache.json';
 
 self.addEventListener('install', function(event) {
