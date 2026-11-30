@@ -32,6 +32,7 @@
     padding: 6px;
   }
   .book-container {
+    position: relative;
     width: 100%;
     max-width: 500px;
     height: 100%;
@@ -100,6 +101,82 @@
     object-fit: contain;
     cursor: pointer;
   }
+  .install-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #24477c;
+    border-radius: 22px;
+    background: #315c9b;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  }
+  .install-button[hidden] {
+    display: none;
+  }
+  .install-button:hover {
+    background: #24477c;
+  }
+  .install-button:focus-visible,
+  .install-help-close:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+  }
+  .install-icon {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+  .install-help {
+    width: min(360px, calc(100% - 32px));
+    padding: 22px;
+    border: 0;
+    border-radius: 16px;
+    color: #172b4d;
+    font-family: sans-serif;
+    line-height: 1.65;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.28);
+  }
+  .install-help::backdrop {
+    background: rgba(15, 23, 42, 0.5);
+  }
+  .install-help h2 {
+    margin: 0 0 10px;
+    color: #24477c;
+    font-size: 20px;
+  }
+  .install-help p {
+    margin: 0 0 12px;
+  }
+  .install-help ol {
+    margin: 0 0 18px;
+    padding-left: 24px;
+  }
+  .install-help-close {
+    min-height: 42px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #315c9b;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body onload='lod()'>
@@ -115,6 +192,56 @@ var ar = [
 ];
 var ar2 = [3, 11, 17, 23, 27, 31, 34, 40, 46, 57];
 var audioContext;
+var deferredInstallPrompt;
+
+window.addEventListener('beforeinstallprompt', function(event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+window.addEventListener('appinstalled', function() {
+  var button = document.getElementById('install-button');
+  if (button) button.hidden = true;
+  deferredInstallPrompt = null;
+});
+
+function installBook() {
+  if (!deferredInstallPrompt) {
+    openInstallHelp();
+    return;
+  }
+
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(function(result) {
+    deferredInstallPrompt = null;
+    if (result.outcome === 'accepted') {
+      document.getElementById('install-button').hidden = true;
+    } else {
+      openInstallHelp();
+    }
+  });
+}
+
+function openInstallHelp() {
+  var dialog = document.getElementById('install-help');
+  var message = document.getElementById('install-help-message');
+  var steps = document.getElementById('install-help-steps');
+  var isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (isAppleMobile) {
+    message.textContent = 'මෙම පොත දුරකථනයට එක් කිරීමට:';
+    steps.innerHTML = '<li>Safari හි Share බොත්තම තට්ටු කරන්න.</li>' +
+      '<li>Add to Home Screen තෝරන්න.</li>' +
+      '<li>Add තට්ටු කරන්න.</li>';
+  } else {
+    message.textContent = 'බ්‍රවුසර මෙනුව විවෘත කර Install app හෝ Add to Home screen තෝරන්න.';
+    steps.innerHTML = '<li>Chrome හි ඉහළ දකුණු මෙනුව තට්ටු කරන්න.</li>' +
+      '<li>Install app හෝ Add to Home screen තෝරන්න.</li>';
+  }
+
+  if (!dialog.open) dialog.showModal();
+}
 
 function playClick() {
   var AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -269,9 +396,31 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+window.addEventListener('load', function() {
+  var isInstalled = window.matchMedia('(display-mode: standalone)').matches ||
+    navigator.standalone === true;
+  if (isInstalled) {
+    document.getElementById('install-button').hidden = true;
+  }
+});
 </script>
 
 <div class="book-container">
+  <button id="install-button" class="install-button" type="button" onclick="installBook()" aria-label="දුරකථනයට ස්ථාපනය කරන්න">
+    <svg class="install-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v11"></path>
+      <path d="m8 10 4 4 4-4"></path>
+      <path d="M5 15v4h14v-4"></path>
+    </svg>
+    <span>ස්ථාපනය</span>
+  </button>
+  <dialog id="install-help" class="install-help" aria-labelledby="install-help-title">
+    <h2 id="install-help-title">දුරකථනයට ස්ථාපනය කරගන්න</h2>
+    <p id="install-help-message"></p>
+    <ol id="install-help-steps"></ol>
+    <button class="install-help-close" type="button" onclick="document.getElementById('install-help').close()">වසන්න</button>
+  </dialog>
   <div id="box"></div>
   <div class="nav-bar">
     <img src='images/first.png' class='imgbtn' onclick='first()' title='මුලට' />
