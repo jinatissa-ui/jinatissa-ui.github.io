@@ -1,0 +1,25 @@
+{
+  "name": "පරිමාණ රූප සහ ත්‍රිකෝණමිතිය - අන්තර්ක්‍රියාකාරී පොත",
+  "short_name": "ගණිත පොත",
+  "description": "ජංගම දුරකථනයේ ස්ථාපනය කර කියවිය හැකි අන්තර්ක්‍රියාකාරී ගණිත පොත",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6ecf5",
+  "theme_color": "#e6ecf5",
+  "icons": [
+    {
+      "src": "./icons/book-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/book-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script src='../js/drag.js'></script>
+</head>
+<body>
+
+
+
+<p class='div1'>  &nbsp &nbsp &nbsp අට දිශාව ම දැන තහවුරු කරගනිමු.</p>
+<span  style='color:blue;text-align:justify;font-size:18px'>පළමුව දිශා ලපයකට ක්ලික් කර පහත විස්තරයට අනුව ගැළපෙන ස්ථානයේ රතු ලකුණ මත ක්ලික් කරන්න.</span><span id='box'></span>
+<svg width='50px' height='60px' style='position:absolute;top:160px;left:340px'>
+<text x=20 y=10 stroke='blue'>උ</text>
+<path d="M25,20 22,30 28,30Z" stroke:'none'/>
+<line x1=25 y1=28 x2=25 y2=50 stroke='black' />
+</svg>
+
+<div style='position:absolute;top:240px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='well(this)'>
+</div>
+<span style='position:absolute;top:235px;left:310px;' id='tx1'>ළිඳ</span>
+
+<div style='position:absolute;top:260px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='office(this)'>
+</div>
+<span style='position:absolute;top:255px;left:310px;' id='tx2'>කාර්යාලය</span>
+
+<div style='position:absolute;top:280px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='gate(this)'>
+</div>
+<span style='position:absolute;top:275px;left:310px;' id='tx3'>ගේට්ටුව</span>
+
+<div style='position:absolute;top:300px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='library(this)'>
+</div>
+<span style='position:absolute;top:295px;left:310px;' id='tx4'>පුස්තකාලය</span>
+
+<div style='position:absolute;top:320px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='play(this)'>
+</div>
+<span style='position:absolute;top:315px;left:310px;' id='tx5'>ක්‍රීඩා පිටිය</span>
+<div style='position:absolute;top:340px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='lab(this)'>
+</div>
+<span style='position:absolute;top:335px;left:310px;' id='tx6'>විද්‍යාගාරය</span>
+
+<div style='position:absolute;top:360px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='tree(this)'>
+</div>
+<span style='position:absolute;top:355px;left:310px;' id='tx7'>අඹගස</span>
+
+<div style='position:absolute;top:380px;left:290px;width:10px;height:10px;border:solid thin;border-radius:6px;background:red;cursor:pointer'  onclick='toilet(this)'>
+</div>
+<span style='position:absolute;top:375px;left:310px;' id='tx8'>වැසිකිළිය</span>
+
+<div style='position:absolute;top:170px;left:20px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='nww' onclick='nw1()'>
+</div>
+<span id='m1' style='position:absolute;top:190px;left:20px;'></span>
+<div style='position:absolute;top:170px;left:120px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='n' onclick='n1()'>
+</div>
+<span id='m2' style='position:absolute;top:190px;left:120px'></span>
+<div style='position:absolute;top:170px;left:220px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='ne' onclick='ne1()'>
+</div>
+<span id='m3' style='position:absolute;top:190px;left:220px;'></span>
+<div style='position:absolute;top:270px;left:20px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='w' onclick='w1()'>
+</div>
+<span id='m4' style='position:absolute;top:290px;left:20px;'></span>
+<div style='position:absolute;top:250px;left:100px;width:50px;height:50px;border:solid thin;border-radius:30px;text-align:center'>
+6 ශ්‍රේණිය
+</div>
+
+<div style='position:absolute;top:270px;left:220px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='e' onclick='e1()'>
+</div>
+<span style='position:absolute;top:290px;left:220px;' id='m5'></span>
+<div style='position:absolute;top:370px;left:20px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer'  id='sw' onclick='sw1()'>
+</div>
+<span id='m6' style='position:absolute;top:380px;left:20px;'></span>
+<div style='position:absolute;top:370px;left:120px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='s' onclick='s1()'>
+</div>
+<span id='m7' style='position:absolute;top:380px;left:120px;'></span>
+<div style='position:absolute;top:370px;left:220px;width:10px;height:10px;border:solid thin;border-radius:6px;background:black;cursor:pointer' id='se' onclick='se1()'>
+</div>
+<span id='m8' style='position:absolute;top:380px;left:220px;'></span>
+<div style='position:absolute;top:400px;left:10px;text-align:justify;font-size:18px'>
+6 පන්ති කාමරයට උතුරින් ක්‍රීඩාපිටියද, දකුණින් වැසිකිළියද, නැගෙනහිරින් ළිඳ ද, බස්නාහිරින් කාර්යාලයද, වයඹින් ගේට්ටුවද, ඊසානින් පුස්තකාලයද, ගිණිකොනින් අඹගසද, නිරිතෙන්  විද්‍යාගාරයද පිහිටා තිබේ.
+</div>
+
+<script>
+var x,y;
+function nw1(){
+x=nww.style.left;
+y=nww.style.top;
+nww.style.background='transparent';
+}
+function n1(){
+x=n.style.left;
+y=n.style.top;
+n.style.background='transparent';
+}
+function ne1(){
+x=ne.style.left;
+y=ne.style.top;
+ne.style.background='transparent';
+}
+function w1(){
+x=w.style.left;
+y=w.style.top;
+w.style.background='transparent';
+}
+function e1(){
+x=e.style.left;
+y=e.style.top;
+e.style.background='transparent';
+}
+function sw1(){
+x=sw.style.left;
+y=sw.style.top;
+sw.style.background='transparent';
+}
+function s1(){
+x=s.style.left;
+y=s.style.top;
+s.style.background='transparent';
+}
+function se1(){
+x=se.style.left;
+y=se.style.top;
+se.style.background='transparent';
+}
+//------------------------------------------
+
+function well(me){
+
+me.style.top=y;
+me.style.left=x;
+tx1.style.top=parseInt(me.style.top)-20;
+tx1.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='270px' && me.style.left=='220px'){
+m5.innerHTML=c}
+}
+
+function office(me){
+
+me.style.top=y;
+me.style.left=x;
+tx2.style.top=parseInt(me.style.top)-20;
+tx2.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='270px' && me.style.left=='20px'){
+m4.innerHTML=c}
+
+}
+function gate(me){
+
+me.style.top=y;
+me.style.left=x;
+tx3.style.top=parseInt(me.style.top)-20;
+tx3.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='170px' && me.style.left=='20px'){
+m1.innerHTML=c}
+}
+
+function library(me){
+
+me.style.top=y;
+me.style.left=x;
+tx4.style.top=parseInt(me.style.top)-20;
+tx4.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='170px' && me.style.left=='220px'){
+m3.innerHTML=c}
+}
+
+function play(me){
+
+me.style.top=y;
+me.style.left=x;
+tx5.style.top=parseInt(me.style.top)-20;
+tx5.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='170px' && me.style.left=='120px'){
+m2.innerHTML=c}
+}
+function lab(me){
+
+me.style.top=y;
+me.style.left=x;
+tx6.style.top=parseInt(me.style.top)-20;
+tx6.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='370px' && me.style.left=='20px'){
+m6.innerHTML=c}
+}
+
+function tree(me){
+
+me.style.top=y;
+me.style.left=x;
+tx7.style.top=parseInt(me.style.top)-20;
+tx7.style.left=parseInt(me.style.left)-5;
+if(me.style.top=='370px' && me.style.left=='220px'){
+m8.innerHTML=c}
+}
+
+function toilet(me){
+
+me.style.top=y;
+me.style.left=x;
+tx8.style.top=parseInt(me.style.top)-20;
+tx8.style.left=parseInt(me.style.left)-5;
+
+if(me.style.top=='370px' && me.style.left=='120px'){
+m7.innerHTML=c}
+}
+var c,we; 
+c="<svg width='30px' height='30px'><g transform='translate(5,5)scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
+we="<svg width='30px' height='30px'><g transform='translate(5,5)scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
+
+</script>
+</body>

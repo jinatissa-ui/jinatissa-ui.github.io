@@ -1,0 +1,237 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body onmousemove="mmov(event)">
+
+
+
+<p class='div1'>&nbsp; &nbsp; &nbsp; දිගංශය දුරත් සමග දක්වමු.</p>
+
+<table><tr><td>
+<svg width='380px' height='360px' id="svg1" style="">
+<circle cx=180 cy=180 r=20 stroke='black' fill='none' />
+<rect x=180 y=150 width=30 height=60 fill='white'  id= "cover1" />
+<rect x=150 y=150 width=30 height=60 fill='white'  id= "cover2" />
+
+<path d='M180,160 A1,1 0 0 1 180,200' fill='none' stroke='black' id='arc1' style='display:none' />  
+
+
+<line fill="none" id="svg_1" stroke="#000" x1="180" x2="180" y1="20" y2="180"/>
+
+<line fill="none" id="svg_1" stroke="#ccc" x1="180" x2="180" y1="180" y2="360"/>
+
+  <line fill="none" id="svg_2" stroke="#ccc" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="0" x2="360" y1="180" y2="180"/>
+  <line fill="none" id="svg_3" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="180.125" x2="176.625" y1="20.25" y2="26.75"/>
+  <line fill="none" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="180.125" x2="183.625" y1="20.75" y2="26.25"/>
+  <text cy="30" fill="#0000bf" font-family="serif" font-size="20" font-weight="bold" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="180.125" xml:space="preserve" y="18.75">N</text>
+  
+  <line fill="none" id="lin" stroke="#f00"  x1="180" x2="180" y1="180" y2="40" style="display:none";/>
+  
+  
+  
+  <circle cx="180" cy="40" fill="#000" id="dot" r=2 style="display:none";/>
+  
+ <text  font-family="arial" font-size="16" id="pp"  x="180" y="35"></text>
+  <text  font-family="serif" font-size="16" id="an1"  x="180" y="80"></text>
+ 
+ <circle cx=180 cy=180 r=3 fill="black" />
+
+<text x=165 y=195 font-family="arial">A</text>
+<text x=300 y=25 font-family="arial" id="box2"></text>
+<text x=340 y=50 font-family="arial" font-size="30" fill="red" id="marks"></text>
+
+<text x=10 y=355  id="nww" fill="red"></text>
+<text x=200 y=355  id="nc" fill="red"></text>
+
+<g id="circ" ></g>
+
+
+</svg>
+</td></tr><tr><th><p id="box"style="text-align:center">අරඹන්න. දිගංශය හා දුර දක්වා හරි වැරදි බලන්න.</p><br>
+<button class='btn2' style='width:30px' onclick='ang1()' id='bt1' >&orarr;</button> කෝණය <button class='btn2' style='width:30px' onclick='ang2()' id='bt2'>&olarr;</button>-------<button class='btn2' style='width:30px' onclick='far1()' id='bt3'>&#8614;</button> දුර <button class='btn2' style='width:30px' onclick='far2()' id='bt4'>&#8612;</button></th></tr>
+
+<tr><th><button class='btn2' id="b1"   style='width:80px' onclick='nxt()'>අරඹන්න</button><button class='btn2' id="b2" disabled style='width:80px' onclick='check()'>හරි වැරදි</button></th></tr>
+</table>
+
+
+
+<script>
+var a=0;var f=0;var n=0;
+var ar=new Array(180,100,140,120,80,60,110,170,90,130);
+var ar1=new Array('60&deg;', '100&deg;','20&deg;','40&deg;','40&deg;','50&deg;','50&deg;','30&deg;','20&deg;','70&deg;');
+var ar2=new Array(60,100,40,320,140,230,130,330,200,270);
+var ar3=new Array('060&deg;', '100&deg; ','040&deg;','320&deg; ',' 140&deg;','230&deg;','130&deg;','330&deg;' ,'200&deg; ','270&deg;');
+
+var px=new Array(180,189,132,38,158,24,170,51,65,10);
+var py=new Array(64,128,23,36,182,173,170,29,201,80);
+var angx=new Array(112,111,103,81,103,77,104,82,87,74);
+var angy=new Array(79,130,57,77,153,141,148,65,160,93);
+var far=40;
+var anx=180; var any=80;
+function nxt(){
+n++;if(n>10){n=1}
+b1.innerHTML="වෙනත්";
+b1.disabled=true;b2.disabled=false;
+bt1.disabled=false;bt2.disabled=false;
+bt3.disabled=false;bt4.disabled=false;
+box.innerHTML=" A සිට  "+ar3[n-1]+" දිගංශයකින්  හා "+ar[n-1]+"m දුරින්  O පිහිටයි." 
+dot.style.display="none";lin.style.display="none";
+a=0;anx=180;any=80;a1=0;pp.innerHTML="";far=40;
+an1.innerHTML="";box2.innerHTML="";marks.innerHTML="";
+dot.setAttribute("cy",far);
+lin.setAttribute("y2",far);
+pp.setAttribute("y",far-5);
+
+a=0;a1=0;anx=180;any=80;
+cover1.style.display='block';
+arc1.style.display='none';
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+cover1.setAttribute("transform","rotate("+0+",180 ,180)");
+}
+var a1=0;
+
+function ang1(){
+ 
+dot.style.display="block";lin.style.display="block";
+pp.innerHTML="O";
+
+
+box2.innerHTML="AO = " +(180-far)+"m";
+a=a+10;
+if(a>360){
+a=0;a1=0;anx=180;any=80;
+cover1.style.display='block';
+arc1.style.display='none';
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+}
+an1.innerHTML=a+"&deg;";
+
+if(a<180){
+anx=anx+1;any=any+6;
+an1.setAttribute("x",anx);
+an1.setAttribute("y",any);
+
+}
+
+
+
+if(a>180){
+anx=anx;any=any+2;
+an1.setAttribute("x",anx);
+an1.setAttribute("y",any);
+cover1.style.display='none';
+arc1.style.display='block';
+cover2.setAttribute("transform","rotate("+(a+180)+",180 ,180)");
+}
+
+if(a>270){
+anx=anx-1;any=any+1;
+an1.setAttribute("x",anx);
+an1.setAttribute("y",any);
+
+}
+if(a==360){an1.innerHTML="360&deg;";}
+
+
+
+lin.setAttribute("transform","rotate("+a+",180 ,180)");
+dot.setAttribute("transform","rotate("+a+",180 ,180)");
+pp.setAttribute("transform","rotate("+a+",180 ,180)");
+
+cover1.setAttribute("transform","rotate("+a+",180 ,180)");
+ang.setAttribute("x",angx[n-1]);
+ang.setAttribute("y",angy[n-1]);
+
+}
+
+
+
+//---------------------
+function ang2(){
+an1.innerHTML=a+"&deg;";
+box2.innerHTML="AO = "+(180-far)+"m";
+a=a-10;
+dot.style.display="block";lin.style.display="block";
+pp.innerHTML="O";
+if(a<0){a=0;a1=0;anx=180;any=80;}
+if(a<180){anx=anx-1;any=any-6;
+an1.setAttribute("x",anx);
+an1.setAttribute("y",any);
+cover1.style.display='block';
+arc1.style.display='none';
+}
+
+
+if(a>170){
+anx=anx;any=any-2;
+an1.setAttribute("x",anx);
+an1.setAttribute("y",any);
+cover2.setAttribute("transform","rotate("+(a-180)+",180 ,180)");
+}
+
+if(a>270){
+anx=anx+1;any=any-1;
+an1.setAttribute("x",anx);
+an1.setAttribute("y",any);
+
+}
+if(a>350){a=0;a1=0;anx=180;any=80;}
+cover1.setAttribute("transform","rotate("+a+",180 ,180)");
+lin.setAttribute("transform","rotate("+a+",180 ,180)");
+dot.setAttribute("transform","rotate("+a+",180 ,180)");
+pp.setAttribute("transform","rotate("+a+",180 ,180)");
+
+
+
+ang.setAttribute("x",angx[n-1]);
+ang.setAttribute("y",angy[n-1]);
+
+}
+
+function far2(){
+
+far=far+10;if(far>180){far=180}
+dot.setAttribute("cy",far);
+lin.setAttribute("y2",far);
+pp.setAttribute("y",far-5);
+box2.innerHTML="AO = "+(180-far)+"m";
+}
+function far1(){
+
+far=far-10;if(far<0){far=0}
+dot.setAttribute("cy",far);
+lin.setAttribute("y2",far);
+pp.setAttribute("y",far-5);
+box2.innerHTML="AO = "+(180-far)+"m";
+}
+var c=0;var w=0;
+function check(){
+b2.disabled=true;b1.disabled=false;
+
+bt1.disabled=true;bt2.disabled=true;
+bt3.disabled=true;bt4.disabled=true;
+if(n==1 && far==0 && a==60){marks.innerHTML="&check;";c++;}
+else if(n==2 && far==80 && a==100){marks.innerHTML="&check;";c++;}
+else if(n==3 && far==40 && a==40){marks.innerHTML="&check;";c++;}
+else if(n==4 && far==60 && a==320){marks.innerHTML="&check;";c++;}
+else if(n==5 && far==100 && a==140){marks.innerHTML="&check;";c++;}
+else if(n==6 && far==120 && a==230){marks.innerHTML="&check;";c++;}
+else if(n==7 && far==70 && a==130){marks.innerHTML="&check;";c++;}
+else if(n==8 && far==10 && a==330){marks.innerHTML="&check;";c++;}
+else if(n==9 && far==90 && a==200){marks.innerHTML="&check;";c++;}
+else if(n==10 && far==50 && a==270){marks.innerHTML="&check;";c++;}
+
+
+else{marks.innerHTML="&cross;";w++;}
+nww.innerHTML= "වැරදි පිළිතුරු ගණන - "+w;
+nc.innerHTML= "නිවැරදි පිළිතුරු ගණන - "+c;
+}
+</script>
+
+
+</body>

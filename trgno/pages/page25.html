@@ -1,0 +1,186 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script>
+
+
+
+
+</script>
+</head>
+<body >
+
+
+
+<p class='div0'>&nbsp; &nbsp; &nbsp; තිරස්තලයේ පරිමාණ  රූප අඳිමු.</p>
+<p>&nbsp; &nbsp; හැඩ තලයක සැබෑ දුරට සම අනුපාතයක් සිටින සේ කුඩාවට හෝ විශාලවට අඳින රූප පරිමාණ රූප වේ.</p>
+<table border=0 style="height:70px"><tr><td>
+<svg width='180px' height='60px' ><rect x=10 y=15 width=100 height=40 fill='none' stroke='black' />
+<text x=45 y=12 >40m</text>
+<text x=115 y=40 >20m</text>
+</svg>
+</td><td><p>40m දිග හා 20m පළල ඇති ඍජුකෝණාස්‍රාකාර බිමක දළ සටහනකි.</p></td></tr></table>
+
+
+
+
+<svg width='360px' height='250px' id="svg1" style=""
+
+>
+<text x=110 y=30 style='font-size:22;fill:#00f'>පරිමාණ රූපය</text>
+<g id="ruler" style=''  transform='translate(-10,-80)'>
+<rect x=10 y=300 height=80 width=396  style="stroke:gray; fill:none;"/>
+<rect x=10 y=332 height=18 width=396  style="stroke:none; fill:#ddddff;fill-opacity: 0.3;  "/>
+<text x=40 y=330 >0 &nbsp; &nbsp; &nbsp; 1 &nbsp; &nbsp; &nbsp;  2 &nbsp; &nbsp; &nbsp; &nbsp;3 &nbsp; &nbsp; &nbsp; &nbsp;4 &nbsp; &nbsp; &nbsp; &nbsp;5 &nbsp; &nbsp; &nbsp; 6 &nbsp;   &nbsp; &nbsp; 7  &nbsp; &nbsp; &nbsp; &nbsp;8 &nbsp; &nbsp; &nbsp; 9 &nbsp; &nbsp; &nbsp; 10</text>
+
+<text x=40 y=357 >0 &nbsp; &nbsp; &nbsp; 1 &nbsp; &nbsp; &nbsp;  2 &nbsp; &nbsp; &nbsp; &nbsp;3 &nbsp; &nbsp; &nbsp; &nbsp;4 &nbsp; &nbsp; &nbsp; &nbsp;5 &nbsp; &nbsp; &nbsp; 6 &nbsp;   &nbsp; &nbsp; 7  &nbsp; &nbsp; &nbsp; &nbsp;8 &nbsp; &nbsp; &nbsp; 9 &nbsp; &nbsp; &nbsp; 10</text>
+<text x=50 y=342  style='font-size:12;fill:#aaa'>cm</text>
+
+</g>
+
+
+<use xlink:href="#ruler" x=-255 y=-265 transform="rotate(-90)"/>
+
+<g id="land1" style="">
+<rect x=36 y=68 width=302.4 height=151.2 stroke='#00f' fill='#fff' style="cursor:pointer" />
+<text x=40 y=150 >4cm</text>
+<text x=170 y=210 >8cm</text>
+</g>
+<g id="land2" style="display:none" >
+<rect x=36 y=144 width=151.2 height=75.6 stroke='#00f' fill='#fff' style="cursor:pointer" />
+<text x=40 y=190 >2cm</text>
+<text x=105 y=210 >4cm</text>
+</g>
+
+<g id="land3" style="display:none">
+<rect x=36 y=125 width=189 height=94.5 stroke='#00f' fill='#fff' style="cursor:pointer" />
+<text x=40 y=175 >2.5cm</text>
+<text x=120 y=210 >5cm</text>
+</g>
+<g id="land4" style="display:none">
+<rect x=36 y=182 width=75.6 height=37.8 stroke='#00f' fill='#fff' style="cursor:pointer" />
+<text x=40 y=200 >1cm</text>
+<text x=67 y=215 >2cm</text>
+</g>
+</svg>
+<script>
+for(i=45;i<430; i=i+37.8){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",i);
+a.setAttribute("y1",300);
+a.setAttribute("x2",i);
+a.setAttribute("y2",320);
+a.setAttribute("stroke","gray");
+ruler.appendChild(a);
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",360);
+b.setAttribute("x2",i);
+b.setAttribute("y2",380);
+b.setAttribute("stroke","gray");
+ruler.appendChild(b);
+
+}
+for(i=45;i<425; i=i+3.78){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",i);
+a.setAttribute("y1",300);
+a.setAttribute("x2",i);
+a.setAttribute("y2",310);
+a.setAttribute("stroke","gray");
+ruler.appendChild(a);
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",370);
+b.setAttribute("x2",i);
+b.setAttribute("y2",380);
+b.setAttribute("stroke","gray");
+ruler.appendChild(b);
+}
+
+for(i=64;i<425; i=i+37.8){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",i);
+a.setAttribute("y1",300);
+a.setAttribute("x2",i);
+a.setAttribute("y2",315);
+a.setAttribute("stroke","gray");
+ruler.appendChild(a);
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",365);
+b.setAttribute("x2",i);
+b.setAttribute("y2",380);
+b.setAttribute("stroke","gray");
+ruler.appendChild(b);
+
+}
+</script>
+<table border=1 style='border-collapse:collapse;width:360px'>
+<tr><td>
+<button class='btn2' style='width:80px' onclick='nxt()'>වෙනත්</button></td>
+<th  style="">රූපයේ </th>
+<th  style="">සැබෑ බිමේ</th>
+<th style="">අනුපාතය</th></tr>
+<tr><td>
+දිග</td>
+<td id="box1" style="">8cm</td>
+<td  style="">40m = 4000cm</td>
+<td id="box2" style="">8 : 4000</td>
+</tr>
+<tr><td>
+පළල</td>
+<td id="box3" style="">4cm</td>
+<td  style="">20m = 2000cm</td>
+<td id="box4" style="">4 : 2000</td>
+</tr>
+<tr><td>
+පරිමාණය</td>
+
+<th id="box5" style="" colspan=3>1 : 500</th></tr>
+<script>
+var n=1;
+function nxt(){n++;if(n>4){n=1}
+if(n==1){land1.style.display='block';
+land4.style.display='none';
+box1.innerHTML="8cm";
+box2.innerHTML="8 : 4000";
+box3.innerHTML="4cm";
+box4.innerHTML="4 : 2000";
+box5.innerHTML="1 : 500";
+}
+if(n==2){land2.style.display='block';land1.style.display='none';box1.innerHTML="4cm";
+box2.innerHTML="4 : 4000";
+box3.innerHTML="2cm";
+box4.innerHTML="2 : 2000";
+box5.innerHTML="1 : 1000";
+}
+if(n==3){land3.style.display='block';land2.style.display='none';
+box1.innerHTML="5cm";
+box2.innerHTML="5 : 4000";
+box3.innerHTML="2.5cm";
+box4.innerHTML="2.5 : 2000";
+box5.innerHTML="1 : 800";
+}
+if(n==4){land4.style.display='block';land3.style.display='none';
+box1.innerHTML="2cm";
+box2.innerHTML="2 : 4000";
+box3.innerHTML="1cm";
+box4.innerHTML="1 : 2000";
+box5.innerHTML="1 : 2000";
+
+}
+
+}
+
+
+
+</script>
+
+
+</body>

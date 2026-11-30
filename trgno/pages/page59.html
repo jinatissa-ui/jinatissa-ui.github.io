@@ -1,0 +1,673 @@
+﻿
+<html>
+<head>
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+</head>
+<body onload='lod()'>
+
+<style>.font{font-family:Courier New;font-size:14px}
+.tt{
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;background:#efe;
+}
+.dd{
+  position: -webkit-sticky;
+  position: sticky;
+  left: 0;background:#efe;
+}
+span{font-size:12px}
+input{font-size:14px;width:30px;background:#ddf;border:solid thin gray;text-align:right}
+</style>
+<p class='div2'>&nbsp; &nbsp;ඇගයීම.</p>
+
+<script>
+
+</script>
+
+
+
+
+<table height='450px' border=0 id="q1" style='font-size:14px;display:none1'>
+<tr style='vertical-align:top;height:30px'>
+<td width='20px'>1).</td><td style='text-align:justify' colspan=2> වතුර ටැංකියකට 5m දුරින් පිහිටි උස කුලුනක් දෙස ටැංකිය මුදුණේ සිට බලන විට කුලුනේ මුදුන පෙනෙන ආරෝහණ කෝණය 35&deg; කි. කුලුනේ පතුළ පෙනෙන අවරෝහණ කෝණය 42&deg; කි. හිස්තැන් පුරවන්න.</td>
+</tr>
+<tr style='vertical-align:top;height:160px'>
+<td colspan=2 width='120px'>
+<svg height='160px' width='120px' style='' id='svg'>
+<g transform='translate(0,0)scale(0.7)'>
+ <line fill="none" id="svg_1" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="20" x2="20" y1="30.5" y2="201.49999"/>
+  <line fill="none" id="svg_2" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="131" x2="131" y1="111.5" y2="199"/>
+  <line fill="none" id="svg_3" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="19.5" x2="131.5" y1="30.5" y2="110.5"/>
+  <line fill="none" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="9.5" x2="151.5" y1="201.5" y2="200.5"/>
+  <line fill="none" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="131.5" x2="21.5" y1="109.5" y2="199.5"/>
+  <line fill="none" id="svg_6" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="20.5" x2="130.5" y1="111.5" y2="110.5"/>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_7" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="13.5" xml:space="preserve" y="23.5">A</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_8" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="16.5" xml:space="preserve" y="221.5">B</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_9" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="129.5" xml:space="preserve" y="214.5">D</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_10" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="136.5" xml:space="preserve" y="108.5">C</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_11" stroke="#000000" stroke-dasharray="5,5" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="10.5" xml:space="preserve" y="114.5">E</text>
+  <line fill="none" id="svg_15" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="119.75" x2="130.75" y1="190.25" y2="190.25"/>
+  <line fill="none" id="svg_16" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="120.25" x2="119.75" y1="190.75" y2="199.75"/>
+  <line fill="none" id="svg_17" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="20.25" x2="29.25" y1="190.25" y2="190.25"/>
+  <line fill="none" id="svg_18" stroke="#000000" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="30.25" x2="29.75" y1="190.25" y2="199.75"/>
+  </g>
+  
+</svg></td><td class='font'>
+<table>
+<tr><th colspan=2 style='color:red' id='marks1'></th></tr>
+<tr><td>
+i. ACE&angmsd; </td><td> = <input type='text' id='ans1' class=''/>&deg;<span style='color:red' id='cw1'></span></td></tr>
+<tr><td>
+ii. BCE&angmsd; </td><td> = <input type='text' id='ans2' class=''/>&deg;<span style='color:red' id='cw2'></span></td></tr>
+<tr><td>
+iii. AEC&angmsd; </td><td> = <input type='text' id='ans3' class=''/>&deg;<span style='color:red' id='cw3'></span></td></tr>
+<tr><td>
+iv. CE </td><td> = <input type='text' id='ans4' class=''/>m<span style='color:red' id='cw4'></span></td></tr>
+</table>
+
+</td>
+</tr>
+
+<tr style='vertical-align:top;height:170px'>
+<td colspan=3> 
+
+<table>
+<tr><td>
+v. AE </td><td> = <select id='ans5'>
+<option>?</option>
+<option>sin35&deg;</option>
+<option>cos35&deg;</option>
+<option>tan35&deg;</option></select>
+<span style='color:red' id='cw5'></span>&times; <select id='ans6'>
+<option>?</option>
+<option>AC</option>
+<option>CE</option>
+<option>BC</option></select><span style='color:red' id='cw6'></span>= <input type='text' id='ans7' style='width:55px'/><span style='color:red' id='cw7'></span>&times; <input type='text' id='ans8' class=''/><span style='color:red' id='cw8'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans9' class=''/>m <span style='color:red' id='cw9'></span>පළමු දශමස්ථානයට</td></tr>
+
+<tr><td>
+vi. BE </td><td>= <select id='ans10'>
+<option>?</option>
+<option>tan42&deg;</option>
+<option>cos42&deg;</option>
+<option>sin42&deg;</option></select>
+<span style='color:red' id='cw10'></span>&times; <select id='ans11'>
+<option>?</option>
+<option>BC</option>
+<option>CD</option>
+<option>CE</option></select><span style='color:red' id='cw11'></span>= <input type='text' id='ans12' style='width:55px'/><span style='color:red' id='cw12'></span>&times; <input type='text' id='ans13' class=''/><span style='color:red' id='cw13'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans14' class=''/>m<span style='color:red' id='cw14'></span>පළමු දශමස්ථානයට</td></tr>
+<tr><td>
+vii. AB </td><td>= <input type='text' id='ans15' class=''/>m<span style='color:red' id='cw15'></span></td></tr>
+<tr><td>
+viii. CD </td><td>= <input type='text' id='ans16' class=''/>m<span style='color:red' id='cw16'></span></td>
+</tr>
+
+</table>
+</tr>
+<tr><th colspan=3><button onclick='check1()' class='btn2' id='bcheck1' style=''>හරි වැරදි</button></th></tr>
+</table>
+
+
+
+
+
+<table height='450px' border=0 id="q2" style='font-size:14px;display:none'>
+<tr style='vertical-align:top;height:30px'>
+<td width='20px'>2).</td><td style='text-align:justify' colspan=2> තිරස් බිමක Aට 120&deg; ක දිගංශයකින් 100m ක් දුරින්  B පිහිටා ඇත.  Bට 225deg; ක දිගංශයකින්  C පිහිටන අතර එය Aට හරි දකුණින් වේ. D ලක්ෂ්‍යය  Bට හරි බටහිරින්  AC මත පිහිටයි. හිස්තැන් පුරවන්න.</td>
+</tr>
+<tr style='vertical-align:top;height:160px'>
+<td colspan=2 width='120px'>
+<svg height='160px' width='120px' style='' id='svg'>
+<g transform='translate(0,0)scale(0.7)'>
+ <line fill="none" id="svg_2" stroke="#000000" x1="20.5" x2="20.5" y1="21.40625" y2="198.40625"/>
+  <line fill="none" id="svg_3" stroke="#000000" x1="20.5" x2="129.5" y1="59.40625" y2="120.40625"/>
+  <line fill="none" id="svg_4" stroke="#000000" x1="130.5" x2="130.5" y1="69.40625" y2="120.40625"/>
+  <line fill="none" id="svg_5" stroke="#000000" x1="130.5" x2="20.5" y1="121.40625" y2="198.40625"/>
+  <line fill="none" id="svg_6" stroke="#000000" x1="20.5" x2="130.5" y1="121.40625" y2="120.40625"/>
+  <line fill="none" id="svg_7" stroke="#000000" x1="20.5" x2="15.5" y1="19.40625" y2="30.40625"/>
+  <line fill="none" id="svg_8" stroke="#000000" x1="20.5" x2="24.5" y1="18.40625" y2="28.40625"/>
+  <line fill="none" id="svg_9" stroke="#000000" x1="130.5" x2="127.5" y1="67.40625" y2="76.40625"/>
+  <line fill="none" id="svg_10" stroke="#000000" x1="128.5" x2="133.5" y1="68.40625" y2="76.40625"/>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_11" stroke="#000000" stroke-width="0" text-anchor="middle" x="9.5" xml:space="preserve" y="62.40625">A</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_12" stroke="#000000" stroke-width="0" text-anchor="middle" x="140" xml:space="preserve" y="120">B</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_13" stroke="#000000" stroke-width="0" text-anchor="middle" x="9.5" xml:space="preserve" y="199.40625">C</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_14" stroke="#000000" stroke-width="0" text-anchor="middle" x="7.5" xml:space="preserve" y="124.40625">D</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_15" stroke="#000000" stroke-width="0" text-anchor="middle" x="48.5" xml:space="preserve" y="49.40625">120&deg;</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_16" stroke="#000000" stroke-width="0" text-anchor="middle" x="153.5" xml:space="preserve" y="150">225&deg;</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_17" stroke="#000000" stroke-width="0" text-anchor="middle" transform="rotate(27.3264 77.7734 81.9063)" x="77.5" xml:space="preserve" y="87.40625">100m</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_18" stroke="#000000" stroke-width="0" text-anchor="middle" x="20.5" xml:space="preserve" y="12.40625">උ</text>
+  <path d=" M 20 40 A 20 20 0 0 1 38 69" fill='none' stroke='black'/>
+  <path d=" M 130 100 A 20 20 0 1 1 117 135" fill='none' stroke='black'/>
+  </g>
+  
+</svg></td><td class=''>
+<table>
+<tr><th colspan=2 style='color:red' id='marks2'></th></tr>
+<tr><td>
+i. DAB&angmsd; </td><td> = <input type='text' id='ans21' class=''/>&deg;<span style='color:red' id='cw21'></span></td></tr>
+<tr><td>
+ii. ADB&angmsd; </td><td> = <input type='text' id='ans22' class=''/>&deg;<span style='color:red' id='cw22'></span></td></tr>
+<tr><td>
+iii. ABD&angmsd; </td><td> = <input type='text' id='ans23' class=''/>&deg;<span style='color:red' id='cw23'></span></td></tr>
+<tr><td>
+iv. CBD&angmsd; </td><td> = <input type='text' id='ans24' class=''/>&deg;<span style='color:red' id='cw24'></span></td></tr>
+</table>
+
+</td>
+</tr>
+
+<tr style='vertical-align:top;height:170px'>
+<td colspan=3> 
+
+<table>
+<tr><td>
+v. AD </td><td> = <select id='ans25'>
+<option>?</option>
+<option>sin60&deg;</option>
+<option>cos60&deg;</option>
+<option>tan60&deg;</option></select>
+<span style='color:red' id='cw25'></span>&times; <select id='ans26'>
+<option>?</option>
+<option>AB</option>
+<option>BD</option>
+<option>BC</option></select><span style='color:red' id='cw26'></span>= <input type='text' id='ans27' style='width:55px'/><span style='color:red' id='cw27'></span>&times; <input type='text' id='ans28' class=''/><span style='color:red' id='cw28'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans29' />m<span style='color:red' id='cw29'></span></td></tr>
+
+<tr><td>
+vi. BD </td><td>= <select id='ans210'>
+<option>?</option>
+<option>sin60&deg;</option>
+<option>sin30&deg;</option>
+<option>tan30&deg;</option></select>
+<span style='color:red' id='cw210'></span>&times; <select id='ans211'>
+<option>?</option>
+<option>BC</option>
+<option>CD</option>
+<option>AB</option></select><span style='color:red' id='cw211'></span>= <input type='text' id='ans212' style='width:55px'/><span style='color:red' id='cw212'></span>&times; <input type='text' id='ans213' class=''/><span style='color:red' id='cw213'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans214' style='width:40px'/>m<span style='color:red' id='cw214'></span></td></tr>
+<tr><td>
+vii. DC </td><td>= <input type='text' id='ans215' style='width:40px'/>m<span style='color:red' id='cw215'></span></td></tr>
+
+<tr><td>
+viii. C </td><td>සිට B හි දිගංශය = <input type='text' id='ans216' class=''/>&deg;<span style='color:red' id='cw216'></span></td></tr>
+
+
+</table>
+</tr>
+<tr><th colspan=3><button onclick='check2()' class='btn2' id='bcheck2' style=''>හරි වැරදි</button></th></tr>
+</table>
+
+
+
+
+
+<table height='450px' border=0 id="q3" style='font-size:14px;display:none'>
+<tr style='vertical-align:top;height:30px'>
+<td width='20px'>3).</td><td style='text-align:justify' colspan=2> තිරස් බිමක P,Q,R ගෙවල් 3ක් පිහිටා ඇති ආකාරය පරිමාණය  1 : 50000 ලෙස ගෙන  රූපයක දක්වා ඇත. Q ඇත්තේ Pට දකුණෙන්ය. P සිට R හි දිගංශය 240&deg;  R සිට Q හි දිගංශය 150&deg;  කි. PR දිග 3.5cm කි. හිස්තැන් පුරවන්න.</td>
+</tr>
+<tr style='vertical-align:top;height:160px'>
+<td colspan=2 width='120px'>
+<svg height='160px' width='120px' style='' id='svg'>
+<g transform='translate(-30,0)scale(0.8)'>
+  <line fill="none" id="svg_2" stroke="#000000" x1="151.5" x2="150.5" y1="30.40625" y2="201.40625"/>
+  <line fill="none" id="svg_3" stroke="#000000" x1="151.5" x2="71.5" y1="70.40625" y2="120.40625"/>
+  <line fill="none" id="svg_4" stroke="#000000" x1="72.5" x2="151.5" y1="119.40625" y2="201.40625"/>
+  <line fill="none" id="svg_5" stroke="#000000" x1="72.5" x2="72.5" y1="75.40625" y2="121.40625"/>
+  <line fill="none" id="svg_6" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="151.5" x2="147.5" y1="14.40625" y2="34.40625"/>
+  <line fill="none" id="svg_7" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="150.5" x2="157.5" y1="20.40625" y2="38.40625"/>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_8" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="153.5" xml:space="preserve" y="14.40625">n</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_9" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="141.5" xml:space="preserve" y="64.40625">P</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_10" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="60.5" xml:space="preserve" y="123.40625">R</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_11" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="160" xml:space="preserve" y="196">Q</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_12" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" transform="rotate(-33.2863 109.555 84.9063)" x="109.5" xml:space="preserve" y="89.40625">3.5cm</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_13" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="164" xml:space="preserve" y="70">240&deg;</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_14" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="105" xml:space="preserve" y="118.40625">150&deg;</text>
+  
+  <path d=" M 71 100 A 20 20 0 0 1 86 132" fill='none' stroke='black'/>
+  <path d=" M 151 50 A 20 20 0 1 1 135 83" fill='none' stroke='black'/>
+  </g>
+  
+</svg></td><td class=''>
+<table>
+<tr><th colspan=2 style='color:red' id='marks3'></th></tr>
+<tr><td>
+i. RPQ&angmsd; </td><td> = <input type='text' id='ans31' class=''/>&deg;<span style='color:red' id='cw31'></span></td></tr>
+<tr><td>
+ii. PRQ&angmsd; </td><td> = <input type='text' id='ans32' class=''/>&deg;<span style='color:red' id='cw32'></span></td></tr>
+<tr><td>
+iii. PQR&angmsd; </td><td> = <input type='text' id='ans33' class=''/>&deg;<span style='color:red' id='cw33'></span></td></tr>
+<tr><td>
+iv. Q සිට</td><td> R හි දිගංශය<input type='text' id='ans34' class=''/>&deg;<span style='color:red' id='cw34'></span></td></tr>
+</table>
+
+</td>
+</tr>
+
+<tr style='vertical-align:top;height:170px'>
+<td colspan=3> 
+
+<table>
+<tr><td>
+v. PQ </td><td> = <select id='ans35'>
+<option>?</option>
+<option>PR</option>
+<option>PQ</option>
+<option>QR</option></select>
+<span style='color:red' id='cw35'></span>&divide; <select id='ans36'>
+<option>?</option>
+<option>sin30&deg;</option>
+<option>sin60&deg;</option>
+<option>tan60&deg;</option></select><span style='color:red' id='cw36'></span>= <input type='text' id='ans37' /><span style='color:red' id='cw37'></span>&divide; <input type='text' id='ans38' style='width:55px'/><span style='color:red' id='cw38'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans39' />cm<span style='color:red' id='cw39'></span></td></tr>
+
+<tr><td>
+vi. QR </td><td>= <select id='ans310'>
+<option>?</option>
+<option>tan30&deg;</option>
+<option>sin30&deg;</option>
+<option>tan60&deg;</option></select>
+<span style='color:red' id='cw310'></span>&times; <select id='ans311'>
+<option>?</option>
+<option>QR</option>
+<option>PQ</option>
+<option>PR</option></select><span style='color:red' id='cw311'></span>= <input type='text' id='ans312' style='width:55px'/><span style='color:red' id='cw312'></span>&times; <input type='text' id='ans313' class=''/><span style='color:red' id='cw313'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans314' style=''/>cm<span style='color:red' id='cw314'></span>&nbsp;&nbsp;පළමු දශමස්ථානයට</td></tr>
+<tr><td>
+vii. P,R </td><td>අතර සැබෑ දුර = <input type='text' id='ans315' style='width:40px'/>m<span style='color:red' id='cw315'></span></td></tr>
+
+<tr><td>
+viii. P,Q </td><td>අතර සැබෑ දුර = <input type='text' id='ans316' style='width:40px'/>m<span style='color:red' id='cw316'></span></td></tr>
+
+
+</table>
+</tr>
+<tr><th colspan=3><button onclick='check3()' class='btn2' id='bcheck3' style=''>හරි වැරදි</button></th></tr>
+</table>
+
+
+<table height='450px' border=0 id="q4" style='font-size:14px;display:none'>
+<tr style='vertical-align:top;height:30px'>
+<td width='20px'>4).</td><td style='text-align:justify' colspan=2> තිරස් බිමක එකිනෙකට 20m දුරින් සිටවූ AB හා CD සිරස් කණු දෙකකි.  A හා C ශීර්ෂ 42m දිග ඍජු  කම්බියකින් යා කර ඇත. A සිට D හි අවරෝහණ කෝණය 35&deg; කි. හිස්තැන් පුරවන්න.</td>
+</tr>
+<tr style='vertical-align:top;height:160px'>
+<td colspan=2 width='150px'>
+<svg height='160px' width='150px' style='' id='svg'>
+<g transform='translate(0,-10)scale(0.8)'>
+ <line fill="none" id="svg_1" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="30.5" x2="30.5" y1="100.40625" y2="200.40624"/>
+  <line fill="none" id="svg_2" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="169.5" x2="171.5" y1="20.40625" y2="199.40625"/>
+  <line fill="none" id="svg_3" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="30.5" x2="169.5" y1="99.40625" y2="197.40625"/>
+  <line fill="none" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="30.5" x2="171.5" y1="200.40625" y2="200.40625"/>
+  <line fill="none" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="30.5" x2="169.5" y1="100.40625" y2="99.40625"/>
+  <line fill="none" id="svg_6" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="30.5" x2="170.5" y1="100.40625" y2="19.40625"/>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_7" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="15.5" xml:space="preserve" y="106.40625">A</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_8" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="17.5" xml:space="preserve" y="199.40625">B</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_9" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="179.5" xml:space="preserve" y="196.40625">D</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_10" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="177.5" xml:space="preserve" y="100.40625">E</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_11" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="177.5" xml:space="preserve" y="24">C</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_12" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="62.5" xml:space="preserve" y="113.40625">35&deg;</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_13" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" transform="rotate(-26.2386 76.0547 58.9063)" x="76.5" xml:space="preserve" y="63.40625">42m</text>
+  <text fill="#000000" font-family="serif" font-size="14" id="svg_15" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="94.5" xml:space="preserve" y="197.40625">20m</text>
+  <path d="m52.5,101.40625c-1,1 -0.98201,1.80019 -1,2.7c-0.018,0.90054 -0.43974,1.69648 -1.09983,2.4c-0.46682,0.49752 -0.87933,1.4 -0.91083,2.28934l-0.48933,0.61066l-0.52533,0.61066l-0.4,0.76801" fill="none" id="svg_16" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null"/>
+  <line fill="none" id="svg_20" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="40.5" x2="39.5" y1="188.40625" y2="200.40625"/>
+  <line fill="none" id="svg_21" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="31.5" x2="40.5" y1="189.40625" y2="189.40625"/>
+  <line fill="none" id="svg_23" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="161.5" x2="161.5" y1="199.40625" y2="189.40625"/>
+  <line fill="none" id="svg_25" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null" x1="160.5" x2="172.5" y1="190.40625" y2="190.40625"/>
+  </g>
+  
+</svg></td><td class=''>
+<table>
+<tr><th colspan=2 style='color:red' id='marks4'></th></tr>
+<tr><td>
+i. ADB&angmsd; </td><td> = <input type='text' id='ans41' class=''/>&deg;<span style='color:red' id='cw41'></span></td></tr>
+<tr><td>
+ii. AEC&angmsd; </td><td> = <input type='text' id='ans42' class=''/>&deg;<span style='color:red' id='cw42'></span></td></tr>
+<tr><td>
+iii. AE </td><td> = <input type='text' id='ans43' class=''/>m<span style='color:red' id='cw43'></span></td></tr>
+
+</table>
+
+</td>
+</tr>
+
+<tr style='vertical-align:top;height:170px'>
+<td colspan=3> 
+
+<table>
+<tr><td>
+iv. AB </td><td> = <select id='ans45'>
+<option>?</option>
+<option>sin35&deg;</option>
+<option>cos35&deg;</option>
+<option>tan35&deg;</option></select>
+<span style='color:red' id='cw45'></span>&times; <select id='ans46'>
+<option>?</option>
+<option>BD</option>
+<option>AD</option>
+<option>DE</option></select><span style='color:red' id='cw46'></span>= <input type='text' id='ans47' style='width:55px'/><span style='color:red' id='cw47'></span>&times; <input type='text' id='ans48' class=''/><span style='color:red' id='cw48'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans49' />m<span style='color:red' id='cw49'></span> (ආසන්න මීටරයට)</td></tr>
+
+<tr><td>
+vi. sinACE&angmsd; </td><td>= <select id='ans410'>
+<option>?</option>
+<option>AC</option>
+<option>AE</option>
+<option>CE</option></select>
+<span style='color:red' id='cw410'></span>&divide; <select id='ans411'>
+<option>?</option>
+<option>AC</option>
+<option>AE</option>
+<option>CE</option></select><span style='color:red' id='cw411'></span>= <input type='text' id='ans412' style=''/><span style='color:red' id='cw412'></span>&divide; <input type='text' id='ans413' class=''/><span style='color:red' id='cw413'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans414' style='width:55px'/><span style='color:red' id='cw414'></span></td></tr>
+<tr><td>&nbsp; &nbsp; &nbsp; &nbsp; ACE&angmsd;
+ </td><td>= <input type='text' id='ans415' style=''/>&deg;<input type='text' id='ans416' class=''/>&prime;<span style='color:red' id='cw416' ></span></td></tr>
+
+
+
+
+</table>
+</tr>
+<tr><th colspan=3><button onclick='check4()' class='btn2' id='bcheck4' style=''>හරි වැරදි</button></th></tr>
+</table>
+
+<table height='450px' border=0 id="q5" style='font-size:14px;display:none'>
+<tr style='vertical-align:top;height:30px'>
+<td width='20px'>5).</td><td style='text-align:justify' colspan=2> තිරස් බිමක  A සිට 120&deg; ක දිගංශයකින් 100m ක් දුරින්  C ඇත.  Aට දකුණෙන් හා  Cට බටහිරින් B ඇත. A හා Bට හරි මැදින් D ඇත. Bට 32m ක් බටහිරින් E ඇත. හිස්තැන් පුරවන්න.</td>
+</tr>
+<tr style='vertical-align:top;height:160px'>
+<td colspan=2 width='150px'>
+<svg height='160px' width='200px' style='' id='svg'>
+<g transform='translate(0,-10)scale(0.8)'>
+ <line fill="none" id="svg_2" stroke="#000000" x1="100.5" x2="100.5" y1="21.40625" y2="198.40625"/>
+  <line fill="none" id="svg_4" stroke="#000000" x1="100.5" x2="229.5" y1="69.40625" y2="199.40625"/>
+  <line fill="none" id="svg_5" stroke="#000000" x1="100.5" x2="20.5" y1="136.40625" y2="200.40625"/>
+  <line fill="none" id="svg_7" stroke="#000000" x1="20.5" x2="229.5" y1="200.40625" y2="200.40625"/>
+  <line fill="none" id="svg_8" stroke="#000000" x1="100.5" x2="95.5" y1="15.40625" y2="28.40625"/>
+  <line fill="none" id="svg_10" stroke="#000000" x1="99.5" x2="105.5" y1="16.40625" y2="29.40625"/>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_12" stroke="#000000" stroke-width="0" text-anchor="middle" x="108" xml:space="preserve" y="20">උ</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_13" stroke="#000000" stroke-width="0" text-anchor="middle" x="87.5" xml:space="preserve" y="74.40625">A</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_14" stroke="#000000" stroke-width="0" text-anchor="middle" x="103.5" xml:space="preserve" y="213">B</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_15" stroke="#000000" stroke-width="0" text-anchor="middle" x="237.5" xml:space="preserve" y="205.40625">C</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_16" stroke="#000000" stroke-width="0" text-anchor="middle" x="13.5" xml:space="preserve" y="206.40625">E</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_17" stroke="#000000" stroke-width="0" text-anchor="middle" x="89.5" xml:space="preserve" y="136.40625">D</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_18" stroke="#000000" stroke-width="0" text-anchor="middle" transform="rotate(40.2306 163.773 119.906)" x="163.5" xml:space="preserve" y="125.40625">100m</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_19" stroke="#000000" stroke-width="0" text-anchor="middle" x="130.5" xml:space="preserve" y="59.40625">120&deg;</text>
+  <text fill="#000000" font-family="serif" font-size="16" id="svg_20" stroke="#000000" stroke-width="0" text-anchor="middle" x="65.5" xml:space="preserve" y="196">32m</text>
+  <path d=" M 102 50 A 20 20 0 0 1 114 84" fill='none' stroke='black'/>
+  </g>
+  
+</svg></td><td class=''>
+<table>
+<tr><th colspan=2 style='color:red' id='marks5'></th></tr>
+<tr><td>
+i. BAC&angmsd; </td><td> = <input type='text' id='ans51' class=''/>&deg;<span style='color:red' id='cw51'></span></td></tr>
+<tr><td>
+ii. ABC&angmsd; </td><td> = <input type='text' id='ans52' class=''/>&deg;<span style='color:red' id='cw52'></span></td></tr>
+<tr><td>
+iii. ACB&angmsd; </td><td> = <input type='text' id='ans53' class=''/>&deg;<span style='color:red' id='cw53'></span></td></tr>
+
+</table>
+
+</td>
+</tr>
+
+<tr style='vertical-align:top;height:170px'>
+<td colspan=3> 
+
+<table>
+<tr><td>
+iv. AB </td><td> = <select id='ans55'>
+<option>?</option>
+<option>sin30&deg;</option>
+<option>cos30&deg;</option>
+<option>tan60&deg;</option></select>
+<span style='color:red' id='cw55'></span>&times; <select id='ans56'>
+<option>?</option>
+<option>BC</option>
+<option>AC</option>
+<option>AB</option></select><span style='color:red' id='cw56'></span>= <input type='text' id='ans57' style='width:55px'/><span style='color:red' id='cw57'></span>&times; <input type='text' id='ans58' class=''/><span style='color:red' id='cw58'></span></td></tr>
+<tr><td></td><td>= <input type='text' id='ans59' />m<span style='color:red' id='cw59'></span></td></tr>
+
+<tr><td>BD</td><td>= <input type='text' id='ans54' />m<span style='color:red' id='cw54'></span></td></tr>
+
+
+<tr><td>
+vi. tanBDE&angmsd; </td><td>= <select id='ans510'>
+<option>?</option>
+<option>DE</option>
+<option>BD</option>
+<option>BE</option></select>
+<span style='color:red' id='cw510'></span>&divide; <select id='ans511'>
+<option>?</option>
+<option>DE</option>
+<option>BD</option>
+<option>BE</option></select><span style='color:red' id='cw511'></span>= <input type='text' id='ans512' style=''/><span style='color:red' id='cw512'></span>&divide; <input type='text' id='ans513' class=''/><span style='color:red' id='cw513'></span></td></tr>
+<tr><td>  </td><td>= <input type='text' id='ans514' style='width:55px'/><span style='color:red' id='cw514'></span></td></tr>
+<tr><td>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;BDE&angmsd;
+ </td><td>= <input type='text' id='ans515' style=''/>&deg;<span style='color:red' id='cw515' ></span></td></tr>
+
+
+
+
+</table>
+</tr>
+<tr><th colspan=3><button onclick='check5()' class='btn2' id='bcheck5' style=''>හරි වැරදි</button></th></tr>
+</table>
+
+
+<table style='display:none;font-size:20px;' width='280px' id='mtab'>
+<tr><th colspan=2 style='text-align:left;font-size:24px;'>මුළු ලකුණු</th></tr>
+<tr><th>ප්‍රශන අංක&nbsp; &nbsp; &nbsp; &nbsp;</th><th>ලකුණු 20න්</th></tr>
+<tr><th id='qn1' ></th><th id='ma1'></th></tr>
+<tr><th id='qn2' ></th><th id='ma2'></th></tr>
+<tr><th id='qn3' ></th><th id='ma3'></th></tr>
+<tr><th id='qn4' ></th><th id='ma4'></th></tr>
+<tr><th id='qn5' ></th><th id='ma5'></th></tr>
+<tr><th  ></th><th id='am'  style='color:red;border:solid thin;border-radius:50px;height:100px;font-size:30px'></th></tr>
+</table>
+
+
+<table>
+ <tr><th><button onclick='ex1()' class='btn2' id='bt1' style='width:30px;' >1</button> <button onclick='ex2()' class='btn2' id='bt2'  style='width:30px;visibility:hidden' >2</button> <button onclick='ex3()' class='btn2' id='bt3' style='width:30px;visibility:hidden' >3</button> <button onclick='ex4()' class='btn2' id='bt4' style='width:30px;visibility:hidden' >4</button> <button onclick='ex5()' class='btn2' id='bt5' style='width:30px;visibility:hidden' >5</button> <button onclick='mak()' class='btn2' id='bt6' style='width:30px;visibility:hidden' >%</button></tr>
+ </table>
+ <script>
+ var m1=0;
+function check1(){
+bcheck1.style.display='none';
+bt2.style.visibility='visible';
+if (ans1.value==35){cw1.innerHTML='&check;1';m1=m1+1}else{cw1.innerHTML='&cross;';}
+if (ans2.value==42){cw2.innerHTML='&check;1';m1=m1+1}else{cw2.innerHTML='&cross;';}
+if (ans3.value==90){cw3.innerHTML='&check;1';m1=m1+1}else{cw3.innerHTML='&cross;';}
+if (ans4.value==5){cw4.innerHTML='&check;1';m1=m1+1}else{cw4.innerHTML='&cross;';}
+
+if (ans5.selectedIndex==3){cw5.innerHTML='&check;1';m1=m1+1}else{cw5.innerHTML='&cross;';}
+if (ans6.selectedIndex==2){cw6.innerHTML='&check;1';m1=m1+1}else{cw6.innerHTML='&cross;';}
+if (ans7.value==0.7002){cw7.innerHTML='&check;2';m1=m1+2}else{cw7.innerHTML='&cross;';}
+if (ans8.value==5){cw8.innerHTML='&check;1';m1=m1+1}else{cw8.innerHTML='&cross;';}
+if (ans9.value==3.5){cw9.innerHTML='&check;2';m1=m1+2}else{cw9.innerHTML='&cross;';}
+if (ans10.selectedIndex==1){cw10.innerHTML='&check;1';m1=m1+1}else{cw10.innerHTML='&cross;';}
+if (ans11.selectedIndex==3){cw11.innerHTML='&check;1';m1=m1+1}else{cw11.innerHTML='&cross;';}
+if (ans12.value==0.9004){cw12.innerHTML='&check;2';m1=m1+2}else{cw12.innerHTML='&cross;';}
+if (ans13.value==5){cw13.innerHTML='&check;1';m1=m1+1}else{cw13.innerHTML='&cross;';}
+if (ans14.value==4.5){cw14.innerHTML='&check;2';m1=m1+2}else{cw14.innerHTML='&cross;';}
+if (ans15.value==8){cw15.innerHTML='&check;1';m1=m1+1}else{cw15.innerHTML='&cross;';}
+if (ans16.value==4.5){cw16.innerHTML='&check;1';m1=m1+1}else{cw16.innerHTML='&cross;';}
+marks1.innerHTML=m1+'/20';
+}
+
+ //-----------------
+ 
+ var m2=0;
+function check2(){
+bcheck2.style.display='none';
+bt3.style.visibility='visible';
+if (ans21.value==60){cw21.innerHTML='&check;1';m2=m2+1}else{cw21.innerHTML='&cross;';}
+if (ans22.value==90){cw22.innerHTML='&check;1';m2=m2+1}else{cw22.innerHTML='&cross;';}
+if (ans23.value==30){cw23.innerHTML='&check;1';m2=m2+1}else{cw23.innerHTML='&cross;';}
+if (ans24.value==45){cw24.innerHTML='&check;1';m2=m2+1}else{cw24.innerHTML='&cross;';}
+
+if (ans25.selectedIndex==2){cw25.innerHTML='&check;1';m2=m2+1}else{cw25.innerHTML='&cross;';}
+if (ans26.selectedIndex==1){cw26.innerHTML='&check;1';m2=m2+1}else{cw26.innerHTML='&cross;';}
+if (ans27.value==0.5){cw27.innerHTML='&check;2';m2=m2+2}else{cw27.innerHTML='&cross;';}
+if (ans28.value==100){cw28.innerHTML='&check;1';m2=m2+1}else{cw28.innerHTML='&cross;';}
+if (ans29.value==50){cw29.innerHTML='&check;2';m2=m2+2}else{cw29.innerHTML='&cross;';}
+if (ans210.selectedIndex==1){cw210.innerHTML='&check;1';m2=m2+1}else{cw210.innerHTML='&cross;';}
+if (ans211.selectedIndex==3){cw211.innerHTML='&check;1';m2=m2+1}else{cw211.innerHTML='&cross;';}
+if (ans212.value==0.8660){cw212.innerHTML='&check;2';m2=m2+2}else{cw212.innerHTML='&cross;';}
+if (ans213.value==100){cw213.innerHTML='&check;1';m2=m2+1}else{cw213.innerHTML='&cross;';}
+if (ans214.value==86.6){cw214.innerHTML='&check;2';m2=m2+2}else{cw214.innerHTML='&cross;';}
+if (ans215.value==86.6){cw215.innerHTML='&check;1';m2=m2+1}else{cw215.innerHTML='&cross;';}
+if (ans216.value=='045'){cw216.innerHTML='&check;1';m2=m2+1}else{cw216.innerHTML='&cross;';}
+marks2.innerHTML=m2+'/20';
+}
+
+  //-----------------
+ 
+ var m3=0;
+function check3(){
+bcheck3.style.display='none';
+bt4.style.visibility='visible';
+if (ans31.value==60){cw31.innerHTML='&check;1';m3=m3+1}else{cw31.innerHTML='&cross;';}
+if (ans32.value==90){cw32.innerHTML='&check;1';m3=m3+1}else{cw32.innerHTML='&cross;';}
+if (ans33.value==30){cw33.innerHTML='&check;1';m3=m3+1}else{cw33.innerHTML='&cross;';}
+if (ans34.value==330){cw34.innerHTML='&check;1';m3=m3+1}else{cw34.innerHTML='&cross;';}
+
+if (ans35.selectedIndex==1){cw35.innerHTML='&check;1';m3=m3+1}else{cw35.innerHTML='&cross;';}
+if (ans36.selectedIndex==1){cw36.innerHTML='&check;1';m3=m3+1}else{cw36.innerHTML='&cross;';}
+if (ans37.value==3.5){cw37.innerHTML='&check;2';m3=m3+2}else{cw37.innerHTML='&cross;';}
+if (ans38.value==0.5){cw38.innerHTML='&check;1';m3=m3+1}else{cw38.innerHTML='&cross;';}
+if (ans39.value==7){cw39.innerHTML='&check;2';m3=m3+2}else{cw39.innerHTML='&cross;';}
+if (ans310.selectedIndex==3){cw310.innerHTML='&check;1';m3=m3+1}else{cw310.innerHTML='&cross;';}
+if (ans311.selectedIndex==3){cw311.innerHTML='&check;1';m3=m3+1}else{cw311.innerHTML='&cross;';}
+if (ans312.value==1.7321){cw312.innerHTML='&check;2';m3=m3+2}else{cw312.innerHTML='&cross;';}
+if (ans313.value==3.5){cw313.innerHTML='&check;1';m3=m3+1}else{cw313.innerHTML='&cross;';}
+if (ans314.value==6.1){cw314.innerHTML='&check;2';m3=m3+2}else{cw314.innerHTML='&cross;';}
+if (ans315.value==175){cw315.innerHTML='&check;1';m3=m3+1}else{cw315.innerHTML='&cross;';}
+if (ans316.value==350){cw316.innerHTML='&check;1';m3=m3+1}else{cw316.innerHTML='&cross;';}
+marks3.innerHTML=m3+'/20';
+}
+
+  //-----------------
+ 
+ var m4=0;
+function check4(){
+bcheck4.style.display='none';
+bt5.style.visibility='visible';
+if (ans41.value==35){cw41.innerHTML='&check;2';m4=m4+2}else{cw41.innerHTML='&cross;';}
+if (ans42.value==90){cw42.innerHTML='&check;1';m4=m4+1}else{cw42.innerHTML='&cross;';}
+if (ans43.value==20){cw43.innerHTML='&check;1';m4=m4+1}else{cw43.innerHTML='&cross;';}
+//if (ans44.value==330){cw44.innerHTML='&check;1';m4=m4+1}else{cw44.innerHTML='&cross;';}
+
+if (ans45.selectedIndex==3){cw45.innerHTML='&check;1';m4=m4+1}else{cw45.innerHTML='&cross;';}
+if (ans46.selectedIndex==1){cw46.innerHTML='&check;1';m4=m4+1}else{cw46.innerHTML='&cross;';}
+if (ans47.value==0.7002){cw47.innerHTML='&check;2';m4=m4+2}else{cw47.innerHTML='&cross;';}
+if (ans48.value==20){cw48.innerHTML='&check;1';m4=m4+1}else{cw48.innerHTML='&cross;';}
+if (ans49.value==14){cw49.innerHTML='&check;2';m4=m4+2}else{cw49.innerHTML='&cross;';}
+if (ans410.selectedIndex==2){cw410.innerHTML='&check;1';m4=m4+1}else{cw410.innerHTML='&cross;';}
+if (ans411.selectedIndex==1){cw411.innerHTML='&check;1';m4=m4+1}else{cw411.innerHTML='&cross;';}
+if (ans412.value==20){cw412.innerHTML='&check;1';m4=m4+1}else{cw412.innerHTML='&cross;';}
+if (ans413.value==42){cw413.innerHTML='&check;1';m4=m4+1}else{cw413.innerHTML='&cross;';}
+if (ans414.value==0.4762 || ans414.value==0.4761){cw414.innerHTML='&check;2';m4=m4+2}else{cw414.innerHTML='&cross;';}
+//if (ans415.value==175){cw415.innerHTML='&check;1';m4=m4+1}else{cw415.innerHTML='&cross;';}
+if (ans415.value==28 && ans416.value==26){cw416.innerHTML='&check;3';m4=m4+3}else{cw416.innerHTML='&cross;';}
+marks4.innerHTML=m4+'/20';
+}
+
+ 
+  //-----------------
+ 
+ var m5=0;
+function check5(){
+bcheck5.style.display='none';
+bt6.style.visibility='visible';
+if (ans51.value==60){cw51.innerHTML='&check;1';m5=m5+1}else{cw51.innerHTML='&cross;';}
+if (ans52.value==90){cw52.innerHTML='&check;1';m5=m5+1}else{cw52.innerHTML='&cross;';}
+if (ans53.value==30){cw53.innerHTML='&check;1';m5=m5+1}else{cw53.innerHTML='&cross;';}
+
+if (ans55.selectedIndex==1){cw55.innerHTML='&check;1';m5=m5+1}else{cw55.innerHTML='&cross;';}
+if (ans56.selectedIndex==2){cw56.innerHTML='&check;1';m5=m5+1}else{cw56.innerHTML='&cross;';}
+if (ans57.value==0.5000){cw57.innerHTML='&check;2';m5=m5+2}else{cw57.innerHTML='&cross;';}
+if (ans58.value==100){cw58.innerHTML='&check;1';m5=m5+1}else{cw58.innerHTML='&cross;';}
+if (ans59.value==50){cw59.innerHTML='&check;2';m5=m5+2}else{cw59.innerHTML='&cross;';}
+if (ans54.value==25){cw54.innerHTML='&check;2';m5=m5+2}else{cw54.innerHTML='&cross;';}
+
+
+if (ans510.selectedIndex==3){cw510.innerHTML='&check;1';m5=m5+1}else{cw510.innerHTML='&cross;';}
+if (ans511.selectedIndex==2){cw511.innerHTML='&check;1';m5=m5+1}else{cw511.innerHTML='&cross;';}
+if (ans512.value==32){cw512.innerHTML='&check;1';m5=m5+1}else{cw512.innerHTML='&cross;';}
+if (ans513.value==25){cw513.innerHTML='&check;1';m5=m5+1}else{cw513.innerHTML='&cross;';}
+if (ans514.value==1.28){cw514.innerHTML='&check;2';m5=m5+2}else{cw514.innerHTML='&cross;';}
+if (ans515.value==52){cw515.innerHTML='&check;2';m5=m5+2}else{cw515.innerHTML='&cross;';}
+
+marks5.innerHTML=m5+'/20';
+}
+
+
+ function ex1(){
+ q1.style.display="block";
+ q2.style.display="none";
+ q3.style.display="none";
+ q4.style.display="none";
+ q5.style.display="none";
+ 
+  mtab.style.display="none";
+ }
+ function ex2(){
+ q2.style.display="block";
+ q1.style.display="none";
+ q3.style.display="none";
+ q4.style.display="none";
+ q5.style.display="none";
+
+  mtab.style.display="none";
+ }
+ 
+ function ex3(){
+ q3.style.display="block";
+ q1.style.display="none";
+ q2.style.display="none";
+ q4.style.display="none";
+ q5.style.display="none";
+ 
+  mtab.style.display="none";
+ }
+ function ex4(){
+ q4.style.display="block";
+ q1.style.display="none";
+ q2.style.display="none";
+ q3.style.display="none";
+ q5.style.display="none";
+ 
+  mtab.style.display="none";
+ }
+ function ex5(){
+ q5.style.display="block";
+ q1.style.display="none";
+ q2.style.display="none";
+ q3.style.display="none";
+ q4.style.display="none";
+ 
+  mtab.style.display="none";
+ }
+ 
+ 
+ function mak(){
+ mtab.style.display="block";
+ q1.style.display="none";
+ q2.style.display="none";
+ q3.style.display="none";
+ q4.style.display="none";
+ q5.style.display="none";
+ qn1.innerHTML=1; ma1.innerHTML=m1;
+  qn2.innerHTML=2; ma2.innerHTML=m2;
+  qn3.innerHTML=3; ma3.innerHTML=m3;
+  qn4.innerHTML=4; ma4.innerHTML=m4;
+  qn5.innerHTML=5; ma5.innerHTML=m5;
+  am.innerHTML=(m1+m2+m3+m4+m5)+"%";
+ }
+ </script>
+</body>
+</html>
