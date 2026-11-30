@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>කුලක හා සම්භාවිතාව</title>
+<meta name="theme-color" content="#e6ecf5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="images/book-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/front.png">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: sans-serif;
+    /* පොතෙන් පිටත පසුබිම් වර්ණය — අවශ්‍ය පරිදි වෙනස් කරගන්න */
+    background-color: #e6ecf5;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px;
+  }
+  .book-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 760px;
+    border: 1px solid #b5c2d4;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+  }
+  #box {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    text-align: left;
+    overflow: hidden;
+    position: relative;
+    padding: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* පිංතූරය කැපී නොයා සම්පූර්ණයෙන්ම පෙනීමට */
+    display: block;
+  }
+  #frm {
+    width: calc(100% - 40px); /* පළල පික්සල් 40ක් අඩුවෙන් තබයි */
+    height: 100%;
+    border: none;
+    display: block;
+    margin: 0 auto;
+  }
+  .toc-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #003366;
+  }
+  .toc-list {
+    padding-left: 46px;
+    margin: 0;
+  }
+  .toc-item {
+    cursor: pointer;
+    width: 100%;
+    padding: 7px 6px 7px 24px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+    list-style-type: decimal;
+    font-size: 12px;
+  }
+  .nav-bar {
+    flex-shrink: 0;
+    background-color: #ddf;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid #b8b8e6;
+  }
+  .imgbtn {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    cursor: pointer;
+  }
+  .install-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    border: 0;
+    border-radius: 999px;
+    padding: 10px 14px;
+    background: #174ea6;
+    color: #fff;
+    font: 600 14px sans-serif;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+  }
+  .install-btn:focus-visible {
+    outline: 3px solid #fbbc04;
+    outline-offset: 2px;
+  }
+  @media (max-width: 420px) {
+    .install-btn {
+      top: 8px;
+      right: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .book-container {
+      padding-top: 40px;
+    }
+  }
+</style>
+</head>
+<body onload='lod()'>
+
+<script>
+var n = 0; // 0 = පිටකවරය, 1 = පටුන, 2 සිට maxPages = පිටු
+var maxPages = 86;
+var deferredInstallPrompt = null;
+
+function playNavigationSound(file) {
+  var audio = new Audio('images/' + file);
+  var playback = audio.play();
+  if (playback && playback.catch) {
+    playback.catch(function (error) {
+      console.warn('Navigation sound could not be played:', error);
+    });
+  }
+}
+
+function installBook() {
+  if (deferredInstallPrompt) {
+    var installPrompt = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    installPrompt.prompt();
+    installPrompt.userChoice.then(function (choice) {
+      if (choice.outcome === 'accepted') {
+        document.getElementById('install-btn').textContent = '✅ ස්ථාපනය කළා';
+      }
+    }).catch(function (error) {
+      console.error('App installation failed:', error);
+    });
+    return;
+  }
+
+  if ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone) {
+    window.alert('මෙම පොත දැනටමත් දුරකථනයේ ස්ථාපනය කර ඇත.');
+  } else {
+    window.alert('Android: Chrome මෙනුව (⋮) > "Install app" හෝ "Add to Home screen" තෝරන්න. iPhone: Safari හි Share බටනය > "Add to Home Screen" තෝරන්න. Install කිරීම සඳහා මෙම පිටුව HTTPS සබැඳියකින් විවෘත කරන්න.');
+  }
+}
+
+window.addEventListener('beforeinstallprompt', function (event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  document.getElementById('install-btn').textContent = '📲 දුරකථනයට Install';
+});
+
+window.addEventListener('appinstalled', function () {
+  deferredInstallPrompt = null;
+  document.getElementById('install-btn').textContent = '✅ ස්ථාපනය කළා';
+});
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
+    console.error('Could not register the offline app support:', error);
+  });
+}
+
+var ar = [
+  'කුලක නිරූපණය.',
+  'පරිමිත හා අපරිමිත කුලක.',
+  'සමකුලක, තුල්‍ය කුලක.',
+  'උපකුලක හා සර්වත්‍ර කුලකය.',
+  'වෙන් රූප.',
+  'කුලක ඡේදනය හා මේලය.',
+  'වියුක්ත කුලක.',
+  'කුලක අනුපූරකය.',
+  'කුලක 3 ක් සඳහා වෙන් රූප.',
+  'සම්භාවිතාව.',
+  'පරීක්ෂණාත්මක සම්භාවිතාව.',
+  'නියැදි අවකාශය හා සිද්ධි.',
+  'අන්යෝන්‍ය වශයෙන් බහිෂ්කාර.',
+  'කොටු දැල යොදා ගැනීම.',
+  'ස්වායත්ත හා පරායත්ත සිද්ධි.',
+  'රුක් සටහන් භාවිතය.'
+];
+var ar2 = [6, 10, 11, 14, 17, 18, 20, 25, 38, 50, 54, 59, 63, 68, 74, 78];
+
+function fitIframeContent(iframe) {
+  try {
+    var doc = iframe.contentDocument || iframe.contentWindow.document;
+    if (!doc || !doc.body) return;
+
+    if (!iframe.navigationSoundBound) {
+      iframe.navigationSoundBound = true;
+      doc.addEventListener('click', function (event) {
+        var target = event.target;
+        while (target && target !== doc) {
+          if (/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(target.tagName) ||
+              target.hasAttribute('onclick') ||
+              target.getAttribute('role') === 'button') {
+            playNavigationSound('flip.wav');
+            break;
+          }
+          target = target.parentNode;
+        }
+      }, true);
+    }
+
+    doc.documentElement.style.overflow = 'hidden';
+    doc.body.style.overflow = 'hidden';
+    doc.body.style.margin = '0';
+
+    var contentWidth = doc.documentElement.scrollWidth || doc.body.scrollWidth;
+    var contentHeight = doc.documentElement.scrollHeight || doc.body.scrollHeight;
+    var boxWidth = iframe.clientWidth;
+    var boxHeight = iframe.clientHeight;
+
+    if (contentWidth > 0 && contentHeight > 0 && boxWidth > 0 && boxHeight > 0) {
+      var scaleX = boxWidth / contentWidth;
+      var scaleY = boxHeight / contentHeight;
+      var scale = Math.min(scaleX, scaleY, 1) * 0.98;
+
+      doc.body.style.transformOrigin = 'top center';
+      doc.body.style.transform = 'scale(' + scale + ')';
+      doc.body.style.width = (boxWidth / scale) + 'px';
+    }
+  } catch (e) {
+    // file:// මාදිලියේදී ඇතැම් බ්‍රවුසරවල iframe ඇතුළත වෙනස්කම් සීමා විය හැක
+  }
+}
+
+function showPage() {
+  var box = document.getElementById("box");
+  box.innerHTML = "";
+
+  if (n == 0) {
+    box.innerHTML = "<img src='images/front.png' class='cover-img' />";
+  }
+  else if (n == 1) {
+    var html = "<div class='toc-wrapper'><div class='toc-title'>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; පටුන</div><ul class='toc-list'>";
+    for (var i = 0; i < ar.length; i++) {
+      html += "<li class='toc-item' onmousemove='contmove(this)' onmouseout='contout(this)' onclick='contclick(this)' tabIndex='" + ar2[i] + "'>" + ar[i] + " (පිටුව " + ar2[i] + ")</li>";
+    }
+    html += "</ul></div>";
+    box.innerHTML = html;
+  }
+  else if (n >= 2) {
+    box.innerHTML = "<iframe id='frm' src='pages/page" + n + ".html' scrolling='no' onload='fitIframeContent(this)'></iframe>";
+  }
+}
+
+window.addEventListener('resize', function() {
+  var frm = document.getElementById('frm');
+  if (frm) {
+    fitIframeContent(frm);
+  }
+});
+
+function lod() {
+  n = 0;
+  showPage();
+}
+
+function nxt() {
+  if (n < maxPages) {
+    playNavigationSound('flip.wav');
+    n += 1;
+    showPage();
+  }
+}
+
+function bac() {
+  if (n > 0) {
+    playNavigationSound('flip.wav');
+    n -= 1;
+    showPage();
+  }
+}
+
+function first() {
+  if (n > 0) playNavigationSound('flip2.wav');
+  n = 0;
+  showPage();
+}
+
+function last() {
+  if (n < maxPages) playNavigationSound('flip2.wav');
+  n = maxPages;
+  showPage();
+}
+
+function contmove(me) {
+  me.style.backgroundColor = '#ddd';
+}
+
+function contout(me) {
+  me.style.backgroundColor = 'transparent';
+}
+
+function contclick(me) {
+  playNavigationSound('flip.wav');
+  n = parseInt(me.getAttribute("tabIndex"));
+  showPage();
+}
+
+function test() {
+  location.reload();
+}
+
+function cls() {
+  window.close();
+}
+</script>
+
+<div class="book-container">
+  <div id="box"></div>
+  <div class="nav-bar">
+    <img src='images/first.png' class='imgbtn' onclick='first()' title='මුලට' />
+    <img src='images/back.png' class='imgbtn' onclick='bac()' title='ආපසු' />
+    <img src='images/next.png' class='imgbtn' onclick='nxt()' title='ඉදිරියට' />
+    <img src='images/last.png' class='imgbtn' onclick='last()' title='අගට' />
+    <img src='images/first.png' class='imgbtn' onclick='test()' title='අළුත් පොතක්' />
+    <img src='images/clos.png' class='imgbtn' onclick='cls()' title='ඉවත්වීම' />
+  </div>
+</div>
+<button id="install-btn" class="install-btn" type="button" onclick="installBook()" aria-label="දුරකථනයට පොත ස්ථාපනය කරන්න">⬇️ Install කරන්න</button>
+
+</body>
+</html>
