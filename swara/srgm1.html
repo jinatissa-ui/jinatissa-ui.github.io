@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ස්වර  වාදකය -</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    /* ආරම්භක සිතාර් + තබ්ලා Welcome Div */
+    #introOverlay {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      padding: 32px 26px;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      width: 100%;
+      max-width: 540px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    #introOverlay h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      color: #0f172a;
+    }
+    #introOverlay p {
+      margin: 0 0 20px 0;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .instruments-art {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 28px;
+      margin: 10px auto 24px auto;
+      padding: 18px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      max-width: 420px;
+    }
+    .enter-btn {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 13px 32px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+      transition: transform 0.15s, background-color 0.2s;
+    }
+    .enter-btn:hover {
+      background-color: #15803d;
+      transform: translateY(-1px);
+    }
+
+    /* ප්‍රධාන වාදක Container */
+    #mainPlayer {
+      display: none;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+      width: 100%;
+      max-width: 740px;
+      text-align: center;
+    }
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .top-header h2 {
+      color: #0f172a;
+      margin: 0 auto;
+      font-size: 22px;
+    }
+    .home-link-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .home-link-btn:hover {
+      background: #e2e8f0;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .mode-group {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      color: #334155;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .toggle-pill {
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      transition: all 0.2s;
+    }
+    .toggle-pill.off {
+      background: #e2e8f0;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+    .preset-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .preset-row select {
+      padding: 7px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .mini-btn {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .mini-btn:hover {
+      background: #f1f5f9;
+    }
+    textarea {
+      width: 100%;
+      height: 165px;
+      font-size: 19px;
+      padding: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-family: monospace;
+      margin-bottom: 12px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .highlight-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      min-height: 46px;
+      max-height: 135px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .bar-divider {
+      font-family: monospace;
+      font-size: 22px;
+      font-weight: bold;
+      color: #94a3b8;
+      padding: 0 2px;
+    }
+    .bar-divider.flash {
+      color: #ea580c;
+      transform: scale(1.25);
+    }
+    .joined-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 4px;
+      border-radius: 8px;
+      border-bottom: 2px solid #64748b;
+      background: #f1f5f9;
+    }
+    .token-chip {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      background: #e2e8f0;
+      color: #1e293b;
+      transition: transform 0.12s, background-color 0.12s;
+    }
+    .joined-group .token-chip,
+    .joined-group .sustain-chip,
+    .joined-group .off-chip {
+      padding: 5px 7px;
+      font-size: 15px;
+    }
+    .sustain-chip {
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      transition: transform 0.12s, background-color 0.12s;
+    }
+    .sustain-chip.active {
+      background: #0284c7;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+    .off-chip {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      transition: transform 0.12s, background-color 0.12s;
+    }
+    .off-chip.active {
+      background: #dc2626;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+    .token-chip.bar-hit {
+      box-shadow: 0 0 0 2px #f59e0b;
+    }
+    .token-chip.active {
+      background: #16a34a;
+      color: #ffffff;
+      transform: scale(1.12);
+    }
+    .token-chip.bar-hit.active {
+      background: #ea580c;
+      color: #ffffff;
+      transform: scale(1.16);
+    }
+    .action-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button.ctrl-btn {
+      border: none;
+      padding: 10px 18px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity 0.2s, background-color 0.2s;
+    }
+    button.ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #playBtn {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+    #stopBtn {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+    #loopBtn {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+    #loopBtn.active {
+      background-color: #7c3aed;
+      color: #ffffff;
+    }
+    .tempo-box {
+      font-size: 14px;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 4px;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #0f172a;
+      min-height: 24px;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .guide {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #475569;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+      line-height: 1.65;
+    }
+  </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e295a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ස්වර පාඩම">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <!-- ආරම්භක Div: සිතාරය සහ තබ්ලාව රූපය + ආරම්භ කරන්න බොත්තම -->
+  
+ 
+  <div >
+   <center>  <h1>  ස්වර වාදකය </h1></center>
+
+    <div class="controls-row">
+      <div class="mode-group">
+        <button id="btnPiano" class="mode-btn active" onclick="setInstrument('piano')">🎹 පියානෝ </button>
+        <button id="btnViolin" class="mode-btn" onclick="setInstrument('violin')">🎻 වයලින් </button>
+      </div>
+
+      <button id="clapToggleBtn" class="toggle-pill" onclick="toggleClap()">👏 අත්පුඩිය: On</button>
+    </div>
+
+    <div class="preset-row">
+      <label for="exerciseSelect" style="font-size:14px; font-weight:bold; color:#334155;">උදාහරණ:</label>
+      <select id="exerciseSelect" onchange="loadSelectedExercise()">
+        <option value="">--  --</option>
+        
+        <option value="1">1.  ආරෝහණ / අවරෝහණ පුහුණුව</option>
+        <option value="2">2. ආරෝහණ / අවරෝහණ පුහුණුව</option>
+        <option value="3">3. ආරෝහණ / අවරෝහණ පුහුණුව</option>
+        <option value="4">4. එකට සතුටු සාගරේ</option>
+        
+        
+      </select>
+      <button class="mini-btn" onclick="clearInputBox()">හිස් කරන්න</button>
+    </div>
+
+    <!-- ආරම්භයේදී හිස්ව ඇති අකුරු කොටුව -->
+    <textarea id="swaraInput" placeholder="|s s s|- - -|   ලෙස ස්වර යොදන්න."></textarea>
+
+    <div id="tokenDisplay" class="highlight-box">
+      <span style="color:#64748b; font-size:14px;"></span>
+    </div>
+
+    <div class="action-row">
+      <button id="playBtn" class="ctrl-btn" onclick="startPlayback()">▶ වාදනය</button>
+      <button id="stopBtn" class="ctrl-btn" onclick="stopPlayback()" disabled>⏹ නතර කරන්න</button>
+      <button id="loopBtn" class="ctrl-btn" onclick="toggleLoop()">🔁 Loop: Off</button>
+
+      <div class="tempo-box">
+        <label for="tempoRange">වේගය:</label>
+        <input type="range" id="tempoRange" min="60" max="180" value="100" oninput="updateTempoLabel()">
+        <span id="tempoVal">100 BPM</span>
+      </div>
+    </div>
+
+    <div class="status" id="statusDisplay"></div>
+
+    <div class="guide">
+      <strong>සංකේත මාර්ගෝපදේශය:</strong><br>
+    • <strong>බාර් රේඛාව (`|`):</strong> <code>|srg|rgm</code> ලියූ විට පළමු <code>|</code> ට පසු එන <code>ස්වරය  මත</code> <strong>අත්පුඩිය </strong> වදී.<br>
+    •  <code>s r g m p d n </code> → <strong>ස රි ග ම ප ධ නි  වෙනුවට යොදන්න.</strong><br>
+    • <strong>මාත්‍රා ඇදීම (`-`):</strong> <code>s</code> (1), <code>s-</code> (2), <code>s--</code> (3), <code>s---</code> (4)<br>
+    • <strong>මන්ද්‍ර / උච්ච සප්තකය:</strong> <code>a.</code>, <code>b.</code>, <code>n.</code>, <code>d.</code>, <code>s.</code>... (මන්ද්‍ර) | <code>s'</code>, <code>r'</code>, <code>g'</code>... (උච්ච)<br>
+    • <strong>කෝමල / තීව්‍ර:</strong> <code>G</code> (කෝමල ග), <code>M</code> (තීව්‍ර ම) [<code>R</code>, <code>D</code>, <code>N</code> ද කෝමල ලෙස ක්‍රියා කරයි]<br>
+	•  <code>+ </code> → <strong>ස්වර හඬ නොමැතිවීමට (off).</strong><br>
+	•  <code>// </code> → <strong>දෙවරක් වාදනයවීමට ඉදිරියෙන් යොදන්න. </strong>
+    </div>
+	
+	<a href="index.html" ><button class="enter-btn" />▶ මුල් පිටුව</button></a> 
+
+
+	<br><br><br><p style="font-size:10px"> Upali Jinatissa - 071 8371318 - 2026 </p> 
+	
+  </div>
+
+<script>
+  let currentInstrument = 'piano';
+  let isClapEnabled = true;
+  let isLooping = false;
+  let isPlaying = false;
+  let playbackToken = 0;
+  let audioCtx = null;
+  let noiseBuffer = null;
+
+  function enterPlayer() {
+    document.getElementById('introOverlay').style.display = 'none';
+    document.getElementById('mainPlayer').style.display = 'block';
+  }
+
+  function returnToIntro() {
+    stopPlayback();
+    document.getElementById('mainPlayer').style.display = 'none';
+    document.getElementById('introOverlay').style.display = 'block';
+  }
+
+  const exercises = {
+     sustainDemo: "s -",
+    equal3: "|s s s|- - -|",
+    matra3_a: "|s r g|r - g| m - -|- - -",
+    matra3_b: "|ss r g|rr - g| m- - -|- - --|",
+    1: "1. |s r g -|r g m -|g m p -|m p d -|p d n -|d n s' -|s' n d -|n d p -|d p m -|p m g -|m g r -|g r s -",
+    2: "2. |s r g m|p - p -|r g m p|d - d -|g m p d|n - n -|m p d n|s' - s' -|s' n d p|m - m -|n d p m|g - g -|d p m g|r - r -|p m g r|s - s -  ", 
+    3: "3. |ss rr gg|m- -- --|pp dd nn|s'- -- --|s's' nn dd|p- -- --|mm gg rr|s- -- --",
+    4: "4. \n|s s s|r r r|g - r|s - -\n|s - s|r - r|g - g|m - -\n|m - m|g - g|r - r|s - -\n|s r g|m - -|m g r|s - -"
+    
+  };
+
+  function buildAllExercisesText() {
+    return [
+      exercises[1],
+      exercises[2],
+      exercises[3],
+      exercises[4],
+      exercises[5]
+    ].join("\n\n");
+  }
+
+  function loadSelectedExercise() {
+    stopPlayback();
+    const sel = document.getElementById('exerciseSelect').value;
+    const area = document.getElementById('swaraInput');
+    if (sel === '') {
+      area.value = '';
+    } else if (sel === 'all') {
+      area.value = buildAllExercisesText();
+    } else if (exercises[sel] !== undefined) {
+      area.value = exercises[sel];
+    }
+    document.getElementById('statusDisplay').textContent = "";
+  }
+
+  function clearInputBox() {
+    stopPlayback();
+    document.getElementById('exerciseSelect').value = '';
+    document.getElementById('swaraInput').value = '';
+    document.getElementById('tokenDisplay').innerHTML = '<span style="color:#64748b; font-size:14px;"></span>';
+    document.getElementById('statusDisplay').textContent = "";
+  }
+
+  const baseSemitones = {
+    'a': -3,
+    'b': -1,
+    's':  0,
+    'R':  1,
+    'r':  2,
+    'G':  3,
+    'g':  4,
+    'm':  5,
+    'M':  6,
+    'p':  7,
+    'D':  8,
+    'd':  9,
+    'N': 10,
+    'n': 11
+  };
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if (!noiseBuffer) {
+      const length = audioCtx.sampleRate * 1.0;
+      noiseBuffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+    }
+  }
+
+  function setInstrument(inst) {
+    currentInstrument = inst;
+    document.getElementById('btnPiano').classList.toggle('active', inst === 'piano');
+    document.getElementById('btnViolin').classList.toggle('active', inst === 'violin');
+  }
+
+  function toggleClap() {
+    isClapEnabled = !isClapEnabled;
+    const btn = document.getElementById('clapToggleBtn');
+    btn.classList.toggle('off', !isClapEnabled);
+    btn.textContent = isClapEnabled ? '👏 අත්පුඩිය: On' : '👏 අත්පුඩිය: Off';
+  }
+
+  function toggleLoop() {
+    isLooping = !isLooping;
+    const loopBtn = document.getElementById('loopBtn');
+    loopBtn.classList.toggle('active', isLooping);
+    loopBtn.textContent = isLooping ? '🔁 Loop: On' : '🔁 Loop: Off';
+  }
+
+  function updateTempoLabel() {
+    const val = document.getElementById('tempoRange').value;
+    document.getElementById('tempoVal').textContent = val + ' BPM';
+  }
+
+  function semitoneToFreq(semitoneOffset) {
+    const c4 = 261.63;
+    return c4 * Math.pow(2, semitoneOffset / 12);
+  }
+
+  function playClapOnly() {
+    if (!isClapEnabled) return;
+    ensureAudioContext();
+    const now = audioCtx.currentTime;
+
+    const clapSource = audioCtx.createBufferSource();
+    clapSource.buffer = noiseBuffer;
+
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.setValueAtTime(1450, now);
+    bandpass.Q.setValueAtTime(1.4, now);
+
+    const clapGain = audioCtx.createGain();
+    clapGain.gain.setValueAtTime(0.001, now);
+    clapGain.gain.linearRampToValueAtTime(0.45, now + 0.008);
+    clapGain.gain.exponentialRampToValueAtTime(0.06, now + 0.045);
+    clapGain.gain.linearRampToValueAtTime(0.32, now + 0.055);
+    clapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+    clapSource.connect(bandpass);
+    bandpass.connect(clapGain);
+    clapGain.connect(audioCtx.destination);
+
+    clapSource.start(now);
+    clapSource.stop(now + 0.15);
+  }
+
+  function playTone(freq, activeBeatSec, sustainSec) {
+    ensureAudioContext();
+    const now = audioCtx.currentTime;
+    const totalSec = Math.max(activeBeatSec, sustainSec);
+    const masterGain = audioCtx.createGain();
+    masterGain.connect(audioCtx.destination);
+
+    if (currentInstrument === 'piano') {
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const overtoneGain = audioCtx.createGain();
+
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      overtoneGain.gain.setValueAtTime(0.15, now);
+
+      const peakTime = Math.min(0.025, activeBeatSec * 0.25);
+      const decayMidTime = Math.min(now + activeBeatSec * 0.85, now + totalSec * 0.6);
+
+      masterGain.gain.setValueAtTime(0.001, now);
+      masterGain.gain.linearRampToValueAtTime(0.45, now + peakTime);
+      if (decayMidTime > now + peakTime + 0.01) {
+        masterGain.gain.exponentialRampToValueAtTime(0.24, decayMidTime);
+      }
+      masterGain.gain.exponentialRampToValueAtTime(0.0008, now + totalSec);
+
+      osc1.connect(masterGain);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(masterGain);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + totalSec + 0.03);
+      osc2.stop(now + totalSec + 0.03);
+    } else {
+      const osc = audioCtx.createOscillator();
+      const harmonicOsc = audioCtx.createOscillator();
+      const harmonicGain = audioCtx.createGain();
+
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonicOsc.type = 'triangle';
+      harmonicOsc.frequency.setValueAtTime(freq, now);
+      harmonicGain.gain.setValueAtTime(0.35, now);
+
+      vibrato.frequency.setValueAtTime(5.3, now);
+      vibratoGain.gain.setValueAtTime(0.001, now);
+      vibratoGain.gain.linearRampToValueAtTime(freq * 0.012, now + Math.min(0.25, totalSec * 0.35));
+      vibratoGain.gain.exponentialRampToValueAtTime(0.001, now + totalSec);
+
+      vibrato.connect(vibratoGain);
+      vibratoGain.connect(osc.frequency);
+      vibratoGain.connect(harmonicOsc.frequency);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(950, now);
+      filter.frequency.linearRampToValueAtTime(2200, now + Math.min(0.18, activeBeatSec * 0.35));
+      filter.frequency.exponentialRampToValueAtTime(950, now + totalSec);
+
+      const attackTime = Math.min(0.14, activeBeatSec * 0.3);
+      const releaseStart = Math.max(now + attackTime + 0.02, now + totalSec - Math.min(0.16, totalSec * 0.25));
+
+      masterGain.gain.setValueAtTime(0.001, now);
+      masterGain.gain.linearRampToValueAtTime(0.38, now + attackTime);
+      masterGain.gain.setValueAtTime(0.32, releaseStart);
+      masterGain.gain.exponentialRampToValueAtTime(0.0008, now + totalSec);
+
+      osc.connect(filter);
+      harmonicOsc.connect(harmonicGain);
+      harmonicGain.connect(filter);
+      filter.connect(masterGain);
+
+      osc.start(now);
+      harmonicOsc.start(now);
+      vibrato.start(now);
+
+      osc.stop(now + totalSec + 0.03);
+      harmonicOsc.stop(now + totalSec + 0.03);
+      vibrato.stop(now + totalSec + 0.03);
+    }
+  }
+
+  function makeNoteObject(rawNote, beats, hasBarHit, joinedCount, joinedIndex) {
+    let octaveShift = 0;
+    let cleanLetter = rawNote;
+
+    if (cleanLetter.endsWith('.')) {
+      octaveShift = -12;
+      cleanLetter = cleanLetter.slice(0, -1);
+    } else if (cleanLetter.endsWith("'")) {
+      octaveShift = 12;
+      cleanLetter = cleanLetter.slice(0, -1);
+    }
+
+    if (!baseSemitones.hasOwnProperty(cleanLetter)) return null;
+    const totalSemitones = baseSemitones[cleanLetter] + octaveShift;
+
+    return {
+      type: 'note',
+      label: rawNote,
+      freq: semitoneToFreq(totalSemitones),
+      beats: beats,
+      sustainBeats: beats,
+      hasBarHit: hasBarHit,
+      joinedCount: joinedCount,
+      joinedIndex: joinedIndex
+    };
+  }
+
+  // තනි පේළියක ස්වර / '-' / '+' / '|' parse කිරීම
+  function parseSingleLineToEvents(lineText) {
+    const cleanedLine = lineText.replace(/^\s*\d+\.\s*/, '');
+    const regex = /(\|)|([abrsRgGmMpPdDnN](?:\.|')?)|(-)|(\+)|(\s+)|([^\s|abrsRgGmMpPdDnN.'+-]+)/g;
+    const events = [];
+    let pendingBar = false;
+    let runItems = [];
+    let lastNoteEvent = null;
+
+    function flushRun() {
+      if (runItems.length === 0) return;
+
+      const count = runItems.length;
+      const unitBeats = count > 1 ? (1 / count) : 1;
+
+      for (let k = 0; k < count; k++) {
+        const item = runItems[k];
+        if (item.kind === 'note') {
+          const noteEv = makeNoteObject(
+            item.rawNote,
+            unitBeats,
+            item.hasBarHit,
+            count,
+            k
+          );
+          if (noteEv) {
+            events.push(noteEv);
+            lastNoteEvent = noteEv;
+          }
+        } else if (item.kind === 'dash') {
+          if (lastNoteEvent) {
+            lastNoteEvent.sustainBeats += unitBeats;
+          }
+          events.push({
+            type: 'sustain',
+            label: '-',
+            beats: unitBeats,
+            targetLabel: lastNoteEvent ? lastNoteEvent.label : '',
+            hasBarHit: item.hasBarHit,
+            joinedCount: count,
+            joinedIndex: k
+          });
+        } else if (item.kind === 'off') {
+          events.push({
+            type: 'off',
+            label: '+',
+            beats: unitBeats,
+            hasBarHit: item.hasBarHit,
+            joinedCount: count,
+            joinedIndex: k
+          });
+        }
+      }
+
+      runItems = [];
+    }
+
+    let match;
+    while ((match = regex.exec(cleanedLine)) !== null) {
+      if (match[1] === '|') {
+        flushRun();
+        pendingBar = true;
+      } else if (match[2]) {
+        runItems.push({ kind: 'note', rawNote: match[2], hasBarHit: pendingBar });
+        pendingBar = false;
+      } else if (match[3]) {
+        runItems.push({ kind: 'dash', hasBarHit: pendingBar });
+        pendingBar = false;
+      } else if (match[4]) {
+        runItems.push({ kind: 'off', hasBarHit: pendingBar });
+        pendingBar = false;
+      } else if (match[5]) {
+        flushRun();
+      }
+    }
+
+    flushRun();
+    return events;
+  }
+
+  // පේළි අනුව ගොස් '//' තිබේ නම් එම පේළිය 2 වරක් වාදනය කිරීම සඳහා segments සෑදීම
+  function buildPlaybackSegments(text) {
+    const rawLines = text.split(/\r?\n/);
+    const segments = [];
+
+    for (let i = 0; i < rawLines.length; i++) {
+      let line = rawLines[i];
+      if (!line.trim()) continue;
+
+      let shouldRepeatTwice = false;
+      if (/\/\/\s*$/.test(line)) {
+        shouldRepeatTwice = true;
+        line = line.replace(/\/\/\s*$/, '');
+      }
+
+      const events = parseSingleLineToEvents(line);
+      if (events.length === 0) continue;
+
+      const repeatCount = shouldRepeatTwice ? 2 : 1;
+      for (let r = 1; r <= repeatCount; r++) {
+        segments.push({
+          lineNumber: i + 1,
+          repeatPass: r,
+          repeatTotal: repeatCount,
+          events: events
+        });
+      }
+    }
+
+    return segments;
+  }
+
+  function renderTokens(events) {
+    const box = document.getElementById('tokenDisplay');
+    box.innerHTML = '';
+
+    let i = 0;
+    while (i < events.length) {
+      const ev = events[i];
+
+      if (ev.hasBarHit) {
+        const barEl = document.createElement('span');
+        barEl.id = 'bar-' + i;
+        barEl.className = 'bar-divider';
+        barEl.textContent = '|';
+        box.appendChild(barEl);
+      }
+
+      if (ev.joinedCount > 1) {
+        const groupDiv = document.createElement('span');
+        groupDiv.className = 'joined-group';
+        for (let j = 0; j < ev.joinedCount && (i + j) < events.length; j++) {
+          const subEv = events[i + j];
+          const el = document.createElement('span');
+          el.id = 'tok-' + (i + j);
+          if (subEv.type === 'sustain') {
+            el.className = 'sustain-chip' + (subEv.hasBarHit ? ' bar-hit' : '');
+            el.textContent = '-';
+          } else if (subEv.type === 'off') {
+            el.className = 'off-chip' + (subEv.hasBarHit ? ' bar-hit' : '');
+            el.textContent = '+';
+          } else {
+            el.className = 'token-chip' + (subEv.hasBarHit ? ' bar-hit' : '');
+            el.textContent = subEv.label;
+          }
+          groupDiv.appendChild(el);
+        }
+        box.appendChild(groupDiv);
+        i += ev.joinedCount;
+      } else {
+        const el = document.createElement('span');
+        el.id = 'tok-' + i;
+        if (ev.type === 'sustain') {
+          el.className = 'sustain-chip' + (ev.hasBarHit ? ' bar-hit' : '');
+          el.textContent = '-';
+        } else if (ev.type === 'off') {
+          el.className = 'off-chip' + (ev.hasBarHit ? ' bar-hit' : '');
+          el.textContent = '+';
+        } else {
+          el.className = 'token-chip' + (ev.hasBarHit ? ' bar-hit' : '');
+          el.textContent = ev.label;
+        }
+        box.appendChild(el);
+        i++;
+      }
+    }
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll('.token-chip.active, .sustain-chip.active, .off-chip.active').forEach(el => {
+      el.classList.remove('active');
+    });
+    document.querySelectorAll('.bar-divider.flash').forEach(el => {
+      el.classList.remove('flash');
+    });
+  }
+
+  function sleepCancellable(ms, myToken) {
+    return new Promise(resolve => {
+      const start = performance.now();
+      function tick(now) {
+        if (myToken !== playbackToken || !isPlaying) {
+          resolve(false);
+          return;
+        }
+        if (now - start >= ms) {
+          resolve(true);
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  async function startPlayback() {
+    const text = document.getElementById('swaraInput').value;
+    const segments = buildPlaybackSegments(text);
+    const statusDisplay = document.getElementById('statusDisplay');
+
+    if (segments.length === 0) {
+      statusDisplay.textContent = "ස්වර යොදන්න.";
+      return;
+    }
+
+    ensureAudioContext();
+    playbackToken++;
+    const myToken = playbackToken;
+    isPlaying = true;
+
+    document.getElementById('playBtn').disabled = true;
+    document.getElementById('stopBtn').disabled = false;
+
+    do {
+      for (let s = 0; s < segments.length; s++) {
+        if (myToken !== playbackToken || !isPlaying) break;
+
+        const seg = segments[s];
+        const events = seg.events;
+        renderTokens(events);
+
+        const repeatInfo = seg.repeatTotal > 1 ? ` [// ${seg.repeatPass}/${seg.repeatTotal}]` : '';
+
+        for (let i = 0; i < events.length; i++) {
+          if (myToken !== playbackToken || !isPlaying) break;
+
+          clearHighlights();
+          const ev = events[i];
+          const chip = document.getElementById('tok-' + i);
+          if (chip) {
+            chip.classList.add('active');
+            chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          }
+
+          if (ev.hasBarHit) {
+            const barEl = document.getElementById('bar-' + i);
+            if (barEl) barEl.classList.add('flash');
+            playClapOnly();
+          }
+
+          const bpm = parseInt(document.getElementById('tempoRange').value, 10) || 100;
+          const beatMs = (60 / bpm) * 1000;
+          const instName = currentInstrument === 'piano' ? 'පියානෝ' : 'වයලින්';
+          const clapText = ev.hasBarHit && isClapEnabled ? ' [👏 අත්පුඩිය]' : '';
+
+          if (ev.type === 'sustain') {
+            const targetTxt = ev.targetLabel ? ` (${ev.targetLabel} ඇදේ)` : '';
+            statusDisplay.textContent = "";
+            const ok = await sleepCancellable(ev.beats * beatMs, myToken);
+            if (!ok) break;
+          } else if (ev.type === 'off') {
+            statusDisplay.textContent = "";
+            const ok = await sleepCancellable(ev.beats * beatMs, myToken);
+            if (!ok) break;
+          } else if (ev.type === 'note') {
+            const activeSec = (ev.beats * beatMs) / 1000;
+            const sustainSec = (ev.sustainBeats * beatMs) / 1000;
+            statusDisplay.textContent = "";
+            playTone(ev.freq, activeSec * 0.94, sustainSec * 0.96);
+
+            const ok = await sleepCancellable(ev.beats * beatMs, myToken);
+            if (!ok) break;
+          }
+        }
+      }
+    } while (isLooping && isPlaying && myToken === playbackToken);
+
+    clearHighlights();
+    isPlaying = false;
+    document.getElementById('playBtn').disabled = false;
+    document.getElementById('stopBtn').disabled = true;
+    if (myToken === playbackToken) {
+      statusDisplay.textContent = "";
+    }
+  }
+
+  function stopPlayback() {
+    isPlaying = false;
+    playbackToken++;
+    clearHighlights();
+    document.getElementById('playBtn').disabled = false;
+    document.getElementById('stopBtn').disabled = true;
+    document.getElementById('statusDisplay').textContent = "";
+  }
+</script>
+
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සිංහල සංගීත නෝට් පෑඩය (Upali Jinatissa)</title>
+    
+    <style>
+        body {
+            font-family: 'Iskoola Pota', 'Segoe UI', Tahoma, sans-serif;
+            background-color: #eef2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Control Panel Header */
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-action {
+            font-size: 16px;
+            padding: 8px 16px;
+            background-color: #219150;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+            transition: background 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: #219150;
+        }
+
+        /* Note Container එක (Mobile responsive සහ Relative) */
+        #note-container {
+            position: relative !important;
+            width: 100%;
+            max-width: 600px;
+            height: 220px;
+            border: 1px solid #333;
+            background: #fff;
+            overflow: auto;
+            box-sizing: border-box;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        #note {
+            width: 100%;
+            outline: none;
+            font-size: 20px;
+            line-height: 2.2;
+            color: #111;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            padding: 10px;
+            box-sizing: border-box;
+            min-height: 100%;
+        }
+
+        /* Piano / Keyboard Instrument Panel */
+        .instrument-panel {
+            margin-top: 10px;
+            background: #2c3e50;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+
+        .symbol-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .symbol-buttons button {
+            font-size: 20px;
+            padding: 5px 12px;
+            background: #ecf0f1;
+            border: 1px solid #bdc3c7;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .symbol-buttons button:active {
+            transform: scale(0.92);
+            background: #d5dbdb;
+        }
+
+        /* SVG Keyboard Styles */
+        .key-white {
+            fill: #ffffff;
+            stroke: #b2bec3;
+            stroke-width: 2;
+            cursor: pointer;
+            transition: fill 0.1s, transform 0.05s;
+        }
+        .key-white:hover { fill: #f1f2f6; }
+        .key-white:active { fill: #e1e2e6; transform: translateY(2px); }
+
+        .key-black {
+            fill: #2d3436;
+            stroke: #000000;
+            stroke-width: 1;
+            cursor: pointer;
+            transition: fill 0.1s, transform 0.05s;
+        }
+        .key-black:hover { fill: #485460; }
+        .key-black:active { fill: #000000; transform: translateY(2px); }
+
+        /* --- Sangeetha Custom Tags Formatting --- */
+        uch { position: relative; }
+        uch:after { content: '.'; position: absolute; left: 50%; top: -1.3em; transform: translateX(-50%); font-weight: bold; }
+
+        ko { text-decoration: underline; }
+
+        uchko { position: relative; text-decoration: underline; }
+        uchko:after { content: '.'; position: absolute; left: 50%; top: -1.3em; transform: translateX(-50%); font-weight: bold; }
+
+        thee { position: relative; }
+        thee:after { content: "′"; position: absolute; right: -0.2em; top: -0.6em; font-weight: bold; }
+
+        uchthee { position: relative; }
+        uchthee:before { content: "′"; position: absolute; right: -0.3em; top: -0.2; font-weight: bold; }
+        uchthee:after { content: '.'; position: absolute; left: 50%; top: -1.3em; transform: translateX(-50%); font-weight: bold; }
+
+        man { position: relative; }
+        man:after { content: '.'; position: absolute; left: 50%; bottom: -0.9em; transform: translateX(-50%); font-weight: bold; }
+
+        manko { position: relative; text-decoration: underline; }
+        manko:after { content: '.'; position: absolute; left: 50%; bottom: -0.9em; transform: translateX(-50%); font-weight: bold; }
+
+        manthee { position: relative; }
+        manthee:before { content: "'"; position: absolute; right: -0.3em; top: -0.2em; }
+        manthee:after { content: '.'; position: absolute; left: 50%; bottom: -0.6em; transform: translateX(-50%); font-weight: bold; }
+
+        /* --- Bar Line Styling --- */
+        .bar-line {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            width: 1px;
+            height: 100px;
+            background-color: #000;
+            cursor: move;
+            z-index: 100;
+            user-select: none;
+        }
+        .resize-handle {
+            position: absolute;
+            bottom: -4px;
+            left: -3px;
+            width: 9px;
+            height: 9px;
+            cursor: ns-resize;
+            z-index: 101;
+        }
+        .bar-line:hover { background-color: #007bff; }
+
+        /* --- Stretch Cup / Tie Styling --- */
+        .stretch-cup {
+            position: absolute;
+            top: 50px;
+            left: 50px;
+            height: 15px;
+            border-bottom: 2px solid #000;
+            border-radius: 0 0 50% 50%;
+            cursor: move;
+            z-index: 100;
+            user-select: none;
+        }
+        .cup-small { width: 20px; }   /* ස්වර 2කට */
+        .cup-medium { width: 45px; }  /* ස්වර 3කට */
+        .cup-large { width: 60px; }  /* ස්වර 4කට */
+        .stretch-cup:hover { border-color: #007bff; }
+
+        /* --- Print & PDF Rules --- */
+        @media print {
+            body * { visibility: hidden; }
+            #note-container, #note-container * { visibility: visible; }
+            #note-container {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                border: none !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+            .bar-line { background-color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .resize-handle { display: none !important; }
+            .cup-small, .cup-medium, .cup-large { border-bottom: 2px solid #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    .enter-btn{background:#16a34a;color:#fff;border:none;padding:12px 26px;font-size:17px;font-weight:bold;border-radius:10px;cursor:pointer}
+        </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e295a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ස්වර පාඩම">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body onload="initKeyboard()">
+
+    <h2>සිංහල සංගීත නෝට් පෑඩය</h2>
+
+    <!-- Note Container එක -->
+    <div id="note-container">
+        <div id="note" contenteditable="true"></div>
+    </div>
+    
+    <!-- පාලක බොත්තම් -->
+    
+
+    <!-- Piano Keyboard & Symbol Palette -->
+    <div class="instrument-panel">
+        <div>
+            <svg width="450px" height="120px" id="keyboardSvg"></svg>
+        </div>
+
+        <div class="symbol-buttons">
+            <button onclick="addNote('&#119051;')">&#119051;</button>
+            <button onclick="addNote('&#119047;')">&#119047;</button>
+            <button onclick="addNote('&#119046;')">&#119046;</button>
+            <button onclick="addNote('&#119041;')">&#119041;</button>
+            <button onclick="addNote('&#119040;')">&#119040;</button>
+            <button onclick="addNote('&#119054;')">&#119054;</button>
+            <button onclick="addNote('&#119055;')">&#119055;</button>
+            <button onclick="addNote('&#119053;')">&#119053;</button>
+            <button onclick="addNote('&#119059;')">&#119059;</button>
+            <button onclick="addLineBreak()" >↵ </button>
+        </div>
+    </div><br>
+    <div class="controls">‍
+        <button class="btn-action" onclick="addBarLine()">‍‍‍‍‍‍‍‍| සිරස් රේඛාවක් </button>
+        <button class="btn-action" onclick="addCup('small')">‿  Cup 2</button>
+        <button class="btn-action" onclick="addCup('medium')">‿  Cup 3</button>
+        <button class="btn-action" onclick="addCup('large')">‿  Cup 4</button>
+    </div>
+    <br>
+    
+    <div class="controls">
+        <button class="btn-action" onclick="printPDF()">📄 PDF </button>
+		
+    </div>
+
+    <script>
+        // Web Audio API Context
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        function playSound(freq) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+            
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            osc.start();
+            osc.stop(audioCtx.currentTime + 1.2);
+        }
+
+        // Swara Mappings
+        const whiteKeySwara = [
+            { text: "<man>ප</man>", freq: 196.00 },
+            { text: "<man>ධ</man>", freq: 220.00 },
+            { text: "<man>නි</man>", freq: 246.94 },
+            { text: "ස", freq: 261.63 },
+            { text: "රි", freq: 293.66 },
+            { text: "ග", freq: 329.63 },
+            { text: "ම", freq: 349.23 },
+            { text: "ප", freq: 392.00 },
+            { text: "ධ", freq: 440.00 },
+            { text: "නි", freq: 493.88 },
+            { text: "<uch>ස</uch>", freq: 523.25 },
+            { text: "<uch>රි</uch>", freq: 587.33 },
+            { text: "<uch>ග</uch>", freq: 659.25 },
+            { text: "<uch>ම</uch>", freq: 698.46 },
+            { text: "<uch>ප</uch>", freq: 783.99 }
+        ];
+
+        const blackKeySwara = [
+            { text: "<manko>ධ</manko>", freq: 207.65 },
+            { text: "<manko>නි</manko>", freq: 233.08 },
+            null,
+            { text: "<ko>රි</ko>", freq: 277.18 },
+            { text: "<ko>ග</ko>", freq: 311.13 },
+            null,
+            { text: "<thee>ම</thee>", freq: 369.99 },
+            { text: "<ko>ධ</ko>", freq: 415.30 },
+            { text: "<ko>නි</ko>", freq: 466.16 },
+            null,
+            { text: "<uchko>රි</uchko>", freq: 554.37 },
+            { text: "<uchko>ග</uchko>", freq: 622.25 },
+            null,
+            { text: "<uchthee>ම</uchthee>", freq: 739.99 }
+        ];
+
+        const mnot = document.getElementById("note");
+        let savedRange = null; // කර්සරය ඇති තැන සුරැකී තබා ගැනීමට
+
+        // අපි අකුරු ලියන කොටුව ඇතුළේ ක්ලික් කරන හෝ ටයිප් කරන හැම අවස්ථාවකම එම තැන (Cursor Position) Save කරගැනීම
+        document.addEventListener("selectionchange", function() {
+            const selection = window.getSelection();
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                if (mnot.contains(range.commonAncestorContainer)) {
+                    savedRange = range.cloneRange();
+                }
+            }
+        });
+
+        function initKeyboard() {
+            const svg = document.getElementById("keyboardSvg");
+            let html = "";
+
+            for (let i = 0; i < 15; i++) {
+                const x = i * 30;
+                html += `<rect x="${x}" y="5" width="29" height="110" class="key-white" id="wkey${i}" onclick="onWhiteKey(${i})" />`;
+            }
+
+            const blackW = 18;   
+            const gap = 12;      
+            const step = blackW + gap;
+
+            for (let i = 0; i < 14; i++) {
+                const x = (i * step) + 20;
+                const isHidden = (i === 2 || i === 5 || i === 9 || i === 12) ? 'visibility="hidden"' : '';
+                html += `<rect x="${x}" y="5" width="${blackW}" height="65" class="key-black" id="bkey${i}" ${isHidden} onclick="onBlackKey(${i})" />`;
+            }
+
+            svg.innerHTML = html;
+        }
+
+        // --- කර්සරය මතක තබාගත් තැනටම (Saved Range) අකුරු/ස්වර ඇතුළත් කරන නිවැරදි ක්‍රමය ---
+        function insertAtCursor(text) {
+            mnot.focus();
+            const selection = window.getSelection();
+            
+            if (savedRange && mnot.contains(savedRange.commonAncestorContainer)) {
+                selection.removeAllRanges();
+                selection.addRange(savedRange);
+            }
+
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                if (mnot.contains(range.commonAncestorContainer)) {
+                    range.deleteContents();
+                    
+                    const template = document.createElement('template');
+                    template.innerHTML = text + " ";
+                    const frag = template.content;
+                    const lastNode = frag.lastChild;
+                    
+                    range.insertNode(frag);
+                    
+                    if (lastNode) {
+                        range.setStartAfter(lastNode);
+                        range.collapse(true);
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                        savedRange = range.cloneRange(); // අලුත් කර්සර පිහිටීම Save කරගැනීම
+                    }
+                    return;
+                }
+            }
+            
+            // වෙනත් අවස්ථාවකදී අගට එකතු වීම
+            mnot.innerHTML += text + " ";
+        }
+
+        function onWhiteKey(index) {
+            const item = whiteKeySwara[index];
+            if (item) {
+                insertAtCursor(item.text);
+                playSound(item.freq);
+            }
+        }
+
+        function onBlackKey(index) {
+            const item = blackKeySwara[index];
+            if (item) {
+                insertAtCursor(item.text);
+                playSound(item.freq);
+            }
+        }
+
+        function addNote(symbol) {
+            insertAtCursor(symbol);
+        }
+
+        function addLineBreak() {
+            insertAtCursor("<br>");
+            const container = document.getElementById("note-container");
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Enter key control
+        mnot.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                insertAtCursor("<br>");
+                const container = document.getElementById("note-container");
+                container.scrollTop = container.scrollHeight;
+            }
+        });
+
+        function printPDF() {
+            window.print();
+        }
+
+        // --- Bar Line Logic ---
+        let lineCount = 0;
+
+        function addBarLine() {
+            const container = document.getElementById("note-container");
+            const newLine = document.createElement("div");
+            newLine.className = "bar-line";
+            newLine.title = "මැදින් ඇදගෙන යන්න. පහළ රවුමෙන් උස වෙනස් කරන්න. ඉවත් කිරීමට Double-Click කරන්න.";
+
+            const handle = document.createElement("div");
+            handle.className = "resize-handle";
+            newLine.appendChild(handle);
+
+            lineCount += 20;
+            if (lineCount > 250) lineCount = 20;
+            newLine.style.left = (30 + lineCount) + "px";
+
+            makeDraggableAndResizable(newLine, handle, container);
+
+            newLine.addEventListener("dblclick", function() {
+                newLine.remove();
+            });
+
+            container.appendChild(newLine);
+        }
+
+        function makeDraggableAndResizable(element, handle, container) {
+            let isDragging = false;
+            let isResizing = false;
+            let startX, startY, startLeft, startTop, startHeight;
+
+            handle.addEventListener("mousedown", function (e) {
+                isResizing = true;
+                startY = e.clientY;
+                startHeight = element.clientHeight;
+                e.stopPropagation();
+                e.preventDefault();
+            });
+
+            element.addEventListener("mousedown", function (e) {
+                if (e.target === handle) return;
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = element.offsetLeft;
+                startTop = element.offsetTop;
+                e.preventDefault();
+            });
+
+            document.addEventListener("mousemove", function (e) {
+                if (isResizing) {
+                    let dy = e.clientY - startY;
+                    let newHeight = startHeight + dy;
+                    if (newHeight > 20) {
+                        element.style.height = newHeight + "px";
+                    }
+                }
+
+                if (isDragging) {
+                    let dx = e.clientX - startX;
+                    let dy = e.clientY - startY;
+
+                    let newLeft = startLeft + dx;
+                    let newTop = startTop + dy;
+
+                    if (newLeft < 0) newLeft = 0;
+                    if (newLeft > container.clientWidth - 5) newLeft = container.clientWidth - 5;
+
+                    if (newTop < 0) newTop = 0;
+                    if (newTop > container.clientHeight - element.clientHeight) {
+                        newTop = container.clientHeight - element.clientHeight;
+                    }
+
+                    element.style.left = newLeft + "px";
+                    element.style.top = newTop + "px";
+                }
+            });
+
+            document.addEventListener("mouseup", function () {
+                isDragging = false;
+                isResizing = false;
+            });
+        }
+
+        // --- Cup (Slur) Logic ---
+        let cupCount = 0;
+
+        function addCup(size) {
+            const container = document.getElementById("note-container");
+            const newCup = document.createElement("div");
+            newCup.className = "stretch-cup";
+
+            if (size === 'small') {
+                newCup.classList.add('cup-small');
+            } else if (size === 'medium') {
+                newCup.classList.add('cup-medium');
+            } else if (size === 'large') {
+                newCup.classList.add('cup-large');
+            }
+            
+            newCup.title = "මැදින් ඇදගෙන යන්න. ඉවත් කිරීමට Double-Click කරන්න.";
+
+            cupCount += 25;
+            if (cupCount > 250) cupCount = 25;
+            newCup.style.left = (30 + cupCount) + "px";
+
+            makeCupDraggable(newCup, container);
+
+            newCup.addEventListener("dblclick", function() {
+                newCup.remove();
+            });
+
+            container.appendChild(newCup);
+        }
+
+        function makeCupDraggable(element, container) {
+            let isDragging = false;
+            let startX, startY, startLeft, startTop;
+
+            element.addEventListener("mousedown", function (e) {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                startLeft = element.offsetLeft;
+                startTop = element.offsetTop;
+                e.preventDefault();
+            });
+
+            document.addEventListener("mousemove", function (e) {
+                if (!isDragging) return;
+
+                let dx = e.clientX - startX;
+                let dy = e.clientY - startY;
+
+                let newLeft = startLeft + dx;
+                let newTop = startTop + dy;
+
+                if (newLeft < 0) newLeft = 0;
+                if (newLeft > container.clientWidth - 20) newLeft = container.clientWidth - 20;
+
+                if (newTop < 0) newTop = 0;
+                if (newTop > container.clientHeight - 10) newTop = container.clientHeight - 10;
+
+                element.style.left = newLeft + "px";
+                element.style.top = newTop + "px";
+            });
+
+            document.addEventListener("mouseup", function () {
+                isDragging = false;
+            });
+        }
+    </script>
+	
+	<a href="index.html" ><button class="enter-btn" />▶මුල් පිටුව</button></a> 
+
+
+	<br><br><br><p style="font-size:10px"> Upali Jinatissa - 071 8371318 - 2026 </p> 
+	
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}</script>
+</body>
+</html>

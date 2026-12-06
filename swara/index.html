@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>හින්දුස්ථානී ස්වර පුහුණුව</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e295a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ස්වර පාඩම">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Iskoola Pota','Noto Sans Sinhala','Segoe UI',sans-serif;color:#fff;
+ background:radial-gradient(circle at 20% 10%,#3b4a9e 0,transparent 45%),radial-gradient(circle at 85% 90%,#7a3b8f 0,transparent 45%),#1e295a;
+ display:flex;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 16px 24px}
+.wrap{width:100%;max-width:560px;text-align:center}
+.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-top:8px}
+h1{font-size:28px;margin:16px 0 6px;line-height:1.3}
+.sub{margin:0 auto 22px;color:#cbd5f5;font-size:15px;line-height:1.6;max-width:420px}
+.notes{font-size:26px;letter-spacing:10px;color:#fbbf24;margin-bottom:18px;opacity:.9}
+.card{display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;color:#fff;
+ background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:18px;margin-bottom:14px;
+ backdrop-filter:blur(6px);transition:transform .15s,background .2s}
+.card:hover,.card:active{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+.ico{flex:none;width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.c1 .ico{background:linear-gradient(135deg,#16a34a,#4ade80)}
+.c2 .ico{background:linear-gradient(135deg,#f59e0b,#fcd34d)}
+.card b{display:block;font-size:20px;margin-bottom:3px}
+.card span{font-size:14px;color:#dbe3ff;line-height:1.5}
+.arrow{margin-left:auto;font-size:22px;color:#fbbf24}
+#installBtn{display:none;margin:12px auto 0;background:#fbbf24;color:#1e295a;border:none;font:inherit;font-weight:bold;font-size:17px;padding:13px 28px;border-radius:12px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#iosHint{display:none;margin-top:14px;font-size:14px;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;line-height:1.6;color:#e2e8ff}
+footer{margin-top:26px;font-size:12px;color:#aab4e8;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="icons/icon-192.png" alt="">
+  <h1>හින්දුස්ථානී ස්වර පුහුණුව</h1>
+  <p class="sub">දරුවන්ට ස්වර, සප්තක පහසුවෙන් ඉගෙන ගැනීමට සකසන ලද පාඩම්</p>
+  <div class="notes">ස රි ග ම ප ධ නි</div>
+
+  <a class="card c1" href="srgm1.html">
+    <div class="ico">🎹</div>
+    <div><b>ස්වර වාදකය</b><span>ස්වර ලියා පියානෝ / වයලින් හඬින් අසන්න</span></div>
+    <div class="arrow">›</div>
+  </a>
+  <a class="card c2" href="srgm2.html">
+    <div class="ico">✍️</div>
+    <div><b>ස්වර ලිපිය</b><span>සංගීත නෝට් පෑඩය – ස්වර ලියා PDF කරන්න</span></div>
+    <div class="arrow">›</div>
+  </a>
+
+  <button id="installBtn">📲 ෆෝන් එකට Install කරන්න</button>
+  <div id="iosHint">iPhone: Safari හි <b>Share</b> බොත්තම → <b>Add to Home Screen</b> ඔබන්න.</div>
+
+  <footer>Upali Jinatissa - 071 8371318 - 2026</footer>
+</div>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));}
+let dp=null;const b=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;b.style.display='block';});
+b.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.style.display='none';};
+window.addEventListener('appinstalled',()=>{b.style.display='none';});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(ios&&!standalone)document.getElementById('iosHint').style.display='block';
+</script>
+</body>
+</html>
