@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="si"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>සමානුපාතික අභ්‍යාස</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
+<style>
+:root{--bg:#dde3e0;--tin:#2b4640;--tin-fg:#f1f3ee;--panel:#eef1ee;--fg:#1d2b28;--muted:#566762;--edge:#b8c3be;--paper:#fbfcfb;--grid:#e3e9e6;--ink:#23282b;--accent:#d4552a;--ok:#1d8a4a;--bad:#d02d2d;--inp:#ccffcc;--font-d:"Noto Serif Sinhala",Georgia,serif;--font-b:"Noto Sans Sinhala","Noto Sans",system-ui,sans-serif;--font-n:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--tin:#1b2f2a;--panel:#18211f;--fg:#e3eae6;--muted:#93a39d;--edge:#2e3d39;--paper:#1e2725;--grid:#28332f;--ink:#e7ece9;--accent:#ee7a4c;--ok:#4cd07f;--bad:#ff6b5f;--inp:#2d4a38}}
+:root[data-theme="dark"]{--bg:#0f1513;--tin:#1b2f2a;--panel:#18211f;--fg:#e3eae6;--muted:#93a39d;--edge:#2e3d39;--paper:#1e2725;--grid:#28332f;--ink:#e7ece9;--accent:#ee7a4c;--ok:#4cd07f;--bad:#ff6b5f;--inp:#2d4a38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-b);padding:24px 16px}
+#scaler{width:900px;height:650px;margin:0 auto}
+#box{width:900px;height:650px;display:flex;flex-direction:column;transform-origin:top left;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 10px 28px rgba(0,0,0,.14)}
+#top{height:56px;flex:none;display:flex;align-items:center;padding:0 24px;background:var(--tin);color:var(--tin-fg)}
+#top h1{margin:0;font:700 16px/1.15 var(--font-d)}
+#top .q{margin-left:auto;font:600 12px var(--font-b);opacity:.9}
+#main{height:594px;display:flex}
+#left{width:440px;flex:none;position:relative;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+#fig{display:block;width:440px;height:420px}
+#given{position:absolute;left:0;right:0;bottom:0;padding:14px 22px;font:400 17px/1.7 var(--font-b);color:var(--ink);background:var(--paper);border-top:1px solid var(--edge)}
+#given b{font-family:var(--font-n);font-weight:500}
+#right{flex:1;background:var(--panel);padding:20px 22px;display:flex;flex-direction:column}
+#right h2{margin:0 0 14px;font:700 17px var(--font-b)}
+.row{display:flex;align-items:center;gap:8px;height:58px;font:500 19px var(--font-n)}
+.row .n{width:30px;color:var(--muted)}
+.row .l{width:118px;font-size:18px;white-space:nowrap}
+.row select,.row input{font:500 16px var(--font-n);height:36px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:#111;padding:0 6px}
+.row select{width:150px}
+.row input{width:100px;background:var(--inp);color:var(--fg);text-align:center}
+.row .m{width:28px;font:700 24px var(--font-n)}
+.row .ok{color:var(--ok)}.row .no{color:var(--bad)}
+.row.done select,.row.done input{border-color:var(--ok);background-color:transparent;color:var(--fg)}
+.row.wrong select,.row.wrong input{border-color:var(--bad)}
+#nav{margin-top:auto;display:flex;gap:10px}
+button{font:600 15px var(--font-b);padding:9px 16px;border:0;border-radius:8px;background:var(--tin);color:var(--tin-fg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#res{position:absolute;inset:56px 0 0 0;background:var(--tin);color:var(--tin-fg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+#res .big{font:700 120px/1 var(--font-n)}
+#res .sm{font:600 22px var(--font-b)}
+#res button{background:var(--tin-fg);color:var(--tin);margin-top:14px}
+#wrap{position:relative;width:900px;height:650px}
+</style></head><body>
+<div id="scaler"><div id="box"><div id="wrap">
+<div id="top"><h1>සමානුපාතික අභ්‍යාස</h1><span class="q" id="qno"></span></div>
+<div id="main">
+ <div id="left"><svg id="fig" viewBox="0 0 440 420"></svg><div id="given"></div></div>
+ <div id="right"><h2 id="qh"></h2><div id="rows"></div>
+  <div id="nav"><button id="prev">◀ පෙර</button><button id="next">ඊළඟ ▶</button><button id="fin" style="display:none">ප්‍රතිඵලය</button></div></div>
+</div>
+<div id="res"><div class="sm">ඔබේ ලකුණු</div><div class="big" id="pc"></div><div class="sm" id="pt"></div><button id="again">නැවත උත්සාහ කරන්න</button></div>
+</div></div></div>
+<script>
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fmt(x){return String(Math.round(x*100)/100)}
+var NQ=5,P=[],cur=0,S=[];
+function sel(t,ans,wrong){return {t:t,ans:ans,opts:shuf([ans].concat(wrong))}}
+function ratioOpts(p,q){var pool=[],seen={};seen[p+':'+q]=1;for(var a=1;a<=4;a++)for(var b=1;b<=4;b++){var g=gcd(a,b),k=(a/g)+':'+(b/g);if(!seen[k]){seen[k]=1;pool.push((a/g)+' : '+(b/g))}}return shuf(pool).slice(0,3)}
+function mk1(){var f1=rnd(20,30)/100,f2=rnd(50,65)/100;
+ return {type:1,f1:f1,f2:f2,given:['ABC ත්‍රිකෝණයේ','<b>DE // FG // BC</b>'],
+ parts:[sel('AD : DF =','AE : EG',['AE : EC','AG : GC','DE : FG','AD : AF']),sel('AE : EC =','AD : DB',['AD : DF','AE : EG','AF : FB','DE : BC']),sel('AF : FB =','AG : GC',['AE : EC','EG : GC','AF : AB','AG : AC']),sel('AG : AC =','AF : AB',['AF : FB','AG : GC','AD : AB','AE : EG']),sel('AD : FB =','AE : GC',['AE : EG','AG : GC','AD : AF','AE : EC'])]}}
+function mk2(){var pq=[[1,2],[2,3],[1,3],[3,2],[2,1]][rnd(0,4)],p=pq[0],q=pq[1],u=[1,1.5,2][rnd(0,2)],w=[1,1.5,2][rnd(0,2)],n=rnd(1,2),c=(p+q)*n,st=q*n;
+ var bad=[];[c+n,c-n,c+2*n,p*n+q,st+1].forEach(function(x){if(x>0&&x!==c&&bad.indexOf(x)<0)bad.push(x)});
+ return {type:2,p:p,q:q,PX:p*u,XQ:q*u,PY:p*w,YR:q*w,ST:st,given:['PX = '+fmt(p*u)+'cm, QX = '+fmt(q*u)+'cm','PY = '+fmt(p*w)+'cm, RY = '+fmt(q*w)+'cm, ST = '+st+'cm'],
+ parts:[sel('PX : XQ =',p+' : '+q,ratioOpts(p,q)),sel('PY : YR =',p+' : '+q,ratioOpts(p,q)),sel('∠PXY =','∠PQR',['∠PRQ','∠QPR','∠PYX']),sel('PS : PT =',p+' : '+(p+q),ratioOpts(p,p+q)),sel('PT =',c+' cm',shuf(bad).slice(0,3).map(function(x){return x+' cm'}))]}}
+function build(){P=[mk1(),mk2(),mk1(),mk2(),mk1()];S=P.map(function(){return [0,1,2,3,4].map(function(){return {v:'',ok:false,tried:false,first:false}})});cur=0}
+var NS='http://www.w3.org/2000/svg';
+function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);document.getElementById('fig').appendChild(e);return e}
+function ln(p,q,w){el('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'var(--ink)','stroke-width':w||2,'stroke-linecap':'round'})}
+function tx(t,x,y,sz,anc){var e=el('text',{x:x,y:y,'text-anchor':anc||'middle','font-family':'Inter,sans-serif','font-size':sz||22,fill:'var(--ink)'});e.textContent=t}
+function lp(p,q,t){return {x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t}}
+function chev(p,q){var m=lp(p,q,.5);el('polyline',{points:(m.x-6)+','+(m.y-7)+' '+(m.x+5)+','+m.y+' '+(m.x-6)+','+(m.y+7),fill:'none',stroke:'var(--ink)','stroke-width':1.8,'stroke-linecap':'round'})}
+function dot(p){el('circle',{cx:p.x,cy:p.y,r:3.5,fill:'var(--ink)'})}
+function fig(Q){var f=document.getElementById('fig');f.innerHTML='';
+ if(Q.type==1){var A={x:230,y:36},B={x:70,y:340},C={x:370,y:340},D=lp(A,B,Q.f1),E=lp(A,C,Q.f1),F=lp(A,B,Q.f2),G=lp(A,C,Q.f2);
+  ln(A,B);ln(B,C);ln(A,C);ln(D,E);ln(F,G);chev(D,E);chev(F,G);chev(B,C);
+  tx('A',A.x,A.y-10);tx('B',B.x-16,B.y+8);tx('C',C.x+16,C.y+8);tx('D',D.x-18,D.y+6);tx('E',E.x+18,E.y+6);tx('F',F.x-18,F.y+6);tx('G',G.x+18,G.y+6)}
+ else{var P0={x:200,y:36},Qp={x:50,y:340},R={x:390,y:300},k=Q.p/(Q.p+Q.q),X=lp(P0,Qp,k),Y=lp(P0,R,k),T=lp(Qp,R,.42),Sx=lp(P0,T,k);
+  ln(P0,Qp);ln(Qp,R);ln(P0,R);ln(X,Y);ln(P0,T);dot(Sx);
+  tx('P',P0.x,P0.y-10);tx('Q',Qp.x-16,Qp.y+8);tx('R',R.x+16,R.y+8);tx('X',X.x-16,X.y+4);tx('Y',Y.x+16,Y.y-2);tx('S',Sx.x-14,Sx.y+22,20);tx('T',T.x,T.y+26);
+  var a=lp(P0,X,.5),b=lp(X,Qp,.5),c=lp(P0,Y,.5),d=lp(Y,R,.5),e=lp(Sx,T,.5);
+  tx(fmt(Q.PX)+'cm',a.x-34,a.y,15);tx(fmt(Q.XQ)+'cm',b.x-34,b.y+4,15);tx(fmt(Q.PY)+'cm',c.x+34,c.y-8,15);tx(fmt(Q.YR)+'cm',d.x+34,d.y-4,15);tx(Q.ST+'cm',e.x+30,e.y+4,15)}}
+function render(){var Q=P[cur];fig(Q);
+ document.getElementById('qno').textContent='ප්‍රශ්නය '+(cur+1)+' / '+NQ;
+ document.getElementById('qh').textContent='ප්‍රශ්න අංක '+(cur+1);
+ document.getElementById('given').innerHTML=Q.given.join('<br>');
+ var R=document.getElementById('rows');R.innerHTML='';var rn=['i.','ii.','iii.','iv.','v.'];
+ Q.parts.forEach(function(p,i){var st=S[cur][i];
+  var r=document.createElement('div');r.className='row'+(st.ok?' done':(st.tried?' wrong':''));
+  r.innerHTML='<span class="n">'+rn[i]+'</span><span class="l">'+p.t+'</span>';
+  var inp=document.createElement('select');var o=document.createElement('option');o.value='';o.textContent='?';inp.appendChild(o);
+  p.opts.forEach(function(t){var op=document.createElement('option');op.textContent=t;op.value=t;inp.appendChild(op)});
+  inp.value=st.v;inp.onchange=function(){check(i,inp.value,p)};if(st.ok)inp.disabled=true;
+  r.appendChild(inp);var m=document.createElement('span');m.className='m '+(st.ok?'ok':(st.tried?'no':''));m.textContent=st.ok?'✓':(st.tried?'✗':'');r.appendChild(m);R.appendChild(r)});
+ document.getElementById('prev').disabled=cur==0;
+ var last=cur==NQ-1;document.getElementById('next').style.display=last?'none':'';document.getElementById('fin').style.display=last?'':'none';}
+function check(i,v,p){if(v==='')return;var st=S[cur][i],ok=(v===p.ans);st.v=v;if(!st.tried)st.first=ok;st.tried=true;st.ok=ok;render();}
+function show(){var tot=NQ*5,g=0;S.forEach(function(q){q.forEach(function(x){if(x.first)g++})});
+ document.getElementById('pc').textContent=Math.round(g/tot*100)+'%';
+ document.getElementById('pt').textContent='නිවැරදි පිළිතුරු '+g+' / '+tot;document.getElementById('res').style.display='flex';}
+document.getElementById('prev').onclick=function(){if(cur>0){cur--;render()}};
+document.getElementById('next').onclick=function(){if(cur<NQ-1){cur++;render()}};
+document.getElementById('fin').onclick=show;
+document.getElementById('again').onclick=function(){build();document.getElementById('res').style.display='none';render()};
+function fit(){var w=window.innerWidth-32,k=Math.min(1,w/900),b=document.getElementById('box');b.style.transform='scale('+k+')';var sc=document.getElementById('scaler');sc.style.width=900*k+'px';sc.style.height=650*k+'px'}
+window.addEventListener('resize',fit);fit();build();render();
+</script></body></html>

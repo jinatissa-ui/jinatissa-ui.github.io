@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="si"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>වෘත්ත ඛණ්ඩ හා ස්පර්ශක අභ්‍යාස</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
+<style>
+:root{--bg:#dde3e0;--tin:#2b4640;--tin-fg:#f1f3ee;--panel:#eef1ee;--fg:#1d2b28;--muted:#566762;--edge:#b8c3be;--paper:#fbfcfb;--grid:#e3e9e6;--ink:#23282b;--accent:#d4552a;--ok:#1d8a4a;--bad:#d02d2d;--inp:#ccffcc;--font-d:"Noto Serif Sinhala",Georgia,serif;--font-b:"Noto Sans Sinhala","Noto Sans",system-ui,sans-serif;--font-n:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--tin:#1b2f2a;--panel:#18211f;--fg:#e3eae6;--muted:#93a39d;--edge:#2e3d39;--paper:#1e2725;--grid:#28332f;--ink:#e7ece9;--accent:#ee7a4c;--ok:#4cd07f;--bad:#ff6b5f;--inp:#2d4a38}}
+:root[data-theme="dark"]{--bg:#0f1513;--tin:#1b2f2a;--panel:#18211f;--fg:#e3eae6;--muted:#93a39d;--edge:#2e3d39;--paper:#1e2725;--grid:#28332f;--ink:#e7ece9;--accent:#ee7a4c;--ok:#4cd07f;--bad:#ff6b5f;--inp:#2d4a38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-b);padding:24px 16px}
+#scaler{width:900px;height:650px;margin:0 auto}
+#box{width:900px;height:650px;display:flex;flex-direction:column;transform-origin:top left;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 10px 28px rgba(0,0,0,.14)}
+#top{height:56px;flex:none;display:flex;align-items:center;padding:0 24px;background:var(--tin);color:var(--tin-fg)}
+#top h1{margin:0;font:700 16px/1.15 var(--font-d)}
+#top .q{margin-left:auto;font:600 12px var(--font-b);opacity:.9}
+#main{height:594px;display:flex}
+#left{width:440px;flex:none;position:relative;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+#fig{display:block;width:440px;height:420px}
+#given{position:absolute;left:0;right:0;bottom:0;padding:10px 18px;font:400 15px/1.6 var(--font-b);color:var(--ink);background:var(--paper);border-top:1px solid var(--edge)}
+#given b{font-family:var(--font-n);font-weight:500}
+#right{flex:1;background:var(--panel);padding:20px 22px;display:flex;flex-direction:column}
+#right h2{margin:0 0 14px;font:700 17px var(--font-b)}
+.row{display:flex;align-items:center;gap:8px;height:52px;font:500 19px var(--font-n)}
+.row .n{width:30px;color:var(--muted)}
+.row .l{width:130px;font-size:18px;white-space:nowrap}
+.row select,.row input{font:500 16px var(--font-n);height:36px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:#111;padding:0 6px}
+.row select{width:150px}
+.row input{width:78px;background:var(--inp);color:var(--fg);text-align:center}
+.row .m{width:28px;font:700 24px var(--font-n)}
+.row .ok{color:var(--ok)}.row .no{color:var(--bad)}
+.row.done select,.row.done input{border-color:var(--ok);background-color:transparent;color:var(--fg)}
+.row.wrong select,.row.wrong input{border-color:var(--bad)}
+#nav{margin-top:auto;display:flex;gap:10px}
+button{font:600 15px var(--font-b);padding:9px 16px;border:0;border-radius:8px;background:var(--tin);color:var(--tin-fg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#res{position:absolute;inset:56px 0 0 0;background:var(--tin);color:var(--tin-fg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+#res .big{font:700 120px/1 var(--font-n)}
+#res .sm{font:600 22px var(--font-b)}
+#res button{background:var(--tin-fg);color:var(--tin);margin-top:14px}
+#wrap{position:relative;width:900px;height:650px}
+.row.wide{flex-wrap:wrap;height:auto;padding:4px 0 6px}.row.wide .l{flex:1 1 calc(100% - 40px);width:auto;white-space:normal;font-size:16px}.row.wide select{width:330px;margin-left:38px;height:36px;font-size:15px}
+#rows{flex:1;overflow-y:auto;min-height:0;padding-right:4px}.sub{font:700 16px var(--font-b);color:var(--accent);margin:10px 0 2px}.row.wide .n{width:30px}</style></head><body>
+<div id="scaler"><div id="box"><div id="wrap">
+<div id="top"><h1>වෘත්ත ඛණ්ඩ හා ස්පර්ශක අභ්‍යාස</h1><span class="q" id="qno"></span></div>
+<div id="main">
+ <div id="left"><svg id="fig" viewBox="0 0 440 420"></svg><div id="given"></div></div>
+ <div id="right"><h2 id="qh"></h2><div id="rows"></div>
+  <div id="nav"><button id="prev">◀ පෙර</button><button id="next">ඊළඟ ▶</button><button id="fin" style="display:none">ප්‍රතිඵලය</button></div></div>
+</div>
+<div id="res"><div class="sm">ඔබේ ලකුණු</div><div class="big" id="pc"></div><div class="sm" id="pt"></div><button id="again">නැවත උත්සාහ කරන්න</button></div>
+</div></div></div>
+<script>
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var NQ=5,P=[],cur=0,S=[],D2R=Math.PI/180;
+function sel(t,ans,wrong,wide){return {t:t,type:'s',ans:ans,opts:shuf([ans].concat(wrong)),wide:wide}}
+function num(t,ans,unit){return {t:t,type:'n',ans:ans,unit:unit}}
+function hd(t){return {t:t,type:'h'}}
+var R_ALT='ඒකාන්තර ඛණ්ඩයේ කෝණය',R_SEG='එකම ඛණ්ඩයේ කෝණ සමානයි',R_ISO='සමද්විපාද ත්‍රිකෝණයක පාදස්ථ කෝණ සමානයි',R_ALTP='ඒකාන්තර කෝණ සමානයි',R_COIN='බද්ධ කෝණ පරිපූරකයි',R_OPP='වෘත්ත චතුරස්‍රයක සම්මුඛ කෝණ පරිපූරකයි',R_SEMI='අර්ධ වෘත්තයේ කෝණය 90° වේ',R_COR='අනුරූප කෝණ සමානයි',R_TAN='ස්පර්ශකය අරයට ලම්බයි';
+var RL=[R_ALT,R_SEG,R_ISO,R_ALTP,R_COIN,R_OPP,R_SEMI,R_COR,R_TAN];
+function rs(t,ans){var w=RL.filter(function(x){return x!==ans});return sel(t,ans,shuf(w).slice(0,3),true)}
+function q1(){return {fig:1,given:['ABCD වෘත්ත චතුරස්‍රයේ AB = BC හා CD = DA වේ. DĈA = x° ලෙස ගන්න. D හි වෘත්තයට ඇඳි ස්පර්ශකය DT වේ.','(i) AC // DT බව (ii) BD මගින් ∠ABC සමච්ඡේදනය වන බව (iii) BD විෂ්කම්භයක් බව පෙන්වන්න.'],
+ parts:[hd('(i) AC // DT බව'),
+  sel('∠TDC = ?','∠DAC',['∠ABC','∠ADC','∠BAD'],true),rs('∠TDC = ∠DAC හේතුව :',R_ALT),
+  rs('∠DAC = ∠DCA = x° (CD = DA) හේතුව :',R_ISO),rs('∠TDC = ∠DCA ⇒ AC // DT හේතුව :',R_ALTP),
+  hd('(ii) BD මගින් ∠ABC සමච්ඡේදනය වීම'),
+  sel('∠ABD = ?','∠ACD',['∠ACB','∠ADC','∠BAD'],true),rs('∠ABD = ∠ACD = x° හේතුව :',R_SEG),
+  sel('∠DBC = ?','∠DAC',['∠DAB','∠ADC','∠BCA'],true),rs('∠DBC = ∠DAC = x° හේතුව :',R_SEG),
+  hd('(iii) BD විෂ්කම්භයක් බව'),
+  sel('AB = BC හා BD මගින් ∠ABC සමච්ඡේදනය වේ. එබැවින් BD, AC ජ්‍යායට :','ලම්බ සමච්ඡේදකයයි',['සමාන්තරයි','සමාන වේ','ස්පර්ශකයකි'],true),
+  sel('BD විෂ්කම්භයක් වීමට හේතුව :','ජ්‍යායක ලම්බ සමච්ඡේදකය කේන්ද්‍රය හරහා යයි',['අර්ධ වෘත්තයේ කෝණය 90° වේ','ස්පර්ශකය අරයට ලම්බයි','එකම ඛණ්ඩයේ කෝණ සමානයි'],true)]}}
+function q2a(){return {fig:2,given:['රූපයේ A, B, C, D ලක්ෂ්‍ය වෘත්තය මත ඇත. AB = BC සහ DC // AB වේ. A හිදී වෘත්තයට ඇඳි ස්පර්ශකය AL වේ.','∠LAB = 35° නම් B̂AC හි විශාලත්වය සොයා DB // AL බව පෙන්වන්න.'],
+ parts:[num('∠ACB =',35,'°'),rs('∠ACB = ∠LAB හේතුව :',R_ALT),
+  num('∠BAC =',35,'°'),rs('∠BAC = ∠ACB (AB = BC) හේතුව :',R_ISO),
+  num('∠BDC =',35,'°'),rs('∠BDC = ∠BAC හේතුව :',R_SEG),
+  num('∠ABD =',35,'°'),rs('∠ABD = ∠BDC (DC // AB) හේතුව :',R_ALTP),
+  rs('∠ABD = ∠LAB ⇒ DB // AL හේතුව :',R_ALTP)]}}
+function q2b(){return {fig:3,given:['P, Q, R සහ S ලක්ෂ්‍ය වෘත්තයක් මත පිහිටයි. PR සහ QS වෘත්තයේ විෂ්කම්භ වේ.','PQRS කුමන වර්ගයේ චතුරස්‍රයක්ද? ඔබේ පිළිතුරට හේතු දක්වන්න.'],
+ parts:[sel('PQRS යනු :','සෘජුකෝණාස්‍රයකි',['සමචතුරස්‍රයකි','රොම්බසයකි','තුලාකාරයකි'],true),
+  sel('හේතුව :','විකර්ණ දෙක සමාන වන අතර එකිනෙක සමච්ඡේදනය කරයි',['විකර්ණ ලම්බකව ඡේදනය වේ','සියලු පාද සමානයි','එක් ජෝඩු පාද පමණක් සමාන්තරයි'],true)]}}
+function q3(){return {fig:4,given:['ABCD වෘත්ත චතුරස්‍රයේ ∠DAB = ∠ADC = 45° වේ. B සිට AD ට ඇඳි ලම්බය වෘත්තය E හිදී හමුවේ. PAQ යනු A හිදී ඇඳි ස්පර්ශකයයි.','CE වෘත්තයේ විෂ්කම්භයක් බවත් එය PAQ ට සමාන්තර බවත් සාධනය කරන්න.'],
+ parts:[num('∠ABC =',135,'°'),rs('∠ABC + ∠ADC = 180° හේතුව :',R_OPP),
+  rs('∠ABC + ∠BAD = 180° ⇒ BC // AD හේතුව :',R_COIN),
+  sel('∠EBC = 90° වීමට හේතුව :','BE ⊥ AD හා BC // AD',['BE ස්පර්ශකයකි','BC // AD හා BE // AD','BE = BC'],true),
+  sel('CE විෂ්කම්භයක් වීමට හේතුව :','අර්ධ වෘත්ත කෝණයේ විලෝමය (∠EBC = 90°)',['වෘත්ත චතුරස්‍රයේ සම්මුඛ කෝණ පරිපූරකයි','ස්පර්ශකය අරයට ලම්බයි','ඒකාන්තර ඛණ්ඩයේ කෝණය'],true),
+  num('∠ABE =',45,'°'),rs('∠PAE = ∠ABE (= 45°) හේතුව :',R_ALT),
+  num('∠AEC =',45,'°'),rs('∠AEC = ∠ADC හේතුව :',R_SEG),
+  rs('∠PAE = ∠AEC ⇒ CE // PAQ හේතුව :',R_ALTP)]}}
+function q4(){return {fig:5,given:['කේන්ද්‍රය O වන වෘත්තයේ AB විෂ්කම්භයකි. CD ජ්‍යාය AB ට X හිදී ලම්බව ඡේදනය වේ. A හිදී ස්පර්ශකය PAR වන අතර CP ⊥ PAR වේ. OC යා කරන්න.','(i) PAXC වෘත්ත චතුරස්‍රයක් බවත් AC මගින් PĈO සමච්ඡේදනය වන බවත් (ii) DÂR ට සමාන කෝණ දෙකක් හේතු සහිතව පෙන්වන්න.'],
+ parts:[hd('(i) PAXC වෘත්ත චතුරස්‍රයක් බව'),
+  num('∠CPA =',90,'°'),num('∠AXC =',90,'°'),
+  sel('PAXC වෘත්ත චතුරස්‍රයක් වීමට හේතුව :','සම්මුඛ කෝණ ∠CPA + ∠AXC = 180°',['සියලු පාද සමානයි','විකර්ණ සමානයි','එකම ඛණ්ඩයේ කෝණ සමානයි'],true),
+  hd('AC මගින් PĈO සමච්ඡේදනය වීම'),
+  sel('PC // AB වීමට හේතුව :','PC ⊥ PR හා AB ⊥ PR (ස්පර්ශකය අරයට ලම්බයි)',['PC = AB','PC ⊥ AB','දෙකම විෂ්කම්භ වේ'],true),
+  rs('∠PCA = ∠CAX (PC // AB) හේතුව :',R_ALTP),
+  sel('∠CAX = ∠OCA වීමට හේතුව :','OA = OC (අරයන්) - පාදස්ථ කෝණ සමානයි',['AC විෂ්කම්භයකි','OC ⊥ AC','ඒකාන්තර ඛණ්ඩයේ කෝණය'],true),
+  sel('∠PCA = ∠OCA එබැවින් AC , PĈO :','සමච්ඡේදනය කරයි',['ට ලම්බයි','ට සමාන්තරයි','ට සමාන වේ'],true),
+  hd('(ii) DÂR ට සමාන කෝණ දෙකක්'),
+  sel('∠DAR = ? (පළමුවැන්න)','∠ACD',['∠DAB','∠ADB','∠CAD'],true),rs('∠DAR = ∠ACD හේතුව :',R_ALT),
+  sel('∠DAR = ? (දෙවැන්න)','∠ADC',['∠DAB','∠ADB','∠BAC'],true),rs('∠DAR = ∠ADC (CD // PR) හේතුව :',R_ALTP)]}}
+function build(){P=[q1(),q2a(),q2b(),q3(),q4()];
+ S=P.map(function(q){return q.parts.map(function(p){return p.type=='h'?{v:'',ok:true,tried:true,first:false,h:true}:{v:'',ok:false,tried:false,first:false}})});cur=0}
+var NS='http://www.w3.org/2000/svg';
+function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);document.getElementById('fig').appendChild(e);return e}
+function ln(p,q,w,d){var a={x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'var(--ink)','stroke-width':w||2,'stroke-linecap':'round'};if(d)a['stroke-dasharray']=d;el('line',a)}
+function tx(t,x,y,sz,anc){var e=el('text',{x:x,y:y,'text-anchor':anc||'middle','font-family':'Inter,sans-serif','font-size':sz||21,fill:'var(--ink)'});e.textContent=t}
+function tick(p,q,n){var dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,mx=(p.x+q.x)/2,my=(p.y+q.y)/2;for(var i=0;i<n;i++){var o=(i-(n-1)/2)*6,cx=mx+ux*o,cy=my+uy*o;ln({x:cx-uy*7,y:cy+ux*7},{x:cx+uy*7,y:cy-ux*7},2)}}
+function pt(c,r,a){a*=D2R;return {x:c.x+r*Math.cos(a),y:c.y-r*Math.sin(a)}}
+function lab(t,p,c,n,dy){var l=Math.hypot(p.x-c.x,p.y-c.y);tx(t,p.x+(p.x-c.x)/l*n,p.y+(p.y-c.y)/l*n+(dy==null?8:dy))}
+function circ(c,r){el('circle',{cx:c.x,cy:c.y,r:r,fill:'none',stroke:'var(--ink)','stroke-width':2});el('circle',{cx:c.x,cy:c.y,r:3,fill:'var(--ink)'})}
+function dots(a){a.forEach(function(p){el('circle',{cx:p.x,cy:p.y,r:3.5,fill:'var(--ink)'})})}
+function fig(Q){var f=document.getElementById('fig');f.innerHTML='';var c,r,A,B,C,D,E;
+ if(Q.fig==1){c={x:215,y:195};r=145;A=pt(c,r,200);B=pt(c,r,135);C=pt(c,r,70);D=pt(c,r,315);var T={x:D.x+0.707*140,y:D.y-0.707*140},T0={x:D.x-0.707*45,y:D.y+0.707*45};
+  circ(c,r);ln(T0,T);ln(A,B);ln(B,C);ln(C,D);ln(D,A);ln(A,C);ln(B,D);tick(A,B,1);tick(B,C,1);tick(C,D,2);tick(D,A,2);
+  lab('A',A,c,16);lab('B',B,c,16);lab('C',C,c,16);lab('D',D,c,16,18);tx('T',T.x+12,T.y+2)}
+ else if(Q.fig==2){c={x:215,y:215};r=140;A=pt(c,r,90);B=pt(c,r,20);C=pt(c,r,-50);D=pt(c,r,160);var L={x:400,y:A.y},Lo={x:40,y:A.y};
+  circ(c,r);ln(Lo,L);ln(A,B);ln(B,C);ln(C,D);ln(D,A);tick(A,B,1);tick(B,C,1);dots([A,B,C,D]);
+  tx('A',A.x,A.y-14);tx('L',L.x-6,L.y-12);lab('B',B,c,16);lab('C',C,c,16,18);lab('D',D,c,16)}
+ else if(Q.fig==3){c={x:215,y:200};r=140;var Pp=pt(c,r,40),Qq=pt(c,r,140),Rr=pt(c,r,220),Ss=pt(c,r,320);
+  circ(c,r);ln(Pp,Rr);ln(Qq,Ss);dots([Pp,Qq,Rr,Ss]);lab('P',Pp,c,16);lab('Q',Qq,c,16);lab('R',Rr,c,16,18);lab('S',Ss,c,16,18)}
+ else if(Q.fig==4){c={x:215,y:185};r=140;A=pt(c,r,190);D=pt(c,r,350);B=pt(c,r,260);C=pt(c,r,280);E=pt(c,r,100);var u={x:-0.174,y:-0.985},Pp=A,Qq;
+  Pp={x:A.x-0.174*110,y:A.y-0.985*110};Qq={x:A.x+0.174*90,y:A.y+0.985*90};
+  circ(c,r);ln(Pp,Qq);ln(A,B);ln(B,C);ln(C,D);ln(D,A);ln(A,E);ln(E,B);ln(E,C);ln(E,D);dots([A,B,C,D,E]);
+  tx('A',A.x-16,A.y+6);lab('B',B,c,16,16);lab('C',C,c,16,18);lab('D',D,c,16);lab('E',E,c,16,-2);tx('P',Pp.x-10,Pp.y-4);tx('Q',Qq.x+4,Qq.y+20)}
+ else{c={x:215,y:175};r=140;B=pt(c,r,90);A=pt(c,r,270);C=pt(c,r,160);D=pt(c,r,20);var X={x:215,y:C.y},Pp={x:C.x,y:A.y},R={x:340,y:A.y};
+  circ(c,r);ln({x:40,y:A.y},R);ln(A,B);ln(C,D);ln(C,A);ln(D,A);ln(C,Pp);dots([A,B,C,D,X,Pp]);
+  tx('B',B.x,B.y-12);tx('A',A.x+2,A.y+24);tx('C',C.x-14,C.y-6);tx('D',D.x+14,D.y-6);tx('X',X.x+14,X.y+20);tx('O',c.x+14,c.y+6);tx('P',Pp.x,Pp.y+24);tx('R',R.x,R.y+24)}}
+function render(){var Q=P[cur];fig(Q);
+ document.getElementById('qno').textContent='ප්‍රශ්නය '+(cur+1)+' / '+NQ;
+ document.getElementById('qh').textContent='ප්‍රශ්න අංක '+(cur+1);
+ document.getElementById('given').innerHTML=Q.given.join('<br>');
+ var R=document.getElementById('rows'),sc=R.scrollTop;R.innerHTML='';var k=0;
+ Q.parts.forEach(function(p,i){var st=S[cur][i];
+  if(p.type=='h'){var h=document.createElement('div');h.className='sub';h.textContent=p.t;R.appendChild(h);return}
+  k++;
+  var r=document.createElement('div');r.className='row'+(p.wide?' wide':'')+(st.ok?' done':(st.tried?' wrong':''));
+  r.innerHTML='<span class="n">'+k+'.</span><span class="l">'+p.t+'</span>';
+  var inp;
+  if(p.type=='s'){inp=document.createElement('select');var o=document.createElement('option');o.value='';o.textContent='?';inp.appendChild(o);
+   p.opts.forEach(function(t){var op=document.createElement('option');op.textContent=t;op.value=t;inp.appendChild(op)});inp.value=st.v}
+  else{inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.value=st.v}
+  inp.onchange=function(){check(i,inp.value.trim(),p)};if(st.ok)inp.disabled=true;
+  r.appendChild(inp);
+  if(p.unit){var u=document.createElement('span');u.textContent=p.unit;u.style.marginLeft='-2px';r.appendChild(u)}
+  var m=document.createElement('span');m.className='m '+(st.ok?'ok':(st.tried?'no':''));m.textContent=st.ok?'✓':(st.tried?'✗':'');r.appendChild(m);R.appendChild(r)});
+ R.scrollTop=sc;
+ document.getElementById('prev').disabled=cur==0;
+ var last=cur==NQ-1;document.getElementById('next').style.display=last?'none':'';document.getElementById('fin').style.display=last?'':'none';}
+function check(i,v,p){if(v==='')return;var st=S[cur][i],ok=p.type=='n'?Math.abs(parseFloat(v.replace(',','.'))-p.ans)<0.01:(v===p.ans);st.v=v;if(!st.tried)st.first=ok;st.tried=true;st.ok=ok;render();}
+function show(){var tot=0,g=0;S.forEach(function(q){q.forEach(function(x){if(x.h)return;tot++;if(x.first)g++})});
+ document.getElementById('pc').textContent=Math.round(g/tot*100)+'%';
+ document.getElementById('pt').textContent='නිවැරදි පිළිතුරු '+g+' / '+tot;document.getElementById('res').style.display='flex';}
+document.getElementById('prev').onclick=function(){if(cur>0){cur--;render();document.getElementById('rows').scrollTop=0}};
+document.getElementById('next').onclick=function(){if(cur<NQ-1){cur++;render();document.getElementById('rows').scrollTop=0}};
+document.getElementById('fin').onclick=show;
+document.getElementById('again').onclick=function(){build();document.getElementById('res').style.display='none';render()};
+function fit(){var w=window.innerWidth-32,k=Math.min(1,w/900),b=document.getElementById('box');b.style.transform='scale('+k+')';var sc=document.getElementById('scaler');sc.style.width=900*k+'px';sc.style.height=650*k+'px'}
+window.addEventListener('resize',fit);fit();build();render();
+</script></body></html>

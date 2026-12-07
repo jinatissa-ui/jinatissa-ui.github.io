@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="si"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>වෘත්ත ජ්‍යා අභ්‍යාස</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
+<style>
+:root{--bg:#dde3e0;--tin:#2b4640;--tin-fg:#f1f3ee;--panel:#eef1ee;--fg:#1d2b28;--muted:#566762;--edge:#b8c3be;--paper:#fbfcfb;--grid:#e3e9e6;--ink:#23282b;--accent:#d4552a;--ok:#1d8a4a;--bad:#d02d2d;--inp:#ccffcc;--font-d:"Noto Serif Sinhala",Georgia,serif;--font-b:"Noto Sans Sinhala","Noto Sans",system-ui,sans-serif;--font-n:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--tin:#1b2f2a;--panel:#18211f;--fg:#e3eae6;--muted:#93a39d;--edge:#2e3d39;--paper:#1e2725;--grid:#28332f;--ink:#e7ece9;--accent:#ee7a4c;--ok:#4cd07f;--bad:#ff6b5f;--inp:#2d4a38}}
+:root[data-theme="dark"]{--bg:#0f1513;--tin:#1b2f2a;--panel:#18211f;--fg:#e3eae6;--muted:#93a39d;--edge:#2e3d39;--paper:#1e2725;--grid:#28332f;--ink:#e7ece9;--accent:#ee7a4c;--ok:#4cd07f;--bad:#ff6b5f;--inp:#2d4a38}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-b);padding:24px 16px}
+#scaler{width:900px;height:650px;margin:0 auto}
+#box{width:900px;height:650px;display:flex;flex-direction:column;transform-origin:top left;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--edge),0 10px 28px rgba(0,0,0,.14)}
+#top{height:56px;flex:none;display:flex;align-items:center;padding:0 24px;background:var(--tin);color:var(--tin-fg)}
+#top h1{margin:0;font:700 16px/1.15 var(--font-d)}
+#top .q{margin-left:auto;font:600 12px var(--font-b);opacity:.9}
+#main{height:594px;display:flex}
+#left{width:440px;flex:none;position:relative;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+#fig{display:block;width:440px;height:420px}
+#given{position:absolute;left:0;right:0;bottom:0;padding:14px 22px;font:400 17px/1.7 var(--font-b);color:var(--ink);background:var(--paper);border-top:1px solid var(--edge)}
+#given b{font-family:var(--font-n);font-weight:500}
+#right{flex:1;background:var(--panel);padding:20px 22px;display:flex;flex-direction:column}
+#right h2{margin:0 0 14px;font:700 17px var(--font-b)}
+.row{display:flex;align-items:center;gap:8px;height:58px;font:500 19px var(--font-n)}
+.row .n{width:30px;color:var(--muted)}
+.row .l{width:130px;font-size:18px;white-space:nowrap}
+.row select,.row input{font:500 16px var(--font-n);height:36px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:#111;padding:0 6px}
+.row select{width:150px}
+.row input{width:78px;background:var(--inp);color:var(--fg);text-align:center}
+.row .m{width:28px;font:700 24px var(--font-n)}
+.row .ok{color:var(--ok)}.row .no{color:var(--bad)}
+.row.done select,.row.done input{border-color:var(--ok);background-color:transparent;color:var(--fg)}
+.row.wrong select,.row.wrong input{border-color:var(--bad)}
+#nav{margin-top:auto;display:flex;gap:10px}
+button{font:600 15px var(--font-b);padding:9px 16px;border:0;border-radius:8px;background:var(--tin);color:var(--tin-fg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+#res{position:absolute;inset:56px 0 0 0;background:var(--tin);color:var(--tin-fg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+#res .big{font:700 120px/1 var(--font-n)}
+#res .sm{font:600 22px var(--font-b)}
+#res button{background:var(--tin-fg);color:var(--tin);margin-top:14px}
+#wrap{position:relative;width:900px;height:650px}
+</style></head><body>
+<div id="scaler"><div id="box"><div id="wrap">
+<div id="top"><h1>වෘත්ත ජ්‍යා අභ්‍යාස</h1><span class="q" id="qno"></span></div>
+<div id="main">
+ <div id="left"><svg id="fig" viewBox="0 0 440 420"></svg><div id="given"></div></div>
+ <div id="right"><h2 id="qh"></h2><div id="rows"></div>
+  <div id="nav"><button id="prev">◀ පෙර</button><button id="next">ඊළඟ ▶</button><button id="fin" style="display:none">ප්‍රතිඵලය</button></div></div>
+</div>
+<div id="res"><div class="sm">ඔබේ ලකුණු</div><div class="big" id="pc"></div><div class="sm" id="pt"></div><button id="again">නැවත උත්සාහ කරන්න</button></div>
+</div></div></div>
+<script>
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var NQ=5,P=[],cur=0,S=[];
+function sel(t,ans,wrong){return {t:t,type:'s',ans:ans,opts:shuf([ans].concat(wrong))}}
+function num(t,ans,unit){return {t:t,type:'n',ans:ans,unit:unit}}
+function mkA(){var T=[[4,3,5],[3,4,5],[6,8,10],[5,12,13],[12,5,13],[8,6,10]][rnd(0,5)],a=T[0],b=T[1],r=T[2],th=Math.round(Math.atan(b/a)*180/Math.PI);
+ return {type:'A',a:a,b:b,r:r,th:th,given:['S කේන්ද්‍රය වූ වෘත්තයේ PQ ජ්‍යායේ දිග '+(2*a)+'cm.','PR = RQ &nbsp; ∠SPR = '+th+'° &nbsp; SR = '+b+'cm'],
+ parts:[num('∠PSR =',90-th,'°'),num('∠PSQ =',2*(90-th),'°'),num('PR =',a,'cm'),sel('SR² + PR² =','SP²',['PR²','SR²','PQ²']),num('වෘත්තයේ අරය =',r,'cm')]}}
+function mkB(){var be=rnd(18,26),ga=rnd(60,75),rad=Math.PI/180,c={x:220,y:190},R=150;
+ function pt(d){return {x:c.x+R*Math.cos(d*rad),y:c.y+R*Math.sin(d*rad)}}
+ var B=pt(90+be),C=pt(90-be),A=pt(90+be+ga),D=pt(90-be-ga),E={x:(A.x+B.x)/2,y:(A.y+B.y)/2},F={x:(C.x+D.x)/2,y:(C.y+D.y)/2},O=c;
+ return {type:'B',pts:{A:A,B:B,C:C,D:D,E:E,F:F,O:O},given:['S කේන්ද්‍රය...'],
+ parts:[sel('BE =','CF',['OE','BO','BC','OF']),sel('BO =','CO',['OE','BE','OF','BC']),sel('△BEO ≡','△CFO',['△OFC','△FCO','△CBO']),sel('OE =','OF',['BE','OB','CF'])]}}
+function build(){P=[mkA(),mkB(),mkA(),mkB(),mkA()];P.forEach(function(q){if(q.type=='B')q.given=['O කේන්ද්‍රය වූ වෘත්තයේ AB හා CD ජ්‍යායවලට','පිළිවෙලින් OE හා OF ලම්බ වේ. &nbsp; <b>AB = CD</b>']});
+ S=P.map(function(q){return q.parts.map(function(){return {v:'',ok:false,tried:false,first:false}})});cur=0}
+var NS='http://www.w3.org/2000/svg';
+function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);document.getElementById('fig').appendChild(e);return e}
+function ln(p,q,w){el('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,stroke:'var(--ink)','stroke-width':w||2,'stroke-linecap':'round'})}
+function tx(t,x,y,sz,anc){var e=el('text',{x:x,y:y,'text-anchor':anc||'middle','font-family':'Inter,sans-serif','font-size':sz||22,fill:'var(--ink)'});e.textContent=t}
+function dot(p){el('circle',{cx:p.x,cy:p.y,r:3.5,fill:'var(--ink)'})}
+function rmk(p,u,v){var a=Math.hypot(u.x-p.x,u.y-p.y),b=Math.hypot(v.x-p.x,v.y-p.y),n=12,ux=(u.x-p.x)/a*n,uy=(u.y-p.y)/a*n,vx=(v.x-p.x)/b*n,vy=(v.y-p.y)/b*n;
+ el('polyline',{points:(p.x+ux)+','+(p.y+uy)+' '+(p.x+ux+vx)+','+(p.y+uy+vy)+' '+(p.x+vx)+','+(p.y+vy),fill:'none',stroke:'var(--ink)','stroke-width':1.6})}
+function fig(Q){var f=document.getElementById('fig');f.innerHTML='';
+ if(Q.type=='A'){var Sx={x:220,y:165},R=150,sc=R/Q.r,y=Sx.y+Q.b*sc,Pp={x:220-Q.a*sc,y:y},Qq={x:220+Q.a*sc,y:y},Rr={x:220,y:y};
+  el('circle',{cx:Sx.x,cy:Sx.y,r:R,fill:'none',stroke:'var(--ink)','stroke-width':2});
+  ln(Pp,Qq);ln(Sx,Rr);ln(Sx,Pp);ln(Sx,Qq);rmk(Rr,Sx,Qq);
+  tx('S',Sx.x,Sx.y-10);tx('P',Pp.x-16,Pp.y+8);tx('Q',Qq.x+16,Qq.y+8);tx('R',Rr.x,Rr.y+26);dot(Sx)}
+ else{var p=Q.pts,c=p.O;el('circle',{cx:c.x,cy:c.y,r:150,fill:'none',stroke:'var(--ink)','stroke-width':2});
+  ln(p.A,p.B);ln(p.C,p.D);ln(p.O,p.E);ln(p.O,p.F);ln(p.O,p.B);ln(p.O,p.C);ln(p.B,p.C);dot(p.O);dot(p.E);dot(p.F);rmk(p.E,p.O,p.B);rmk(p.F,p.O,p.C);
+  tx('O',c.x,c.y-12);tx('A',p.A.x-16,p.A.y+4);tx('D',p.D.x+16,p.D.y+4);tx('B',p.B.x-10,p.B.y+24);tx('C',p.C.x+12,p.C.y+24);tx('E',p.E.x-16,p.E.y+14);tx('F',p.F.x+16,p.F.y+14)}}
+function render(){var Q=P[cur];fig(Q);
+ document.getElementById('qno').textContent='ප්‍රශ්නය '+(cur+1)+' / '+NQ;
+ document.getElementById('qh').textContent='ප්‍රශ්න අංක '+(cur+1);
+ document.getElementById('given').innerHTML=Q.given.join('<br>');
+ var R=document.getElementById('rows');R.innerHTML='';var rn=['i.','ii.','iii.','iv.','v.'];
+ Q.parts.forEach(function(p,i){var st=S[cur][i];
+  var r=document.createElement('div');r.className='row'+(st.ok?' done':(st.tried?' wrong':''));
+  r.innerHTML='<span class="n">'+rn[i]+'</span><span class="l">'+p.t+'</span>';
+  var inp;
+  if(p.type=='s'){inp=document.createElement('select');var o=document.createElement('option');o.value='';o.textContent='?';inp.appendChild(o);
+   p.opts.forEach(function(t){var op=document.createElement('option');op.textContent=t;op.value=t;inp.appendChild(op)});inp.value=st.v}
+  else{inp=document.createElement('input');inp.type='text';inp.inputMode='decimal';inp.value=st.v}
+  inp.onchange=function(){check(i,inp.value.trim(),p)};if(st.ok)inp.disabled=true;
+  r.appendChild(inp);
+  if(p.unit){var u=document.createElement('span');u.textContent=p.unit;u.style.marginLeft='-2px';r.appendChild(u)}
+  var m=document.createElement('span');m.className='m '+(st.ok?'ok':(st.tried?'no':''));m.textContent=st.ok?'✓':(st.tried?'✗':'');r.appendChild(m);R.appendChild(r)});
+ document.getElementById('prev').disabled=cur==0;
+ var last=cur==NQ-1;document.getElementById('next').style.display=last?'none':'';document.getElementById('fin').style.display=last?'':'none';}
+function check(i,v,p){if(v==='')return;var st=S[cur][i],ok=p.type=='n'?Math.abs(parseFloat(v.replace(',','.'))-p.ans)<0.01:(v===p.ans);st.v=v;if(!st.tried)st.first=ok;st.tried=true;st.ok=ok;render();}
+function show(){var tot=0,g=0;S.forEach(function(q){q.forEach(function(x){tot++;if(x.first)g++})});
+ document.getElementById('pc').textContent=Math.round(g/tot*100)+'%';
+ document.getElementById('pt').textContent='නිවැරදි පිළිතුරු '+g+' / '+tot;document.getElementById('res').style.display='flex';}
+document.getElementById('prev').onclick=function(){if(cur>0){cur--;render()}};
+document.getElementById('next').onclick=function(){if(cur<NQ-1){cur++;render()}};
+document.getElementById('fin').onclick=show;
+document.getElementById('again').onclick=function(){build();document.getElementById('res').style.display='none';render()};
+function fit(){var w=window.innerWidth-32,k=Math.min(1,w/900),b=document.getElementById('box');b.style.transform='scale('+k+')';var sc=document.getElementById('scaler');sc.style.width=900*k+'px';sc.style.height=650*k+'px'}
+window.addEventListener('resize',fit);fit();build();render();
+</script></body></html>
