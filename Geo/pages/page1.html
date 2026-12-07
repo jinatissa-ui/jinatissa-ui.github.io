@@ -1,0 +1,580 @@
+<title>බද්ධ කෝණ - පරිපූරකයි</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
+<style>
+/* Same 900x650 tin box as the compass box: title strip on top (56px), graph paper on the left (700px), a 200px side panel on the right. */
+:root {
+  --font-display: "Noto Serif Sinhala", Georgia, serif;
+  --font-body: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif;
+  --font-num: "Inter", system-ui, sans-serif;
+
+  --bg: #dde3e0;
+  --tin: #2b4640;
+  --tin-fg: #f1f3ee;
+  --tray: #eef1ee;
+  --tray-fg: #1d2b28;
+  --muted: #566762;
+  --edge: #b8c3be;
+  --paper: #fbfcfb;
+  --grid: #e3e9e6;
+  --accent: #d4552a;
+  --accent-soft: #f6ddd2;
+  --line-red: #d02d2d;
+  --ink: #23282b;
+  --say-bg: #161b1a;
+  --say-fg: #f6d84c;
+
+  --ruler-fill: rgba(110, 185, 210, 0.55);
+  --ruler-edge: #3b87a0;
+  --tick: #173642;
+
+  --wood: #e9c89a;
+  --pen-a: #f3c935;
+  --pen-b: #d9a516;
+  --pen-c: #e8b82a;
+  --ferrule: #b3b9bd;
+  --eraser: #e88f9a;
+  --pen-line: #6a4d10;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1513;
+    --tin: #1b2f2a;
+    --tin-fg: #e9efe9;
+    --tray: #18211f;
+    --tray-fg: #e3eae6;
+    --muted: #93a39d;
+    --edge: #2e3d39;
+    --paper: #1e2725;
+    --grid: #28332f;
+    --accent: #ee7a4c;
+    --accent-soft: #3a2a23;
+    --line-red: #ff6b5f;
+    --ink: #e7ece9;
+    --ruler-fill: rgba(110, 180, 205, 0.32);
+    --ruler-edge: #6fb4cc;
+    --tick: #dff3fa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1513;
+  --tin: #1b2f2a;
+  --tin-fg: #e9efe9;
+  --tray: #18211f;
+  --tray-fg: #e3eae6;
+  --muted: #93a39d;
+  --edge: #2e3d39;
+  --paper: #1e2725;
+  --grid: #28332f;
+  --accent: #ee7a4c;
+  --accent-soft: #3a2a23;
+  --line-red: #ff6b5f;
+  --ink: #e7ece9;
+  --ruler-fill: rgba(110, 180, 205, 0.32);
+  --ruler-edge: #6fb4cc;
+  --tick: #dff3fa;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tray-fg);
+  font-family: var(--font-body);
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+#scaler { width: 900px; height: 650px; margin: 0 auto; }
+#box {
+  width: 900px;
+  height: 650px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: top left;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--edge), 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+#top {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  background: var(--tin);
+  color: var(--tin-fg);
+}
+#top h1 { margin: 0; font: 700 16px/1.15 var(--font-display); letter-spacing: 0.01em; }
+#top p { margin: 2px 0 0; font: 400 12px/1.3 var(--font-body); opacity: 0.88; }
+.snd { margin-left: auto; flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; background: transparent; color: var(--tin-fg); cursor: pointer; }
+.snd svg { width: 22px; height: 22px; }
+.snd .mute { display: none; }
+.snd[aria-pressed="false"] .mute { display: block; }
+.snd[aria-pressed="false"] .wave { display: none; }
+.snd:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+#main { height: 594px; display: flex; position: relative; }
+
+#paper {
+  flex: none;
+  display: block;
+  width: 700px;
+  height: 594px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.paper-bg { fill: var(--paper); }
+.grid-fill { fill: url(#grid); }
+.grid-line { fill: none; stroke: var(--grid); stroke-width: 1; }
+
+.stroke-line { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; fill: none; }
+.ab-line { stroke: var(--line-red); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.ab-tick { stroke: var(--line-red); stroke-width: 2; stroke-linecap: round; fill: none; }
+.ab-label { fill: var(--line-red); font: 500 24px var(--font-num); text-anchor: middle; }
+
+.r-body { fill: var(--ruler-fill); stroke: var(--ruler-edge); stroke-width: 1; cursor: move; }
+.tick { fill: none; stroke: var(--tick); }
+.t-cm { stroke-width: 1.5; }
+.t-half { stroke-width: 1.2; }
+.t-mm { stroke-width: 1; }
+.num { fill: var(--tick); font: 500 12px var(--font-num); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.unit { fill: var(--tick); font: 400 10px var(--font-body); text-anchor: middle; }
+.ruler-static { pointer-events: none; }
+.pivot { fill: var(--accent); stroke: var(--paper); stroke-width: 1.2; }
+#handle { cursor: grab; }
+.handle-disc { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.handle-arc { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.handle-head { fill: #fff; }
+#ruler.locked #rbody { pointer-events: none; cursor: default; }
+#ruler.locked #handle { display: none; }
+
+#pencil { cursor: grab; }
+#paper.placing { cursor: crosshair; }
+#paper.placing #ruler, #paper.placing #pencil { pointer-events: none; }
+.letter { font: 500 26px var(--font-num); text-anchor: middle; dominant-baseline: central; fill: var(--ink); user-select: none; -webkit-user-select: none; pointer-events: none; }
+.arc { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.c-leg { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; }
+.c-needle { fill: var(--muted); }
+.c-hinge { fill: var(--muted); stroke: var(--paper); stroke-width: 2; cursor: move; }
+.c-knob { fill: var(--muted); stroke: var(--paper); stroke-width: 1.5; cursor: move; }
+.c-center { fill: var(--accent); pointer-events: none; }
+.c-hit { fill: none; stroke: transparent; stroke-width: 24; stroke-linecap: round; pointer-events: stroke; }
+#paper.placing #compass * { pointer-events: none; }
+#badge { pointer-events: none; }
+.pnum { fill: var(--tick); font: 500 9px var(--font-num); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+.pnum2 { opacity: 0.7; }
+.pmark { fill: none; stroke: var(--tick); stroke-width: 0.8; stroke-dasharray: 3 3; }
+#paper.placing #prot { pointer-events: none; }
+.ic { opacity: 0; transition: opacity 0.18s; }
+.ic.show { opacity: 1; }
+#ansRow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 600 13.5px var(--font-body); color: var(--tray-fg); }
+#ansRow[hidden] { display: none; }
+#ansBox { flex: 1; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 8px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 16px var(--font-num); }
+.tool { min-height: 32px; }
+#say { font-size: 14px; line-height: 1.6; padding: 10px 12px; min-height: 90px; margin-bottom: 6px; }
+#tray { padding-top: 8px; padding-bottom: 6px; }
+.sep { margin: 5px 0; }
+.row { margin-top: 4px; }
+.row .tool { min-height: 32px; }
+.tools4 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.tools4 .tool { flex-direction: column; justify-content: center; gap: 1px; margin-top: 0; padding: 4px 2px; min-height: 46px; font-size: 12.5px; text-align: center; }
+.tools4 .tool + .tool { margin-top: 0; }
+.tool + .tool { margin-top: 4px; }
+.m-ok { fill: #1f9a4a; } .m-bad { fill: #d0342c; }
+.m-pts { font: 700 14px var(--font-num); fill: #1f9a4a; dominant-baseline: central; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.ansmark { font: 700 14px var(--font-num); white-space: nowrap; } .ansmark.ok { color: #1f9a4a; } .ansmark.bad { color: #d0342c; } .ansmark[hidden] { display: none; }
+#ansBox[readonly] { opacity: 0.8; }
+.pens { display: flex; align-items: center; gap: 9px; margin: 8px 2px 2px; }
+.penlab { font: 600 12.5px var(--font-body); color: var(--muted); margin-right: 2px; }
+.pen { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--edge); background: var(--c); cursor: pointer; }
+.pen[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
+.pen:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dot { fill: var(--ink); }
+.ic-bg { stroke: #fff; stroke-width: 1.5; }
+.ic-spread { fill: var(--accent); }
+.ic-rot { fill: #4a7fb5; }
+.ic-draw { fill: #1f9a4a; }
+.ic-glyph { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.b-ok { fill: #1f9a4a; }
+.b-bad { fill: #d02d2d; }
+.wood { fill: var(--wood); stroke: var(--pen-line); stroke-width: 0.6; stroke-linejoin: round; }
+.lead { fill: var(--ink); }
+.pen-band { fill: var(--ink); }
+.facet-l { fill: var(--pen-b); }
+.facet-m { fill: var(--pen-a); }
+.facet-r { fill: var(--pen-c); }
+.pen-outline { stroke: var(--pen-line); stroke-width: 0.7; fill: none; }
+.ferrule { fill: var(--ferrule); stroke: var(--pen-line); stroke-width: 0.5; }
+.ferrule-line { stroke: var(--pen-line); stroke-width: 0.5; opacity: 0.6; }
+.eraser { fill: var(--eraser); stroke: var(--pen-line); stroke-width: 0.5; }
+
+#tray {
+  flex: none;
+  width: 200px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: var(--tray);
+  border-left: 1px solid var(--edge);
+  overflow-y: auto;
+}
+#tray h2 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge);
+  font: 700 18px/1.3 var(--font-display);
+}
+#say {
+  box-sizing: border-box;
+  min-height: 100px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--say-bg);
+  color: var(--say-fg);
+  font: 400 14.5px/1.7 var(--font-body);
+}
+#say .ok { color: #8be39a; margin-top: 6px; }
+#say .bad { color: #ff9d94; margin-top: 6px; }
+#say .note { color: #cfd8d4; font-size: 13px; margin-top: 6px; }
+#say .score { color: #fff; font: 700 22px/1.4 var(--font-display); margin-top: 8px; }
+#say .sum { color: #cfd8d4; font-size: 13px; }
+.hint { margin: 10px 0 0; font: 400 12.5px/1.6 var(--font-body); color: var(--muted); }
+.letter-sel { display: block; width: 100%; height: 34px; margin-top: 6px; padding: 0 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); color: var(--tray-fg); font: 500 14px var(--font-num); }
+.row { display: flex; gap: 6px; margin-top: 6px; }
+.row .tool { flex: 1; margin-top: 0; min-width: 0; padding: 3px 6px; gap: 5px; font-size: 13.5px; }
+.row .tool svg { width: 20px; height: 20px; }
+.row .letter-sel { width: 58px; margin-top: 0; height: auto; flex: none; }
+.sep { height: 1px; margin: 8px 0; background: var(--edge); }
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 3px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--tray-fg);
+  font: 600 14.5px/1.3 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.tool + .tool { margin-top: 5px; }
+.tool svg { width: 24px; height: 24px; flex: none; }
+.tool[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.tool:disabled { opacity: 0.5; cursor: default; }
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+#say { height: 158px; min-height: 0; overflow-y: auto; font-size: 13.5px; line-height: 1.65; scrollbar-width: thin; scrollbar-color: #8a948f transparent; }
+#say .q { color: #fff; }
+#say .q2 { color: var(--say-fg); margin-top: 6px; }
+#say .step { border-left: 5px solid #fff; padding-left: 9px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
+.mbtn { height: 34px; padding: 0 2px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); color: var(--tray-fg); font: 600 12.5px var(--font-body); cursor: pointer; }
+.mbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.mbtn:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.chip { min-width: 0; height: 30px; padding: 0; border: 2.5px solid var(--edge); border-radius: 8px; background: var(--paper); color: var(--tray-fg); font: 600 12.5px var(--font-num); cursor: pointer; }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.chip.did { color: #fff; }
+.qbtn { margin-top: 8px; min-height: 32px; font-size: 13px; }
+#chipsWrap[hidden], #freeTools[hidden] { display: none; }
+
+/* Phones and tablets: the board fills the width, the panel moves underneath. */
+@media (max-width: 931px) {
+  body { padding-block: 12px; }
+  #scaler { width: 100% !important; height: auto !important; }
+  #box { width: 100%; height: auto; transform: none !important; }
+  #main { flex-direction: column; height: auto; }
+  #paper { width: 100%; height: auto; aspect-ratio: 700 / 594; }
+  #tray { width: 100%; border-left: 0; border-top: 1px solid var(--edge); overflow: visible; }
+  #say { height: 170px; }
+  #top { padding: 0 16px; }
+  #top h1 { font-size: 16px; }
+  #top p { font-size: 12px; }
+  .num { font-size: 15px; }
+  .pnum { font-size: 11px; }
+  .unit { font-size: 13px; }
+}
+</style>
+<style>
+:root { --blue: #2468d4; --green: #2a9d4a; --gold: #b07a00; --halo: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blue: #6aa2ff; --green: #5fd07e; --gold: #ffd84d; --halo: #1c2321; } }
+:root[data-theme="dark"] { --blue: #6aa2ff; --green: #5fd07e; --gold: #ffd84d; --halo: #1c2321; }
+.t { font: 600 20px var(--font-num); text-anchor: middle; paint-order: stroke; stroke: var(--halo); stroke-width: 5px; stroke-linejoin: round; }
+.f { font: 600 22px var(--font-num); text-anchor: middle; fill: var(--ink); }
+.f .r { fill: var(--line-red); } .f .b { fill: var(--blue); } .f .g { fill: var(--green); } .f .k { fill: var(--gold); }
+.f2 { font: 500 17px var(--font-body); fill: var(--ink); } .f2 .h { font-weight: 700; fill: var(--gold); } .f2 .r { fill: var(--line-red); font-family: var(--font-num); font-weight: 600; } .f2 .b { fill: var(--blue); font-family: var(--font-num); font-weight: 600; }
+.f3 { font: 600 24px var(--font-num); fill: var(--ink); } .f3 .r { fill: var(--line-red); } .f3 .b { fill: var(--blue); } .f3 .k { fill: var(--gold); } .f3 .why { font: 500 16px var(--font-body); fill: var(--tray-fg); }
+.ray { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.hd { fill: var(--accent); stroke: #fff; stroke-width: 3; cursor: grab; }
+.hint { font-size: 12.5px; line-height: 1.55; margin: 4px 2px 8px; color: var(--tray-fg); }
+.modes3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+#paper { touch-action: none; }
+.chip.did { background: var(--accent); border-color: var(--accent); }
+#expWrap[hidden], #proofWrap[hidden] { display: none; }
+</style>
+
+<div id="scaler">
+  <div id="box">
+    <header id="top">
+      <div>
+        <h1>සරල රේඛාවක් මත බද්ධ කෝණ</h1>
+        <p>බද්ධ කෝණ දෙකේ එකතුව පරිපූරකයි (180°) - ඇදගෙන බලා, සාධනය කරමු.</p>
+      </div>
+      <button class="snd" id="soundBtn" type="button" aria-pressed="true" aria-label="ශබ්දය" title="ශබ්දය"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M15.7 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </header>
+    <div id="main">
+      <svg id="paper" width="700" height="594" viewBox="0 0 700 594" role="img" aria-label="බද්ධ කෝණ">
+        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path class="grid-line" d="M40 0H0V40"/></pattern></defs>
+        <rect class="paper-bg" width="700" height="594"/>
+        <rect class="grid-fill" width="700" height="594"/>
+        <g id="ring"></g>
+        <g id="dyn"></g>
+      </svg>
+      <aside id="tray">
+        <div id="say" aria-live="polite"></div>
+        <div class="modes"><button class="mbtn" id="mExp" type="button" aria-pressed="true">ඔබම බලමු</button><button class="mbtn" id="mProof" type="button" aria-pressed="false">සාධනය</button></div>
+        <div id="expWrap">
+          <div class="hint">C ලක්ෂ්‍යය ඇදගෙන යන්න, නැත්නම් පහත බොත්තමක් ඔබන්න.</div>
+          <div class="modes3"><button class="mbtn" data-a="30" type="button">30°</button><button class="mbtn" data-a="90" type="button">90°</button><button class="mbtn" data-a="150" type="button">150°</button></div>
+        </div>
+        <div id="proofWrap" hidden>
+          <div class="chips"><button class="chip" id="s1" type="button">1</button><button class="chip" id="s2" type="button" disabled>2</button><button class="chip" id="s3" type="button" disabled>3</button></div>
+          <div class="hint">පියවර 1 සිට අනුපිළිවෙලින් ඔබන්න. සාධනය අතරතුර C ඇදගෙන ගියොත් නැවත ආරම්භ වේ.</div>
+        </div>
+        <div class="sep"></div>
+        <button class="tool" id="resetBtn" type="button"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a8 8 0 1 0 2.6-5.9"/><path d="M5 4.5v4.6h4.6"/></svg><span>නැවත</span></button>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var NSV = 'http://www.w3.org/2000/svg', DEG = Math.PI / 180;
+  function el(id) { return document.getElementById(id); }
+  function mk(tag, attrs, parent) { var e = document.createElementNS(NSV, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  var sfx = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null, noise = null, on = true, sc = null;
+    try { if (window.localStorage.getItem('kk-sound') === 'off') on = false; } catch (e) {}
+    function get() {
+      if (!on || !AC) return null;
+      if (!ctx) {
+        try { ctx = new AC(); } catch (e) { return null; }
+        master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        var d = noise.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function tone(f1, f2, dur, type, vol, delay) {
+      var c = get(); if (!c) return;
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f1, t);
+      if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.03);
+    }
+    function scratchStop() {
+      if (!sc) return;
+      var s = sc; sc = null;
+      var t = ctx.currentTime;
+      s.g.gain.cancelScheduledValues(t);
+      s.g.gain.setTargetAtTime(0, t, 0.03);
+      s.src.stop(t + 0.25);
+    }
+    function scratchStart() {
+      var c = get(); if (!c) return;
+      scratchStop();
+      var src = c.createBufferSource(); src.buffer = noise; src.loop = true;
+      var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 1.1;
+      var g = c.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start();
+      g.gain.setTargetAtTime(0.16, c.currentTime, 0.05);
+      sc = { src: src, g: g };
+    }
+    return {
+      scratchStart: scratchStart,
+      level: function (v) { if (sc) sc.g.gain.setTargetAtTime(v, ctx.currentTime, 0.03); },
+      good: function () { tone(660, 660, 0.12, 'triangle', 0.12); tone(990, 990, 0.2, 'triangle', 0.1, 0.1); },
+      bad: function () { tone(220, 160, 0.3, 'sawtooth', 0.07); },
+      letter: function () { tone(660, 660, 0.09, 'triangle', 0.12); tone(990, 990, 0.12, 'triangle', 0.08, 0.07); },
+      scratchStop: scratchStop,
+      tick: function () { tone(1800, 1200, 0.03, 'square', 0.04); },
+      on: function () { tone(520, 780, 0.09, 'triangle', 0.12); tone(780, 1040, 0.08, 'triangle', 0.08, 0.06); },
+      off: function () { tone(700, 420, 0.1, 'triangle', 0.1); },
+      done: function () { tone(660, 660, 0.12, 'triangle', 0.12); tone(880, 880, 0.12, 'triangle', 0.1, 0.1); tone(1320, 1320, 0.22, 'triangle', 0.08, 0.2); },
+      reset: function () { tone(500, 250, 0.18, 'sine', 0.1); },
+      isOn: function () { return on; },
+      setOn: function (v) {
+        on = v;
+        if (!v) scratchStop();
+        try { window.localStorage.setItem('kk-sound', v ? 'on' : 'off'); } catch (e) {}
+      }
+    };
+  })();
+  var svg = el('paper'), dyn = el('dyn'), ring = el('ring'), say = el('say'), soundBtn = el('soundBtn');
+  var mExp = el('mExp'), mProof = el('mProof'), expWrap = el('expWrap'), proofWrap = el('proofWrap'), resetBtn = el('resetBtn');
+  var chips = [1, 2, 3].map(function (i) { return el('s' + i); });
+  var OX = 350, OY = 310, L = 235;
+  var th = 50, mode = 'exp', st = 0, pr = 0, done = 0, busy = false, raf = 0, curText = '', lastTick = 0;
+  function P(a, r) { return { x: OX + r * Math.cos(a * DEG), y: OY - r * Math.sin(a * DEG) }; }
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function sec(a1, a2, r) {                       // wedge from angle a1 to a2 (degrees), radius r
+    var p1 = P(a1, r), p2 = P(a2, r), sw = a2 < a1 ? 1 : 0;
+    return 'M' + OX + ' ' + OY + 'L' + f1(p1.x) + ' ' + f1(p1.y) + 'A' + r + ' ' + r + ' 0 0 ' + sw + ' ' + f1(p2.x) + ' ' + f1(p2.y) + 'Z';
+  }
+  // the fixed ring of degrees
+  (function () {
+    var s = '';
+    for (var a = 0; a <= 180; a += 10) {
+      var p1 = P(a, 150), p2 = P(a, a % 30 === 0 ? 134 : 142);
+      s += '<path d="M' + f1(p1.x) + ' ' + f1(p1.y) + 'L' + f1(p2.x) + ' ' + f1(p2.y) + '" stroke="var(--grid)" stroke-width="1.6" fill="none" opacity=".9"/>';
+      if (a % 30 === 0) { var q = P(a, 166); s += '<text x="' + f1(q.x) + '" y="' + f1(q.y + 4) + '" text-anchor="middle" font-size="11" fill="var(--unit, #7a8a85)" font-family="var(--font-num)">' + a + '°</text>'; }
+    }
+    s += '<path d="M' + P(0, 150).x + ' ' + P(0, 150).y + 'A150 150 0 0 0 ' + P(180, 150).x + ' ' + P(180, 150).y + '" fill="none"/>';
+    ring.innerHTML = s;
+  })();
+  function span(c, t) { return '<tspan class="' + c + '">' + t + '</tspan>'; }
+  function vis(k) { return st > k ? 1 : (st === k ? ease(pr) : 0); }
+  function render() {
+    var x = 180 - th, y = th, C = P(th, L);
+    var proof = mode === 'proof', s = '';
+    var gold = proof ? vis(1) : 0, grow = proof ? vis(2) : 0, rr = 70 + 70 * grow;
+    var pulse = 0;
+    // the two wedges
+    s += '<path d="' + sec(180, th, rr) + '" fill="var(--line-red)" fill-opacity="' + (0.26 + pulse) + '" stroke="var(--line-red)" stroke-width="2.4"/>';
+    s += '<path d="' + sec(th, 0, rr) + '" fill="var(--blue)" fill-opacity="' + (0.26 + pulse) + '" stroke="var(--blue)" stroke-width="2.4"/>';
+    if (gold > 0) { var q1 = P(180, 140), q2 = P(0, 140); s += '<path d="M' + q1.x + ' ' + q1.y + 'A140 140 0 0 1 ' + q2.x + ' ' + q2.y + '" fill="none" stroke="var(--gold)" stroke-width="5" stroke-dasharray="' + (440 * gold) + ' 600" stroke-linecap="round"/>'; }
+    if (proof && st >= 1) s += '<text x="350" y="' + (OY - 178) + '" class="t" font-size="22" fill="var(--gold)" opacity="' + vis(1) + '">∠AOB = 180°</text>';
+    if (proof && st >= 2) s += '<text x="350" y="' + (OY - 208) + '" class="f" font-size="20" opacity="' + vis(2) + '">∠AOB = ' + span('r', '∠AOC') + ' + ' + span('b', '∠BOC') + '</text>';
+    // the line AB, the ray OC
+    s += '<path d="M26 ' + OY + 'H674" class="ray"/><path d="M26 ' + OY + 'l12 -6v12zM674 ' + OY + 'l-12 -6v12z" fill="var(--ink)"/>';
+    s += '<path d="M' + OX + ' ' + OY + 'L' + f1(C.x) + ' ' + f1(C.y) + '" class="ray"/>';
+    [[70, 'A'], [630, 'B']].forEach(function (p) {
+      s += '<circle cx="' + p[0] + '" cy="' + OY + '" r="4" fill="var(--ink)"/><text x="' + p[0] + '" y="' + (OY + 28) + '" class="t" font-size="24" fill="var(--ink)">' + p[1] + '</text>';
+    });
+    s += '<circle cx="' + OX + '" cy="' + OY + '" r="4.5" fill="var(--ink)"/><text x="' + OX + '" y="' + (OY + 28) + '" class="t" font-size="24" fill="var(--ink)">O</text>';
+    s += '<text x="' + f1(C.x + (C.x < OX ? -16 : 16)) + '" y="' + f1(C.y - 12) + '" class="t" font-size="24" fill="var(--ink)">C</text>';
+    // the angle labels
+    var la = P((180 + th) / 2, 112), lb = P(th / 2, 112 + 8);
+    s += '<text x="' + f1(la.x) + '" y="' + f1(la.y + 6) + '" class="t" fill="var(--line-red)">' + (proof && st < 3 ? '∠AOC' : x + '°') + '</text>';
+    s += '<text x="' + f1(lb.x) + '" y="' + f1(lb.y + 6) + '" class="t" fill="var(--blue)">' + (proof && st < 3 ? '∠BOC' : y + '°') + '</text>';
+    s += '<circle cx="' + f1(C.x) + '" cy="' + f1(C.y) + '" r="13" class="hd" id="hd"/>';
+    // below the line
+    if (!proof) {
+      var X0 = 100, W = 500, wr = (180 - th) / 180 * W;
+      s += '<rect x="' + X0 + '" y="380" width="' + f1(wr) + '" height="40" fill="var(--line-red)"/><rect x="' + f1(X0 + wr) + '" y="380" width="' + f1(W - wr) + '" height="40" fill="var(--blue)"/>';
+      s += '<rect x="' + X0 + '" y="380" width="' + W + '" height="40" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+      if (wr > 44) s += '<text x="' + f1(X0 + wr / 2) + '" y="407" class="t" fill="#fff" style="stroke:none">' + x + '°</text>';
+      if (W - wr > 44) s += '<text x="' + f1(X0 + wr + (W - wr) / 2) + '" y="407" class="t" fill="#fff" style="stroke:none">' + y + '°</text>';
+      [[0, '0°'], [90, '90°'], [180, '180°']].forEach(function (p) {
+        var xx = X0 + p[0] / 180 * W;
+        s += '<path d="M' + xx + ' 420v10" stroke="var(--ink)" stroke-width="2"/><text x="' + xx + '" y="450" class="t" font-size="15" fill="var(--ink)">' + p[1] + '</text>';
+      });
+      s += '<path d="M' + f1(X0 + wr) + ' 372v56" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="4 4"/>';
+      s += '<text x="350" y="520" class="f" font-size="30">' + span('r', x + '°') + ' + ' + span('b', y + '°') + ' = ' + span('k', '180°') + '</text>';
+      s += '<text x="350" y="560" class="f" font-size="16" opacity=".8">∠AOC + ∠BOC = 180°</text>';
+    } else {
+      var w = 'font-family="var(--font-body)"';
+      s += '<text x="36" y="376" class="f2"><tspan class="h">දත්තය :</tspan>  AOB සරල රේඛාවකි.</text>';
+      s += '<text x="36" y="412" class="f2"><tspan class="h">සාධනය කළ යුත්ත :</tspan>  ' + span('r', '∠AOC') + ' + ' + span('b', '∠BOC') + ' = 180° බව.</text>';
+      s += '<text x="36" y="458" class="f2"><tspan class="h">සාධනය :</tspan></text>';
+      var v1 = vis(1), v2 = vis(2), v3 = vis(3);
+      if (v1 > 0) s += '<text x="52" y="488" class="f3" opacity="' + v1 + '">∠AOB = ' + span('k', '180°') + '<tspan x="410" class="why">( දත්තය )</tspan></text>';
+      if (v2 > 0) s += '<text x="52" y="526" class="f3" opacity="' + v2 + '">∠AOB = ' + span('r', '∠AOC') + ' + ' + span('b', '∠BOC') + '<tspan x="410" class="why">( කෝණ දෙකේ එකතුව )</tspan></text>';
+      if (v3 > 0) s += '<text x="52" y="564" class="f3" id="fin" opacity="' + v3 + '">' + span('r', '∠AOC') + ' + ' + span('b', '∠BOC') + ' = ' + span('k', '180°') + '</text><text x="410" y="564" class="f3"><tspan class="why" opacity="' + v3 + '">( ඉහත පියවර දෙකෙන් )</tspan></text>';
+    }
+    dyn.innerHTML = s;
+    var fin = el('fin');
+    if (fin) { var bb = fin.getBBox(), u = '';
+      [574, 580].forEach(function (yy) { u += '<path d="M' + f1(bb.x - 4) + ' ' + yy + 'H' + f1(bb.x + bb.width + 4) + '" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity="' + vis(3) + '"/>'; });
+      dyn.insertAdjacentHTML('beforeend', u); }
+  }
+  // ---- the black panel
+  var EXP_T = 'රතු පාටින් ∠AOC ද, නිල් පාටින් ∠BOC ද පෙන්වා ඇත. C ලක්ෂ්‍යය ඇදගෙන ගොස් බලන්න. අගයන් වෙනස් වුවත් එකතුව සෑම විටම කීයද?';
+  function showText(t, col, top) {
+    say.textContent = '';
+    var d = document.createElement('div'); d.className = 'step'; d.style.borderLeftColor = col || '#fff'; d.textContent = t; say.appendChild(d);
+    say.scrollTop = top ? 0 : say.scrollHeight;
+  }
+  function stepText(n) {
+    return [
+      'දත්තය අනුව AOB සරල රේඛාවකි. සරල රේඛාවක් මත පිහිටි (සරල) කෝණය 180° කි. එනිසා ∠AOB = 180° ( දත්තය ).',
+      'OC කිරණය ∠AOB ඇතුළත පිහිටයි. එවිට ∠AOB කෝණය ∠AOC හා ∠BOC කෝණ දෙකට බෙදේ. එනිසා ∠AOB = ∠AOC + ∠BOC.',
+      'ඉහත පියවර දෙකෙන්, ∠AOC + ∠BOC = 180°. එනිසා සරල රේඛාවක් මත බද්ධ කෝණවල එකතුව 180° කි (පරිපූරකයි).'
+    ][n - 1];
+  }
+  var COLS = ['#ffd84d', '#ff9d94', '#6aa2ff'];
+  function sync() {
+    chips.forEach(function (b, i) { b.disabled = busy || done !== i; b.classList.toggle('did', done > i); });
+    mExp.setAttribute('aria-pressed', String(mode === 'exp')); mProof.setAttribute('aria-pressed', String(mode === 'proof'));
+    expWrap.hidden = mode !== 'exp'; proofWrap.hidden = mode !== 'proof';
+    mExp.disabled = busy; mProof.disabled = busy;
+    render();
+  }
+  function resetProof() { cancelAnimationFrame(raf); busy = false; st = 0; pr = 0; done = 0; showText(mode === 'exp' ? EXP_T : 'දත්තය හා සාධනය කළ යුත්ත බලන්න. පියවර 1 ඔබා සාධනය ආරම්භ කරන්න.', '#fff', true); sync(); }
+  function runStep(n) {
+    if (busy || done !== n - 1 || mode !== 'proof') return;
+        busy = true; st = n; pr = 0; sfx.on(); sync();
+    var text = stepText(n), t0 = performance.now(), dur = 1700;
+    function f(now) {
+      var k = clamp((now - t0) / dur, 0, 1);
+      pr = clamp(k * 1.6, 0, 1);
+      showText(text.slice(0, Math.floor(text.length * clamp(k * 1.5, 0, 1))), COLS[n - 1]);
+      render();
+      if (k < 1) { raf = requestAnimationFrame(f); return; }
+      pr = 1; busy = false; done = n; showText(text, COLS[n - 1]);
+      if (n === 3) sfx.done(); else sfx.tick();
+      sync();
+    }
+    raf = requestAnimationFrame(f);
+  }
+  chips.forEach(function (b, i) { b.addEventListener('click', function () { runStep(i + 1); }); });
+  function setMode(m) { if (busy || m === mode) return; mode = m; resetProof(); }
+  mExp.addEventListener('click', function () { setMode('exp'); });
+  mProof.addEventListener('click', function () { setMode('proof'); });
+  resetBtn.addEventListener('click', function () { if (busy) { cancelAnimationFrame(raf); busy = false; } th = 50; sfx.reset(); resetProof(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-a]'), function (b) { b.addEventListener('click', function () { setTh(+b.getAttribute('data-a')); sfx.tick(); }); });
+  // ---- dragging C
+  function setTh(v) {
+    v = Math.round(clamp(v, 6, 174)); if (Math.abs(v - 90) <= 2) v = 90;
+    if (v === th) return;
+    if (v === 90 && th !== 90) sfx.good(); else if (Math.abs(v - lastTick) >= 5) { sfx.tick(); lastTick = v; }
+    th = v;
+    if (mode === 'proof' && (done > 0 || st > 0)) { cancelAnimationFrame(raf); busy = false; st = 0; pr = 0; done = 0; showText('C ස්ථානය වෙනස් විය. පියවර 1 සිට නැවත බලමු.', '#fff', true); sync(); } else render();
+  }
+  var dragging = false;
+  function toSvg(e) { var r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * 700 / r.width, y: (e.clientY - r.top) * 594 / r.height }; }
+  function at(e) { var p = toSvg(e); setTh(Math.atan2(OY - p.y, p.x - OX) / DEG); }
+  svg.addEventListener('pointerdown', function (e) {
+    if (busy) return;
+    var p = toSvg(e); if (p.y > OY + 4) return;
+    dragging = true; svg.setPointerCapture(e.pointerId); at(e); e.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (e) { if (dragging) at(e); });
+  function up() { dragging = false; }
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  soundBtn.setAttribute('aria-pressed', String(sfx.isOn()));
+  soundBtn.addEventListener('click', function () { var v = !sfx.isOn(); sfx.setOn(v); soundBtn.setAttribute('aria-pressed', String(v)); if (v) sfx.on(); });
+  resetProof();
+})();
+</script>

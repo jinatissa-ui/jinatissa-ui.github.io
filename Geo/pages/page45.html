@@ -1,0 +1,589 @@
+<meta charset="utf-8">
+<title>එකම ඛණ්ඩයේ කෝණ ප්‍රමේයය</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Noto+Sans+Sinhala:wght@400;600&family=Noto+Serif+Sinhala:wght@700&display=swap">
+<style>
+/* Same 900x650 tin box as the compass box: title strip on top (56px), graph paper on the left (700px), a 200px side panel on the right. */
+:root {
+  --font-display: "Noto Serif Sinhala", Georgia, serif;
+  --font-body: "Noto Sans Sinhala", "Noto Sans", system-ui, sans-serif;
+  --font-num: "Inter", system-ui, sans-serif;
+
+  --bg: #dde3e0;
+  --tin: #2b4640;
+  --tin-fg: #f1f3ee;
+  --tray: #eef1ee;
+  --tray-fg: #1d2b28;
+  --muted: #566762;
+  --edge: #b8c3be;
+  --paper: #fbfcfb;
+  --grid: #e3e9e6;
+  --accent: #d4552a;
+  --accent-soft: #f6ddd2;
+  --line-red: #d02d2d;
+  --ink: #23282b;
+  --say-bg: #161b1a;
+  --say-fg: #f6d84c;
+
+  --ruler-fill: rgba(110, 185, 210, 0.55);
+  --ruler-edge: #3b87a0;
+  --tick: #173642;
+
+  --wood: #e9c89a;
+  --pen-a: #f3c935;
+  --pen-b: #d9a516;
+  --pen-c: #e8b82a;
+  --ferrule: #b3b9bd;
+  --eraser: #e88f9a;
+  --pen-line: #6a4d10;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1513;
+    --tin: #1b2f2a;
+    --tin-fg: #e9efe9;
+    --tray: #18211f;
+    --tray-fg: #e3eae6;
+    --muted: #93a39d;
+    --edge: #2e3d39;
+    --paper: #1e2725;
+    --grid: #28332f;
+    --accent: #ee7a4c;
+    --accent-soft: #3a2a23;
+    --line-red: #ff6b5f;
+    --ink: #e7ece9;
+    --ruler-fill: rgba(110, 180, 205, 0.32);
+    --ruler-edge: #6fb4cc;
+    --tick: #dff3fa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1513;
+  --tin: #1b2f2a;
+  --tin-fg: #e9efe9;
+  --tray: #18211f;
+  --tray-fg: #e3eae6;
+  --muted: #93a39d;
+  --edge: #2e3d39;
+  --paper: #1e2725;
+  --grid: #28332f;
+  --accent: #ee7a4c;
+  --accent-soft: #3a2a23;
+  --line-red: #ff6b5f;
+  --ink: #e7ece9;
+  --ruler-fill: rgba(110, 180, 205, 0.32);
+  --ruler-edge: #6fb4cc;
+  --tick: #dff3fa;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tray-fg);
+  font-family: var(--font-body);
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+#scaler { width: 900px; height: 650px; margin: 0 auto; }
+#box {
+  width: 900px;
+  height: 650px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: top left;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--edge), 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+#top {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  background: var(--tin);
+  color: var(--tin-fg);
+}
+#top h1 { margin: 0; font: 700 16px/1.15 var(--font-display); letter-spacing: 0.01em; }
+#top p { margin: 2px 0 0; font: 400 12px/1.3 var(--font-body); opacity: 0.88; }
+.snd { margin-left: auto; flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 8px; background: transparent; color: var(--tin-fg); cursor: pointer; }
+.snd svg { width: 22px; height: 22px; }
+.snd .mute { display: none; }
+.snd[aria-pressed="false"] .mute { display: block; }
+.snd[aria-pressed="false"] .wave { display: none; }
+.snd:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+#main { height: 594px; display: flex; position: relative; }
+
+#paper {
+  flex: none;
+  display: block;
+  width: 700px;
+  height: 594px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.paper-bg { fill: var(--paper); }
+.grid-fill { fill: url(#grid); }
+.grid-line { fill: none; stroke: var(--grid); stroke-width: 1; }
+
+.stroke-line { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; fill: none; }
+.ab-line { stroke: var(--line-red); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.ab-tick { stroke: var(--line-red); stroke-width: 2; stroke-linecap: round; fill: none; }
+.ab-label { fill: var(--line-red); font: 500 24px var(--font-num); text-anchor: middle; }
+
+.r-body { fill: var(--ruler-fill); stroke: var(--ruler-edge); stroke-width: 1; cursor: move; }
+.tick { fill: none; stroke: var(--tick); }
+.t-cm { stroke-width: 1.5; }
+.t-half { stroke-width: 1.2; }
+.t-mm { stroke-width: 1; }
+.num { fill: var(--tick); font: 500 12px var(--font-num); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.unit { fill: var(--tick); font: 400 10px var(--font-body); text-anchor: middle; }
+.ruler-static { pointer-events: none; }
+.pivot { fill: var(--accent); stroke: var(--paper); stroke-width: 1.2; }
+#handle { cursor: grab; }
+.handle-disc { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.handle-arc { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.handle-head { fill: #fff; }
+#ruler.locked #rbody { pointer-events: none; cursor: default; }
+#ruler.locked #handle { display: none; }
+
+#pencil { cursor: grab; }
+#paper.placing { cursor: crosshair; }
+#paper.placing #ruler, #paper.placing #pencil { pointer-events: none; }
+.letter { font: 500 26px var(--font-num); text-anchor: middle; dominant-baseline: central; fill: var(--ink); user-select: none; -webkit-user-select: none; pointer-events: none; }
+.arc { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.c-leg { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; }
+.c-needle { fill: var(--muted); }
+.c-hinge { fill: var(--muted); stroke: var(--paper); stroke-width: 2; cursor: move; }
+.c-knob { fill: var(--muted); stroke: var(--paper); stroke-width: 1.5; cursor: move; }
+.c-center { fill: var(--accent); pointer-events: none; }
+.c-hit { fill: none; stroke: transparent; stroke-width: 24; stroke-linecap: round; pointer-events: stroke; }
+#paper.placing #compass * { pointer-events: none; }
+#badge { pointer-events: none; }
+.pnum { fill: var(--tick); font: 500 9px var(--font-num); text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+.pnum2 { opacity: 0.7; }
+.pmark { fill: none; stroke: var(--tick); stroke-width: 0.8; stroke-dasharray: 3 3; }
+#paper.placing #prot { pointer-events: none; }
+.ic { opacity: 0; transition: opacity 0.18s; }
+.ic.show { opacity: 1; }
+#ansRow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 600 13.5px var(--font-body); color: var(--tray-fg); }
+#ansRow[hidden] { display: none; }
+#ansBox { flex: 1; min-width: 0; height: 34px; box-sizing: border-box; padding: 0 8px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--paper); color: var(--ink); font: 600 16px var(--font-num); }
+.tool { min-height: 32px; }
+#say { font-size: 14px; line-height: 1.6; padding: 10px 12px; min-height: 90px; margin-bottom: 6px; }
+#tray { padding-top: 8px; padding-bottom: 6px; }
+.sep { margin: 5px 0; }
+.row { margin-top: 4px; }
+.row .tool { min-height: 32px; }
+.tools4 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.tools4 .tool { flex-direction: column; justify-content: center; gap: 1px; margin-top: 0; padding: 4px 2px; min-height: 46px; font-size: 12.5px; text-align: center; }
+.tools4 .tool + .tool { margin-top: 0; }
+.tool + .tool { margin-top: 4px; }
+.m-ok { fill: #1f9a4a; } .m-bad { fill: #d0342c; }
+.m-pts { font: 700 14px var(--font-num); fill: #1f9a4a; dominant-baseline: central; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.ansmark { font: 700 14px var(--font-num); white-space: nowrap; } .ansmark.ok { color: #1f9a4a; } .ansmark.bad { color: #d0342c; } .ansmark[hidden] { display: none; }
+#ansBox[readonly] { opacity: 0.8; }
+.pens { display: flex; align-items: center; gap: 9px; margin: 8px 2px 2px; }
+.penlab { font: 600 12.5px var(--font-body); color: var(--muted); margin-right: 2px; }
+.pen { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--edge); background: var(--c); cursor: pointer; }
+.pen[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent); }
+.pen:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dot { fill: var(--ink); }
+.ic-bg { stroke: #fff; stroke-width: 1.5; }
+.ic-spread { fill: var(--accent); }
+.ic-rot { fill: #4a7fb5; }
+.ic-draw { fill: #1f9a4a; }
+.ic-glyph { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.b-ok { fill: #1f9a4a; }
+.b-bad { fill: #d02d2d; }
+.wood { fill: var(--wood); stroke: var(--pen-line); stroke-width: 0.6; stroke-linejoin: round; }
+.lead { fill: var(--ink); }
+.pen-band { fill: var(--ink); }
+.facet-l { fill: var(--pen-b); }
+.facet-m { fill: var(--pen-a); }
+.facet-r { fill: var(--pen-c); }
+.pen-outline { stroke: var(--pen-line); stroke-width: 0.7; fill: none; }
+.ferrule { fill: var(--ferrule); stroke: var(--pen-line); stroke-width: 0.5; }
+.ferrule-line { stroke: var(--pen-line); stroke-width: 0.5; opacity: 0.6; }
+.eraser { fill: var(--eraser); stroke: var(--pen-line); stroke-width: 0.5; }
+
+#tray {
+  flex: none;
+  width: 200px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: var(--tray);
+  border-left: 1px solid var(--edge);
+  overflow-y: auto;
+}
+#tray h2 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge);
+  font: 700 18px/1.3 var(--font-display);
+}
+#say {
+  box-sizing: border-box;
+  min-height: 100px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--say-bg);
+  color: var(--say-fg);
+  font: 400 14.5px/1.7 var(--font-body);
+}
+#say .ok { color: #8be39a; margin-top: 6px; }
+#say .bad { color: #ff9d94; margin-top: 6px; }
+#say .note { color: #cfd8d4; font-size: 13px; margin-top: 6px; }
+#say .score { color: #fff; font: 700 22px/1.4 var(--font-display); margin-top: 8px; }
+#say .sum { color: #cfd8d4; font-size: 13px; }
+.hint { margin: 10px 0 0; font: 400 12.5px/1.6 var(--font-body); color: var(--muted); }
+.letter-sel { display: block; width: 100%; height: 34px; margin-top: 6px; padding: 0 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); color: var(--tray-fg); font: 500 14px var(--font-num); }
+.row { display: flex; gap: 6px; margin-top: 6px; }
+.row .tool { flex: 1; margin-top: 0; min-width: 0; padding: 3px 6px; gap: 5px; font-size: 13.5px; }
+.row .tool svg { width: 20px; height: 20px; }
+.row .letter-sel { width: 58px; margin-top: 0; height: auto; flex: none; }
+.sep { height: 1px; margin: 8px 0; background: var(--edge); }
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 3px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--tray-fg);
+  font: 600 14.5px/1.3 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.tool + .tool { margin-top: 5px; }
+.tool svg { width: 24px; height: 24px; flex: none; }
+.tool[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.tool:disabled { opacity: 0.5; cursor: default; }
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+#say { height: 158px; min-height: 0; overflow-y: auto; font-size: 13.5px; line-height: 1.65; scrollbar-width: thin; scrollbar-color: #8a948f transparent; }
+#say .q { color: #fff; }
+#say .q2 { color: var(--say-fg); margin-top: 6px; }
+#say .step { border-left: 5px solid #fff; padding-left: 9px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 6px; }
+.mbtn { height: 34px; padding: 0 2px; border: 1px solid var(--edge); border-radius: 8px; background: var(--paper); color: var(--tray-fg); font: 600 12.5px var(--font-body); cursor: pointer; }
+.mbtn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.mbtn:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.chip { min-width: 0; height: 30px; padding: 0; border: 2.5px solid var(--edge); border-radius: 8px; background: var(--paper); color: var(--tray-fg); font: 600 12.5px var(--font-num); cursor: pointer; }
+.chip:disabled { opacity: 0.45; cursor: default; }
+.chip.did { color: #fff; }
+.qbtn { margin-top: 8px; min-height: 32px; font-size: 13px; }
+#chipsWrap[hidden], #freeTools[hidden] { display: none; }
+
+/* Phones and tablets: the board fills the width, the panel moves underneath. */
+@media (max-width: 931px) {
+  body { padding-block: 12px; }
+  #scaler { width: 100% !important; height: auto !important; }
+  #box { width: 100%; height: auto; transform: none !important; }
+  #main { flex-direction: column; height: auto; }
+  #paper { width: 100%; height: auto; aspect-ratio: 700 / 594; }
+  #tray { width: 100%; border-left: 0; border-top: 1px solid var(--edge); overflow: visible; }
+  #say { height: 170px; }
+  #top { padding: 0 16px; }
+  #top h1 { font-size: 16px; }
+  #top p { font-size: 12px; }
+  .num { font-size: 15px; }
+  .pnum { font-size: 11px; }
+  .unit { font-size: 13px; }
+}
+</style>
+<style>
+:root { --blue: #2468d4; --green: #2a9d4a; --gold: #b07a00; --halo: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --blue: #6aa2ff; --green: #5fd07e; --gold: #ffd84d; --halo: #1c2321; } }
+:root[data-theme="dark"] { --blue: #6aa2ff; --green: #5fd07e; --gold: #ffd84d; --halo: #1c2321; }
+.t { font: 600 20px var(--font-num); text-anchor: middle; paint-order: stroke; stroke: var(--halo); stroke-width: 5px; stroke-linejoin: round; }
+.f { font: 600 22px var(--font-num); text-anchor: middle; fill: var(--ink); }
+.f .o { fill: #d9731a; } .f .r { fill: var(--line-red); } .f .b { fill: var(--blue); } .f .g { fill: var(--green); } .f .k { fill: var(--gold); }
+.f2 { font: 500 17px var(--font-body); fill: var(--ink); } .f2 .h { font-weight: 700; fill: var(--gold); } .f2 .r { fill: var(--line-red); font-family: var(--font-num); font-weight: 600; } .f2 .b { fill: var(--blue); font-family: var(--font-num); font-weight: 600; }
+.f3 { font: 600 24px var(--font-num); fill: var(--ink); } .f3 .r { fill: var(--line-red); } .f3 .b { fill: var(--blue); } .f3 .k { fill: var(--gold); } .f3 .why { font: 500 16px var(--font-body); fill: var(--tray-fg); }
+.ray { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.hd { fill: var(--accent); stroke: #fff; stroke-width: 3; cursor: grab; }
+.hint { font-size: 12.5px; line-height: 1.55; margin: 4px 2px 8px; color: var(--tray-fg); }
+.modes3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+#paper { touch-action: none; }
+.chip.did { background: var(--accent); border-color: var(--accent); }
+#expWrap[hidden], #proofWrap[hidden], #rWrap[hidden] { display: none; }
+</style>
+<style>.f .g,.f2 .g,.f3 .g,.g{fill:var(--green)}</style>
+<div id="scaler">
+  <div id="box">
+    <header id="top">
+      <div>
+        <h1>එකම ඛණ්ඩයේ කෝණ </h1>
+        <p>වෘත්තයක එකම ඛණ්ඩයේ පිහිටි කෝණ එකිනකට සමාන වේ.</p>
+      </div>
+      <button class="snd" id="soundBtn" type="button" aria-pressed="true" aria-label="ශබ්දය" title="ශබ්දය"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path class="wave" d="M15.7 8.8a4.6 4.6 0 0 1 0 6.4M18.3 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </header>
+    <div id="main">
+      <svg id="paper" width="700" height="594" viewBox="0 0 700 594" role="img" aria-label="එකම ඛණ්ඩයේ කෝණ ප්‍රමේයය">
+        <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path class="grid-line" d="M40 0H0V40"/></pattern></defs>
+        <rect class="paper-bg" width="700" height="594"/>
+        <rect class="grid-fill" width="700" height="594"/>
+        <g id="dyn"></g>
+      </svg>
+      <aside id="tray">
+        <div id="say" aria-live="polite"></div>
+        <div class="modes3"><button class="mbtn" id="mExp" type="button" aria-pressed="true">ඔබම බලමු</button><button class="mbtn" id="mR" type="button" hidden style="display:none" aria-pressed="false">සම්පාත</button><button class="mbtn" id="mProof" type="button" aria-pressed="false">සාධනය</button></div>
+        <div id="expWrap"><div class="hint">A, B, C, D ඇදගෙන ∠ACB හා ∠ADB බලන්න.</div></div>
+        <div id="rWrap" hidden><button class="tool" id="rGo" type="button" style="margin:6px 0;width:100%">කැරකවමු</button><div class="hint">△AOB, O වටා 180° කැරකවමු.</div></div>
+        <div id="proofWrap" hidden>
+          <div class="chips"><button class="chip" id="s1" type="button">1</button><button class="chip" id="s2" type="button" disabled>2</button><button class="chip" id="s3" type="button" disabled>3</button><button class="chip" id="s4" type="button" disabled>4</button></div>
+          <div class="hint">පියවර 1 සිට අනුපිළිවෙලින් ඔබන්න.</div>
+        </div>
+        <div class="sep"></div>
+        <button class="tool" id="resetBtn" type="button"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13a8 8 0 1 0 2.6-5.9"/><path d="M5 4.5v4.6h4.6"/></svg><span>නැවත</span></button>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var DEG = Math.PI / 180;
+  function el(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function ease(k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  var sfx = (function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    var ctx = null, master = null, noise = null, on = true, sc = null;
+    try { if (window.localStorage.getItem('kk-sound') === 'off') on = false; } catch (e) {}
+    function get() {
+      if (!on || !AC) return null;
+      if (!ctx) {
+        try { ctx = new AC(); } catch (e) { return null; }
+        master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+        noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+        var d = noise.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }
+    function tone(f1, f2, dur, type, vol, delay) {
+      var c = get(); if (!c) return;
+      var t = c.currentTime + (delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f1, t);
+      if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.03);
+    }
+    function scratchStop() {
+      if (!sc) return;
+      var s = sc; sc = null;
+      var t = ctx.currentTime;
+      s.g.gain.cancelScheduledValues(t);
+      s.g.gain.setTargetAtTime(0, t, 0.03);
+      s.src.stop(t + 0.25);
+    }
+    function scratchStart() {
+      var c = get(); if (!c) return;
+      scratchStop();
+      var src = c.createBufferSource(); src.buffer = noise; src.loop = true;
+      var f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = 1.1;
+      var g = c.createGain(); g.gain.value = 0;
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start();
+      g.gain.setTargetAtTime(0.16, c.currentTime, 0.05);
+      sc = { src: src, g: g };
+    }
+    return {
+      scratchStart: scratchStart,
+      level: function (v) { if (sc) sc.g.gain.setTargetAtTime(v, ctx.currentTime, 0.03); },
+      good: function () { tone(660, 660, 0.12, 'triangle', 0.12); tone(990, 990, 0.2, 'triangle', 0.1, 0.1); },
+      bad: function () { tone(220, 160, 0.3, 'sawtooth', 0.07); },
+      letter: function () { tone(660, 660, 0.09, 'triangle', 0.12); tone(990, 990, 0.12, 'triangle', 0.08, 0.07); },
+      scratchStop: scratchStop,
+      tick: function () { tone(1800, 1200, 0.03, 'square', 0.04); },
+      on: function () { tone(520, 780, 0.09, 'triangle', 0.12); tone(780, 1040, 0.08, 'triangle', 0.08, 0.06); },
+      off: function () { tone(700, 420, 0.1, 'triangle', 0.1); },
+      done: function () { tone(660, 660, 0.12, 'triangle', 0.12); tone(880, 880, 0.12, 'triangle', 0.1, 0.1); tone(1320, 1320, 0.22, 'triangle', 0.08, 0.2); },
+      reset: function () { tone(500, 250, 0.18, 'sine', 0.1); },
+      isOn: function () { return on; },
+      setOn: function (v) {
+        on = v;
+        if (!v) scratchStop();
+        try { window.localStorage.setItem('kk-sound', v ? 'on' : 'off'); } catch (e) {}
+      }
+    };
+  })();
+  var svg = el('paper'), dyn = el('dyn'), say = el('say'), soundBtn = el('soundBtn');
+  var mExp = el('mExp'), mR = el('mR'), mProof = el('mProof'), expWrap = el('expWrap'), rWrap = el('rWrap'), proofWrap = el('proofWrap'), resetBtn = el('resetBtn'), rGo = el('rGo');
+  var chips = [1, 2, 3, 4].map(function (i) { return el('s' + i); });
+  var RED = 'var(--line-red)', BLU = 'var(--blue)', GRN = 'var(--green)', GLD = 'var(--gold)', INK = 'var(--ink)';
+  function dist(p, q) { return Math.hypot(p.x - q.x, p.y - q.y); }
+
+  var tA = 3.9, tB = 5.5, tC = 1.9, tDD = 0.8, OXe = 350, OYe = 320, RR0 = 170, tD = 0.45, BXe = 170, CXe = 530, BYe = 440, UU = 30, drag = '';
+  var mode = 'exp', st = 0, pr = 0, done = 0, busy = false, raf = 0, rk = 0;
+
+  function f1(n) { return Math.round(n * 10) / 10; }
+  function PT(o, a, r) { return { x: o.x + r * Math.cos(a * DEG), y: o.y - r * Math.sin(a * DEG) }; }
+  function sec(o, a1, a2, r) { var p1 = PT(o, a1, r), p2 = PT(o, a2, r); return 'M' + f1(o.x) + ' ' + f1(o.y) + 'L' + f1(p1.x) + ' ' + f1(p1.y) + 'A' + r + ' ' + r + ' 0 0 0 ' + f1(p2.x) + ' ' + f1(p2.y) + 'Z'; }
+  function span(c, t) { return '<tspan class="' + c + '">' + t + '</tspan>'; }
+  function vis(k) { return st > k ? 1 : (st === k ? ease(pr) : 0); }
+  function T(x, y, txt, col, fs, anc) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" class="t" font-size="' + (fs || 20) + '" fill="' + col + '"' + (anc ? ' style="text-anchor:' + anc + '"' : '') + '>' + txt + '</text>'; }
+  function dirA(o, p) { return Math.atan2(o.y - p.y, p.x - o.x) / DEG; }
+  function wp(o, p, q, r, col, op, sw) {
+    var a1 = dirA(o, p), a2 = dirA(o, q), d = ((a2 - a1 + 540) % 360) - 180, s0 = d > 0 ? a1 : a2;
+    return '<path d="' + sec(o, s0, s0 + Math.abs(d), r) + '" fill="var(--' + col + ')" fill-opacity="' + op + '" stroke="var(--' + col + ')" stroke-width="' + (sw || 2.2) + '"/>';
+  }
+  function angAt(o, p, q) { return Math.abs(((dirA(o, q) - dirA(o, p) + 540) % 360) - 180); }
+  function dot(p, r) { return '<circle cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + (r || 4.5) + '" fill="' + INK + '"/>'; }
+  function tri(p, q, r, fill, op) { return '<path d="M' + f1(p.x) + ' ' + f1(p.y) + 'L' + f1(q.x) + ' ' + f1(q.y) + 'L' + f1(r.x) + ' ' + f1(r.y) + 'Z" fill="var(--' + fill + ')" fill-opacity="' + op + '"/>'; }
+  function par(p, q, n, col) {
+    var m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, nx = -uy, ny = ux, d = '';
+    for (var i = 0; i < n; i++) { var o = (i - (n - 1) / 2) * 9, cx = m.x + ux * o, cy = m.y + uy * o; d += 'M' + f1(cx - ux * 6 + nx * 7) + ' ' + f1(cy - uy * 6 + ny * 7) + 'L' + f1(cx + ux * 4) + ' ' + f1(cy + uy * 4) + 'L' + f1(cx - ux * 6 - nx * 7) + ' ' + f1(cy - uy * 6 - ny * 7); }
+    return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function tk(p, q, n, col) {
+    var m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, dx = q.x - p.x, dy = q.y - p.y, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, nx = -uy * 9, ny = ux * 9, d = '';
+    for (var i = 0; i < n; i++) { var o = (i - (n - 1) / 2) * 7, cx = m.x + ux * o, cy = m.y + uy * o; d += 'M' + f1(cx - nx) + ' ' + f1(cy - ny) + 'L' + f1(cx + nx) + ' ' + f1(cy + ny); }
+    return '<path d="' + d + '" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>';
+  }
+  function ray4(P, Q, R, S, col, op) { return '<path d="M' + [P, Q, R, S].map(function (q) { return f1(q.x) + ' ' + f1(q.y); }).join('L') + 'Z" class="ray" fill="var(--' + col + ')" fill-opacity="' + op + '" stroke-linejoin="round"/>'; }
+  function seg(p, q, col, w, extra) { return '<path d="M' + f1(p.x) + ' ' + f1(p.y) + 'L' + f1(q.x) + ' ' + f1(q.y) + '" stroke="' + col + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" ' + (extra || '') + '/>'; }
+  function rm(P, u, v, n) { var l1 = Math.hypot(u.x - P.x, u.y - P.y), l2 = Math.hypot(v.x - P.x, v.y - P.y), a = { x: (u.x - P.x) / l1 * n, y: (u.y - P.y) / l1 * n }, b = { x: (v.x - P.x) / l2 * n, y: (v.y - P.y) / l2 * n }; return '<path d="M' + f1(P.x + a.x) + ' ' + f1(P.y + a.y) + 'L' + f1(P.x + a.x + b.x) + ' ' + f1(P.y + a.y + b.y) + 'L' + f1(P.x + b.x) + ' ' + f1(P.y + b.y) + '" fill="none" stroke="#6b7570" stroke-width="1.8"/>'; }
+
+  function lp(p, q, t) { return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }; }
+  function foot(P, Q, R) { var dx = R.x - Q.x, dy = R.y - Q.y, t = ((P.x - Q.x) * dx + (P.y - Q.y) * dy) / (dx * dx + dy * dy); return { x: Q.x + t * dx, y: Q.y + t * dy }; }
+  function labs(A, B, C, D, E) {
+    return dot(A) + dot(B) + dot(C) + dot(D) + dot(E) + T(A.x, A.y - 14, 'A', INK, 24, 'middle') + T(B.x - 16, B.y + 22, 'B', INK, 24, 'middle') + T(C.x + 16, C.y + 22, 'C', INK, 24, 'middle') + T(D.x - 18, D.y + 6, 'D', INK, 24, 'middle') + T(E.x + 18, E.y + 6, 'E', INK, 24, 'middle');
+  }
+  function cpt(O, r, t) { return { x: O.x + r * Math.cos(t), y: O.y + r * Math.sin(t) }; }
+  function chordFoot(O, A, B) { return foot(O, A, B); }
+  function circ(O, r) { return '<circle cx="' + f1(O.x) + '" cy="' + f1(O.y) + '" r="' + r + '" fill="var(--blue)" fill-opacity="0.05" stroke="' + INK + '" stroke-width="2.8"/>'; }
+  function lab2(O, C, P, n, txt, fs) { var l = Math.hypot(P.x - O.x, P.y - O.y) || 1; return T(P.x + (P.x - O.x) / l * n, P.y + (P.y - O.y) / l * n + 8, txt, INK, fs || 24, 'middle'); }
+  function ad(a, b) { var d = (a - b) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; }
+  function valid(a, b, c) {
+    var d = ad(b, a), sep = Math.abs(d), e = ad(c, a);
+    if (sep < 0.5 || sep > Math.PI - 0.15) return false;
+    if (e * d > 0 && Math.abs(e) < sep) return false;
+    return Math.abs(ad(c, a)) > 0.3 && Math.abs(ad(c, b)) > 0.3;
+  }
+  function renderExp() {
+    var O = { x: OXe, y: OYe }, A = cpt(O, RR0, tA), B = cpt(O, RR0, tB), C = cpt(O, RR0, tC), D = cpt(O, RR0, tDD), s = '';
+    var ac = angAt(C, A, B), ad_ = angAt(D, A, B), sw = ad(tB, tA) > 0 ? 1 : 0;
+    s += circ(O, RR0) + wp(C, A, B, 36, 'blue', 0.45) + wp(D, A, B, 36, 'green', 0.45);
+    s += '<path d="M' + f1(A.x) + ' ' + f1(A.y) + 'A' + RR0 + ' ' + RR0 + ' 0 0 ' + sw + ' ' + f1(B.x) + ' ' + f1(B.y) + '" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" opacity="0.8"/>';
+    s += seg(C, A, BLU, 2.8) + seg(C, B, BLU, 2.8) + seg(D, A, GRN, 2.8) + seg(D, B, GRN, 2.8);
+    s += dot(A) + dot(B) + dot(C) + dot(D);
+    s += lab2(O, O, A, 22, 'A') + lab2(O, O, B, 22, 'B') + lab2(O, O, C, 22, 'C') + lab2(O, O, D, 22, 'D');
+    [A, B, C, D].forEach(function (q) { s += '<circle cx="' + f1(q.x) + '" cy="' + f1(q.y) + '" r="10" class="hd"/>'; });
+    s += T(24, 44, '∠ACB = ' + Math.round(ac) + '°', BLU, 24, 'start') + T(24, 82, '∠ADB = ' + Math.round(ad_) + '°', GRN, 24, 'start') + T(24, 126, '∠ACB = ∠ADB  ✓', GRN, 22, 'start');
+    s += T(350, 572, 'ඕනෑම ලක්ෂ්‍ය ඇදගෙන, කෝණ දෙක සංසන්දනය කරන්න.', 'var(--muted)', 18, 'middle');
+    dyn.innerHTML = s;
+  }
+  function render() {
+    if (mode === 'exp') { renderExp(); return; }
+    var s = '', pul = 0.15 * Math.sin(pr * Math.PI), v = [0, vis(1), vis(2), vis(3), vis(4)];
+    var O = { x: 230, y: 125 }, r = 92, A = cpt(O, r, 3.95), B = cpt(O, r, 5.45), C = cpt(O, r, 2.1), D = cpt(O, r, 0.7);
+    function o(k) { return st === k ? 0.55 : (st > k ? 0.25 : 0); }
+    s += circ(O, r);
+    if (st >= 1) s += '<g opacity="' + f1(v[1]) + '">' + wp(O, A, B, 24, 'gold', 0.12) + '</g>';
+    if (o(2) > 0) s += wp(O, A, B, 28, 'gold', o(2)) + wp(C, A, B, 26, 'blue', o(2));
+    if (o(3) > 0) s += wp(D, A, B, 26, 'green', o(3));
+    s += seg(C, A, INK, 2.6) + seg(C, B, INK, 2.6) + seg(D, A, INK, 2.6) + seg(D, B, INK, 2.6);
+    if (st >= 1) s += '<g opacity="' + f1(v[1]) + '">' + seg(O, A, GLD, 2.8) + seg(O, B, GLD, 2.8) + dot(O) + T(O.x + 2, O.y + 24, 'O', INK, 24, 'middle') + '</g>';
+    if (st === 2) s += seg(C, A, BLU, 3.6) + seg(C, B, BLU, 3.6);
+    if (st === 3) s += seg(D, A, GRN, 3.6) + seg(D, B, GRN, 3.6);
+    if (st === 4) s += wp(C, A, B, 26, 'blue', 0.5 + pul) + wp(D, A, B, 40, 'green', 0.5 + pul);
+    s += dot(A) + dot(B) + dot(C) + dot(D);
+    s += lab2(O, O, A, 20, 'A') + lab2(O, O, B, 20, 'B') + lab2(O, O, C, 20, 'C') + lab2(O, O, D, 20, 'D');
+    var h = 'style="font-size:17px"', fs = 'style="font-size:20px"', WY = 'x="500" class="why" style="font-size:15px"';
+    function L3(y, k, txt, why, cls) { return v[k] > 0 ? '<text x="46" y="' + y + '" class="f3" ' + fs + ' opacity="' + v[k] + '">' + span(cls, txt) + (why ? '<tspan ' + WY + '>( ' + why + ' )</tspan>' : '') + '</text>' : ''; }
+    s += '<text x="30" y="264" class="f2" ' + h + '><tspan class="h">දත්තය :</tspan>  AB චාපය මගින් එකම ඛණ්ඩයේ ∠ACB හා ∠ADB සාදයි.</text>';
+    s += '<text x="30" y="290" class="f2" ' + h + '><tspan class="h">සා. කළ යුත්ත :</tspan>  ' + span('g', '∠ACB = ∠ADB') + '</text>';
+    if (v[1] > 0) s += '<text x="30" y="318" class="f2" ' + h + ' opacity="' + v[1] + '"><tspan class="h">නිර්මාණය :</tspan>  O කේන්ද්‍රය ලෙස OA හා OB යා කරන්න.</text>';
+    if (v[2] > 0) s += '<text x="30" y="350" class="f2" ' + h + ' opacity="' + v[2] + '"><tspan class="h">සාධනය :</tspan>  කේන්ද්‍ර කෝණ ප්‍රමේයයෙන්,</text>';
+    s += L3(378, 2, '∠AOB = 2 ∠ACB', 'AB චාපය', 'b') + L3(406, 3, 'එසේම  ∠AOB = 2 ∠ADB', 'AB චාපය', 'g');
+    s += L3(440, 4, 'එබැවින්  2 ∠ACB = 2 ∠ADB', '', 'k');
+    if (v[4] > 0) s += '<text x="46" y="480" class="f3" id="fin" ' + fs + ' opacity="' + v[4] + '">⇒  ' + span('g', '∠ACB = ∠ADB') + '</text>';
+    dyn.innerHTML = s;
+    var fin = el('fin');
+    if (fin) { var bb = fin.getBBox(), u2 = '';
+      [490, 495].forEach(function (yy) { u2 += '<path d="M' + f1(bb.x - 4) + ' ' + yy + 'H' + f1(bb.x + bb.width + 4) + '" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity="' + v[4] + '"/>'; });
+      dyn.insertAdjacentHTML('beforeend', u2); }
+  }
+  var EXP_T = 'A, B, C, D ඇදගන්න. ∠ACB හා ∠ADB සමානද?';
+  var R_T = '';
+  var PROOF_T = 'දත්තය හා සාධනය කළ යුත්ත බලන්න. පියවර 1 ඔබන්න.';
+function showText(t, col) {
+    say.textContent = '';
+    var q = document.createElement('div'); q.className = 'step'; q.style.borderLeftColor = col || '#fff'; q.textContent = t; say.appendChild(q); say.scrollTop = 0;
+  }
+
+  var TXT = [
+    'O කේන්ද්‍රය ලෙස OA හා OB යා කරන්න.',
+    'AB චාපය මගින් කේන්ද්‍රයේ ∠AOB ද, පරිධියේ ∠ACB ද සාදයි. කේන්ද්‍ර කෝණ ප්‍රමේයයෙන් ∠AOB = 2 ∠ACB.',
+    'එසේම AB චාපය මගින් පරිධියේ ∠ADB සාදයි. එනිසා ∠AOB = 2 ∠ADB.',
+    '2 ∠ACB = 2 ∠ADB. දෙපැත්තම 2 න් බෙදූ විට ∠ACB = ∠ADB.'
+  ];
+  var COLS = ['#ffd84d', '#6aa2ff', '#6ee09a', '#6ee09a'];
+  function sync() {
+    chips.forEach(function (b, i) { b.disabled = busy || done !== i; b.classList.toggle('did', done > i); });
+    rGo.disabled = busy;
+    [[mExp, 'exp'], [mProof, 'proof']].forEach(function (m) { m[0].setAttribute('aria-pressed', String(mode === m[1])); m[0].disabled = busy; });
+    expWrap.hidden = mode !== 'exp'; rWrap.hidden = mode !== 'mov'; proofWrap.hidden = mode !== 'proof'; render();
+  }
+  function resetAll() { cancelAnimationFrame(raf); busy = false; st = 0; pr = 0; done = 0; rk = 0; showText(mode === 'exp' ? EXP_T : (mode === 'mov' ? R_T : PROOF_T), '#fff'); sync(); }
+  function runStep(n) {
+    if (busy || done !== n - 1 || mode !== 'proof') return;
+    busy = true; st = n; pr = 0; sfx.on(); sync();
+    var text = TXT[n - 1], t0 = performance.now(), dur = 2000;
+    function f(now) {
+      var k = clamp((now - t0) / dur, 0, 1); pr = n === 99 ? k : clamp(k * 1.5, 0, 1);
+      showText(text.slice(0, Math.floor(text.length * clamp(k * 1.5, 0, 1))), COLS[n - 1]); render();
+      if (k < 1) { raf = requestAnimationFrame(f); return; }
+      pr = 1; busy = false; done = n; showText(text, COLS[n - 1]);
+      if (n === 4) sfx.done(); else sfx.tick();
+      sync();
+    }
+    raf = requestAnimationFrame(f);
+  }
+  chips.forEach(function (b, i) { b.addEventListener('click', function () { runStep(i + 1); }); });
+  
+  function setMode(m) { if (busy || m === mode) return; mode = m; resetAll(); }
+  mExp.addEventListener('click', function () { setMode('exp'); });
+  mR.addEventListener('click', function () { setMode('mov'); });
+  mProof.addEventListener('click', function () { setMode('proof'); });
+  resetBtn.addEventListener('click', function () { if (busy) { cancelAnimationFrame(raf); busy = false; } tA = 3.9; tB = 5.5; tC = 1.9; tDD = 0.8; sfx.reset(); resetAll(); });
+
+  function toSvg(e) { var r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * 700 / r.width, y: (e.clientY - r.top) * 594 / r.height }; }
+  svg.addEventListener('pointerdown', function (e) {
+    if (busy || mode !== 'exp') return; var p = toSvg(e), O = { x: OXe, y: OYe }, best = 30; drag = '';
+    [['A', tA], ['B', tB], ['C', tC], ['D', tDD]].forEach(function (q) { var d = dist(p, cpt(O, RR0, q[1])); if (d < best) { best = d; drag = q[0]; } });
+    if (!drag) return; svg.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!drag) return; var p = toSvg(e), t = Math.atan2(p.y - OYe, p.x - OXe);
+    var a = drag === 'A' ? t : tA, b = drag === 'B' ? t : tB, c = drag === 'C' ? t : tC, d = drag === 'D' ? t : tDD;
+    if (!valid(a, b, c) || !valid(a, b, d)) return; tA = a; tB = b; tC = c; tDD = d; render();
+  });
+  function up() { drag = ''; }
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  soundBtn.setAttribute('aria-pressed', String(sfx.isOn()));
+  soundBtn.addEventListener('click', function () { var v = !sfx.isOn(); sfx.setOn(v); soundBtn.setAttribute('aria-pressed', String(v)); if (v) sfx.on(); });
+  resetAll();
+})();
+</script>

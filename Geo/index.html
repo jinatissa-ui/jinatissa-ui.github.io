@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ජ්‍යාමිතිය ප්‍රමේය සාධනය</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d2b6b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ජ්‍යාමිතිය">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" href="images/icon-192.png">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: "Noto Sans Sinhala", "Iskoola Pota", sans-serif; background: #e6ecf5; }
+  body { height: 100vh; height: 100dvh; display: flex; justify-content: center; align-items: center; padding: 8px; }
+  .book { width: 100%; max-width: 1020px; height: 100%; max-height: 760px; border: 1px solid #b5c2d4; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.1); display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+  #box { flex: 1; min-height: 0; position: relative; display: flex; justify-content: center; align-items: center; }
+  .cover { width: 100%; height: 100%; object-fit: contain; display: block; background: #bfe3fb; cursor: pointer; }
+  #frm { width: 100%; height: 100%; border: 0; display: block; }
+  .toc { width: 100%; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 20px; }
+  .toc-title { font-size: 20px; font-weight: bold; color: #003366; border-bottom: 1px solid #d8e2ee; padding-bottom: 6px; margin-bottom: 10px; }
+  .toc-list { list-style: decimal; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 16px; margin: 0; padding-left: 24px; }
+  .toc-item { cursor: pointer; padding: 6px 6px; border-radius: 4px; font-size: 13px; line-height: 1.4; }
+  .toc-item:hover, .toc-item:active { background: #dde6f3; }
+  .nav { flex: none; background: #ddf; border-top: 1px solid #b8b8e6; padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; align-items: center; gap: 10px; }
+  .nb { min-width: 44px; height: 44px; padding: 6px; border: 1px solid #b8b8e6; border-radius: 10px; background: #fff; color: #1d2b6b; font: 700 18px sans-serif; cursor: pointer; display: grid; place-items: center; }
+  .nb img { width: 28px; height: 28px; object-fit: contain; display: block; }
+  .nb:disabled { opacity: .4; cursor: default; }
+  .nb:focus-visible { outline: 2px solid #d4552a; outline-offset: 2px; }
+  .nb.txt { padding: 6px 14px; font-size: 15px; font-family: inherit; }
+  #pg { min-width: 74px; text-align: center; font: 600 14px sans-serif; color: #1d2b6b; }
+  #ins { position: fixed; left: 8px; right: 8px; bottom: 64px; z-index: 5; background: #1d2b6b; color: #fff; border-radius: 10px; padding: 10px 12px; display: none; align-items: center; gap: 10px; font-size: 14px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  #ins.on { display: flex; }
+  #ins button { border: 0; border-radius: 8px; padding: 8px 12px; font: 700 14px inherit; cursor: pointer; }
+  #insGo { background: #ffd84d; color: #1d2b6b; } #insX { background: transparent; color: #fff; font-size: 18px; }
+  @media (max-width: 720px) { .toc-list { grid-template-columns: repeat(2, 1fr); gap: 2px 10px; } .toc-item { font-size: 14px; } body { padding: 0; } .book { border-radius: 0; max-height: none; border: 0; } }
+  @media (max-width: 480px) { .toc-list { grid-template-columns: 1fr; } .nav { gap: 6px; } .nb { min-width: 42px; } #pg { min-width: 60px; } }
+</style>
+</head>
+<body>
+<div class="book">
+  <div id="box"></div>
+  <div class="nav">
+    <button class="nb" id="bFirst" type="button" title="මුලට" aria-label="මුලට"><img src="images/first.png" alt="" onerror="this.replaceWith('⏮')"></button>
+    <button class="nb" id="bBack" type="button" title="ආපසු" aria-label="ආපසු"><img src="images/back.png" alt="" onerror="this.replaceWith('◀')"></button>
+    <button class="nb txt" id="bToc" type="button" title="පටුන">පටුන</button>
+    <span id="pg"></span>
+    <button class="nb" id="bNext" type="button" title="ඉදිරියට" aria-label="ඉදිරියට"><img src="images/next.png" alt="" onerror="this.replaceWith('▶')"></button>
+    <button class="nb" id="bLast" type="button" title="අගට" aria-label="අගට"><img src="images/last.png" alt="" onerror="this.replaceWith('⏭')"></button>
+  </div>
+</div>
+<div id="ins" role="dialog"><span id="insT"></span><button id="insGo" type="button">ඉන්ස්ටෝල් කරන්න</button><button id="insX" type="button" aria-label="වසන්න">✕</button></div>
+<script>
+var TOTAL = 57;                 // pages/page1.html .. pages/page57.html
+var n = 0;                      // 0 = cover, 1 = contents, 2.. = page (n-1)
+var ar = ['බද්ධ කෝණ','බද්ධ කෝණ විලොමය','ප්‍රතිමුඛ කෝණ','සමාන්තර රේඛා','සමාන්තර රේඛා විලෝමය','ත්‍රිකෝණයක බාහිර කෝණ','ත්‍රිකෝණයක අභ්‍යන්තර කෝණ','අංගසාම්‍යය ප.කෝ.පා.','කෝ.කෝ.පා.','පා.පා.පා.','කර්ණ පා.','සමචද්විපාද ත්‍රිකෝණ','සමද්විපාද විලෝමය','ත්‍රිකෝණ අසමානතා1','ත්‍රිකෝණ අසමානතා2','ත්‍රිකෝණ අසමානතා3','බහුඅස්‍ර අභ්‍යන්තර කෝණ','බහුඅස්‍ර බාහිර කෝණ','සමාන්තරාස්‍ර ගුණ','සමාන්තරාස්‍ර විකර්ණ','සමාන්තරාස්‍රවීමේ අවශ්‍යතා','මධ්‍යලක්ෂ්‍ය ප්‍රමේය','මධ්‍යලක්ෂ්‍ය විලෝමය','සමන්තරාස්‍ර වර්ගඵල','සමන්තරාස්‍ර හා ත්‍රිකෝණ','සමාන්තර රේඛා අතර ත්‍රිකෝණ','වර්ගඵල විලෝම','පයිතගරස් ප්‍රමේය','පයිතගරස් විලෝමය','සමානුපාත','සමනුපාත විලෝම','සමකෝණී ත්‍රිකෝණ','වෘත්ත ජ්‍යාය','වෘත්ත ජ්‍යාය විලෝම','වෘත්ත කේන්ද්‍රකෝණ','එකම ඛණ්ඩකෝණ','අර්ධවෘත්ත කෝණ','වෘත්තචතුරස්‍ර','වෘත්තචතුරස්‍ර බාහිරකෝණ','වෘත්තචතුරස්‍ර විලෝම','ස්පර්ශක','බාහිර ලක්ෂයක සිට ස්පර්ශක','ඒකාන්තර වෘත්තඛණ්ඩ'];
+var ar2 = [1,2,3,4,5,7,8,9,10,11,12,13,14,16,17,18,20,21,23,24,25,27,28,30,31,32,33,35,36,38,39,40,42,43,44,45,46,48,49,51,52,53,54];
+var box = document.getElementById('box'), pg = document.getElementById('pg');
+
+function showPage() {
+  box.innerHTML = '';
+  if (n === 0) {
+    var im = document.createElement('img'); im.className = 'cover'; im.src = 'images/cover.png'; im.alt = 'ජ්‍යාමිතිය ප්‍රමේය සාධනය';
+    im.onclick = nxt; box.appendChild(im);
+  } else if (n === 1) {
+    var w = document.createElement('div'); w.className = 'toc';
+    var h = '<div class="toc-title">පටුන</div><ol class="toc-list">';
+    for (var i = 0; i < ar.length; i++) h += '<li class="toc-item" data-page="' + ar2[i] + '">' + ar[i] + ' (පිටුව ' + ar2[i] + ')</li>';
+    w.innerHTML = h + '</ol>';
+    w.addEventListener('click', function (e) { var li = e.target.closest('.toc-item'); if (li) { n = parseInt(li.getAttribute('data-page'), 10) + 1; showPage(); } });
+    box.appendChild(w);
+  } else {
+    var f = document.createElement('iframe'); f.id = 'frm'; f.src = 'pages/page' + (n - 1) + '.html'; f.title = 'පිටුව ' + (n - 1);
+    box.appendChild(f);
+  }
+  pg.textContent = n >= 2 ? (n - 1) + ' / ' + TOTAL : (n === 1 ? 'පටුන' : '');
+  document.getElementById('bFirst').disabled = n === 0;
+  document.getElementById('bBack').disabled = n === 0;
+  document.getElementById('bNext').disabled = n === TOTAL + 1;
+  document.getElementById('bLast').disabled = n === TOTAL + 1;
+  try { localStorage.setItem('pothe-n', String(n)); } catch (e) {}
+}
+function go(k) { n = Math.max(0, Math.min(TOTAL + 1, k)); showPage(); }
+function nxt() { go(n + 1); }
+document.getElementById('bFirst').onclick = function () { go(0); };
+document.getElementById('bBack').onclick = function () { go(n - 1); };
+document.getElementById('bNext').onclick = nxt;
+document.getElementById('bLast').onclick = function () { go(TOTAL + 1); };
+document.getElementById('bToc').onclick = function () { go(1); };
+document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(n + 1); else if (e.key === 'ArrowLeft') go(n - 1); });
+showPage();
+
+// ---- install (PWA) ----
+if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+var ins = document.getElementById('ins'), insT = document.getElementById('insT'), insGo = document.getElementById('insGo'), dp = null;
+function standalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone; }
+function closed() { try { return localStorage.getItem('pothe-ins') === 'x'; } catch (e) { return false; } }
+document.getElementById('insX').onclick = function () { ins.classList.remove('on'); try { localStorage.setItem('pothe-ins', 'x'); } catch (e) {} };
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault(); dp = e;
+  if (standalone() || closed()) return;
+  insT.textContent = 'මෙම පොත ෆෝන් එකට app එකක් ලෙස ඉන්ස්ටෝල් කරන්න.'; insGo.style.display = ''; ins.classList.add('on');
+});
+insGo.onclick = function () { if (!dp) return; dp.prompt(); dp.userChoice.then(function () { dp = null; ins.classList.remove('on'); }); };
+window.addEventListener('appinstalled', function () { ins.classList.remove('on'); });
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone() && !closed()) {
+  insT.textContent = 'ඉන්ස්ටෝල් කිරීමට Safari හි Share (⬆) බොත්තම ඔබා "Add to Home Screen" තෝරන්න.'; insGo.style.display = 'none'; ins.classList.add('on');
+}
+</script>
+</body>
+</html>

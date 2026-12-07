@@ -1,0 +1,16 @@
+{
+  "name": "ජ්‍යාමිතිය ප්‍රමේය සාධනය",
+  "short_name": "ජ්‍යාමිතිය",
+  "description": "ජ්‍යාමිතික ප්‍රමේය සාධනය - උපාලි පිනතිස්ස",
+  "lang": "si",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#bfe3fb",
+  "theme_color": "#1d2b6b",
+  "icons": [
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
