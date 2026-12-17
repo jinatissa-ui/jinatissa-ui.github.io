@@ -1,209 +1,119 @@
-﻿
-<head>
-<link rel='stylesheet' href='../css/mystyle.css' />
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
 <style>
-
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ol{font-size:20px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:120px}
 </style>
-<script></script>
-</head>
-<body onmousemove="mmov(event)">
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 style='background:white'>අභ්‍යාස</h2>
+<p>&nbsp; &nbsp; &nbsp;පහත වගුවේ දැකවෙන  A හා B කුලක  සඳහා  නිවැරදි අංකනය  ඉදිරියෙන් යොදන්න.<br><span style='color:red'>
+පළමු ව පිළිතුරු කොටුවකට ක්ලික්  කරන්න. දෙවනුව  අංකනයකට  ක්ලික් කරන්න. </span></p>
+
+<table border=1 style='border-collapse:collapse;font-size:18px' width='380px' height='270px'>
+<tr><td>&nbsp;</td><th>A</th><th>B</th><th>පිළිතුර</th><td width='30px'></td></tr>
+<tr><td>1.</td><td >{1,2,3,4,5}</td><td>
+{3,2,1}</td><th id='t1' style='cursor:pointer' onclick='hit1()'></th><td id='cw1' style='color:red'></td></tr>
+
+<tr><td>2.</td><td >{1,7,4}</td><td>
+{4,6,3,7}</td><th id='t2' style='cursor:pointer' onclick='hit2()'></th><td id='cw2' style='color:red'></td></tr>
+
+<tr><td>3.</td><td >{567 හි අංක}</td><td>{6257 හි අංක}</td><th id='t3' style='cursor:pointer' onclick='hit3()'></th><td id='cw3' style='color:red'></td></tr>
+
+<tr><td>4.</td><td >{BAD හි අකුරු}</td><td>{BANK හි අකුරු }</td><th id='t4' style='cursor:pointer' onclick='hit4()'></th><td id='cw4' style='color:red'></td></tr>
+
+<tr ><td>5.</td><td >{a,b}</td><td>{A,B,C}</td><th id='t5' style='cursor:pointer' onclick='hit5()'></th><td id='cw5' style='color:red'></td></tr>
+
+<tr><td>6.</td><td >{BAD හි අකුරු}</td><td>{BANK හි අකුරු }</td><th id='t6' style='cursor:pointer' onclick='hit6()'></th><td id='cw6' style='color:red'></td></tr>
+
+<tr ><td>7.</td><td >{a,b}</td><td>{A,B,C}</td><th id='t7' style='cursor:pointer' onclick='hit7()'></th><td id='cw7' style='color:red'></td></tr>
 
 
-
-<p class='div1'>&nbsp; &nbsp; &nbsp; දිශාව දුරත් සමග කියවමු. දක්වමු.</p>
-
-<table><tr><td>
-<svg width='380px' height='360px' id="svg1" style="">
-<line fill="none" id="svg_1" stroke="#000000" x1="180" x2="180" y1="20" y2="360"/>
-  <line fill="none" id="svg_2" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="0" x2="360" y1="180" y2="180"/>
-  <line fill="none" id="svg_3" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="180.125" x2="176.625" y1="20.25" y2="26.75"/>
-  <line fill="none" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="180.125" x2="183.625" y1="20.75" y2="26.25"/>
-  <text cy="30" fill="#0000bf" font-family="serif" font-size="20" font-weight="bold" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="180.125" xml:space="preserve" y="18.75">N</text>
-  
-  <line fill="none" id="lin" stroke="#f00"  x1="180" x2="180" y1="180" y2="40" style="display:none";/>
-  
-  
-  
-  <circle cx="180" cy="40" fill="#000" id="dot" r=2 style="display:none";/>
-  
- <text  font-family="arial" font-size="16" id="pp"  x="180" y="35"></text>
-  <text  font-family="serif" font-size="16" id="an1"  x="180" y="80"></text>
- 
- <circle cx=180 cy=180 r=3 fill="black" />
-
-<text x=165 y=195 font-family="arial">A</text>
-<text x=300 y=25 font-family="arial" id="box2"></text>
-<text x=340 y=50 font-family="arial" font-size="30" fill="red" id="marks"></text>
-
-<text x=10 y=355  id="nww" fill="red"></text>
-<text x=200 y=355  id="nc" fill="red"></text>
-</svg>
-</td></tr><tr><th><p id="box"style="text-align:center">අරඹන්න. දිශාව හා දුර දක්වා හරි වැරදි බලන්න.</p><br><button class='btn2' style='width:30px' onclick='ang1()'>&orarr;</button> කෝණය <button class='btn2' style='width:30px' onclick='ang2()'>&olarr;</button>-------<button class='btn2' style='width:30px' onclick='far1()'>&#8614;</button> දුර <button class='btn2' style='width:30px' onclick='far2()'>&#8612;</button></th></tr>
-
-<tr><th><button class='btn2' id="b1"   style='width:80px' onclick='nxt()'>අරඹන්න</button><button class='btn2' id="b2" disabled style='width:80px' onclick='check()'>හරි වැරදි</button></th></tr>
+<tr height='40px'><th colspan=5><span id='ans1' style='cursor:pointer;border:solid thin;padding:5px;border-radius:4px;background:#fdd' onclick="ans(this)"><i>A</i> &sup; <i>B</i></span> &nbsp; &nbsp; &nbsp; <span id='ans2' style='cursor:pointer;border:solid thin;padding:5px;border-radius:4px;background:#ddf' onclick="ans(this)"><i>A</i> &sub; <i>B</i></span></span> &nbsp; &nbsp; &nbsp; <span id='ans3' style='cursor:pointer;border:solid thin;padding:5px;border-radius:4px;background:#ddf' onclick="ans(this)"><i>A</i> &nsub; <i>B</i></span></th></tr
+<tr><th colspan=5><button onclick='check()'>හරි වැරදි</button> &nbsp; &nbsp; <button onclick='reset()'>නැවතත්</button></th></tr>
 </table>
-
-
-
 <script>
-var a=0;var f=0;var n=0;
-var ar=new Array(180,100,140,120,80,60,110,170,90,130);
-var ar1=new Array('60&deg;', '100&deg;','20&deg;','40&deg;','40&deg;','50&deg;','50&deg;','30&deg;','20&deg;','70&deg;');
-var ar2=new Array(60,120,20,320,140,230,130,330,200,290);
-var ar3=new Array('උ 60&deg; නැ', 'ද 60&deg; නැ','උ 20&deg; නැ','උ 40&deg; බ','ද 40&deg; නැ','ද 50&deg; බ','ද 50&deg; නැ','උ 30&deg; බ','ද 20&deg; බ','උ 70&deg; බ');
-var ar4=new Array('N 60&deg; E', 'S 100&deg; E','N 20&deg; E','N 40&deg; W','S 40&deg; E','S 50&deg; W','S 50&deg; W','N 30&deg; W','S 20&deg; W','N 70&deg; W');
-var px=new Array(180,189,132,38,158,24,170,51,65,10);
-var py=new Array(64,128,23,36,182,173,170,29,201,80);
-var angx=new Array(112,111,103,81,103,77,104,82,87,74);
-var angy=new Array(79,130,57,77,153,141,148,65,160,93);
-var far=40;
-var anx=180; var any=80;
-function nxt(){
-n++;if(n>10){n=1}
-b1.innerHTML="වෙනත්";
-b1.disabled=true;b2.disabled=false;
-box.innerHTML=" A සිට  "+ar3[n-1]+" දිශාවට "+ar[n-1]+"m දුරින්  O පිහිටයි." 
-dot.style.display="none";lin.style.display="none";
-a=0;anx=180;any=80;a1=0;pp.innerHTML="";far=40;
-an1.innerHTML="";box2.innerHTML="";marks.innerHTML="";
-dot.setAttribute("cy",far);
-lin.setAttribute("y2",far);
-pp.setAttribute("y",far-5);
+function reset(){window.location.reload();}
+var a=0;
+function hit1(){
+a=1;
+t1.bgColor='#ddd';
+t2.bgColor='#fff';
+t3.bgColor='#fff';
+t4.bgColor='#fff';
+t5.bgColor='#fff';
 }
-var a1=0;
-function ang1(){
-dot.style.display="block";lin.style.display="block";
-pp.innerHTML="O";
-
-
-box2.innerHTML="AO = " +(180-far)+"m";
-a=a+10;
-
-if(a<90){anx=anx+2;any=any+10;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a+"&deg;";
+function hit2(){
+a=2;
+t2.bgColor='#ddd';
+t1.bgColor='#fff';
+t3.bgColor='#fff';
+t4.bgColor='#fff';
+t5.bgColor='#fff';
 }
-if(a==90){any=190;an1.innerHTML="90&deg;";}
-if(a>90){
-a1=180-a;
-an1.innerHTML=a1+"&deg;";anx=anx-2;any=any+10;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a1+"&deg;";
+function hit3(){
+a=3;
+t3.bgColor='#ddd';
+t2.bgColor='#fff';
+t1.bgColor='#fff';
+t4.bgColor='#fff';
+t5.bgColor='#fff';
 }
-if(a==180){any=260;anx=170;an1.innerHTML="0&deg;";}
-if(a>180){
-a1=a-180;
-an1.innerHTML=a1+"&deg;";anx=anx-2;any=any-15;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a1+"&deg;";
+function hit4(){
+a=4;
+t4.bgColor='#ddd';
+t2.bgColor='#fff';
+t3.bgColor='#fff';
+t1.bgColor='#fff';
+t5.bgColor='#fff';
 }
-if(a==270){any=190;anx=140;an1.innerHTML="90&deg;";}
-if(a>270){
-a1=360-a;
-an1.innerHTML=a1+"&deg;";anx=anx+7;any=any-10;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a1+"&deg;";
+function hit5(){
+a=5;
+t5.bgColor='#ddd';
+t2.bgColor='#fff';
+t3.bgColor='#fff';
+t4.bgColor='#fff';
+t1.bgColor='#fff';
 }
-if(a>350){a=0;a1=0;anx=180;any=80;}
-lin.setAttribute("transform","rotate("+a+",180 ,180)");
-dot.setAttribute("transform","rotate("+a+",180 ,180)");
-pp.setAttribute("transform","rotate("+a+",180 ,180)");
-
-
-ang.setAttribute("x",angx[n-1]);
-ang.setAttribute("y",angy[n-1]);
-
+function ans(me){
+if(a==1){t1.innerHTML=me.innerHTML}
+if(a==2){t2.innerHTML=me.innerHTML}
+if(a==3){t3.innerHTML=me.innerHTML}
+if(a==4){t4.innerHTML=me.innerHTML}
+if(a==5){t5.innerHTML=me.innerHTML}
 }
-
-function ang2(){
-
-box2.innerHTML="AO = "+(180-far)+"m";
-a=a-10;
-dot.style.display="block";lin.style.display="block";
-pp.innerHTML="O";
-if(a<0){a=0;a1=0;anx=180;any=80;}
-if(a<90){anx=anx-2;any=any-10;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a+"&deg;";
-}
-if(a==90){any=190;an1.innerHTML="90&deg;";}
-if(a>90){
-a1=180-a;
-an1.innerHTML=a1+"&deg;";anx=anx+2;any=any-10;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a1+"&deg;";
-}
-if(a==180){any=260;anx=170;an1.innerHTML="0&deg;";}
-if(a>180){
-a1=a-180;
-an1.innerHTML=a1+"&deg;";anx=anx+2;any=any+15;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a1+"&deg;";
-}
-if(a==270){any=190;anx=140;an1.innerHTML="90&deg;";}
-if(a>270){
-a1=360-a;
-an1.innerHTML=a1+"&deg;";anx=anx-7;any=any+10;
-an1.setAttribute("x",anx);
-an1.setAttribute("y",any);
-an1.innerHTML=a1+"&deg;";
-}
-if(a>350){a=0;a1=0;anx=180;any=80;}
-
-lin.setAttribute("transform","rotate("+a+",180 ,180)");
-dot.setAttribute("transform","rotate("+a+",180 ,180)");
-pp.setAttribute("transform","rotate("+a+",180 ,180)");
-
-
-
-ang.setAttribute("x",angx[n-1]);
-ang.setAttribute("y",angy[n-1]);
-
-}
-
-function far2(){
-
-far=far+10;if(far>180){far=180}
-dot.setAttribute("cy",far);
-lin.setAttribute("y2",far);
-pp.setAttribute("y",far-5);
-box2.innerHTML="AO = "+(180-far)+"m";
-}
-function far1(){
-
-far=far-10;if(far<0){far=0}
-dot.setAttribute("cy",far);
-lin.setAttribute("y2",far);
-pp.setAttribute("y",far-5);
-box2.innerHTML="AO = "+(180-far)+"m";
-}
-var c=0;var w=0;
 function check(){
-b2.disabled=true;b1.disabled=false;
-if(n==1 && far==0 && a==60){marks.innerHTML="&check;";c++;}
-else if(n==2 && far==80 && a==120){marks.innerHTML="&check;";c++;}
-else if(n==3 && far==40 && a==20){marks.innerHTML="&check;";c++;}
-else if(n==4 && far==60 && a==320){marks.innerHTML="&check;";c++;}
-else if(n==5 && far==100 && a==140){marks.innerHTML="&check;";c++;}
-else if(n==6 && far==120 && a==230){marks.innerHTML="&check;";c++;}
-else if(n==7 && far==70 && a==130){marks.innerHTML="&check;";c++;}
-else if(n==8 && far==10 && a==330){marks.innerHTML="&check;";c++;}
-else if(n==9 && far==90 && a==200){marks.innerHTML="&check;";c++;}
-else if(n==10 && far==50 && a==290){marks.innerHTML="&check;";c++;}
+if(t1.innerHTML==ans1.innerHTML){cw1.innerHTML='&check;'}else{cw1.innerHTML='&cross;'}
+if(t2.innerHTML==ans3.innerHTML){cw2.innerHTML='&check;'}else{cw2.innerHTML='&cross;'}
+if(t3.innerHTML==ans2.innerHTML){cw3.innerHTML='&check;'}else{cw3.innerHTML='&cross;'}
+if(t4.innerHTML==ans3.innerHTML){cw4.innerHTML='&check;'}else{cw4.innerHTML='&cross;'}
+if(t5.innerHTML==ans3.innerHTML){cw5.innerHTML='&check;'}else{cw5.innerHTML='&cross;'}
 
-
-else{marks.innerHTML="&cross;";w++;}
-nww.innerHTML= "වැරදි පිළිතුරු ගණන - "+w;
-nc.innerHTML= "නිවැරදි පිළිතුරු ගණන - "+c;
 }
 </script>
-
-
-</body>
+  
+<script src="../js/kid.js"></script>
+</body></html>

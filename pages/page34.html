@@ -1,160 +1,216 @@
-﻿<html>
-<head>
-
+<!DOCTYPE html>
+<html>
+<head> 
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
-<link rel='stylesheet' href='../css/mystyle.css' />
-</head>
-<body>
 
-<style>span{font-family:Courier New</style>
-<p class='div0'>&nbsp; &nbsp; &nbsp; ත්‍රිකෝණමිතික අනුපාත.  ටෑන් (Tan)අනුපාතය.</p>
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
 
-<p>&nbsp; &nbsp; ඍජුකෝණී ත්‍රිකෝණයේ සුළුකෝණයක විශාලත්වය එහි සම්මුඛ පාදය හා බද්ධ පාදයේ දිග අතර අනුපාතයට  පිහිටයි. මෙම අනුපාතය එම කෝණයේ ටෑන් අනුපාතයයි.</p>
-<svg width=380 height=300> 
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
 
- <text x=30 y=30 fill='blue' id='txtang' >BAC&#8737; = 30&deg;</text>
-<g id='grid'></g>
-<script>
-for(i=1;i<390; i=i+30){
-var b=document.createElementNS('http://www.w3.org/2000/svg','line');
-b.setAttribute("x1",i);
-b.setAttribute("y1",0);
-b.setAttribute("x2",i);
-b.setAttribute("y2",300);
-b.setAttribute("stroke","#eee");
-grid.appendChild(b);
-}
-for(i=1;i<300; i=i+30){
-var a=document.createElementNS('http://www.w3.org/2000/svg','line');
-a.setAttribute("x1",0);
-a.setAttribute("y1",i);
-a.setAttribute("x2",360);
-a.setAttribute("y2",i);
-a.setAttribute("stroke","#eee");
-grid.appendChild(a);
-}
-var l=0;var dig, tn;var n=0;var m=0;var tang=30;
-var ar=new Array(30,40,45,50,60);
-var ar2=new Array(20,30,40,50,100);
-function nxt(){
-g1.innerHTML="";m=m+4;
-n=n+7.5;if(n>240){
-n=0;m=0;
-}
-baset.setAttribute('x',60+(n/2));
-ht.setAttribute('x',122+(n));
+  </head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >ගැටළු විසඳීම 3.  </h2>
+
+<p id='box1'>&nbsp; &nbsp; &nbsp;පන්තියක සිසුන්ගෙන්  ගණිතය සමත්  33 දෙනෙකි.  ඉංග්‍රීසි සමත් 8 දෙනෙකි. ඉංග්‍රීසි සමත් සියළු දෙනා ගණිතයද සමත්ව ඇත.  මෙම විෂයයන් දෙකම අසමත් ගණන 7 කි.  මෙම තොරතුරු වෙන් රූප සටහනක යොදන්න.</p>
 
 
+<svg width='300px' height="180px" id='box2' style='display:none'>
+<g transform='translate(0,5)scale(0.8)'>
+<text x=10 y=20 style='font-size:26px;'>&Escr;</text>
+<rect x= 40 y= 20 width='280px' height='180px' stroke='black' fill='none' id='s1' style='stroke-width:2;' />
+<circle cx=155 cy=100 r=70 stroke='black' fill='none' id='s2'  style='stroke-width:2;' />
 
-base.setAttribute('x2',120+n);
-bt.setAttribute('x',120+n);
-ct.setAttribute('x',120+n);
-//ct.setAttribute('y',180-(m));
-dig=(3.14159265358979) / 180 ;
-l=(((base.getAttribute('x2'))-(base.getAttribute('x1')))/30).toFixed(1);
-tn=Math.tan(tang*dig);
-var a=document.createElementNS('http://www.w3.org/2000/svg','line');
-a.setAttribute('x1', base.getAttribute('x2'));
-a.setAttribute('y1', 240);
-a.setAttribute('x2', base.getAttribute('x2'));
-a.setAttribute('y2', 240-(l*30*tn));
-a.setAttribute('stroke', 'blue');
-g1.appendChild(a);
-hypot.setAttribute('x2',base.getAttribute('x2'))
-hypot.setAttribute('y2',240-(l*30*tn))
-ab.innerHTML=l;
-bc.innerHTML=(240-(240-(l*tn))).toFixed(1);
-ans.innerHTML=((240-(240-(l*tn)))/l).toFixed(2);
-baset.innerHTML=l+'cm';
-ht.innerHTML=(240-(240-(l*tn))).toFixed(1)+'cm';
-ht.setAttribute('y',220-m/2);
+<circle cx=160 cy=120 r=40 stroke='black' fill='none' id='s3' style='stroke-width:2;' />
 
-var hh=hypot.getAttribute('y2');
-ct.setAttribute('y',hh);
 
-}
-//-----
-var num=1;
-function nxt2(){
-n=1; 
+<text x=10 y=105 style='font-size:26px;font-style:italic'>X</text>
+<text x=330 y=115 style='font-size:26px;font-style:italic'>Y</text>
 
-num++;if(num>5){num=1; m=1;}
-m=(ar2[num-1]);
+<circle fill='#fff' cx=100 cy=70 r=15 />
+	<text x=87 y=75    id='venp' fill='#aaa'>33</text>
 
-tang=ar[num-1];
-g1.innerHTML="";
-baset.setAttribute('x',60+(n/2));
-ht.setAttribute('x',122+(n));
+<text x=250 y=60 style='font-size:25px'>7</text>
 
 
 
-base.setAttribute('x2',120+n);
-bt.setAttribute('x',120+n);
-ct.setAttribute('x',120+n);
+<text x=150 y=130 style='font-size:25px'>8</text>
 
-dig=(3.14159265358979) / 180 ;
-l=(((base.getAttribute('x2'))-(base.getAttribute('x1')))/30).toFixed(1);
-tn=Math.tan(tang*dig);
-var a=document.createElementNS('http://www.w3.org/2000/svg','line');
-a.setAttribute('x1', base.getAttribute('x2'));
-a.setAttribute('y1', 240);
-a.setAttribute('x2', base.getAttribute('x2'));
-a.setAttribute('y2', 240-(l*30*tn));
-a.setAttribute('stroke', 'blue');
-g1.appendChild(a);
-hypot.setAttribute('x2',base.getAttribute('x2'))
-hypot.setAttribute('y2',240-(l*30*tn))
-ab.innerHTML=l;
-bc.innerHTML=(240-(240-(l*tn))).toFixed(1);
-ans.innerHTML=((240-(240-(l*tn)))/l).toFixed(2);
-baset.innerHTML=l+'cm';
-ht.innerHTML=(240-(240-(l*tn))).toFixed(1)+'cm';
-ht.setAttribute('y',220-m/2);
-var hh=hypot.getAttribute('y2');
-ct.setAttribute('y',hh);
-txtang.innerHTML="BAC&#8737; = "+ar[num-1]+"&deg;";
-aang.innerHTML=ar[num-1]+"&deg;";
-
-if(num==2){apath.setAttribute("d"," M 70 210 A 50 50 0 0 1 80 241");}
-else if(num==3){apath.setAttribute("d","M 67 207 A 50 50 0 0 1 80 240");
-}
-else if(num==4){apath.setAttribute("d","M 64 203 A 50 50 0 0 1 80 241");
-}
-else if(num==5){apath.setAttribute("d","M 57 198 A 50 50 0 0 1 80 241");
-}
-else{apath.setAttribute("d","M 74 216 A 50 50 0 0 1 80 240");
-}
-ans2.innerHTML="tan "+ar[num-1]+"&deg; = "+ans.innerHTML;
-}
+<text x=170 y=70 style='font-size:25px'  id='xx'></text>
 
 
+<g>
+<path d='M 25,100 70,100' stroke='black' />
+<path d='M 80,100 70,97 70,103 80,100' stroke='black' />
+</g>
 
-
-</script>
-<line x1=30 y1=240 x2=120 y2=240 stroke='blue' id='base'/>
-<line x1=30 y1=240 x2=120 y2=189.8 stroke='blue'  id='hypot'/>
-<g id='g1' ><line x1=120 y1=240 x2=120 y2=189.8 stroke='blue' id='base'/></g>
-<text x=15 y=260 fill='black' >A</text>
-<text x=130 y=260 fill='black' id='bt' >B</text>
-<text x=130 y=185 fill='black' id='ct' >C</text>
-<text x=60 y=260 fill='black' id='baset' font-family='arial' font-size=10>3cm</text>
-<text x=122 y=220 fill='black' id='ht' font-family='arial' font-size=10 >1.7cm</text>
-
-<text x=50 y=238 font-size=12 id='aang' > 30&deg;</text>
-<path id='apath'  d=" M 74 216 A 50 50 0 0 1 80 240" fill='none' stroke='black'/>
+<g transform='translate(325,10)scale(-1.6,1)'>
+<path d='M 0,100 70,100' stroke='black' />
+<path d='M 75,100 70,97 70,103 75,100' stroke='black' />
+</g>
+</g>
 </svg>
+  
+  <table width='370px' border=0 id='box3' style='display:none;font-size:16px'>
+  <tr><td>1.</td><td>ගණිතය පමණක් සමත්    කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td id='ans1' class='td'></td><td id='answer1' ></td>
+  <tr><td>2.</td><td>ඉංග්‍රීසි අසමත්  කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td id='ans2' class='td'></td><td id='answer2'></td>
+  <tr><td>3.</td><td>ගණිතය අසමත්   කී දෙනාද?</td> <td></td> 
+  </tr>
+  <tr><td>&nbsp;</td><td id='ans3' class='td'></td><td id='answer3'></td>
+  <tr><td>4.</td><td>ඉංග්‍රීසි පමණක් සමත් කී දෙනාද?</td> <td></td> 
+  </tr>
+    <tr><td>&nbsp;</td><td id='ans4' class='td'></td><td id='answer4'></td>
+  <tr><td>5.</td><td>පංතියේ සිසුන් කී දෙනාද?</td> <td></td> 
+  </tr>
+    <tr><td>&nbsp;</td><td id='ans5' class='td'></td><td id='answer5'></td>
+  
+  
+  </table>
+<button onclick='ven1()' id='btn1'>වෙන් රූපය</button>
+<button onclick='ven2()'  id='btn2'  style='display:none'>හිස් තැන් පුරවන්න</button>
+<button onclick='ven3()'  id='btn3' style='display:none'>ගැටළු විසඳමු</button>
+<button onclick='ven4()' id='btn4' style='display:none'>අංක 1 විසඳමු</button> 
+<button onclick='ven5()'  id='btn5' style='display:none'>අංක 2 විසඳමු</button> 
+<button onclick='ven6()'  id='btn6' style='display:none'>අංක 3 විසඳමු</button>
+<button onclick='ven7()'  id='btn7' style='display:none'>අංක 4 විසඳමු</button> 
+<button onclick='ven8()'  id='btn8' style='display:none'>අංක 5විසඳමු</button> 
+<button onclick='ven9()' id='btn9'  style='display:none'>නැවතත්</button><p id='msg' style='color:blue;font-size:16px;font-style:italic'> n(X)= 33  , n(Y)= 8,  n(X &cap; Y) = 8  , n(X)&prime; = 7</p>
 
-<table border=0 width=360>
-<tr>
-<th style='border-bottom:solid thin'>ස.පා.</th><th rowspan=2>=</th>
-<th style='border-bottom:solid thin'>BC</th><th rowspan=2>=</th>    <th style='border-bottom:solid thin'><span id='bc'>1.7</span></th><th rowspan=2>=</th><th rowspan=2><span id='ans'>0.58</span></th><th rowspan=2 style="border:solid thin red"><span id='ans2'>tan 30&deg; = 0.58</span></th></tr>
 
-<tr><th>බ.පා.</th><th>AB</th>       <th><span id='ab'>3</span></th>    </tr>
-</table>
-                
-<button onclick='nxt()'
-class='btn2'>Tan අනුපාතය</button> <button onclick='nxt2()'
-class='btn2'>වෙනත් කෝණ</button>     
 
-</body>
-</html>
+<script>
+function ven1(){
+box2.style.display='block';
+btn1.style.display='none';
+btn2.style.display='block';
+msg.innerHTML=" n(Y&prime; &cap; X) = 33 - 8 = 25";
+}
+function ven2(){
+btn2.style.display='none';
+btn3.style.display='block';
+xx.innerHTML="25";
+xx.setAttribute('fill','#00f');
+
+
+msg.innerHTML=" n(Y&prime; &cap; X) = 33 - 8 = 25"
+}
+function ven3(){
+box1.style.display='none';
+box2.style.display='block';
+box3.style.display='block';
+btn3.style.display='none';
+btn4.style.display='block';
+msg.innerHTML=" X &cap; Y&prime; "
+}
+function ven4(){
+ans1.innerHTML="n(X &cap; Y&prime;) = 33 - 8";
+answer1.innerHTML=" = 25";
+answer1.style.borderBottom='double';
+ans1.style.color="#00f";
+answer1.style.color="#00f";
+
+s2.setAttribute('fill','#ddd');
+s3.setAttribute('fill','#fff');
+
+btn4.style.display='none';
+btn5.style.display='block';
+msg.innerHTML=" Y&prime; ";
+}
+function ven5(){
+ans2.innerHTML="<i>n</i>(<i>Y&prime;) = 25 + 7 ";
+answer2.innerHTML=" = 32";
+answer2.style.borderBottom='double';
+ans1.style.color="#000";
+answer1.style.color="#000";
+ans2.style.color="#00f";
+answer2.style.color="#00f";
+
+s3.setAttribute('fill','#fff');
+s1.setAttribute('fill','#ddd');
+s2.setAttribute('fill','#ddd');
+btn5.style.display='none';
+btn6.style.display='block';
+msg.innerHTML=" X&prime;"
+}
+function ven6(){
+ans3.innerHTML="<i>n</i>(<i>X</i>&prime;)";
+answer3.innerHTML=" = 7";
+answer3.style.borderBottom='double';
+ans2.style.color="#000";
+answer2.style.color="#000";
+ans3.style.color="#00f";
+answer3.style.color="#00f";
+
+
+s1.setAttribute('fill','#ddd');
+s2.setAttribute('fill','#fff');
+s3.setAttribute('fill','#fff');
+btn6.style.display='none';
+btn7.style.display='block';
+msg.innerHTML=" X&prime; &cap; Y  "
+}
+function ven7(){
+ans4.innerHTML="<i>n</i>(<i>X</i>&prime; &cap; <i>Y</i>)";
+answer4.innerHTML=" = 0";
+answer4.style.borderBottom='double';
+ans3.style.color="#000";
+answer3.style.color="#000";
+ans4.style.color="#00f";
+answer4.style.color="#00f";
+
+
+s1.setAttribute('fill','#fff');
+s2.setAttribute('fill','#fff');
+s3.setAttribute('fill','#fff');
+btn7.style.display='none';
+btn8.style.display='block';
+msg.innerHTML=" &Escr;  "
+}
+
+function ven8(){
+ans5.innerHTML="<i>n</i>(&Escr;)  = 8 + 25 + 7 ";
+answer5.innerHTML=" = 40";
+answer5.style.borderBottom='double';
+ans4.style.color="#000";
+answer4.style.color="#000";
+ans5.style.color="#00f";
+answer5.style.color="#00f";
+
+s1.setAttribute('fill','#ddd');
+s2.setAttribute('fill','#ddd');
+s3.setAttribute('fill','#ddd');
+
+btn8.style.display='none';
+btn9.style.display='block';
+msg.innerHTML="";
+}
+
+function ven9(){window.location.reload();}
+</script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

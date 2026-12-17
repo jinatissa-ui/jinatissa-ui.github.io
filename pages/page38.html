@@ -1,386 +1,424 @@
-﻿<html>
-<head>
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
 
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
 
-<link rel='stylesheet' href='../css/mystyle.css' />
-</head>
-<body onload='lod()'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
 
-<style>span{font-family:Courier New}
-.txt{font-family:Courier New}
-.tt{
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;background:#ddd;
-}
-.dd{
-  position: -webkit-sticky;
-  position: sticky;
-  left: 0;background:#efe;
-}
+  </head>
 
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:140px}
+	.td{text-align:right}
 </style>
-<p class='div0'>&nbsp; &nbsp; &nbsp; ටැංජන වගුව භාවිතයෙන් ගැටළු විසඳීම.</p>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >කුලක 3ක් සහිත වෙන්රූප.  </h2>
+
+<p id='box1'>&nbsp; &nbsp; &nbsp;කුලක 3ක් එකිනෙක ඡේදනය වී ඇති අවසථාව. ප්‍රදේශ  හඳුනා ගන්න.</p>
+
+<svg width="320px" height="250px" 
+viewBox="0 0 300 250" >
+  <g transform='scale(0.8)'> 
+  <path fill='#fff' id='out' d="M280.178 22.5639l-257.144 0 0 257.144 257.144 0 0 -257.144zm-96.429 42.528l0 0c16.4177,0 30.3622,5.73613 42.0329,17.3076 11.5715,11.6707 17.3076,25.6152 17.3076,42.0329 0,16.4177 -5.73613,30.3622 -17.3076,41.9337 -4.45041,4.45143 -9.19745,8.01095 -14.3403,10.7808 0,0.692467 0,1.48313 0,2.1756 0,16.4177 -5.73613,30.3632 -17.3076,41.9347 -11.6707,11.5715 -25.6162,17.4068 -42.0339,17.4068 -16.3185,0 -30.3622,-5.83535 -41.9337,-17.4068 -11.5715,-11.4733 -17.4068,-25.3186 -17.4068,-41.6381 0,0 0,0 -0.0982007,0 -7.12107,-2.96728 -13.7481,-7.31848 -19.5834,-13.253 -11.5715,-11.5715 -17.4058,-25.516 -17.4058,-41.9337 0,-16.4177 5.83433,-30.3622 17.4058,-42.0329 11.5715,-11.5715 25.6162,-17.3076 41.9347,-17.3076 12.9564,0 24.4287,3.56053 34.4178,10.879 9.88992,-7.31848 21.3622,-10.879 34.3186,-10.879z" />
+  
+  
+  
+  
+  <path fill='#fff' id='cc' d="M211.441 179.323c0,-0.692467 0,-1.48313 0,-2.1756 -8.30757,4.3512 -17.506,6.62601 -27.6926,6.62601 -12.9564,0 -24.4287,-3.65873 -34.3186,-10.879 -9.98913,7.22028 -21.4614,10.879 -34.4178,10.879 -7.91275,0 -15.3294,-1.38392 -22.2531,-4.15379 0,16.3195 5.83535,30.1648 17.4068,41.6381 11.5715,11.5715 25.6152,17.4068 41.9337,17.4068 16.4177,0 30.3632,-5.83535 42.0339,-17.4068 11.5715,-11.5715 17.3076,-25.517 17.3076,-41.9347z"/>
+  
+  <path fill='#fff' id='ac' d="M92.7591 179.323c0,0.099213 0,0.198426 0,0.296627 6.92365,2.76987 14.3403,4.15379 22.2531,4.15379 12.9564,0 24.4287,-3.65873 34.4178,-10.879 -2.67065,-1.87897 -5.24209,-4.05457 -7.61612,-6.52781 -11.0764,-11.0764 -16.8126,-24.3295 -17.3076,-39.7571 -5.14288,2.76885 -9.98812,6.32939 -14.3403,10.6806 -11.5715,11.6707 -17.4068,25.6152 -17.4068,42.0329z"/>
+  
+  <path fill='#fff' id='bb' d="M225.782 82.3995c-11.6707,-11.5715 -25.6152,-17.3076 -42.0329,-17.3076 -12.9564,0 -24.4287,3.56053 -34.3186,10.879 2.57144,1.87897 5.14288,4.05457 7.61511,6.4286 11.4723,11.5715 17.3076,25.4178 17.3076,41.7363 0.099213,0 0.099213,0 0.197414,0 7.12107,2.86807 13.6489,7.31848 19.5834,13.1538 10.9772,11.0774 16.8126,24.3295 17.3076,39.8573 5.14288,-2.76987 9.88992,-6.32939 14.3403,-10.7808 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-16.4177 -5.73613,-30.3622 -17.3076,-42.0329z"/>
+  
+  <path fill='#fff' id='ab' d="M149.43 75.9709c-2.67065,1.87897 -5.24209,4.05457 -7.61612,6.4286 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,0.79168 0,1.48415 0.0982007,2.17661 8.30859,-4.45143 17.506,-6.62703 27.5934,-6.62703 8.01095,0 15.4286,1.38493 22.2531,4.15379 0,-16.3185 -5.83535,-30.1648 -17.3076,-41.7363 -2.47223,-2.37403 -5.04367,-4.54963 -7.61511,-6.4286z"/>
+  
+  <path fill='#fff' id='bc' d="M174.55 124.136l-0.197414 0.296627c0,16.4177 -5.73613,30.3622 -17.3076,41.9337 -2.47223,2.47324 -5.04367,4.64884 -7.61511,6.52781 9.88992,7.22028 21.3622,10.879 34.3186,10.879 10.1865,0 19.385,-2.27481 27.6926,-6.62601 -0.495053,-15.5279 -6.3304,-28.7799 -17.3076,-39.8573 -5.93456,-5.83535 -12.4624,-10.2858 -19.5834,-13.1538z"/>
+  
+  <path fill='#fff' id='abc' d="M174.353 124.432c0,-0.0982007 0,-0.197414 0,-0.296627 -6.82444,-2.76885 -14.2421,-4.15379 -22.2531,-4.15379 -10.0873,0 -19.2848,2.1756 -27.5934,6.62703 0.495053,15.4276 6.23119,28.6807 17.3076,39.7571 2.37403,2.47324 4.94547,4.64884 7.61612,6.52781 2.57144,-1.87897 5.14288,-4.05457 7.61511,-6.52781 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337z"/>
+  
+  <path fill='#fff' id='aa' d="M141.814 82.3995c2.37403,-2.37403 4.94547,-4.54963 7.61612,-6.4286 -9.98913,-7.31848 -21.4614,-10.879 -34.4178,-10.879 -16.3185,0 -30.3632,5.73613 -41.9347,17.3076 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,16.4177 5.83433,30.3622 17.4058,41.9337 5.83535,5.93456 12.4624,10.2858 19.5834,13.253l0.0982007 -0.296627c0,-16.4177 5.83535,-30.3622 17.4068,-42.0329 4.35221,-4.3512 9.19745,-7.91173 14.3403,-10.6806 -0.0982007,-0.692467 -0.0982007,-1.38493 -0.0982007,-2.17661 0,-16.4177 5.83433,-30.3622 17.4058,-42.0329z"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M211.441 177.147c5.14288,-2.76987 9.88992,-6.32939 14.3403,-10.7808 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-16.4177 -5.73613,-30.3622 -17.3076,-42.0329 -11.6707,-11.5715 -25.6152,-17.3076 -42.0329,-17.3076 -12.9564,0 -24.4287,3.56053 -34.3186,10.879"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M211.441 177.147c-0.495053,-15.5279 -6.3304,-28.7799 -17.3076,-39.8573 -5.93456,-5.83535 -12.4624,-10.2858 -19.5834,-13.1538 -0.0982007,0 -0.0982007,0 -0.197414,0"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 172.894c2.57144,-1.87897 5.14288,-4.05457 7.61511,-6.52781 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-0.0982007 0,-0.197414 0,-0.296627"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M92.7591 179.619c0,16.3195 5.83535,30.1648 17.4068,41.6381 11.5715,11.5715 25.6152,17.4068 41.9337,17.4068 16.4177,0 30.3632,-5.83535 42.0339,-17.4068 11.5715,-11.5715 17.3076,-25.517 17.3076,-41.9347 0,-0.692467 0,-1.48313 0,-2.1756"/>
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 172.894c9.88992,7.22028 21.3622,10.879 34.3186,10.879 10.1865,0 19.385,-2.27481 27.6926,-6.62601"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 75.9709c-2.67065,1.87897 -5.24209,4.05457 -7.61612,6.4286 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,0.79168 0,1.48415 0.0982007,2.17661"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M174.353 124.136c0,-16.3185 -5.83535,-30.1648 -17.3076,-41.7363 -2.47223,-2.37403 -5.04367,-4.54963 -7.61511,-6.4286"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 75.9709c-9.98913,-7.31848 -21.4614,-10.879 -34.4178,-10.879 -16.3185,0 -30.3632,5.73613 -41.9347,17.3076 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,16.4177 5.83433,30.3622 17.4058,41.9337 5.83535,5.93456 12.4624,10.2858 19.5834,13.253 0.0982007,0 0.0982007,0 0.0982007,0"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M174.353 124.136c-6.82444,-2.76885 -14.2421,-4.15379 -22.2531,-4.15379 -10.0873,0 -19.2848,2.1756 -27.5934,6.62703"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M124.506 126.609c-5.14288,2.76885 -9.98812,6.32939 -14.3403,10.6806 -11.5715,11.6707 -17.4068,25.6152 -17.4068,42.0329 0,0.099213 0,0.198426 0,0.296627"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M92.7591 179.619c6.92365,2.76987 14.3403,4.15379 22.2531,4.15379 12.9564,0 24.4287,-3.65873 34.4178,-10.879"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M124.506 126.609c0.495053,15.4276 6.23119,28.6807 17.3076,39.7571 2.37403,2.47324 4.94547,4.64884 7.61612,6.52781"/>
+  
+  <polygon stroke='black' stroke-width=2  fill='none' points="23.0336,22.5639 23.0336,279.708 280.178,279.708 280.178,22.5639 "/>
+ <text x=10 y=20 style='font-size:24px'> &Escr; </text>
+<text x=0 y=155 style='font-size:24px;font-style:italic'> A </text>
+<text x=295 y=155 style='font-size:24px;font-style:italic'> B </text>
+<text x=295 y=215 style='font-size:24px;font-style:italic'> C </text>
+<path d="M15,150 50,150 50,145 60,150 50,155 50,150  " stroke="black" />
+
+<path d="M290,150 250,150 250,145 240,150 250,155 250,150   " stroke="black" />
+<path d="M290,210 220,210 220,205 210,210 220,215 220,210   " stroke="black" />
+</g>
+</svg>
+<table width='370px' height='120px'>
+<tr><th
+id='txt' style='font-size:30px' >අඳුරු වන ප්‍රදේශය හඳුනා ගන්න.</th></tr>
+<tr><th id='tt'></th></tr>
+<tr><th><button onclick='ven()' id='btn'  style=''>අංකන </button></th></tr>
+</table>
+
 
 <script>
+var n=0;
+function ven(){
+n++; if(n>24){n=1}
+btn.innerHTML="අංකන "+n;
+if(n==1){
+out.setAttribute('fill','#ddd');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" &Escr;";
+tt.innerHTML=" &Escr;  ට අයත්";
+}
+if(n==2){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>A</i>";
+tt.innerHTML=" <i>A</i>  ට අයත්";
+}
 
-var l=0;var dig, tn;
+if(n==3){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>B</i>";
+tt.innerHTML=" <i>B</i>  ට අයත්";
+}
+if(n==4){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>C</i>";
+tt.innerHTML=" <i>C</i>  ට අයත්";
+}
+if(n==5){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>A</i> &cap; <i>B</i>";
+tt.innerHTML=" <i>A</i> සහ <i>B</i> ට අයත්";
+}
 
-var col=0;var s='';var s2='';
-function lod(){
-dig=(3.14159265358979) / 180 ;
-s="<table border=1 id='tab' style='border-collapse : collapse;font-size:12px'   ><tr><th class='tt'></th>";
-for(i=0; i<7;i++){
-s+="<th style='cursor:pointer' onclick='kala(this)' title='"+(i)+"' class='tt' >"+(i*10)+"&prime; </th>";
+if(n==6){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>A</i> &cap; <i>C</i>";
+tt.innerHTML=" <i>A</i> සහ <i>C</i> ට අයත්";
+}
+if(n==7){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>B</i> &cap; <i>C</i>";
+tt.innerHTML=" <i>B</i> සහ <i>C</i> ට අයත්";
+}
+if(n==8){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>A</i> &cap; <i>B</i> &cap; <i>C</i>";
+tt.innerHTML=" <i>A</i>,<i>B</i> සහ <i>C</i> තුනටම අයත්";
+}
+if(n==9){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" <i>A</i> &cup; <i>B</i> &cup; <i>C</i>";
+tt.innerHTML=" <i>A</i> හෝ <i>B</i>හෝ  <i>C</i> හෝ   අයත්වන";
+}
+
+
+
+
+
+if(n==10){
+out.setAttribute('fill','#ddd');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>A</i> &cup; <i>B</i> &cup; <i>C</i>)&prime;";
+tt.innerHTML=" <i>A</i>ට හෝ <i>B</i>ටහෝ  <i>C</i>ට හෝ    අයත් නොවන";
+}
+
+if(n==11){
+out.setAttribute('fill','#ddd');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>A</i> &cap; <i>B</i> &cap; <i>C</i>)&prime;";
+tt.innerHTML=" <i>A</i>,<i>B</i>සහ <i>C</i>  තුන ම අයත් ප්‍රදේශයට අයත් නොවන";
+}
+
+
+
+
+
+if(n==12){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>A</i> &cap; <i>B</i>) &cap; <i>C</i> &prime;";
+tt.innerHTML=" <i>A</i> සහ <i>B</i>ට  පමණක් අයත් ";
+}
+if(n==13){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>A</i> &cap; <i>C</i>) &cap; <i>B</i>&prime;";
+tt.innerHTML=" <i>A</i> සහ <i>C</i>ට  පමණක් අයත් ";
+}
+
+if(n==14){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>B</i> &cap; <i>C</i>) &cap; <i>A</i>&prime;";
+tt.innerHTML=" <i>B</i> සහ <i>C</i>ට  පමණක් අයත් ";
+}
+
+if(n==15){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" <i>A</i> &cap; (<i>B</i> &cup; <i>C</i>)&prime;";
+tt.innerHTML=" <i>A</i>ට  පමණක් අයත් ";
+}
+if(n==16){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" <i>B</i> &cap; (<i>A</i> &cup; <i>C</i>)&prime;";
+tt.innerHTML=" <i>B</i>ට  පමණක් අයත් ";
+}
+if(n==17){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" <i>C</i> &cap; (<i>A</i> &cup; <i>B</i>)&prime;";
+tt.innerHTML=" <i>C</i>ට  පමණක් අයත් ";
+}
+
+if(n==18){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>A</i> &cup; <i>B</i>) &cap; <i>C</i> &prime;";
+tt.innerHTML=" <i>A</i>ට   හෝ  <i>B</i>ට  හෝ පමණක් අයත් ";
+}
+
+if(n==19){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>B</i> &cup; <i>C</i>) &cap; <i>A</i>&prime;";
+tt.innerHTML=" <i>B</i>ට   හෝ  <i>C</i>ට  හෝ පමණක් අයත් ";
+}
+if(n==20){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" (<i>A</i> &cup; <i>C</i>) &cap; <i>B</i>&prime;";
+tt.innerHTML=" <i>A</i>ට   හෝ  <i>C</i>ට  හෝ පමණක් අයත් ";
+}
+if(n==21){
+out.setAttribute('fill','#ddd');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" <i>A</i>&prime;";
+tt.innerHTML=" <i>A</i>ට  අයත්  නොවන";
+}
+
+if(n==22){
+out.setAttribute('fill','#ddd');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#ddd');
+ab.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" <i>B</i>&prime;";
+tt.innerHTML=" <i>B</i>ට  අයත්  නොවන";
+}
+
+if(n==23){
+out.setAttribute('fill','#ddd');
+aa.setAttribute('fill','#ddd');
+bb.setAttribute('fill','#ddd');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+txt.innerHTML=" <i>C</i> &prime;";
+tt.innerHTML=" <i>C</i>ට  අයත්  නොවන";
+}
+
+if(n==24){
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+ab.setAttribute('fill','#ddd');
+bc.setAttribute('fill','#ddd');
+ac.setAttribute('fill','#ddd');
+abc.setAttribute('fill','#ddd');
+txt.innerHTML=" (<i>A</i> &cap; <i>B</i>) &cup;  (<i>B</i> &cap; <i>C</i>) &cup;  (<i>A</i> &cap; <i>C</i>)";
+tt.innerHTML=" <i>A</i> සහ  <i>B</i> ට  <i>A</i> සහ  <i>C</i> ට <i>B</i> සහ  <i>C</i> ට අයත්  ";
+}
 
 
 }
-for(i=1; i<10;i++){
-
-s+="<th class='tt'>"+(i)+"&prime;</th>";
-
-}
-s+="</tr>";
-for(d=0; d<90; d++){
-
-s += "<tr id='tr"+d+"'><th  class='dd' style='cursor:pointer' onclick='ang(this)' id='td"+d+"'>"+d+"</th><td >"+Math.tan(d*dig).toFixed(4)+"</td><td >"+Math.tan((d+1/6)*dig).toFixed(4)+"</td><td >"+Math.tan((d+1/3)*dig).toFixed(4)+"</td><td >"+Math.tan((d+1/2)*dig).toFixed(4)+"</td><td >"+Math.tan((d+2/3)*dig).toFixed(4)+"</td><td >"+Math.tan((d+5/6)*dig).toFixed(4)+"</td><td id='c"+d+"'>"+Math.tan((d+1/1)*dig).toFixed(4)+"</td><td id='p1"+d+"'>"+((Math.tan((d+1/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p2"+d+"'>"+((Math.tan((d+2/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p3"+d+"'>"+((Math.tan((d+3/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p4"+d+"'>"+((Math.tan((d+4/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p5"+d+"'>"+((Math.tan((d+5/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p6"+d+"'>"+((Math.tan((d+6/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p7"+d+"'>"+((Math.tan((d+7/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p8"+d+"'>"+((Math.tan((d+8/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p9"+d+"'>"+((Math.tan((d+9/60)*dig)-Math.tan(d*dig)).toFixed(4)*10000).toFixed(0)+"</td></tr>"  ;
-
-}
-
-tan.innerHTML=s +"</table>";
-c89.innerHTML="&infin;";
-for(i=80;i<90;i++){
-eval('p1'+i).innerHTML="";
-eval('p2'+i).innerHTML="";
-eval('p3'+i).innerHTML="";
-eval('p4'+i).innerHTML="";
-eval('p5'+i).innerHTML="";
-eval('p6'+i).innerHTML="";
-eval('p7'+i).innerHTML="";
-eval('p8'+i).innerHTML="";
-eval('p9'+i).innerHTML="";
-
-}
-
-//tan.scrollTop=n*22;
 
 
-
-
-}
-
-
-
-
-
-
-function nxt1(){
-table1.style.display="block";
-table2.style.display="none";
-table3.style.display="none";
-but1.style.background="#eee";
-but2.style.background="yellow";
-but3.style.background="yellow";
-}
-function nxt2(){
-table2.style.display="block";
-table1.style.display="none";
-table3.style.display="none";
-but2.style.background="#eee";
-but1.style.background="yellow";
-but3.style.background="yellow";
-}
-function nxt3(){
-table3.style.display="block";
-table1.style.display="none";
-table2.style.display="none";
-but3.style.background="#eee";
-but1.style.background="yellow";
-but2.style.background="yellow";
-}
-var n1=17;var n2=12;
-
-function ex1(){
-bt2.disabled=false;bt1.disabled=true;
-n1=5+Math.floor(Math.random()*16);
-n2=5+Math.floor(Math.random()*12);
-sp.innerHTML=n1+"cm";
-bp.innerHTML=n2+"cm";
-pq.setAttribute("y2",230-(n1*10));
-qr.setAttribute("x2",20+(n2*10));
-pr.setAttribute("y1",230-(n1*10));
-pr.setAttribute("x2",20+(n2*10));
-pp.setAttribute("y",230-(n1*10)-5);
-rr.setAttribute("x",20+(n2*10)-6);
-t1.innerHTML="";t2.innerHTML="";
-t3.innerHTML="";t4.innerHTML="";
-box1.style.display='none';
-dat1.innerHTML="PQ = "+n1+"cm";
-dat2.innerHTML="QR = "+n2+"cm";
-}
-function ans1(){
-
-bt1.disabled=false;bt2.disabled=true;
-
-box1.style.display='block';
-t1.innerHTML=n1;t2.innerHTML=n2;
-var ta=(n1/n2).toFixed(4);
-t3.innerHTML=ta;
-var ata=(Math.atan(ta)*(180/3.14159265358979)).toFixed(4);
-var deg=parseInt(ata);
-var kal=(((ata + "").split(".")[1])*60/10000).toFixed(0);
-
-t4.innerHTML=deg+"&deg; "+kal+"&prime;";
-
-tan.scrollTop=deg*18;
-
-}
-
-//------------------
-
-var nn1=17;var nn2=12;
-
-function ex2(){
-btt2.disabled=false;btt1.disabled=true;
-nn1=5+Math.floor(Math.random()*16);
-nn2=5+Math.floor(Math.random()*12);
-//sp2.innerHTML=nn1+"cm";
-bp2.innerHTML=nn2+"cm";
-pq2.setAttribute("y2",230-(nn1*10));
-qr2.setAttribute("x2",20+(nn2*10));
-pr2.setAttribute("y1",230-(nn1*10));
-pr2.setAttribute("x2",20+(nn2*10));
-pp2.setAttribute("y",230-(nn1*10)-5);
-rr2.setAttribute("x",20+(nn2*10)-6);
-tt1.innerHTML="";tt2.innerHTML="";
-tt3.innerHTML="";tt4.innerHTML="";
-box2.style.display='none';
-
-datt2.innerHTML="QR = "+nn2+"cm";
-var ta2=(nn1/nn2).toFixed(4);
-
-var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
-var deg2=parseInt(ata2);
-var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
-datt1.innerHTML="PRQ&ang; = "+deg2+"&deg; "+kal2+"&prime;";
-
-}
-function ans2(){
-
-btt1.disabled=false;btt2.disabled=true;
-
-box2.style.display='block';
-
-var ta2=(nn1/nn2).toFixed(4);
-
-var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
-var deg2=parseInt(ata2);
-var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
-tt1.innerHTML="= tan"+deg2+"&deg; "+kal2+"&prime;";tt2.innerHTML=nn2;
-
-
-tan.scrollTop=deg2*18;
-var num1=parseInt(kal2/10);
-var num2=(kal2%10);
-var num3=eval(tab.rows[deg2+1].cells[num1+1].innerHTML);
-var num4=tab.rows[deg2+1].cells[num2+7].innerHTML;
-var num5=eval(num4/10000);
-tt3.innerHTML="= "+(num3+num5).toFixed(4)+"&times;"+nn2;
-
-tt4.innerHTML="= "+((num3+num5)*nn2).toFixed(1)+"cm";
-
-}
-//------------------
-
-
-
-var nnn1=17;var nnn2=12;
-
-function ex3(){
-bttt2.disabled=false;bttt1.disabled=true;
-nnn1=5+Math.floor(Math.random()*16);
-nnn2=5+Math.floor(Math.random()*12);
-sp3.innerHTML=nnn1+"cm";
-
-pq3.setAttribute("y2",230-(nnn1*10));
-qr3.setAttribute("x2",20+(nnn2*10));
-pr3.setAttribute("y1",230-(nnn1*10));
-pr3.setAttribute("x2",20+(nnn2*10));
-pp3.setAttribute("y",230-(nnn1*10)-5);
-rr3.setAttribute("x",20+(nnn2*10)-6);
-ttt1.innerHTML="";ttt2.innerHTML="";
-ttt3.innerHTML="";ttt4.innerHTML="";
-box3.style.display='none';
-
-dattt2.innerHTML="PQ = "+nnn1+"cm";
-var ta2=(nnn1/nnn2).toFixed(4);
-
-var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
-var deg2=parseInt(ata2);
-var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
-dattt1.innerHTML="PRQ&ang; = "+deg2+"&deg; "+kal2+"&prime;";
-
-}
-function ans3(){
-
-bttt1.disabled=false;bttt2.disabled=true;
-
-box3.style.display='block';
-
-var ta2=(nnn1/nnn2).toFixed(4);
-
-var ata2=(Math.atan(ta2)*(180/3.14159265358979)).toFixed(4);
-var deg2=parseInt(ata2);
-var kal2=(((ata2 + "").split(".")[1])*60/10000).toFixed(0);
-ttt1.innerHTML="= tan"+deg2+"&deg; "+kal2+"&prime;";ttt2.innerHTML=nnn1;
-
-
-tan.scrollTop=deg2*18;
-var num1=parseInt(kal2/10);
-var num2=(kal2%10);
-var num3=eval(tab.rows[deg2+1].cells[num1+1].innerHTML);
-var num4=tab.rows[deg2+1].cells[num2+7].innerHTML;
-var num5=eval(num4/10000);
-ttt3.innerHTML="= "+nnn1+"&divide;"+(num3+num5).toFixed(4);
-
-ttt4.innerHTML="= "+(nnn1/(num3+num5)).toFixed(1)+"cm";
-
-}
 
 
 </script>
-
-              
- 
- <div id='tan' style=' width:370px;height:160px;overflow:scroll;font-family:Courier New;border:solid thin'></div>
-<button onclick='nxt1()' style='background:#eee' class='btn2' id='but1'>කෝණය සෙවීම</button><button onclick='nxt2()' class='btn2' id='but2'>සම්මුඛ පාදය සෙවීම</button><button onclick='nxt3()' class='btn2' id='but3' >බද්ධ පාදය  සෙවීම</button>
-
-
- <table id='table1' style=''>
- <tr><td rowspan=2>
- <svg width='180px' height='250px' style=''>
- <line x1=20 y1=230 x2=20 y2=60 stroke='black' id='pq' />
- <line x1=20 y1=230 x2=140 y2=230 stroke='black' id='qr' />
- <line x1=20 y1=60 x2=140 y2=230 stroke='black' id='pr' />
- <text x=20 y=50 id='pp'  class='txt'>P</text>
- <text x=8 y=240 class='txt'>Q</text>
-  <text x=143 y=242 id='rr' class='txt'>R</text>
-  <text x=35 y=245 id='bp' class='txt' >12cm</text> 
-  <text x=20 y=200 id='sp' class='txt' >17cm</text> 
- <line x1=20 y1=220 x2=30 y2=220 stroke='black'  />
-  <line x1=30 y1=220 x2=30 y2=230 stroke='black'  />
   
-  
-  
- </svg>
- 
- </td>
- <td style='vertical-align: top '><br>
- <span id='dat1'>PQ = 17cm</span><br>
- <span id='dat2'>QR = 12cm</span><br>
- <span >PRQ&ang; සොයන්න.</span>
- </td></tr><tr>
- <td style='vertical-align: top ' >
- <table class='txt' id='box1' style='display:none'>
- <tr><td rowspan=2 style='text-align:right'>tan PRQ&ang; =</td><td ><span style='border-bottom:solid thin'>PQ</span></td></tr>
- <tr><td >QR</td></tr>
- 
- <tr><td rowspan=2 style='text-align:right'>=</td><td ><span id='t1'style='border-bottom:solid thin'>17</span></td></tr>
- <tr><td id='t2'>12</td></tr>
- 
- <tr><td style='text-align:right'>=</td><td id='t3'>1.4167</td></tr>
- <tr><td style='text-align:right'>&therefore;PRQ&ang; =</td><td id='t4' style='border-bottom:double'>54&deg; 47&prime;</td></tr>
- </table>
- </td></tr>
- <tr><th colspan=2><button onclick='ex1()' class='btn2' id='bt1' disabled>උදාහරණ</button>&nbsp; &nbsp;<button onclick='ans1()' class='btn2' id='bt2'>අගය සෙවීම</button</th></tr>
- </table>
- 
- 
- 
-
- <table id='table2' style='display:none'>
- <tr><td rowspan=2>
- <svg width='180px' height='250px' style=''>
- <line x1=20 y1=230 x2=20 y2=60 stroke='black' id='pq2' />
- <line x1=20 y1=230 x2=140 y2=230 stroke='black' id='qr2' />
- <line x1=20 y1=60 x2=140 y2=230 stroke='black' id='pr2' />
- <text x=20 y=50 id='pp2'  class='txt'>P</text>
- <text x=8 y=240 class='txt'>Q</text>
-  <text x=143 y=242 id='rr2' class='txt'>R</text>
-  <text x=35 y=245 id='bp2' class='txt' >12cm</text> 
-  
- <line x1=20 y1=220 x2=30 y2=220 stroke='black'  />
-  <line x1=30 y1=220 x2=30 y2=230 stroke='black'  />
-  
-  
-  
- </svg>
- 
- </td>
- <td style='vertical-align: top '><br>
- <span id='datt1'>PRQ&ang; = 54&deg; 47&prime;</span><br>
- <span id='datt2'>QR = 12cm</span><br>
- <span >PQ දිග  සොයන්න.</span>
- </td></tr><tr>
- <td style='vertical-align: top ' >
- <table class='txt' id='box2' style='display:none'>
- <tr><td style='text-align:right'><span style='border-bottom:solid thin;'>PQ</span></td><td rowspan=2 > = tan PRQ&ang;</td></tr>
- <tr><td style='text-align:right'>QR</td></tr>
- 
- <tr><td style='text-align:right'><span style='border-bottom:solid thin'>PQ</span></td><td id='tt1' rowspan=2 >= tan 54&deg; 47&prime;</td></tr>
- <tr><td id='tt2'style='text-align:right'>12</td></tr>
- 
- <tr><td style='text-align:right'>PQ</td><td id='tt3'>= 1.4165 &times; 12</td></tr>
- <tr><td style='text-align:right'>&therefore; PQ</td><td id='tt4' style='border-bottom:double'></td></tr>
- </table>
- </td></tr>
- <tr><th colspan=2><button onclick='ex2()' class='btn2' id='btt1' disabled>උදාහරණ</button>&nbsp; &nbsp;<button onclick='ans2()' class='btn2' id='btt2'>අගය සෙවීම</button</th></tr>
- </table>
-
-
-
-
-
- <table id='table3' style='display:none'>
- <tr><td rowspan=2>
- <svg width='180px' height='250px' style=''>
- <line x1=20 y1=230 x2=20 y2=60 stroke='black' id='pq3' />
- <line x1=20 y1=230 x2=140 y2=230 stroke='black' id='qr3' />
- <line x1=20 y1=60 x2=140 y2=230 stroke='black' id='pr3' />
- <text x=20 y=50 id='pp3'  class='txt'>P</text>
- <text x=8 y=240 class='txt'>Q</text>
-  <text x=143 y=242 id='rr3' class='txt'>R</text>
-  
-  <text x=20 y=200 id='sp3' class='txt' >17cm</text> 
- <line x1=20 y1=220 x2=30 y2=220 stroke='black'  />
-  <line x1=30 y1=220 x2=30 y2=230 stroke='black'  />
-  
-  
-  
- </svg>
- 
- </td>
- <td style='vertical-align: top '><br>
- <span id='dattt1'>PRQ&ang; = 54&deg; 47&prime;</span><br>
- <span id='dattt2'>PQ = 17cm</span><br>
- <span >QR දිග  සොයන්න.</span>
- </td></tr><tr>
- <td style='vertical-align: top ' >
- <table class='txt' id='box3' style='display:none'>
- <tr><td style='text-align:center'><span style='border-bottom:solid thin;'>PQ</span></td><td rowspan=2 > = tan PRQ&ang;</td></tr>
- <tr><td style='text-align:center'>QR</td></tr>
- 
- <tr><td style='text-align:center'><span style='border-bottom:solid thin' id='ttt2'>17</span></td><td id='ttt1' rowspan=2 >= tan 54&deg; 47&prime;</td></tr>
- <tr><td style='text-align:center'>QR</td></tr>
- 
- <tr><td style='text-align:center'>QR</td><td id='ttt3'>= 17&divide;1.4165  </td></tr>
- <tr><td style='text-align:center'>&therefore; QR &nbsp; </td><td id='ttt4' style='border-bottom:double'></td></tr>
- </table>
- </td></tr>
- <tr><th colspan=2><button onclick='ex3()' class='btn2' id='bttt1' disabled>උදාහරණ</button>&nbsp; &nbsp;<button onclick='ans3()' class='btn2' id='bttt2'>අගය සෙවීම</button</th></tr>
- </table>
-
-
-
-</body>
-</html>
+<script src="../js/kid.js"></script>
+</body></html>

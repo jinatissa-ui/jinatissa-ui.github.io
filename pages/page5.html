@@ -1,48 +1,47 @@
-﻿
-<head>
-<link rel='stylesheet' href='../css/mystyle.css' />
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
 <style>
-
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
 </style>
-<script></script>
-</head>
-<body onmousemove="mmov(event)">
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
 
-
-
-<p class='div0'>&nbsp &nbsp &nbsp ප්‍රධාන දිශා හතර හඳුනා ගනිමු.</p>
-<p>හිරු නැගෙන දිශාව නැගෙනහිරයි. ඒ දෙසට මුහුණ ලා ගෙන දකුණු අත පැත්ත දකුණු දිශාව ලෙසත්, වම් අත පැත්ත උතුරු දිශාව ලෙසත් ,පිටුපස බස්නාහිර දිශාව ලෙසත් නම් කරනු ලැබේ.</p>
-
-<table><tr><td>
-<svg width='200px' height='200px'>
-<line x1=100 y1=20 x2=100 y2=180 stroke='blue' />
-<line x1=20 y1=100 x2=170 y2=100 stroke='blue' />
-<text x=96 y=30 stroke='blue'>&uarr;</text>
-
-
-<text x=96 y=180 stroke='blue'>&darr;</text>
-
-
-<text x=160 y=104 stroke='blue'>&rarr;</text>
-
-
-<text x=20 y=104 stroke='blue'>&larr;</text>
-
-</svg>
-</td><td><p>උතුර දැක්වීමට  උතුර හෝ උ හෝ N යෙදේ. නැගෙනහිර සඳහා නැගෙනහිර හෝ නැ හෝ  E යෙදේ. දකුණ දැක්වීමට දකුණ හෝ ද හෝ  S යෙදේ. බස්නාහිර දැක්වීමට බස්නාහිර හෝ බ හෝ  Wයෙදේ.</p></td></tr></table>
-
-<table border=0 style='position:absolute;top:150px;left:-20px' width='240px' height='230px'>
-
-<tr><th>&nbsp;</th><th>&nbsp;</th><th style='cursor:pointer' title='උතුර / North'>N</th><th>&nbsp;</th><th>&nbsp;</th></tr>
-<tr><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th></tr>
-<tr><th style='cursor:pointer' title='බස්නාහිර / West'>W</th><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th><th style='cursor:pointer' title='නැගෙනහිර / East'> E</th></tr>
-<tr><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th></tr>
-<tr><th>&nbsp;</th><th>&nbsp;</th><th style='cursor:pointer' title='දකුණ / South'>S</th><th>&nbsp;</th><th>&nbsp;</th></tr>
-</table>
-
-<span style='font-size:16px;color:blue'>අකුරු අසළට මවුසය ගෙන ගොස් දිශා හඳුනා ගන්න. </span><br><br>
-<table>
-
-<tr><td><img width="120px" src="../images/compas.png" /></td><td style='font-size:18px;'>&nbsp; &nbsp; උතුරු දිශාව සොයා ගැනීමට <br>&nbsp; &nbsp; මාලිමාව(කොම්පාසුව) භාවිතා <br>&nbsp; &nbsp; කෙරේ.</td></tr>
-</table>
-</body>
+<h2>කුලක හඳුනා ගන්න. </h2>
+<p>&nbsp; &nbsp; &nbsp; නිශ්චිතවම හඳුනා ගත හැකි දේවල් අඩංගු සමූහයක් කුලකයක් ලෙස හැඳින් වේ.
+එම අඩංගු දේවල් එම කුලකයේ <b>අවයව </b>යැයි කියනු ලැබේ.</p>
+<ul>කුලකයකට අයත් වන උදාහරණ
+<li>ඉරට්ටේ සංඛ්‍යා.</li>
+<li>10ට අඩු ඔත්තේ සංඛ්‍යා.</li>
+<li>1ත් 2ත් අතර ඇති පූර්ණ සංඛ්‍යා.</li>
+<li>ශ්‍රී ලංකාවේ පළාත්.</li>
+<li>අපේ පාසලේ සිටින ළමයි.</li></ul>
+<p style='color:blue'>ඉහත සමූහ තුළ අවයව ඇතත්, නැතත් අවයව පිළිබඳ නිශ්චිතව හැඳිනීමක් ඇත.</p>
+<ul>කුලකයකට අයත් නොවන උදාහරණ
+<li>විශාල සංඛ්‍යා.</li>
+<li>ගණිතයට දක්ෂ සිසුන්.</li>
+<li>අපේ පාසලේ උස ළමයි.</li></ul>
+<p style='color:blue'>ඉහත සමූහ තුළ අවයව පිළිබඳ නිශ්චිතව හැඳිනීමක් කළ නො හැක.</p>
+  
+<script src="../js/kid.js"></script>
+</body></html>

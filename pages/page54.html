@@ -1,148 +1,234 @@
-﻿
+<!DOCTYPE html>
 <html>
-<head>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
 
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
 
-<link rel='stylesheet' href='../css/mystyle.css' />
-</head>
-<body onload='lod()'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
 
-<style>span{font-family:Courier New}
-.tt{
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;background:#efe;
-}
-.dd{
-  position: -webkit-sticky;
-  position: sticky;
-  left: 0;background:#efe;
-}
+  </head>
 
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	div{font-size:18px;padding:5px;text-align:justify;border-radius:10px}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	button{width:120px}
 </style>
-<p class='div0'>&nbsp; &nbsp;45&deg;  සඳහා ත්‍රිකෝණමිතික අනුපාත.</p>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
 
+<style>
+
+
+
+  </style>
+  <script>
+  
+ 
+var num=1;
+
+
+var p=0.1; var q=0.1;
+var r=0.1; var s=0.1; 
+var v=0.1; var u=0.1;
+ function tim1(){
+ var t=setTimeout('tim1()',100);
+ p=p+0.1;
+ img1.style.transform="scale("+p+")";
+ if(p>0.9){
+  p=0.1;clearTimeout(t);
+ txt.innerHTML=" අගය  -  " + num ;
+//katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ } 
+ function tim2(){
+ var t=setTimeout('tim2()',100);
+ q=q+0.1;
+ img2.style.transform="scale("+q+")";
+ if(q>0.9){q=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+  //katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim3(){
+ var t=setTimeout('tim3()',100);
+ r=r+0.1;
+ img3.style.transform="scale("+r+")";
+ if(r>0.9){r=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+  //katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ 
+ function tim4(){
+ var t=setTimeout('tim4()',100);
+ s=s+0.1;
+ img4.style.transform="scale("+s+")";
+ if(s>0.9){s=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+ // katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim5(){
+ var t=setTimeout('tim5()',100);
+ u=u+0.1;
+ img5.style.transform="scale("+u+")";
+ if(u>0.9){u=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+ // katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ function tim6(){
+ var t=setTimeout('tim6()',100);
+ v=v+0.1;
+ img6.style.transform="scale("+v+")";
+ if(v>0.9){v=0.1;clearTimeout(t);
+  txt.innerHTML=" අගය    -  " + num;
+  //katex.render(algebra.toTex('\\frac 1 6 '),t1);
+ }
+ }  
+ //---------------------
+ var n=0; var s1=0;var s2=0;var s3=0;var s4=0;var s5=0;var s6=0;
+   function daduwa(){
+   n++;
+   txt.innerHTML='';t1.innerHTML='';
+   num= 1+ Math.floor(Math.random()*6) 
+
+if(num==1){s1++;
+img1.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim1();
+ 
+  }
+if(num==2){s2++;
+img2.style.display='block';
+img1.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim2();
+ 
+  }
+ if(num==3){s3++;
+img3.style.display='block';
+img2.style.display='none';
+img1.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim3();
+ 
+  } 
+ if(num==4){s4++;
+img4.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img1.style.display='none';
+img5.style.display='none';
+img6.style.display='none';
+
+tim4();
+ 
+  } 
+ if(num==5){s5++;
+img5.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img1.style.display='none';
+img6.style.display='none';
+
+tim5();
+ 
+  } 
+ if(num==6){s6++;
+img6.style.display='block';
+img2.style.display='none';
+img3.style.display='none';
+img4.style.display='none';
+img5.style.display='none';
+img1.style.display='none';
+
+tim6();
+ 
+  } 
+  var ex1=(s1/n).toFixed(2);
+   var ex2=(s2/n).toFixed(2);
+    var ex3=(s3/n).toFixed(2);
+	 var ex4=(s4/n).toFixed(2);
+	  var ex5=(s5/n).toFixed(2);
+	   var ex6=(s6/n).toFixed(2);
+  tx.innerHTML=n;
+  tx1.innerHTML=s1;tx2.innerHTML=s2;tx3.innerHTML=s3;
+  tx4.innerHTML=s4;tx5.innerHTML=s5;tx6.innerHTML=s6;
+  
+  katex.render(algebra.toTex('\\frac {'+s1+'}{'+n+'} ='+ex1),ttx1);
+  katex.render(algebra.toTex('\\frac {'+s2+'}{'+n+'} ='+ex2),ttx2);
+  katex.render(algebra.toTex('\\frac {'+s3+'}{'+n+'} ='+ex3),ttx3);
+  katex.render(algebra.toTex('\\frac {'+s4+'}{'+n+'} ='+ex4),ttx4);
+  katex.render(algebra.toTex('\\frac {'+s5+'}{'+n+'} ='+ex5),ttx5);
+  katex.render(algebra.toTex('\\frac {'+s6+'}{'+n+'} ='+ex6),ttx6);
+  
+  }
+  </script>
+<h2>පරීක්ෂණාත්මක සම්භාවිතාව .</h2>
+
+<table height='150px' width='250x'>
+<tr><th><center>
+<img id="img1" src="../images/dadu1.png" width="80px"  />
+<img id="img2" src="../images/dadu2.png" width="80px"  style='display:none' />
+<img id="img3" src="../images/dadu3.png" width="80px"  style='display:none' />
+<img id="img4" src="../images/dadu4.png" width="80px"  style='display:none' />
+<img id="img5" src="../images/dadu5.png" width="80px"  style='display:none' />
+<img id="img6" src="../images/dadu6.png" width="80px"  style='display:none' /></center>
+</th></tr>
+<tr><th><span id='txt'></span><span id='t1' style=></span></th></tr>
+<tr><th><button onclick='daduwa()'>උඩ දමන්න</button>
+</th></tr></table>
+
+<table border=1 style='border-collapse:collapse' height='240px' width='360px'>
+<tr><th >උඩදැමූ
+වාර ගණන</th><th id='tx' width='40px'>&nbsp;</th><th id='ttx'>සාර්ථක භාගය</th></tr>
+<tr><th>1 ලැබුණ
+වාර ගණන</th><th id='tx1'></th><th id='ttx1'></th></tr>
+<tr><th>2 ලැබුණ
+වාර ගණන</th><th id='tx2'></th><th id='ttx2'></th></tr>
+<tr><th>3 ලැබුණ
+වාර ගණන</th><th id='tx3'></th><th id='ttx3'></th></tr>
+<tr><th>4 ලැබුණ
+වාර ගණන</th><th id='tx4'></th><th id='ttx4'></th></tr>
+<tr><th>5 ලැබුණ
+වාර ගණන</th><th id='tx5'></th><th id='ttx5'></th></tr>
+<tr><th>6 ලැබුණ
+වාර ගණන</th><th id='tx6'></th><th id='ttx6'></th></tr>
+
+
+</table>
+<div>
+වැඩි වාර ගණනක් උඩදැමීමෙන්  එක් අගයක් ලැබීමේ පරීක්ෂණාත්මක සම්භාවිතාව &#8537; ට ආසන්න වන බව පෙනේ.
+</div>
 <script>
-
-
-
-var n=0;
-function sin1(){
-tab1.style.visibility='visible';
-t1.innerHTML= "sin 45&deg; = ";
-t2.innerHTML="PQ";
-t5.innerHTML="PR";
-t3.innerHTML="<i>a<i>";
-t6.innerHTML="&Sqrt;2<i>a<i>";
-t4.innerHTML="1";t4.style.borderBottom="solid thin";
-t7.innerHTML="&Sqrt;2";t8.innerHTML="";
-tb2.bgColor="#dfd";
-tb1.bgColor="#fff";
-tb3.bgColor="#fff";
-
-}
-function tan1(){
-tab1.style.visibility='visible';
-t1.innerHTML= "tan 45&deg; = ";
-t2.innerHTML="PQ";
-t5.innerHTML="RQ";
-t3.innerHTML="<i>a<i>";
-t6.innerHTML="<i>a<i>";
-t4.innerHTML="";t4.style.borderBottom="none";
-t7.innerHTML="";t8.innerHTML="1";
-tb1.bgColor="#dfd";
-tb2.bgColor="#fff";
-tb3.bgColor="#fff";
-
-}
-
-function cos1(){
-tab1.style.visibility='visible';
-t1.innerHTML= "cos 45&deg; = ";
-t2.innerHTML="RQ";
-t5.innerHTML="PR";
-t3.innerHTML="<i>a<i>";
-t6.innerHTML="&Sqrt;2<i>a<i>";
-t4.innerHTML="1";t4.style.borderBottom="solid thin";
-t7.innerHTML="&Sqrt;2";t8.innerHTML="";
-tb3.bgColor="#dfd";
-tb2.bgColor="#fff";
-tb1.bgColor="#fff";
-
-}
-
-
-
+ 
 </script>
 
-
-
-
-
-
-
-
-
-
-  <table><tr><td>              
- <svg width='160px' height='160px'>
- <g transform='translate(-20,-15)scale(0.8)'>
-   <line fill="none" id="svg_1" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="200" x2="200" y1="40" y2="200"/>
-  <line fill="none" id="svg_2" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="200" x2="40" y1="200" y2="200"/>
-  <line fill="none" id="svg_3" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="200" x2="40" y1="40" y2="200"/>
-  <text fill="#000000" font-family="serif" font-size="18" id="svg_4" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="190.5" xml:space="preserve" y="33.5">P</text>
-  <text fill="#000000" font-family="serif" font-size="18" id="svg_5" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="197.5" xml:space="preserve" y="215.5">Q</text>
-  <text fill="#000000" font-family="serif" font-size="18" id="svg_6" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="34.5" xml:space="preserve" y="215.5">R</text>
-  <text fill="#000000" font-family="serif" font-size="18" id="svg_7" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="65" xml:space="preserve" y="197.5">45&deg;</text>
-  <text fill="#000000" font-family="serif" font-size="18" id="svg_8" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="187" xml:space="preserve" y="75.5">45&deg;</text>
-  <line fill="none" id="svg_9" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="131.5" x2="121.5" y1="192.5" y2="206.5"/>
-  <line fill="none" id="svg_10" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="208.5" x2="193.5" y1="118.5" y2="129.5"/>
-  <text fill="#000000" font-family="serif" font-size="18" font-style="italic" id="svg_11" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="107.5" xml:space="preserve" y="215.5">a</text>
-  <text fill="#000000" font-family="serif" font-size="18" font-style="italic" id="svg_12" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="209.5" xml:space="preserve" y="133.5">a</text>
-  <line x1=180 y1=180 x2=200 y2=180 stroke='black' />
-  <line x1=180 y1=180 x2=180 y2=200 stroke='black' />
-  </g>
- </svg>
- </td><td>
- <table style='font-family:Courier New;'>
- <tr><td colspan=2>PQR සමද්විපාද ත්‍රිකෝණයක් නිසා</td></tr><tr>
- <td >PQ = RQ = <i>a</i></td><td></td></tr>
- <tr> 
- <td colspan=2>P&ang; = R&ang; = 45&deg;</td></tr>
- </table>
- </td>
- </tr></table>
- <span>PR&sup2; = PQ&sup2; + RQ&sup2;(පයිතගරස් ප්‍රමේය)<br>PR&sup2; = <i>a</i>&sup2; + <i>a</i>&sup2;<br>PR&sup2; = 2<i>a</i>&sup2;<br>PR &nbsp;= &Sqrt;2<i>a</i><br><font color='blue'>&nbsp; &nbsp;PQR ඍජුකෝණී ත්‍රිකෝණයේ PRQ&ang;ට අනුව</span></font>
- <br>
- <table border=0 id='tab1'  style='font-size:20px;width:280px;border:solid thin;padding:10px;background:#dfd;border-radius:5px;visibility:hidden'>
- <tr><th rowspan=2 id='t1'></th><th style='border-bottom:solid thin' id='t2'></th>
- <th rowspan=2 >=</th><th style='border-bottom:solid thin' id='t3'></th>
- <th rowspan=2 >=</th><th style='border-bottom:solid thin' id='t4'></th><th rowspan=2 id='t8'>=</th></tr>
- <tr><th id='t5'></th><th id='t6'></th><th id='t7'></th></tr>
- </table>
- 
- <table style='font-family:Courier New;'>
- <tr><th><button onclick='tan1()' class='btn2' id='b1' style='width:80px'>tan 45&deg;</button> &nbsp; </th><th><button onclick='sin1()' class='btn2' id='b1' style='width:80px'>sin 45&deg; </button> &nbsp; </th><th><button onclick='cos1()' class='btn2' id='b1' style='width:80px'>cos 45&deg;</button> &nbsp; </th></tr></table>
- <table border=1 width='250px' style='border-collapse:collapse'>
- <tr><th></td><td>tan</td><td>sin</td><td>cos</td></tr>
- <tr><td >45&deg;</td><td id='tb1' >
- 1
- </td><td  id='tb2' >
- <table >
- <tr><td style='border-bottom:solid thin'>1</td></tr>
- <tr><td>&Sqrt;2</td></tr>
- </table>
- </td><td  id='tb3' >
- <table >
- <tr><td style='border-bottom:solid thin'>1</td></tr>
- <tr><td>&Sqrt;2</td></tr>
- </table>
- 
- </td></tr>
- 
- 
- </table>
- </td></tr>
- </table>
-</body>
-</html>
+  
+<script src="../js/kid.js"></script>
+</body></html>

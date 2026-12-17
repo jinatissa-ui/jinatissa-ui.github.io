@@ -1,37 +1,59 @@
-﻿
-<head>
-<link rel='stylesheet' href='../css/mystyle.css' />
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
 <style>
-
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
 </style>
-<script></script>
-</head>
-<body onmousemove="mmov(event)">
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >සම කුලක. </h2>
+<p>&nbsp; &nbsp; &nbsp;  සමාන අවයව ඇති කුලක <b>සම කුලක </b> ලෙස හැඳින් වේ. <br>
+<i>A</i> = {0ත් 10ත් අතර වර්ග සංඛ්‍යා }<br><i>A</i> = {1,4,9} </p>
+<p><i>B</i> = {9149 සංඛ්‍යාවේ ඇති ඉලක්කම් }<br><i>B</i> = {9,1,4}
+<p style='background:#fdd;width:80px;padding:5px'>&there4; <i>A</i> = <i>B</i></p>
+
+<button onclick='set1()'> සම කුලක</button><br><ul id='t1' ></ul>
 
 
-
-<p class='div0'>  &nbsp &nbsp &nbsp තිරස් හා සිරස් තලයන් හඳුනා ගනිමු.</p>
-
-<br>
-
-
-
-<svg width='300px' height='300px'>
-
-<path d="M85,25 90,30 90,120 180,120 180,30 185,25" stroke='gray' fill='none' transform='rotate(30,90,120)'/>
-<circle cy=265 cx=60 r=15 fill="#cccccc" stroke='gray'/>
-<line x1=101 y1=100 x2=205 y2=100 stroke='gray' />
-<path d="M60,120 60,280" stroke='gray'/>
-
-</svg>
-<p style='position:absolute;top:40px;left:10px'>ජලය දැමූ භාජනයක් ඇළ කළත් ජල තලය ඇළ නොවී පවතී . එම තලය <u>තිරස් තලයයි.</u></p>
-
-<p  style='position:absolute;top:170px;left:240px'>වැවක ජල තලය, ගෙදරක බිම හා සිවිලිම තිරස් තල ලෙස දැක්විය හැක. ස්ප්‍රීතු ලෙවලයෙන් තිරස් බව මැනිය හැක.</p>
-<p  style='position:absolute;top:320px;left:100px'>නූලක ගලක් එල්ලා තැබූ විට නූල කෙලින් පහතට වැටී තිබේ. එම තලය <u>සිරස් තලයයි.</u></p>
-
-<p  style='position:absolute;top:390px;left:10px'>ගෙදරක බිත්ති, කනු හා දොර ජනෙල් සිරස් තල ලෙස දැක්විය හැක. ලඹයෙන් සිරස් බව මැනිය හැක.</p>
-<p style='position:absolute;top:440px;left:10px;color:blue'>තිරස හා සිරස් තලය අතර කෝණය ඍජුකෝණයකි.</p>
 <script>
+var n=0;
+var ar1=['{1,3,5}','{2ට වැඩි ඉරට්ටේ සංඛ්‍යා}','{458 සංඛ්‍යාවේ අංක}','{1ත් 10ත් අතර පහේ ගුණාකාර}','{GOOD යන වචනයේ අකුරු}' ];
+var ar2=['{5,3,1}','{2ට වැඩි දෙකේ ගුණාකාර }','{5845සංඛ්‍යාවේ අංක}','{50ත් 60ත් අතර පහේ ගුණාකාර}','{GOD යන වචනයේ අකුරු}' ];
+function set1(){
+n++;
+t1.innerHTML+="<li>"+ar1[n-1] + " = " + ar2[n-1] +"</li>";
+with(t1.style){
+	padding='5px';
+	background='#fdd';
+	
+}
+if(n>5){n=0;t1.innerHTML=""}
+}
 
 </script>
-</body>
+  
+<script src="../js/kid.js"></script>
+</body></html>

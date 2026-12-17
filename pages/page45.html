@@ -1,106 +1,246 @@
-﻿<head>
-<link rel='stylesheet' href='../css/mystyle.css' />
-</head>
-<body onload='lod()'>
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
 
-<p class='div2'>&nbsp &nbsp &nbsp ඇගයීම.</p>
-<table border=0 width='380px' >
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
 
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
 
-<tr><td colspan=3><p>පිළිතුරු සඳහා පෙර පිටුවේ වගුව භාවිත කරන්න.</p></td><td colspan=2><span id='mark' style='font-size:18px;color:red'></span></td></tr>
+  </head>
 
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+	.td{text-align:right}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
 
-<tr><td>1).</td><td>45&deg; 20&prime; හි සයින් අගය දක්වන්න.</td><td><input type='text' class='tx' id='ans1' style='width:80px' /></td><td><span id='box1'></span></td></tr>
+<h2 style='background:white'>අභ්‍යාස.  </h2>
 
-<tr><td>2).</td><td>12&deg; 57&prime; හි සයින් අගය දක්වන්න.
-</td><td><input type='text' class='tx' id='ans2' style='width:80px' /></td><td><span id='box2'></span></td></tr>
-<tr><td style='vertical-align:top' >3).</td><td>sin <i>&theta;</i> = 0.9038 නම් <i>&theta;</i> හි අගය .
-</td><td><input type='text' class='tx' id='ans3a' style='width:30px' />&deg;<input type='text' class='tx' id='ans3b' style='width:30px' />&prime;</td><td><span id='box3'></span></td></tr>
-<tr><td style='vertical-align:top'>4).</td><td>sin <i>&theta;</i> = 0.5110 නම් <i>&theta;</i> හි අගය .
-</td><td><input type='text' class='tx' id='ans4a' style='width:30px' />&deg;<input type='text' class='tx' id='ans4b' style='width:30px' />&prime;</td><td><span id='box4'></span></td></tr>
+<p >&nbsp; &nbsp;  ගමක භෝග 3ක් වගා කරන ගොවීන් සංඛ්‍යාව පිළිබඳ තොරතුරු දැක් වේ. නියමිත ප්‍රදේශය අඳුරු කරන්න.</p>
+<span style='color:red'>&nbsp; &nbsp; &nbsp;වෙන් රූපයේ ප්‍රදේශයක් මත වරක් ක්ලික් කිරීමෙන් අඳුරු වේ. තව වරක් ක්ලික් කිරීමෙන් අඳුර ඉවත් වේ.</span>
+<table>
+<tr><td>
+<svg width="280px" height="250px" 
+viewBox="0 0 280 250"  style='cursor:pointer'>
+  <g transform='scale(0.8)'> 
+  <path fill='#fff' id='out'  d="M280.178 22.5639l-257.144 0 0 257.144 257.144 0 0 -257.144zm-96.429 42.528l0 0c16.4177,0 30.3622,5.73613 42.0329,17.3076 11.5715,11.6707 17.3076,25.6152 17.3076,42.0329 0,16.4177 -5.73613,30.3622 -17.3076,41.9337 -4.45041,4.45143 -9.19745,8.01095 -14.3403,10.7808 0,0.692467 0,1.48313 0,2.1756 0,16.4177 -5.73613,30.3632 -17.3076,41.9347 -11.6707,11.5715 -25.6162,17.4068 -42.0339,17.4068 -16.3185,0 -30.3622,-5.83535 -41.9337,-17.4068 -11.5715,-11.4733 -17.4068,-25.3186 -17.4068,-41.6381 0,0 0,0 -0.0982007,0 -7.12107,-2.96728 -13.7481,-7.31848 -19.5834,-13.253 -11.5715,-11.5715 -17.4058,-25.516 -17.4058,-41.9337 0,-16.4177 5.83433,-30.3622 17.4058,-42.0329 11.5715,-11.5715 25.6162,-17.3076 41.9347,-17.3076 12.9564,0 24.4287,3.56053 34.4178,10.879 9.88992,-7.31848 21.3622,-10.879 34.3186,-10.879z"  onclick='venout()' />
+  
+  
+  
+  
+  <path fill='#fff' id='cc' d="M211.441 179.323c0,-0.692467 0,-1.48313 0,-2.1756 -8.30757,4.3512 -17.506,6.62601 -27.6926,6.62601 -12.9564,0 -24.4287,-3.65873 -34.3186,-10.879 -9.98913,7.22028 -21.4614,10.879 -34.4178,10.879 -7.91275,0 -15.3294,-1.38392 -22.2531,-4.15379 0,16.3195 5.83535,30.1648 17.4068,41.6381 11.5715,11.5715 25.6152,17.4068 41.9337,17.4068 16.4177,0 30.3632,-5.83535 42.0339,-17.4068 11.5715,-11.5715 17.3076,-25.517 17.3076,-41.9347z" onclick='vencc()'/>
+  
+  <path fill='#fff' id='ac' d="M92.7591 179.323c0,0.099213 0,0.198426 0,0.296627 6.92365,2.76987 14.3403,4.15379 22.2531,4.15379 12.9564,0 24.4287,-3.65873 34.4178,-10.879 -2.67065,-1.87897 -5.24209,-4.05457 -7.61612,-6.52781 -11.0764,-11.0764 -16.8126,-24.3295 -17.3076,-39.7571 -5.14288,2.76885 -9.98812,6.32939 -14.3403,10.6806 -11.5715,11.6707 -17.4068,25.6152 -17.4068,42.0329z" onclick='venac()' />
+  
+  <path fill='#fff' id='bb' d="M225.782 82.3995c-11.6707,-11.5715 -25.6152,-17.3076 -42.0329,-17.3076 -12.9564,0 -24.4287,3.56053 -34.3186,10.879 2.57144,1.87897 5.14288,4.05457 7.61511,6.4286 11.4723,11.5715 17.3076,25.4178 17.3076,41.7363 0.099213,0 0.099213,0 0.197414,0 7.12107,2.86807 13.6489,7.31848 19.5834,13.1538 10.9772,11.0774 16.8126,24.3295 17.3076,39.8573 5.14288,-2.76987 9.88992,-6.32939 14.3403,-10.7808 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-16.4177 -5.73613,-30.3622 -17.3076,-42.0329z" onclick='venbb()' />
+  
+  <path fill='#fff' id='ab' d="M149.43 75.9709c-2.67065,1.87897 -5.24209,4.05457 -7.61612,6.4286 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,0.79168 0,1.48415 0.0982007,2.17661 8.30859,-4.45143 17.506,-6.62703 27.5934,-6.62703 8.01095,0 15.4286,1.38493 22.2531,4.15379 0,-16.3185 -5.83535,-30.1648 -17.3076,-41.7363 -2.47223,-2.37403 -5.04367,-4.54963 -7.61511,-6.4286z" onclick='venab()' />
+  
+  <path fill='#fff' id='bc' d="M174.55 124.136l-0.197414 0.296627c0,16.4177 -5.73613,30.3622 -17.3076,41.9337 -2.47223,2.47324 -5.04367,4.64884 -7.61511,6.52781 9.88992,7.22028 21.3622,10.879 34.3186,10.879 10.1865,0 19.385,-2.27481 27.6926,-6.62601 -0.495053,-15.5279 -6.3304,-28.7799 -17.3076,-39.8573 -5.93456,-5.83535 -12.4624,-10.2858 -19.5834,-13.1538z" onclick='venbc()' />
+  
+  <path fill='#fff' id='abc' d="M174.353 124.432c0,-0.0982007 0,-0.197414 0,-0.296627 -6.82444,-2.76885 -14.2421,-4.15379 -22.2531,-4.15379 -10.0873,0 -19.2848,2.1756 -27.5934,6.62703 0.495053,15.4276 6.23119,28.6807 17.3076,39.7571 2.37403,2.47324 4.94547,4.64884 7.61612,6.52781 2.57144,-1.87897 5.14288,-4.05457 7.61511,-6.52781 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337z" onclick='venabc()' />
+  
+  <path fill='#fff' id='aa' d="M141.814 82.3995c2.37403,-2.37403 4.94547,-4.54963 7.61612,-6.4286 -9.98913,-7.31848 -21.4614,-10.879 -34.4178,-10.879 -16.3185,0 -30.3632,5.73613 -41.9347,17.3076 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,16.4177 5.83433,30.3622 17.4058,41.9337 5.83535,5.93456 12.4624,10.2858 19.5834,13.253l0.0982007 -0.296627c0,-16.4177 5.83535,-30.3622 17.4068,-42.0329 4.35221,-4.3512 9.19745,-7.91173 14.3403,-10.6806 -0.0982007,-0.692467 -0.0982007,-1.38493 -0.0982007,-2.17661 0,-16.4177 5.83433,-30.3622 17.4058,-42.0329z"  onclick='venaa()' />
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M211.441 177.147c5.14288,-2.76987 9.88992,-6.32939 14.3403,-10.7808 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-16.4177 -5.73613,-30.3622 -17.3076,-42.0329 -11.6707,-11.5715 -25.6152,-17.3076 -42.0329,-17.3076 -12.9564,0 -24.4287,3.56053 -34.3186,10.879"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M211.441 177.147c-0.495053,-15.5279 -6.3304,-28.7799 -17.3076,-39.8573 -5.93456,-5.83535 -12.4624,-10.2858 -19.5834,-13.1538 -0.0982007,0 -0.0982007,0 -0.197414,0"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 172.894c2.57144,-1.87897 5.14288,-4.05457 7.61511,-6.52781 11.5715,-11.5715 17.3076,-25.516 17.3076,-41.9337 0,-0.0982007 0,-0.197414 0,-0.296627"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M92.7591 179.619c0,16.3195 5.83535,30.1648 17.4068,41.6381 11.5715,11.5715 25.6152,17.4068 41.9337,17.4068 16.4177,0 30.3632,-5.83535 42.0339,-17.4068 11.5715,-11.5715 17.3076,-25.517 17.3076,-41.9347 0,-0.692467 0,-1.48313 0,-2.1756"/>
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 172.894c9.88992,7.22028 21.3622,10.879 34.3186,10.879 10.1865,0 19.385,-2.27481 27.6926,-6.62601"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 75.9709c-2.67065,1.87897 -5.24209,4.05457 -7.61612,6.4286 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,0.79168 0,1.48415 0.0982007,2.17661"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M174.353 124.136c0,-16.3185 -5.83535,-30.1648 -17.3076,-41.7363 -2.47223,-2.37403 -5.04367,-4.54963 -7.61511,-6.4286"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M149.43 75.9709c-9.98913,-7.31848 -21.4614,-10.879 -34.4178,-10.879 -16.3185,0 -30.3632,5.73613 -41.9347,17.3076 -11.5715,11.6707 -17.4058,25.6152 -17.4058,42.0329 0,16.4177 5.83433,30.3622 17.4058,41.9337 5.83535,5.93456 12.4624,10.2858 19.5834,13.253 0.0982007,0 0.0982007,0 0.0982007,0"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M174.353 124.136c-6.82444,-2.76885 -14.2421,-4.15379 -22.2531,-4.15379 -10.0873,0 -19.2848,2.1756 -27.5934,6.62703"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M124.506 126.609c-5.14288,2.76885 -9.98812,6.32939 -14.3403,10.6806 -11.5715,11.6707 -17.4068,25.6152 -17.4068,42.0329 0,0.099213 0,0.198426 0,0.296627"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M92.7591 179.619c6.92365,2.76987 14.3403,4.15379 22.2531,4.15379 12.9564,0 24.4287,-3.65873 34.4178,-10.879"/>
+  
+  <path stroke='black' stroke-width=2  fill='none'  d="M124.506 126.609c0.495053,15.4276 6.23119,28.6807 17.3076,39.7571 2.37403,2.47324 4.94547,4.64884 7.61612,6.52781"/>
+  
+  <polygon stroke='black' stroke-width=2  fill='none' points="23.0336,22.5639 23.0336,279.708 280.178,279.708 280.178,22.5639 "/>
+ <text x=10 y=20 style='font-size:24px'> &Escr; </text>
+<text x=0 y=155 style='font-size:24px;font-style:italic'> වී </text>
+<text x=295 y=155 style='font-size:24px;font-style:italic'> මුං </text>
+<text x=295 y=215 style='font-size:24px;font-style:italic'> කව්පි </text>
+<path d="M15,150 50,150 50,145 60,150 50,155 50,150  " stroke="black" />
 
+<path d="M290,150 250,150 250,145 240,150 250,155 250,150   " stroke="black" />
+<path d="M290,210 220,210 220,205 210,210 220,215 220,210   " stroke="black" />
+</g>
+</svg>
+ &nbsp; &nbsp; </td> <th style='font-size:30px;color:red' id='cw'></th></tr></table>
+<table width='' height=''>
+<tr><th
+id='txt' style='font-size:22px' ></th></tr>
 
-<tr><td style='vertical-align:top'>5).</td><td style='vertical-align:top'><svg width='220px' height='100px'><g transform='scale(0.6)'>
- <line fill="none" id="svg_1" stroke="#000000" x1="20" x2="20" y1="20" y2="110"/>
-  <line fill="none" id="svg_2" stroke="#000000" x1="20" x2="170" y1="110" y2="110"/>
-  <line fill="none" id="svg_3" stroke="#000000" x1="20" x2="170" y1="20" y2="110"/>
-  <text fill="#000000" font-family="Serif" font-size="20" id="svg_5" stroke="#000000" stroke-width="0" text-anchor="middle" x="39.5" xml:space="preserve" y="73.40625">9cm</text>
-  <text fill="#000000" font-family="Serif" font-size="20" id="svg_6" stroke="#000000" stroke-width="0" text-anchor="middle" x="113" xml:space="preserve" y="65">12cm</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_7" stroke="#000000" stroke-width="0" text-anchor="middle" x="11.5" xml:space="preserve" y="20.40625">A</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_8" stroke="#000000" stroke-width="0" text-anchor="middle" x="160" xml:space="preserve" y="128">B</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_9" stroke="#000000" stroke-width="0" text-anchor="middle" x="15.5" xml:space="preserve" y="125.40625">C</text><text fill="#000000" font-family="Serif" font-size="18" id="svg_4" stroke="#000000" stroke-width="0" text-anchor="middle" x="136.5" xml:space="preserve" y="108.40625">&theta;</text>
-  <path d="m128.5,85.40625c0,1.8 -0.23079,2.47952 -0.716,3.16933c-0.50507,0.71803 -0.70713,1.60116 -1.38383,2.05216c-0.70325,0.4687 -1.14225,1.21423 -1.73351,1.94517c-0.56446,0.69781 -0.92783,1.37099 -1.14583,2.33334c-0.19889,0.878 0.11082,1.85006 -0.24217,2.6c-0.36504,0.77553 -0.768,1.5 -0.77866,2.4c-0.01067,0.9 -0.50051,1.7188 -0.83334,2.5c-0.32019,0.75154 -0.16666,1.7 -0.16666,2.6l-0.02084,0.9l-0.33183,0.8l-0.52583,0.8" fill="none" id="svg_10" stroke="#000000"/> <line fill="none" id="svg_11" stroke="#000000" x1="20.5" x2="30.5" y1="100.40625" y2="100.40625"/>
-  <line fill="none" id="svg_12" stroke="#000000" x1="30.5" x2="30.5" y1="99.40625" y2="109.40625"/></g>
-  <text x=50 y=20>i). sin &theta; හි අගය දක්වන්න.</text>
-  <text x=100 y=50>ii). &theta; හි අගය </text>
-   <text x=120 y=70> දක්වන්න.</text>
-</svg></td><td style='vertical-align:top'><input type='text' class='tx' id='ans5a' style='width:80px' /><br><br><input type='text' class='tx' id='ans5b' style='width:30px' />&deg;<input type='text' class='tx' id='ans5c' style='width:30px' />&prime;</td><td style='vertical-align:top'><span id='box5a'></span><br><br><br><span id='box5b'></span></td></tr>
-
-<tr><td style='vertical-align:top'>6).</td><td style='vertical-align:top'><svg width='220px' height='100px'><g transform='scale(0.6)'>
- <line fill="none" id="svg_1" stroke="#000000" x1="20" x2="20" y1="20" y2="110"/>
-  <line fill="none" id="svg_2" stroke="#000000" x1="20" x2="101" y1="110" y2="110"/>
-  <text fill="#000000" font-family="Serif" font-size="20" id="svg_6" stroke="#000000" stroke-width="0" style="cursor: move;" text-anchor="middle" x="80" xml:space="preserve" y="70">8cm</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_7" stroke="#000000" stroke-width="0" text-anchor="middle" x="11.5" xml:space="preserve" y="20.40625">A</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_8" stroke="#000000" stroke-width="0" text-anchor="middle" x="113.5" xml:space="preserve" y="123.40625">B</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_9" stroke="#000000" stroke-width="0" text-anchor="middle" x="15.5" xml:space="preserve" y="125.40625">C</text>
-  <line fill="none" id="svg_11" stroke="#000000" x1="20.5" x2="30.5" y1="100.40625" y2="100.40625"/>
-  <line fill="none" id="svg_12" stroke="#000000" x1="30.5" x2="30.5" y1="99.40625" y2="109.40625"/>
-  <line fill="none" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="19.5" x2="99.5" y1="20.40625" y2="108.40625"/>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_10" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="78.5" xml:space="preserve" y="106.40625">&theta;</text>
-  <path d="m76.5,83.40625c-0.64733,-1.58567 -1.21169,-1.02827 -1.57467,-0.4c-0.48857,0.84566 -1.02394,1.4091 -1.478,2.1045c-0.49486,0.7579 -1.25356,1.17603 -2.14733,1.29684c-0.80955,0.10942 -1.44122,0.61729 -2,1.48267c-0.43295,0.6705 -0.9161,1.48254 -1.4,2.14133c-0.61967,0.84364 -1.01978,1.53029 -1.316,2.48933c-0.20786,0.67296 -0.73762,1.44574 -1.3795,2.18533c-0.57861,0.66669 -0.70383,1.5 -0.7045,2.39999c-0.00067,0.9 0,1.8 0,2.7c0,0.9 0,1.8 0,2.70016c0,0.78516 0,1.72517 0,2.41583c0,1.07333 0,1.984 0,2.884l0,0.9l0,0.89999l0,0.9" fill="none" id="svg_15" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null"/></g>
-  <text x=50 y=20>i). sin &theta; හි අගය දක්වන්න.</text>
-  <text x=100 y=50>ii). AC හි දිග </text>
-   <text x=120 y=70> දක්වන්න.</text>
-  <text x=20 y=90 fill='blue'>&theta; = 30&deg; </text>
-   
-</svg></td><td style='vertical-align:top'><input type='text' class='tx' id='ans6a' style='width:80px' /><br><br><input type='text' class='tx' id='ans6b' style='width:30px' />cm</td><td style='vertical-align:top'><span id='box6a'></span><br><br><br><span id='box6b'></span></td></tr>
-<tr><td style='vertical-align:top'>7).</td><td style='vertical-align:top'><svg width='220px' height='100px'><g transform='scale(0.6)'>
-  <line fill="none" id="svg_1" stroke="#000000" x1="20" x2="20" y1="31" y2="110"/>
-  <line fill="none" id="svg_2" stroke="#000000" x1="20" x2="158" y1="110" y2="110"/>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_6" stroke="#000000" stroke-width="0" text-anchor="middle" x="40" xml:space="preserve" y="76.40625">10cm</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_7" stroke="#000000" stroke-width="0" text-anchor="middle" x="11.5" xml:space="preserve" y="20.40625">P</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_8" stroke="#000000" stroke-width="0" text-anchor="middle" x="155.5" xml:space="preserve" y="125.40625">Q</text>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_9" stroke="#000000" stroke-width="0" text-anchor="middle" x="15.5" xml:space="preserve" y="125.40625">R</text>
-  <line fill="none" id="svg_11" stroke="#000000" x1="20.5" x2="30.5" y1="100.40625" y2="100.40625"/>
-  <line fill="none" id="svg_12" stroke="#000000" x1="30.5" x2="30.5" y1="99.40625" y2="109.40625"/>
-  <line fill="none" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="20.5" x2="159.5" y1="31.40625" y2="110.40625"/>
-  <text fill="#000000" font-family="Serif" font-size="18" id="svg_10" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="127.5" xml:space="preserve" y="107.40625">&theta;</text>
-  <path d="m118.5,87.40625c-1.7,0.05717 -2.50515,0.51557 -3.2,1.2c-0.50376,0.49621 -1.30551,1.13463 -1.716,2c-0.35931,0.75745 -0.88417,1.45261 -1.06316,2.3c-0.18605,0.88081 0.11571,1.85664 -0.30483,2.7c-0.32993,0.66165 -0.71375,1.49999 -0.716,2.4c-0.00225,0.9 0,1.8 0,2.7c0,0.90133 0,1.86666 0,2.7c0,0.83334 0,1.6955 0,2.636l0,0.848l0,0.86333" fill="none" id="svg_15" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="null"/></g>
-  <text x=50 y=20>i). sin &theta; හි අගය දක්වන්න.</text>
-  <text x=75 y=50>ii). PQ හි දිග දක්වන්න.</text>
-   <text x=100 y=70>(පිළිතුර ආසන්න  </text>
-    <text x=100 y=90>පූර්ණ සංඛ්‍යාවට )</text>
-    <text x=20 y=90 fill='blue'>&theta; = 24&deg; 50&prime;</text>
-</svg></td><td style='vertical-align:top'><input type='text' class='tx' id='ans7a' style='width:80px' /><br><br><input type='text' class='tx' id='ans7b' style='width:30px' />cm</td><td style='vertical-align:top'><span id='box7a'></span><br><br><br><span id='box7b'></span></td></tr>
-<tr><th colspan=2><button title="" class='btn2' onclick='nxt()' id='but1' style='width:80px' disabled>නැවත</button></th><th colspan=2><button title="" class='btn2' onclick='check()' id='but2' style='width:80px'>හරි වැරදි</button></th></tr>
+<tr><th><button onclick='ven()' id='btn1'  style=''>අරඹන්න</button>
+<button onclick='check()' id='btn2'  style='display:none'>හරිවැරදි </button></th></tr>
+<tr><th id='mark'></th></tr>
 </table>
 
 
-
 <script>
-var c,w; var m=0
-c="&check;".fontsize(2).fontcolor('red');  w="&cross;".fontsize(2).fontcolor('red'); 
-//-------------
+var out1=0; var msg='';
+function venout(){
+out1++; if(out1>1){out1=0}
+if(out1==1){
+out.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
 
+}else{
+out.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+var aa1=0;
+function venaa(){
+aa1++; if(aa1>1){aa1=0}
+if(aa1==1){
+aa.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+aa.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
 
+var ab1=0;
+function venab(){
+ab1++; if(ab1>1){ab1=0}
+if(ab1==1){
+ab.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+ab.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
 
+var ac1=0;
+function venac(){
+ac1++; if(ac1>1){ac1=0}
+if(ac1==1){
+ac.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+ac.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
 
-function check(){m=0;
-but2.disabled='disabled';
-but1.disabled=false;
+var abc1=0;
+function venabc(){
+abc1++; if(abc1>1){abc1=0}
+if(abc1==1){
+abc.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+abc.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
 
-if(ans1.value==0.7112){box1.innerHTML=c;m+=10;}else{box1.innerHTML=w}
-if(ans2.value==0.2241){box2.innerHTML=c;m+=10;}else{box2.innerHTML=w}
-if(ans3a.value==64 && ans3b.value==40){box3.innerHTML=c;m+=10;}else{box3.innerHTML=w}
-if(ans4a.value==30 && ans4b.value==44){box4.innerHTML=c;m+=10;}else{box4.innerHTML=w}
-if(ans5a.value==0.75){box5a.innerHTML=c;m+=10;}else{box5a.innerHTML=w}
-if(ans5b.value==48 && ans5c.value==35){box5b.innerHTML=c;m+=10;}else{box5b.innerHTML=w}
-if(ans6a.value==0.5){box6a.innerHTML=c;m+=10;}else{box6a.innerHTML=w}
-if(ans6b.value==4){box6b.innerHTML=c;m+=10;}else{box6b.innerHTML=w}
-if(ans7a.value==0.42){box7a.innerHTML=c;m+=10;}else{box7a.innerHTML=w}
-if(ans7b.value==24){box7b.innerHTML=c;m+=10;}else{box7b.innerHTML=w}
-mark.innerHTML=m+'%';
+var bc1=0;
+function venbc(){
+bc1++; if(bc1>1){bc1=0}
+if(bc1==1){
+bc.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+bc.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var bb1=0;
+function venbb(){
+bb1++; if(bb1>1){bb1=0}
+if(bb1==1){
+bb.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+bb.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+var cc1=0;
+function vencc(){
+cc1++; if(cc1>1){cc1=0}
+if(cc1==1){
+cc.setAttribute('fill','#ddd');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}else{
+cc.setAttribute('fill','#fff');
+msg=out1+''+aa1+bb1+cc1+ab1+ac1+bc1+abc1;
+}
+}
+
+//--------
+var ar1=["ගමේ සිටින මුලු ගෙවීන්","වී වගා කරන ","මුං වගා කරන","කව්පි වගා කරන ","වී සහ මුං","වී හා කව්පි ","මුං හා කව්පි","වර්ග 3ම","එම වර්ග 3න් කුමක් හෝ","එම වර්ග කිසිවක් වගා නොකරන","එම වර්ග 3ම වගා කරන අය හැර අන් අය","වී හා මුං පමණක්","වී හා කව්පි පමණක්","මුං හා කව්පි පමණක් ","වී පමණක් ","මුං පමණක්","කව්පි පමණක් ",       "කව්පි හැර වී හෝ මුං","වී හැර කව්පි හෝ මුං","මුං හැර වී හෝ  කව්පි","වී වගා නොකරන","මුං වගා නොකරන","කව්පි වගා නොකරන","එම වර්ග දෙකක් හෝ තුනම වගා කරන","මින් එක් වර්ගයක් පමණක්","මින් වර්ග දෙකක් පමණක්","කව්පි හැර මුං වගා කරන","වී හෝ  මුං වගා කරන","වී හැර මුං හෝ කව්පි වගා කරන"]
+;
+var ar2=["11111111","01001101","00101011","00010111","00001001","00000101","00000011","00000001","01111111","10000000","11111110","00001000","00000100","00000010","01000000", "00100000","00010000", "01101000","00110010","01010100","10110010","11010100","11101000","00001111","01110000","00001110","00101000","01101111","00110010"];
+
+var n=0;
+function ven(){
+n=Math.floor(Math.random()*29);
+
+btn1.style.display='none';
+btn2.style.display='block';
+btn1.innerHTML="වෙනත්";
+txt.innerHTML=ar1[n];
+cw.innerHTML="";
+
+out.setAttribute('fill','#fff');
+aa.setAttribute('fill','#fff');
+ab.setAttribute('fill','#fff');
+ac.setAttribute('fill','#fff');
+bb.setAttribute('fill','#fff');
+bc.setAttribute('fill','#fff');
+cc.setAttribute('fill','#fff');
+abc.setAttribute('fill','#fff');
+out1=0;aa1=0;ab1=0;ac1=0;bc1=0;bb1=0;cc1=0;abc1=0;
+}
+var c=0; var w=0;
+function check(){
+btn2.style.display='none';
+btn1.style.display='block';
+if(msg==ar2[n]){
+cw.innerHTML='&check;' ;c++;
+
+}else{
+cw.innerHTML='&cross;'; w++;
 
 }
-function nxt(){window.location.reload();}
+mark.innerHTML="නිවැරදි ගණන = " + c +" &nbsp; &nbsp; &nbsp; වැරදි ගණන = " + w;
+
+}
+function again(){window.location.reload();}
 </script>
+  
+<script src="../js/kid.js"></script>
+</body></html>

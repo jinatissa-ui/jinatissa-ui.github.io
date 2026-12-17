@@ -1,108 +1,72 @@
-﻿<head>
-<link rel='stylesheet' href='../css/mystyle.css' />
-</head>
-<body onload='lod()'>
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
 
-<p class='div2'>&nbsp &nbsp &nbsp ඇගයීම.</p>
-<table border=0 width='370px' >
-<tr><td colspan=3>
-<form name='f2'>
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	ul{font-size:18px}
+	div{font-size:18px;padding:10px;border-radius:10px}
+	button{width:130px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+//katex.render(algebra.toTex('\\small n '),tx13);
+    </script>
+
+<h2 >උප කුලක. </h2>
+
+<p>
+&nbsp; &nbsp; &nbsp;  එක් කුලකයක අවයව සියල්ල  තවත් කුලකයක ඇත්නම් පළමු කුලකය දෙවැන්නේ   <b>උප කුලකයක්</b> ලෙස හැඳින් වේ. <br>
+<i>A</i> = {1,2,3,4,5 } &nbsp;&nbsp; <i>B</i> = {2,4} &nbsp;&nbsp;  <i>C</i> = {5,6}</p>
+<p> මෙහි  <i>B</i>  කුලකය  <i>A</i> කුලකයේ උපකුලකයකි. </p>
 
 
-<span id='lesson' style='font-size:18px'></span></td></tr>
-
-<tr><td colspan=2><p>නිවැරදි පිළිතුර තෝරන්න.</p></td><td  colspan=3 ><span id='mark' style='font-size:20px;color:red'></span></td></tr>
-<tr><td rowspan=8>
-
-<table border=0 width='170px' height='190px'>
-<tr><td colspan=3>O සිට A,C,D,G,F,H,E,B හි දිශාව කියන්න.</td><th style='color:red'>උ<br>&uarr;</th></tr>
-<tr><th>A</th><th>B</th><th>C</th><th>&nbsp</th></tr>
-<tr><th>D</th><th bgcolor='pink'>O</th><th>E</th><th>&nbsp</th></tr>
-<tr><th>F</th><th>G</th><th>H</th><th>&nbsp</th></tr>
+<table border=0 style='font-size:20px' cellpadding=2>
+<tr><td bgcolor='#ddf' width='160px'> <i>B</i> &sub; <i>A</i> හෝ  <i>A</i> &sup; <i>B</i></td><td>&nbsp;&nbsp;</td><td style=''>ලෙස අංකනය වේ.</td></tr>
 </table>
-
-
-
-</td><th>A</th><td><select id='sel1' style='font-size:16px'><option>?</option><option>උතුර</option>
-<option>වයඹ</option>
-<option>නිරිත</option>
-</select></td><td width='40px'><span id='box1'></span></td></tr>
-<tr><th>C</th><td><select id='sel2' style='font-size:16px;'><option>?</option><option>වයඹ</option>
-<option>නිරිත</option>
-<option>ඊසාන</option>
-
-</select></td><td><span id='box2'></span></td></tr>
-<tr><th>D</th><td><select id='sel3' style='font-size:16px'><option>?</option><option>බස්නාහිර</option>
-<option>නැගෙනහිර</option>
-<option>ගිණිකොණ</option>
-
-</select></td><td><span id='box3'></span></td></tr>
-<tr><th>G</th><td><select id='sel4' style='font-size:16px'><option>?</option><option>නිරිත</option>
-<option>වයඹ</option>
-<option>දකුණ</option>
-</select></td><td><span id='box4'></span></td></tr>
-<tr><th>F</th><td><select id='sel5' style='font-size:16px'><option>?</option><option>නිරිත</option>
-<option>දකුණ</option>
-<option>ඊසාන</option>
-</select></td><td><span id='box5'></span></td></tr>
-<tr><th>H</th><td><select id='sel6' style='font-size:16px'><option>?</option><option>ගිණිකොන</option>
-<option>දකුණ</option>
-<option>ඊසාන</option>
-</select></td><td><span id='box6'></span></td></tr>
-<tr><th>E</th><td><select id='sel7' style='font-size:16px'><option>?</option><option>ගිණිකොන</option>
-<option>බස්නාහිර</option>
-<option>නැගෙනහිර</option>
-</select></td><td><span id='box7'></span></td></tr>
-<tr><th>B</th><td><select id='sel8' style='font-size:16px'><option>?</option><option>දකුණ</option>
-<option>උතුර</option>
-<option>නැගෙනහිර</option>
-</select></td><td><span id='box8'></span></td></tr>
-
-<tr><td colspan=2>තිරස් පෘෂ්ඨයක් වන්නේ</td><td><select id='sel9' style='font-size:16px'><option>?</option><option>උළු වහලය</option>
-<option>ගෙබිම</option>
-<option>දොර පියන</option>
-</select></td><td><span id='box9'></span></td></tr>
-<tr><td colspan=2>සිරස් පෘෂ්ඨයක් වන්නේ</td><td><select id='sel10' style='font-size:16px'><option>?</option><option>ගෙබිම</option>
-<option>උළු වහලය</option>
-<option>දොර පියන</option>
-</select></td><td><span id='box10'></span></td></tr>
+<p> මෙහි <i>C</i>  කුලකය  <i>A</i> කුලකයේ උපකුලකයක් නොවේ. </p>
+<table border=0 style='font-size:20px' cellpadding=2>
+<tr><td bgcolor='#ddf' width='160px'> <i>C</i> &nsub; <i>A</i> හෝ  <i>A</i> &nsup; <i>C</i></td><td>&nbsp;&nbsp;</td><td style=''>ලෙස අංකනය වේ.</td></tr>
 </table>
-<br><br>
-<table id="tab">
-<tr><td ><button title="" class='btn2' onclick='nxt()' id='but1' style='' disabled>නැවත</button>
-<button title="Check" class='btn2' onclick='check()' id='but2' style=''>හරි වැරදි</button></td>
-</tr>
+<p style='color:blue'>අභිශූන්‍ය කුලකයත්, එම කුලකයත් ඕනෑම   කුලකයක  උප කුලක වේ.</p>
 
+
+<table style='font-size:18px' cellpadding=2>
+<tr><td><button onclick='set1()'>  කුලකය</button></td><td id='t1'></td></tr>
+<tr><td><button onclick='set2()' id='btn' disabled> එහි උප කුලක</button></td><td  id='t2'></td></tr>
 </table>
-
 
 <script>
-var c,w; var m=0
-c="<svg width='20px' height='20px'><g transform='scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
-w="<svg width='20px' height='20px'><g transform='scale(0.7)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
-//-------------
+var m=0;
+var ar1=['{2,4}','{1,3,5}','{7655 හි ඉලක්කම්}','{NO හි අකුරු}','{0ත් 3ත් අතර ප්‍රථමක සංඛ්‍යා}' ];
+var ar2=['{} {2,4} {2} {4}','{}{1,3,5}{1,3}{1,5}{3,5}{1}{3}{5}','{}{7,6,5}{7,6}{7,5}{6,5}{7}{6}{5}','{}{N,O}{N}{O}',' {} {2}' ];
 
-
-
-
-function check(){m=0;
-but2.disabled='disabled';
-but1.disabled=false;
-sel1.disabled='disabled';sel2.disabled='disabled';sel3.disabled='disabled';sel4.disabled='disabled';sel5.disabled='disabled';
-sel6.disabled='disabled';sel7.disabled='disabled';sel8.disabled='disabled';sel9.disabled='disabled';sel10.disabled='disabled';
-if(sel1.selectedIndex==2){box1.innerHTML=c;m+=10;}else{box1.innerHTML=w}
-if(sel2.selectedIndex==3){box2.innerHTML=c;m+=10;}else{box2.innerHTML=w}
-if(sel3.selectedIndex==1){box3.innerHTML=c;m+=10;}else{box3.innerHTML=w}
-if(sel4.selectedIndex==3){box4.innerHTML=c;m+=10;}else{box4.innerHTML=w}
-if(sel5.selectedIndex==1){box5.innerHTML=c;m+=10;}else{box5.innerHTML=w}
-if(sel6.selectedIndex==1){box6.innerHTML=c;m+=10;}else{box6.innerHTML=w}
-if(sel7.selectedIndex==3){box7.innerHTML=c;m+=10;}else{box7.innerHTML=w}
-if(sel8.selectedIndex==2){box8.innerHTML=c;m+=10;}else{box8.innerHTML=w}
-if(sel9.selectedIndex==2){box9.innerHTML=c;m+=10;}else{box9.innerHTML=w}
-if(sel10.selectedIndex==3){box10.innerHTML=c;m+=10;}else{box10.innerHTML=w}
-mark.innerHTML=m+'%';
-
-
+function set1(){
+m++;if(m>5){m=1;}
+btn.disabled=false;
+t1.innerHTML=ar1[m-1];t2.innerHTML='';
 }
-function nxt(){window.location.reload();}
+function set2(){
+
+t2.innerHTML=ar2[m-1];
+}
 </script>
+  
+<script src="../js/kid.js"></script>
+</body></html>
