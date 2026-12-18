@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	td{text-align:center;}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ගුණෝත්තර ශ්‍රේඪියක පදවල එකතුව. </h2>
+
+<p>2, 6, 18, 54  මෙම ගුණෝත්තර ශ්‍රේඪියේ පද හතරෙහි  එකතුව 80. මෙය ලබා ගැනීමේ පහසු ක්‍රමයක් ඇත.  මෙහි   පොදු අනුපාතය 3 වේ. මෙහි එකතුව <span id='kt1'></span> නම්   </p>
+
+<pre>
+      <span id='tx1'></span> <span style='font-size:16px'>------ &#10112;</span>
+     <span id='tx2'></span> <span style='font-size:16px'> --- &#10112; &times; 3----&#10113;</span>
+<span id='tx3'></span><span style='font-size:16px'> ---- &#10113; - &#10112;</span>
+     <span id='tx4'></span>
+    <span id='tx5' style='border-bottom:double'></span>
+</pre>
+<p>
+ගුණෝත්තර ශ්‍රේඪියක පළමු පදය  <span id='box1' ></span> , පොදු අනුපාතය  <span id='box2' ></span>, පද ගණන   <span id='box3' ></span>, එකතුව <span id='box4' ></span> නම්
+
+</p>
+<pre>
+      <span id='ttx1'></span> <span style='font-size:16px'>--&#10112;</span>
+     <span id='ttx2'></span> <span style='font-size:16px'>--&#10112;&times;<i>r</i>--&#10113;</span>
+<span id='ttx3'></span><span style='font-size:16px'>--&#10113;-&#10112;</span>
+     <span id='ttx4'></span><br>
+    <span id='ttx5' style='background:#ffc;padding:10px; border:solid thin'></span> හෝ <span id='ttx6' style='background:#ffc;padding:10px; border:solid thin'></span> 
+</pre>
+
+<script>
+
+
+
+var ex1='\\small S = 2+6+18+54';
+var ex2='\\small 3S = 6+18+54+162';
+var ex3='\\small 3S-S = 162-2';
+var ex4='\\small 2S = 160';
+var ex5='\\small \\therefore S = 80';
+
+
+katex.render(algebra.toTex(ex1),tx1);
+katex.render(algebra.toTex(ex2),tx2);
+katex.render(algebra.toTex(ex3),tx3);
+katex.render(algebra.toTex(ex4),tx4);
+katex.render(algebra.toTex(ex5),tx5);
+
+katex.render(algebra.toTex('\\small S'),kt1);
+
+
+var eex1='\\small S = a+ar+ar^2...+ar^{n-1}';
+var eex2='\\small rS = ar+ar^2...+ar^{n-1}+ar^n';
+var eex3='\\small rS-S = ar^n - a ';
+var eex4='\\small S(r-1) = a(r^n - 1)';
+var eex5='\\small \\therefore S_n = \\frac{a(r^n - 1)}{r - 1}';
+var eex6='\\small \\therefore S_n = \\frac{a(1 - r^n)}{1 - r}';
+
+katex.render(algebra.toTex(eex1),ttx1);
+katex.render(algebra.toTex(eex2),ttx2);
+katex.render(algebra.toTex(eex3),ttx3);
+katex.render(algebra.toTex(eex4),ttx4);
+katex.render(algebra.toTex(eex5),ttx5);
+katex.render(algebra.toTex(eex6),ttx6);
+katex.render(algebra.toTex('a'),box1);
+katex.render(algebra.toTex('r'),box2);
+katex.render(algebra.toTex('n'),box3);
+katex.render(algebra.toTex('S'),box4);
+</script>
+  </body></html>

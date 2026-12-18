@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="si">
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ජ්‍යාමිතිය නිර්මාණ - සරල රේඛා ඛණ්ඩ ඇඳීම</title>
+<link type="text/css" rel="stylesheet" href="../css/mystyle.css">
+
+<style>
+/* ==========================================================================
+   ජ්‍යාමිතිය නිර්මාණ - සිත් ඇදෙන ළමා මෝස්තරය (Kid-friendly Geometry Styles)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 6px 10px !important;
+    background: linear-gradient(150deg, #eff6ff 0%, #f0fdf4 50%, #fefce8 100%) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #1e293b;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: 100% !important;
+    user-select: none;
+}
+
+/* 1. Cheerful Header */
+.geom-header {
+    background: #ffffff;
+    border: 2px solid #93c5fd;
+    border-left: 6px solid #2563eb;
+    border-radius: 12px;
+    padding: 6px 12px;
+    margin-bottom: 6px;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.geom-title-box h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #1e3a8a !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.geom-subtitle {
+    margin: 2px 0 0 0 !important;
+    font-size: 12.5px !important;
+    color: #0284c7 !important;
+    font-weight: 600;
+}
+
+/* Sound Button */
+.sound-toggle-btn {
+    background: #e0f2fe;
+    border: 1.5px solid #38bdf8;
+    color: #0369a1;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(56, 189, 248, 0.2);
+}
+.sound-toggle-btn:hover {
+    background: #bae6fd;
+    transform: scale(1.05);
+}
+.sound-toggle-btn.muted {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+    color: #64748b;
+}
+
+/* 2. Length Selector Bar */
+.length-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 4px 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.length-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-right: 2px;
+}
+
+.len-chip {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 11.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.len-chip:hover {
+    border-color: #6366f1;
+    color: #4f46e5;
+    background: #eef2ff;
+}
+.len-chip.active {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border-color: #4338ca;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.35);
+}
+
+/* 3. Drawing Board Canvas Container */
+.board-container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), inset 0 0 10px rgba(0,0,0,0.02);
+    overflow: hidden;
+    touch-action: none;
+}
+
+.svg-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: default;
+}
+
+/* Instruction Banner */
+.instruction-card {
+    background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+    border: 1.5px solid #fde047;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #854d0e;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(234, 179, 8, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    transition: all 0.25s ease;
+}
+
+.instruction-icon {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+/* Celebration Overlay */
+.celebration-banner {
+    display: none;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px dashed #10b981;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-top: 5px;
+    text-align: center;
+    color: #065f46;
+    font-size: 12.5px;
+    font-weight: bold;
+    animation: bounceIn 0.5s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    60% { transform: scale(1.04); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 4. Colorful Tactile Buttons Panel */
+.buttons-panel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.kid-btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2), 0 3px 6px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: all 0.12s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    outline: none;
+}
+
+.kid-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.kid-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn-icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Vibrant Button Palettes */
+.btn-draw {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+.btn-draw:hover:not(:disabled) {
+    background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+}
+
+.btn-steps {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+}
+.btn-steps:hover:not(:disabled) {
+    background: linear-gradient(135deg, #a78bfa 0%, #6d28d9 100%);
+}
+
+.btn-ruler {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}
+.btn-ruler:hover:not(:disabled) {
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+}
+
+.btn-measure {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+.btn-measure:hover:not(:disabled) {
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+}
+
+.btn-self-draw {
+    background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+}
+.btn-self-draw:hover:not(:disabled) {
+    background: linear-gradient(135deg, #f472b6 0%, #be185d 100%);
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+.btn-reset:hover:not(:disabled) {
+    background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+}
+
+/* Hint Pill */
+.drag-hint {
+    display: none;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #ffffff;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* SVG Typography & Effects */
+.point-label {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    fill: #1e1b4b;
+    text-anchor: middle;
+}
+
+.point-dot {
+    fill: #dc2626;
+    stroke: #ffffff;
+    stroke-width: 2;
+    filter: drop-shadow(0 2px 4px rgba(220, 38, 38, 0.4));
+}
+
+.dim-text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    fill: #0284c7;
+    text-anchor: middle;
+}
+</style>
+  <script src="../js/button-sounds.js"></script>
+</head>
+
+<body oncontextmenu="return false;">
+
+<!-- 1. Header Section -->
+<div class="geom-header">
+    <div class="geom-title-box">
+        <h2>📐 ජ්‍යාමිතිය නිර්මාණ</h2>
+        <p class="geom-subtitle">
+            <span id="headerLen">6</span> cm දිග <b>AB</b> සරල රේඛා ඛණ්ඩය අඳිමු
+        </p>
+    </div>
+    <button class="sound-toggle-btn" id="soundBtn" onclick="toggleSound()" title="හඬ සක්‍රීය/අක්‍රීය කරන්න">
+        <span id="soundIcon">🔊</span> <span id="soundText">හඬ</span>
+    </button>
+</div>
+
+<!-- 2. Length Selection Pills -->
+<div class="length-bar">
+    <span class="length-label">📏 දිග තෝරන්න:</span>
+    <button class="len-chip" onclick="setLength(4)">4 cm</button>
+    <button class="len-chip" onclick="setLength(5)">5 cm</button>
+    <button class="len-chip active" onclick="setLength(6)">⭐ 6 cm</button>
+    <button class="len-chip" onclick="setLength(7)">7 cm</button>
+    <button class="len-chip" onclick="setLength(8)">8 cm</button>
+</div>
+
+<!-- 3. Interactive Drawing Board Container -->
+<div class="board-container" id="boardContainer">
+    <div class="drag-hint" id="dragHint">✋ කෝදුව ඇදගෙන ගොස් මනින්න</div>
+    
+    <svg id="svgCanvas" class="svg-canvas" viewBox="0 0 440 280">
+        <defs>
+            <!-- Math Graph Notebook Pattern (කොටු දැල) -->
+            <pattern id="mathGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#e2e8f0" stroke-width="0.8"/>
+            </pattern>
+            
+            <!-- Ruler acrylic gradient -->
+            <linearGradient id="rulerBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                <stop offset="15%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+                <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.78"/>
+                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.88"/>
+            </linearGradient>
+
+            <!-- Pencil Wood Gradient -->
+            <linearGradient id="pencilWood" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="50%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#eab308"/>
+            </linearGradient>
+
+            <!-- Pencil Body Gradient -->
+            <linearGradient id="pencilBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="35%" stop-color="#fbbf24"/>
+                <stop offset="70%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+            
+            <!-- Ruler Drop Shadow -->
+            <filter id="rulerShadow" x="-5%" y="-10%" width="110%" height="130%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.2"/>
+            </filter>
+
+            <!-- Pencil Drop Shadow -->
+            <filter id="pencilShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="-2" dy="4" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.3"/>
+            </filter>
+        </defs>
+
+        <!-- Exercise Book Background -->
+        <rect width="100%" height="100%" fill="#ffffff"/>
+        <rect width="100%" height="100%" fill="url(#mathGrid)"/>
+        
+        <!-- Left Red Margin -->
+        <line x1="26" y1="0" x2="26" y2="280" stroke="#fca5a5" stroke-width="1.2" stroke-opacity="0.7"/>
+
+        <!-- Dotted Baseline Guideline -->
+        <line x1="35" y1="130" x2="415" y2="130" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- Construction Lines & Markers Layer -->
+        <g id="drawLayer">
+            <!-- Active drawn line segment -->
+            <line id="drawnLine" x1="45" y1="130" x2="45" y2="130" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Endpoint A marker -->
+            <g id="pointAGroup" style="display:none;">
+                <circle cx="45" cy="130" r="4" class="point-dot"/>
+                <circle cx="45" cy="106" r="11" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                <text x="45" y="111" class="point-label">A</text>
+                <line x1="45" y1="123" x2="45" y2="137" stroke="#dc2626" stroke-width="2"/>
+            </g>
+
+            <!-- Endpoint B marker -->
+            <g id="pointBGroup" style="display:none;">
+                <circle id="pointBCircle" cx="261" cy="130" r="4" class="point-dot"/>
+                <circle id="pointBLabelBg" cx="261" cy="106" r="11" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                <text id="pointBText" x="261" y="111" class="point-label">B</text>
+                <line id="pointBLine" x1="261" y1="123" x2="261" y2="137" stroke="#dc2626" stroke-width="2"/>
+            </g>
+
+            <!-- Dimension Indicator Bar (<--- 6 cm --->) -->
+            <g id="dimensionGroup" style="display:none;">
+                <line id="dimLine" x1="45" y1="78" x2="261" y2="78" stroke="#0284c7" stroke-width="1.5"/>
+                <path id="dimArrowA" d="M 45 78 L 53 74 L 53 82 Z" fill="#0284c7"/>
+                <path id="dimArrowB" d="M 261 78 L 253 74 L 253 82 Z" fill="#0284c7"/>
+                <line x1="45" y1="68" x2="45" y2="125" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+                <line id="dimExtB" x1="261" y1="68" x2="261" y2="125" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+                <rect id="dimTextBg" x="128" y="66" width="50" height="22" rx="6" fill="#ffffff" stroke="#38bdf8" stroke-width="1.2"/>
+                <text id="dimText" x="153" y="81" class="dim-text">6 cm</text>
+            </g>
+
+            <!-- Confetti / Star Burst particles container -->
+            <g id="confettiGroup"></g>
+        </g>
+
+        <!-- Ruler Element (Draggable & Toggleable) -->
+        <g id="rulerGroup" filter="url(#rulerShadow)" style="cursor: grab;">
+            <!-- Ruler body -->
+            <rect x="20" y="130" width="405" height="66" rx="5" ry="5" fill="url(#rulerBodyGrad)" stroke="#64748b" stroke-width="1.2"/>
+            <!-- Top glossy highlight bevel -->
+            <line x1="21" y1="131" x2="424" y2="131" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.9"/>
+            <!-- Inner decorative acrylic strip -->
+            <rect x="30" y="156" width="385" height="13" fill="#0284c7" fill-opacity="0.12" rx="3"/>
+            <!-- Ruler text -->
+            <text x="340" y="184" font-size="8.5" fill="#0369a1" font-weight="bold" letter-spacing="0.8">ARITHMATIC PRO</text>
+            <text x="30" y="184" font-size="10.5" fill="#0369a1" font-weight="bold">cm (සෙ.මී.)</text>
+
+            <!-- Dynamic Ruler Markings will be injected here via JavaScript -->
+            <g id="rulerMarks"></g>
+        </g>
+
+        <!-- Realistic Animated 3D-Styled Wooden Pencil -->
+        <g id="pencilGroup" filter="url(#pencilShadow)" style="display:none; pointer-events:none;">
+            <!-- Pencil Tip at (0,0), Body rotated up-right -->
+            <g transform="rotate(32)">
+                <!-- Graphite lead tip -->
+                <polygon points="0,0 -3,-14 3,-14" fill="#262626"/>
+                <!-- Sharpened wood cone -->
+                <polygon points="-3,-14 3,-14 6,-38 -6,-38" fill="url(#pencilWood)"/>
+                <!-- Scallop curves on wood tip -->
+                <path d="M -6,-38 Q -3,-33 0,-38 Q 3,-33 6,-38" fill="none" stroke="#d97706" stroke-width="0.8"/>
+                <!-- Hexagonal pencil body facets -->
+                <rect x="-6" y="-136" width="4" height="98" fill="#d97706"/>
+                <rect x="-2" y="-136" width="5" height="98" fill="url(#pencilBody)"/>
+                <rect x="3" y="-136" width="3" height="98" fill="#b45309"/>
+                <!-- Metal ferrule (silver eraser holder) -->
+                <rect x="-6.5" y="-150" width="13" height="14" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.6"/>
+                <line x1="-6.5" y1="-143" x2="6.5" y2="-143" stroke="#64748b" stroke-width="0.8"/>
+                <!-- Pink rubber eraser -->
+                <path d="M -6,-150 C -6,-162 6,-162 6,-150 Z" fill="#f472b6"/>
+            </g>
+        </g>
+
+        <!-- Interactive Drag Handle for "I Draw" mode -->
+        <g id="dragHandleGroup" style="display:none; cursor:pointer;">
+            <circle id="dragPulseCircle" cx="45" cy="130" r="16" fill="#ec4899" fill-opacity="0.25" stroke="#db2777" stroke-width="2"/>
+            <text x="45" y="155" font-size="10" font-weight="bold" fill="#be185d" text-anchor="middle">අදින්න 👉</text>
+        </g>
+    </svg>
+</div>
+
+<!-- 4. Interactive Instruction Card -->
+<div class="instruction-card" id="instrCard">
+    <span class="instruction-icon" id="instrIcon">💡</span>
+    <span id="instrText">කෝදුවේ <b>0</b> සිට <b>6 cm</b> දක්වා සරල රේඛා ඛණ්ඩයක් ඇඳීමට <b>'අඳින්න'</b> බොත්තම ඔබන්න.</span>
+</div>
+
+<!-- 5. Celebration Banner -->
+<div class="celebration-banner" id="celebBanner">
+    🎉 විශිෂ්ටයි! ඔබ <span id="celebLen">6</span> cm දිග AB සරල රේඛා ඛණ්ඩය සාර්ථකව නිර්මාණය කළා! 🌟
+</div>
+
+<!-- 6. Colorful Interactive Buttons Panel -->
+<div class="buttons-panel">
+    <!-- Green: Draw Line -->
+    <button class="kid-btn btn-draw" id="btnDraw" onclick="startAutoDraw()" title="ස්වයංක්‍රීයව රේඛාව අඳිමු">
+        <span class="btn-icon">✏️</span>
+        <span>අඳින්න</span>
+    </button>
+
+    <!-- Purple: Step-by-Step Mode -->
+    <button class="kid-btn btn-steps" id="btnStep" onclick="nextStep()" title="පියවරෙන් පියවර බලමු">
+        <span class="btn-icon">👣</span>
+        <span id="btnStepText">පියවරෙන් පියවර</span>
+    </button>
+
+    <!-- Blue: Toggle Ruler -->
+    <button class="kid-btn btn-ruler" id="btnRuler" onclick="toggleRuler()" title="කෝදුව පෙන්වන්න හෝ සඟවන්න">
+        <span class="btn-icon">📏</span>
+        <span id="btnRulerText">කෝදුව සඟවන්න</span>
+    </button>
+
+    <!-- Amber: Drag & Measure Mode -->
+    <button class="kid-btn btn-measure" id="btnMeasure" onclick="toggleMeasureMode()" title="කෝදුව නිදහසේ ගෙන මැන බලන්න">
+        <span class="btn-icon">🔍</span>
+        <span id="btnMeasureText">මැන බලන්න</span>
+    </button>
+
+    <!-- Pink: Interactive Finger/Mouse Draw -->
+    <button class="kid-btn btn-self-draw" id="btnSelfDraw" onclick="startInteractiveDraw()" title="ඔබම අතින් රේඛාව අඳින්න">
+        <span class="btn-icon">🖐️</span>
+        <span>මම අඳිමි</span>
+    </button>
+
+    <!-- Red: Reset / Try Again -->
+    <button class="kid-btn btn-reset" id="btnReset" onclick="resetCanvas()" title="නැවත මුල සිට කරන්න">
+        <span class="btn-icon">🔄</span>
+        <span>නැවත</span>
+    </button>
+</div>
+
+<!-- ==========================================================================
+     JavaScript Engine: SVG Construction, Animation, Audio Synthesizer
+     ========================================================================== -->
+<script>
+// Canvas & Scale Constants
+// 1 cm = 36 SVG pixels
+var SCALE_CM = 36;
+var ORIGIN_X = 45;  // 0 cm mark X position
+var LINE_Y = 130;   // Y level of the line along ruler's top edge
+var currentLength = 6;
+var targetX = ORIGIN_X + (currentLength * SCALE_CM); // 45 + 216 = 261
+
+// State Variables
+var isDrawing = false;
+var rulerVisible = true;
+var isMeasureMode = false;
+var isInteractiveDrawMode = false;
+var isPencilDragging = false;
+var stepModeIndex = 0;
+var soundMuted = false;
+var audioCtx = null;
+
+// ==========================================================================
+// 1. Web Audio API Synthesizer (Realistic Sound Effects for Kids)
+// ==========================================================================
+function getAudioContext() {
+    if (!audioCtx) {
+        var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+        }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    return audioCtx;
+}
+
+function toggleSound() {
+    soundMuted = !soundMuted;
+    var icon = document.getElementById('soundIcon');
+    var txt = document.getElementById('soundText');
+    var btn = document.getElementById('soundBtn');
+    if (soundMuted) {
+        icon.innerText = '🔇';
+        txt.innerText = 'නිහඬ';
+        btn.classList.add('muted');
+    } else {
+        icon.innerText = '🔊';
+        txt.innerText = 'හඬ';
+        btn.classList.remove('muted');
+        playBubblePop(520);
+    }
+}
+
+// Button bubble pop sound
+function playBubblePop(freq) {
+    if (soundMuted) return;
+    try {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        freq = freq || 480;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.45, ctx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+    } catch(e) {}
+}
+
+// Marker pop / ding sound
+function playDing(freq) {
+    if (soundMuted) return;
+    try {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        freq = freq || 780;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+    } catch(e) {}
+}
+
+// Ruler snap / placement sound
+function playRulerSnap() {
+    if (soundMuted) return;
+    try {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+    } catch(e) {}
+}
+
+// Continuous Pencil Scratching Sound Engine
+var pencilAudioSource = null;
+var pencilGainNode = null;
+
+function startPencilAudio() {
+    if (soundMuted) return;
+    try {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        stopPencilAudio();
+
+        var bufferSize = ctx.sampleRate;
+        var buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var data = buffer.getChannelData(0);
+        for (var i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.7;
+        }
+
+        pencilAudioSource = ctx.createBufferSource();
+        pencilAudioSource.buffer = buffer;
+        pencilAudioSource.loop = true;
+
+        var filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 2800;
+        filter.Q.value = 2.5;
+
+        pencilGainNode = ctx.createGain();
+        pencilGainNode.gain.setValueAtTime(0.01, ctx.currentTime);
+        pencilGainNode.gain.linearRampToValueAtTime(0.09, ctx.currentTime + 0.04);
+
+        pencilAudioSource.connect(filter);
+        filter.connect(pencilGainNode);
+        pencilGainNode.connect(ctx.destination);
+
+        pencilAudioSource.start();
+    } catch(e) {}
+}
+
+function stopPencilAudio() {
+    try {
+        if (pencilGainNode && audioCtx) {
+            pencilGainNode.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        }
+        if (pencilAudioSource) {
+            setTimeout(function() {
+                try {
+                    if (pencilAudioSource) pencilAudioSource.stop();
+                    pencilAudioSource = null;
+                } catch(e) {}
+            }, 50);
+        }
+    } catch(e) {}
+}
+
+// Triumphant Fanfare when construction finishes
+function playVictoryFanfare() {
+    if (soundMuted) return;
+    try {
+        var ctx = getAudioContext();
+        if (!ctx) return;
+        var notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach(function(freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+            gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.11 + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.11);
+            osc.stop(ctx.currentTime + idx * 0.11 + 0.4);
+        });
+    } catch(e) {}
+}
+
+// ==========================================================================
+// 2. Build High-Precision SVG Ruler Markings
+// ==========================================================================
+function buildRulerMarks() {
+    var g = document.getElementById('rulerMarks');
+    g.innerHTML = '';
+    
+    // Scale goes from 0 to 10 cm
+    // 0 is at ORIGIN_X (45)
+    for (var cm = 0; cm <= 10; cm++) {
+        var cmX = ORIGIN_X + (cm * SCALE_CM);
+        
+        // Main Centimeter Line (20px tall)
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', cmX);
+        line.setAttribute('y1', 130);
+        line.setAttribute('x2', cmX);
+        line.setAttribute('y2', 150);
+        line.setAttribute('stroke', '#334155');
+        line.setAttribute('stroke-width', '1.6');
+        g.appendChild(line);
+
+        // Centimeter Number Label
+        var txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        txt.setAttribute('x', cmX);
+        txt.setAttribute('y', 164);
+        txt.setAttribute('font-family', 'sans-serif');
+        txt.setAttribute('font-size', '12');
+        txt.setAttribute('font-weight', 'bold');
+        txt.setAttribute('fill', '#0f172a');
+        txt.setAttribute('text-anchor', 'middle');
+        txt.textContent = cm;
+        g.appendChild(txt);
+
+        // Sub-millimeter ticks (mm 1 to 9)
+        if (cm < 10) {
+            for (var mm = 1; mm <= 9; mm++) {
+                var mmX = cmX + (mm * (SCALE_CM / 10));
+                var mmLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                mmLine.setAttribute('x1', mmX);
+                mmLine.setAttribute('y1', 130);
+                mmLine.setAttribute('x2', mmX);
+                var tickH = (mm === 5) ? 13 : 7;
+                mmLine.setAttribute('y2', 130 + tickH);
+                mmLine.setAttribute('stroke', (mm === 5) ? '#475569' : '#64748b');
+                mmLine.setAttribute('stroke-width', (mm === 5) ? '1.2' : '0.8');
+                g.appendChild(mmLine);
+            }
+        }
+    }
+}
+
+// ==========================================================================
+// 3. Length Selection Handling
+// ==========================================================================
+function setLength(len) {
+    if (isDrawing) return;
+    playBubblePop(580);
+    currentLength = len;
+    targetX = ORIGIN_X + (currentLength * SCALE_CM);
+    
+    // Update Active Pill UI
+    var chips = document.querySelectorAll('.len-chip');
+    chips.forEach(function(c) {
+        c.classList.remove('active');
+        if (c.textContent.indexOf(len + ' cm') !== -1) {
+            c.classList.add('active');
+        }
+    });
+
+    // Update Header and Instructions
+    document.getElementById('headerLen').textContent = len;
+    document.getElementById('celebLen').textContent = len;
+    resetCanvas();
+}
+
+// ==========================================================================
+// 4. Reset & Update Construction Elements
+// ==========================================================================
+function resetCanvas() {
+    playBubblePop(380);
+    stopPencilAudio();
+    isDrawing = false;
+    isInteractiveDrawMode = false;
+    isPencilDragging = false;
+    stepModeIndex = 0;
+
+    // Reset Elements
+    var line = document.getElementById('drawnLine');
+    line.setAttribute('x1', ORIGIN_X);
+    line.setAttribute('y1', LINE_Y);
+    line.setAttribute('x2', ORIGIN_X);
+    line.setAttribute('y2', LINE_Y);
+
+    document.getElementById('pointAGroup').style.display = 'none';
+    document.getElementById('pointBGroup').style.display = 'none';
+    document.getElementById('dimensionGroup').style.display = 'none';
+    document.getElementById('pencilGroup').style.display = 'none';
+    document.getElementById('dragHandleGroup').style.display = 'none';
+    document.getElementById('celebBanner').style.display = 'none';
+    document.getElementById('confettiGroup').innerHTML = '';
+
+    // Position Endpoint B according to current length
+    document.getElementById('pointBCircle').setAttribute('cx', targetX);
+    document.getElementById('pointBLabelBg').setAttribute('cx', targetX);
+    document.getElementById('pointBText').setAttribute('x', targetX);
+    document.getElementById('pointBLine').setAttribute('x1', targetX);
+    document.getElementById('pointBLine').setAttribute('x2', targetX);
+
+    // Dimension Line coords
+    document.getElementById('dimLine').setAttribute('x2', targetX);
+    document.getElementById('dimArrowB').setAttribute('d', 'M ' + targetX + ' 78 L ' + (targetX - 8) + ' 74 L ' + (targetX - 8) + ' 82 Z');
+    document.getElementById('dimExtB').setAttribute('x1', targetX);
+    document.getElementById('dimExtB').setAttribute('x2', targetX);
+    var midX = ORIGIN_X + (targetX - ORIGIN_X) / 2;
+    document.getElementById('dimTextBg').setAttribute('x', midX - 25);
+    document.getElementById('dimText').setAttribute('x', midX);
+    document.getElementById('dimText').textContent = currentLength + ' cm';
+
+    // Reset Ruler to default position
+    rulerTransform = { x: 0, y: 0 };
+    document.getElementById('rulerGroup').setAttribute('transform', 'translate(0,0)');
+    setRulerVisible(true);
+    setMeasureMode(false);
+
+    // Enable Buttons
+    enableControls(true);
+    document.getElementById('btnStepText').textContent = 'පියවරෙන් පියවර';
+
+    updateInstruction('💡', 'කෝදුවේ <b>0</b> සිට <b>' + currentLength + ' cm</b> දක්වා සරල රේඛා ඛණ්ඩයක් ඇඳීමට <b>\'අඳින්න\'</b> බොත්තම ඔබන්න.');
+}
+
+function updateInstruction(icon, text) {
+    document.getElementById('instrIcon').innerHTML = icon;
+    document.getElementById('instrText').innerHTML = text;
+}
+
+function enableControls(enabled) {
+    document.getElementById('btnDraw').disabled = !enabled;
+    document.getElementById('btnSelfDraw').disabled = !enabled;
+}
+
+// ==========================================================================
+// 5. Automatic Animated Drawing (කෝදුව දිගේ සුමටව රේඛාව ඇඳීම)
+// ==========================================================================
+function startAutoDraw() {
+    if (isDrawing) return;
+    playBubblePop(600);
+    resetCanvas();
+    isDrawing = true;
+    enableControls(false);
+
+    setRulerVisible(true);
+    rulerTransform = { x: 0, y: 0 };
+    document.getElementById('rulerGroup').setAttribute('transform', 'translate(0,0)');
+
+    var pencil = document.getElementById('pencilGroup');
+    pencil.style.display = 'block';
+    pencil.setAttribute('transform', 'translate(' + ORIGIN_X + ',' + LINE_Y + ')');
+
+    document.getElementById('pointAGroup').style.display = 'block';
+    playDing(680);
+    updateInstruction('✏️', 'කෝදුවේ <b>0</b> සලකුණේ සිට <b>' + currentLength + ' cm</b> දක්වා පැන්සලෙන් රේඛාව අඳිමින් පවතී...');
+
+    startPencilAudio();
+
+    var currentX = ORIGIN_X;
+    var line = document.getElementById('drawnLine');
+    var speed = 2.2;
+
+    function animateStroke() {
+        if (!isDrawing) return;
+        currentX += speed;
+        if (currentX >= targetX) {
+            currentX = targetX;
+        }
+
+        line.setAttribute('x2', currentX);
+        pencil.setAttribute('transform', 'translate(' + currentX + ',' + LINE_Y + ')');
+
+        if (currentX < targetX) {
+            requestAnimationFrame(animateStroke);
+        } else {
+            stopPencilAudio();
+            playDing(880);
+            document.getElementById('pointBGroup').style.display = 'block';
+            document.getElementById('dimensionGroup').style.display = 'block';
+
+            pencil.setAttribute('transform', 'translate(' + (targetX + 15) + ',' + (LINE_Y - 20) + ')');
+
+            setTimeout(function() {
+                pencil.style.display = 'none';
+                isDrawing = false;
+                enableControls(true);
+                finishCelebration();
+            }, 600);
+        }
+    }
+
+    requestAnimationFrame(animateStroke);
+}
+
+// ==========================================================================
+// 6. Interactive Step-by-Step Walkthrough (පියවරෙන් පියවර මඟපෙන්වීම)
+// ==========================================================================
+function nextStep() {
+    playBubblePop(640);
+    if (isDrawing) return;
+    
+    stepModeIndex++;
+    if (stepModeIndex > 5) {
+        stepModeIndex = 1;
+        resetCanvas();
+    }
+
+    var line = document.getElementById('drawnLine');
+    var pencil = document.getElementById('pencilGroup');
+
+    switch (stepModeIndex) {
+        case 1:
+            resetCanvas();
+            stepModeIndex = 1;
+            setRulerVisible(true);
+            playRulerSnap();
+            document.getElementById('btnStepText').textContent = 'ඊළඟ පියවර (2/5)';
+            updateInstruction('📏', '<b>පියවර 1:</b> සරල දාරය (කෝදුව) ඇඳීමට නියමිත තිරස් රේඛාව ඔස්සේ තබන්න.');
+            break;
+
+        case 2:
+            playDing(680);
+            document.getElementById('pointAGroup').style.display = 'block';
+            pencil.style.display = 'block';
+            pencil.setAttribute('transform', 'translate(' + ORIGIN_X + ',' + LINE_Y + ')');
+            document.getElementById('btnStepText').textContent = 'ඊළඟ පියවර (3/5)';
+            updateInstruction('📍', '<b>පියවර 2:</b> කෝදුවේ <b>0</b> සලකුණ ළඟ <b>A</b> ආරම්භක ලක්ෂ්‍යය සලකුණු කරන්න.');
+            break;
+
+        case 3:
+            startPencilAudio();
+            var cur = ORIGIN_X;
+            function stepDraw() {
+                cur += 3.5;
+                if (cur > targetX) cur = targetX;
+                line.setAttribute('x2', cur);
+                pencil.setAttribute('transform', 'translate(' + cur + ',' + LINE_Y + ')');
+                if (cur < targetX) {
+                    requestAnimationFrame(stepDraw);
+                } else {
+                    stopPencilAudio();
+                }
+            }
+            stepDraw();
+            document.getElementById('btnStepText').textContent = 'ඊළඟ පියවර (4/5)';
+            updateInstruction('✏️', '<b>පියවර 3:</b> කෝදුවේ දාරය දිගේ 0 සිට <b>' + currentLength + ' cm</b> දක්වා රේඛාව අඳින්න.');
+            break;
+
+        case 4:
+            playDing(880);
+            document.getElementById('pointBGroup').style.display = 'block';
+            document.getElementById('btnStepText').textContent = 'ඊළඟ පියවර (5/5)';
+            updateInstruction('🏷️', '<b>පියවර 4:</b> කෝදුවේ <b>' + currentLength + ' cm</b> සලකුණ ළඟ <b>B</b> ලක්ෂ්‍යය සලකුණු කර නම් කරන්න.');
+            break;
+
+        case 5:
+            pencil.style.display = 'none';
+            document.getElementById('dimensionGroup').style.display = 'block';
+            document.getElementById('btnStepText').textContent = 'නැවත මුලට';
+            finishCelebration();
+            updateInstruction('🎯', '<b>පියවර 5:</b> සාර්ථකයි! දිග <b>' + currentLength + ' cm</b> බව තහවුරු විය. කෝදුව ඇදගෙන ගොස් මැන බලන්නද පුළුවන.');
+            break;
+    }
+}
+
+// ==========================================================================
+// 7. Interactive Freehand Drag Drawing (දරුවාටම අතින් අඳින්න)
+// ==========================================================================
+function startInteractiveDraw() {
+    playBubblePop(660);
+    resetCanvas();
+    setRulerVisible(true);
+    isInteractiveDrawMode = true;
+    
+    var pencil = document.getElementById('pencilGroup');
+    pencil.style.display = 'block';
+    pencil.setAttribute('transform', 'translate(' + ORIGIN_X + ',' + LINE_Y + ')');
+    document.getElementById('pointAGroup').style.display = 'block';
+    document.getElementById('dragHandleGroup').style.display = 'block';
+
+    updateInstruction('🖐️', 'පැන්සල මත ඇඟිල්ල/මවුසය තබා දකුණට <b>' + currentLength + ' cm</b> දක්වා අදින්න!');
+}
+
+function handleInteractiveDrawMove(svgX) {
+    if (!isInteractiveDrawMode || !isPencilDragging) return;
+    var line = document.getElementById('drawnLine');
+    var pencil = document.getElementById('pencilGroup');
+    var handle = document.getElementById('dragHandleGroup');
+
+    var curX = Math.max(ORIGIN_X, Math.min(targetX, svgX));
+    line.setAttribute('x2', curX);
+    pencil.setAttribute('transform', 'translate(' + curX + ',' + LINE_Y + ')');
+    handle.setAttribute('transform', 'translate(' + (curX - ORIGIN_X) + ', 0)');
+
+    if (curX >= targetX) {
+        // Reached Goal!
+        isPencilDragging = false;
+        isInteractiveDrawMode = false;
+        stopPencilAudio();
+        handle.style.display = 'none';
+        
+        document.getElementById('pointBGroup').style.display = 'block';
+        document.getElementById('dimensionGroup').style.display = 'block';
+        pencil.style.display = 'none';
+        finishCelebration();
+    }
+}
+
+// ==========================================================================
+// 8. Free Ruler Drag & Measure Mode (කෝදුව ඇදගෙන ගොස් මැනීම)
+// ==========================================================================
+var rulerTransform = { x: 0, y: 0 };
+var isDraggingRuler = false;
+var dragStartMouse = { x: 0, y: 0 };
+var dragStartRuler = { x: 0, y: 0 };
+
+function toggleMeasureMode() {
+    setMeasureMode(!isMeasureMode);
+}
+
+function setMeasureMode(enable) {
+    isMeasureMode = enable;
+    var btn = document.getElementById('btnMeasure');
+    var hint = document.getElementById('dragHint');
+    var ruler = document.getElementById('rulerGroup');
+
+    if (isMeasureMode) {
+        playBubblePop(720);
+        setRulerVisible(true);
+        hint.style.display = 'block';
+        btn.classList.add('active');
+        document.getElementById('btnMeasureText').textContent = 'කෝදුව තැන්පත්';
+        updateInstruction('🔍', 'කෝදුව <b>mouse / touch</b> මඟින් ඇදගෙන ගොස් AB රේඛාවේ දිග <b>' + currentLength + ' cm</b> දැයි මැන බලන්න!');
+        ruler.style.cursor = 'grab';
+    } else {
+        playBubblePop(420);
+        hint.style.display = 'none';
+        btn.classList.remove('active');
+        document.getElementById('btnMeasureText').textContent = 'මැන බලන්න';
+        rulerTransform = { x: 0, y: 0 };
+        ruler.setAttribute('transform', 'translate(0,0)');
+        ruler.style.cursor = 'default';
+    }
+}
+
+// Unified Pointer & Drag Handling
+var svgElem = document.getElementById('svgCanvas');
+var rulerElem = document.getElementById('rulerGroup');
+
+function getSVGPoint(e) {
+    var pt = svgElem.createSVGPoint();
+    if (e.touches && e.touches.length > 0) {
+        pt.x = e.touches[0].clientX;
+        pt.y = e.touches[0].clientY;
+    } else {
+        pt.x = e.clientX;
+        pt.y = e.clientY;
+    }
+    if (svgElem.getScreenCTM()) {
+        return pt.matrixTransform(svgElem.getScreenCTM().inverse());
+    }
+    return { x: pt.x, y: pt.y };
+}
+
+// Ruler Drag Start
+rulerElem.addEventListener('mousedown', function(e) {
+    isDraggingRuler = true;
+    playRulerSnap();
+    var p = getSVGPoint(e);
+    dragStartMouse = { x: p.x, y: p.y };
+    dragStartRuler = { x: rulerTransform.x, y: rulerTransform.y };
+    rulerElem.style.cursor = 'grabbing';
+});
+
+rulerElem.addEventListener('touchstart', function(e) {
+    isDraggingRuler = true;
+    playRulerSnap();
+    var p = getSVGPoint(e);
+    dragStartMouse = { x: p.x, y: p.y };
+    dragStartRuler = { x: rulerTransform.x, y: rulerTransform.y };
+    e.preventDefault();
+}, { passive: false });
+
+// Interactive Draw Drag Start
+svgElem.addEventListener('mousedown', function(e) {
+    if (!isInteractiveDrawMode) return;
+    var p = getSVGPoint(e);
+    if (Math.abs(p.y - LINE_Y) < 40) {
+        isPencilDragging = true;
+        startPencilAudio();
+    }
+});
+
+svgElem.addEventListener('touchstart', function(e) {
+    if (!isInteractiveDrawMode) return;
+    var p = getSVGPoint(e);
+    if (Math.abs(p.y - LINE_Y) < 40) {
+        isPencilDragging = true;
+        startPencilAudio();
+        e.preventDefault();
+    }
+}, { passive: false });
+
+// Global Move
+window.addEventListener('mousemove', function(e) {
+    if (isDraggingRuler) {
+        var p = getSVGPoint(e);
+        var dx = p.x - dragStartMouse.x;
+        var dy = p.y - dragStartMouse.y;
+        rulerTransform.x = dragStartRuler.x + dx;
+        rulerTransform.y = dragStartRuler.y + dy;
+        rulerElem.setAttribute('transform', 'translate(' + rulerTransform.x + ',' + rulerTransform.y + ')');
+    } else if (isInteractiveDrawMode && isPencilDragging) {
+        var pt = getSVGPoint(e);
+        handleInteractiveDrawMove(pt.x);
+    }
+});
+
+window.addEventListener('touchmove', function(e) {
+    if (isDraggingRuler) {
+        var p = getSVGPoint(e);
+        var dx = p.x - dragStartMouse.x;
+        var dy = p.y - dragStartMouse.y;
+        rulerTransform.x = dragStartRuler.x + dx;
+        rulerTransform.y = dragStartRuler.y + dy;
+        rulerElem.setAttribute('transform', 'translate(' + rulerTransform.x + ',' + rulerTransform.y + ')');
+        e.preventDefault();
+    } else if (isInteractiveDrawMode && isPencilDragging) {
+        var pt = getSVGPoint(e);
+        handleInteractiveDrawMove(pt.x);
+        e.preventDefault();
+    }
+}, { passive: false });
+
+// Global Up
+window.addEventListener('mouseup', function() {
+    if (isDraggingRuler) {
+        isDraggingRuler = false;
+        rulerElem.style.cursor = 'grab';
+    }
+    if (isPencilDragging) {
+        isPencilDragging = false;
+        stopPencilAudio();
+    }
+});
+
+window.addEventListener('touchend', function() {
+    if (isDraggingRuler) {
+        isDraggingRuler = false;
+    }
+    if (isPencilDragging) {
+        isPencilDragging = false;
+        stopPencilAudio();
+    }
+});
+
+// ==========================================================================
+// 9. Ruler Visibility Toggle
+// ==========================================================================
+function toggleRuler() {
+    playBubblePop(480);
+    setRulerVisible(!rulerVisible);
+}
+
+function setRulerVisible(visible) {
+    rulerVisible = visible;
+    var r = document.getElementById('rulerGroup');
+    var btn = document.getElementById('btnRulerText');
+    if (rulerVisible) {
+        r.style.display = 'block';
+        btn.textContent = 'කෝදුව සඟවන්න';
+    } else {
+        r.style.display = 'none';
+        btn.textContent = 'කෝදුව පෙන්වන්න';
+    }
+}
+
+// ==========================================================================
+// 10. Confetti Burst & Celebration Animation
+// ==========================================================================
+function finishCelebration() {
+    playVictoryFanfare();
+    var banner = document.getElementById('celebBanner');
+    banner.style.display = 'block';
+    updateInstruction('🎉', 'විශිෂ්ටයි! <b>' + currentLength + ' cm</b> දිග <b>AB</b> සරල රේඛා ඛණ්ඩය සාර්ථකව නිර්මාණය කර අවසන්!');
+
+    var group = document.getElementById('confettiGroup');
+    group.innerHTML = '';
+    var colors = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444'];
+    
+    for (var i = 0; i < 24; i++) {
+        var star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        var cx = (i % 2 === 0) ? ORIGIN_X + (Math.random() * 30 - 15) : targetX + (Math.random() * 30 - 15);
+        var cy = LINE_Y + (Math.random() * 30 - 15);
+        var r = 3 + Math.random() * 4;
+        star.setAttribute('cx', cx);
+        star.setAttribute('cy', cy);
+        star.setAttribute('r', r);
+        star.setAttribute('fill', colors[i % colors.length]);
+        star.setAttribute('opacity', '0.9');
+        group.appendChild(star);
+    }
+
+    setTimeout(function() {
+        group.innerHTML = '';
+    }, 2800);
+}
+
+// ==========================================================================
+// Initial Setup on Page Load
+// ==========================================================================
+window.addEventListener('DOMContentLoaded', function() {
+    buildRulerMarks();
+    resetCanvas();
+});
+</script>
+
+</body>
+</html>

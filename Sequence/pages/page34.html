@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>විශේෂ අවස්ථා.</h2>
+<h2 style='position:absolute;top:30px;left:250px;color:red;width:30px;height:30px;border:solid thin;background:white; border-radius:40px;padding:20px;display:none' id='marks'></h2>
+
+<p style='background:#cfc;padding:5px;width:200px;'>අභ්‍යාස: <span id='num'>1</span>
+</p>
+<p>
+සමාන්තර ශ්‍රේඪියක <span style='font-size:16px' id='tx1'></span> වන පදය  <span id='tx2' style='font-size:16px'></span> වේ. එහි මුල් පද 3 සොයන්න.    <span id='tx3' style='font-size:18px'>5</span>වන පදය සොයා එම පදය දක්වා එකතුවද සොයන්න.</p>
+<table border=0 width='' height='' cellpadding=2 style='font-size:14px;border-collapse:collapse'>
+<tr>
+<td id='t0' style='text-align:right'></td> <td id='tt0'></td><td id='ttt0' style='color:blue'> </td>
+</tr><tr>
+<tr>
+<td id='t1' style='text-align:right'></td> <td >= <input type='text' id='tt1'/></td><td id='cw1' style='color:red'></td>
+</tr><tr>
+<td id='t2' style='text-align:right'></td> <td >= <input type='text' id='tt2'/></td><td id='cw2' style='color:red'></td>
+</tr>
+<tr>
+<td id='t3' style='text-align:right'></td> <td>= <input type='text' id='tt3'/></td><td id='cw3' style='color:red'></td>
+</tr>
+<tr><td>මුල් පද 3</td><th > <input type='text' id='tn1' />, <input type='text' id='tn2' />, </span><input type='text' id='tn3' /></th><td id='cw4' style='color:red'></td></tr>
+
+<tr><td></td><td style='border-top:double'></td><td></td></tr>
+
+<tr>
+<td id='t4' style='text-align:right'></td> <td>= <input type='text' id='tt4'/></td><td id='cw5' style='color:red'></td>
+</tr>
+<tr><td></td><td > &nbsp; <span style='border-top:double'>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span></td><td></td></tr>
+
+<tr><td colspan=3 id='sn' style='color:#ddd'></td></tr>
+
+<tr>
+<td id='t5' style='text-align:right'></td> <td>= <input type='text' id='tt5'/></td><td id='cw6' style='color:red'></td>
+</tr>
+<tr><td></td><td > &nbsp; <span style='border-top:double'>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span></td><td></td></tr>
+</table><br>
+<button onclick='check()' id='but1'>හරි වැරදි</button>
+<button onclick='nxt()' disabled=true id='but2'>වෙනත් පද</button>
+<p>
+
+<script>
+katex.render(algebra.toTex('n'),tx1);
+katex.render(algebra.toTex('n+3'),tx2);
+katex.render(algebra.toTex('T_n'),t0);
+katex.render(algebra.toTex('= n+3'),tt0);
+katex.render(algebra.toTex('T_1'),t1);
+katex.render(algebra.toTex('T_2'),t2);
+katex.render(algebra.toTex('T_3'),t3);
+katex.render(algebra.toTex('T_5'),t4);
+katex.render(algebra.toTex('S_5'),t5);
+katex.render(algebra.toTex('S_n = \\frac{n}{2}(a+l)'),sn);
+var ar1 = new Array('n+3','n+8', '7+n', '3n', '3n+1', '4n-3', '2(2n+3)', '3+(3n+2)', '3(n - 2)', '4(2n-1)','6n-1','n+2(n-1)','5n-12','12+8(n-2)','8n+5');
+
+
+//var ar2= new Array(5,10,6,8,12,9,15,5,20,24)
+var nn=1;var m=1;var rand = 5;
+function nxt(){
+nn++;m++;if(nn>15){nn=1}
+but2.disabled=true;but1.disabled=false;
+num.innerHTML=m;
+mark=0;
+marks.style.display='none';
+marks.innerHTML='';
+
+rand=4+Math.floor(Math.random()*20) ;
+
+tt1.value=""; tt2.value=""; 
+tt3.value=""; tt4.value=""; 
+tt5.value=""; tn1.value=""; tn2.value=""; 
+tn3.value="";
+cw1.innerHTML="&nbsp;";cw2.innerHTML="&nbsp;";
+cw3.innerHTML="&nbsp;";
+cw4.innerHTML="&nbsp;";cw5.innerHTML="&nbsp;";
+cw6.innerHTML="&nbsp;";
+
+katex.render(algebra.toTex(ar1[nn-1]),tx2);
+katex.render(algebra.toTex(rand),tx3);
+katex.render(algebra.toTex('T_n'),t0);
+katex.render(algebra.toTex('='+ar1[nn-1]),tt0);
+katex.render(algebra.toTex('T_{'+rand+'}'),t4);
+katex.render(algebra.toTex('S_{'+rand+'}'),t5);
+}
+var mark=0;
+function check(){
+but2.disabled=false;but1.disabled=true;
+var eq1 = algebra.parse(ar1[nn-1]);
+
+
+var ans1 = eq1.eval({n: 1});
+var ans2 = eq1.eval({n: 2});
+var ans3 = eq1.eval({n: 3});
+var ans4 = eq1.eval({n: rand});
+var eq2 = algebra.parse("(n/2)*("+ans1+"+"+ans4+")");
+var ans5 = eq2.eval({n: rand});
+
+
+if(tt1.value==ans1){cw1.innerHTML='&check; 1';mark++;}else{cw1.innerHTML='&cross; 0';}
+if(tt2.value==ans2){cw2.innerHTML='&check; 1';mark++;}else{cw2.innerHTML='&cross; 0';}
+if(tt3.value==ans3){cw3.innerHTML='&check; 1';mark++;}else{cw3.innerHTML='&cross; 0';}
+
+if(tn1.value==ans1 && tn2.value==ans2 && tn3.value==ans3){cw4.innerHTML='&check; 2';mark=mark+2;}else{cw4.innerHTML='&cross; 0';}
+
+if(tt4.value==ans4){cw5.innerHTML='&check; 2';mark=mark+2;}else{cw5.innerHTML='&cross; 0';}
+
+if(tt5.value==ans5){cw6.innerHTML='&check; 3';mark=mark+3;}else{cw6.innerHTML='&cross; 0';}
+marks.style.display='block';
+marks.innerHTML=(mark)+'/10';
+katex.render(algebra.toTex('\\frac{'+mark+'}{10}'),marks);
+
+}
+
+</script>
+  </body></html>

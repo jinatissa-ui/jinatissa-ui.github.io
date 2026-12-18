@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>ගණිත සටහන්</title>
+<script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+<link type='text/css' rel='stylesheet' href='../katex/katex.min.css'>
+<link type='text/css' rel='stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+<style>
+.summary-box {
+    background: linear-gradient(135deg, #f8fafc, #eff6ff);
+    border: 2px dashed #93c5fd;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.08);
+    margin-top: 8px;
+    text-align: left;
+    width: 320px;
+}
+.summary-item {
+    font-size: 14px;
+    color: #1e293b;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+</style>
+  <script src="../js/button-sounds.js"></script>
+</head>
+
+<body>
+<h2>මතකයේ තබා ගනිමු! 💡</h2>
+
+<div class="summary-box">
+    <div class="summary-item">
+        ⭐ <b>සමාන්තර ශ්‍රේඪියක n වන පදය:</b><br>
+        <span id="f1" style="color:#2563eb; font-weight:bold;"></span>
+    </div>
+    <div class="summary-item">
+        ⭐ <b>මුල් පද n වල එකතුව:</b><br>
+        <span id="f2" style="color:#2563eb; font-weight:bold;"></span>
+    </div>
+    <div class="summary-item">
+        ⭐ <b>ගුණෝත්තර ශ්‍රේඪියක n වන පදය:</b><br>
+        <span id="f3" style="color:#059669; font-weight:bold;"></span>
+    </div>
+    <div class="summary-item">
+        ⭐ <b>ගුණෝත්තර ශ්‍රේඪියක එකතුව:</b><br>
+        <span id="f4" style="color:#059669; font-weight:bold;"></span>
+    </div>
+</div>
+
+<p style="font-size:14px; text-align:center; color:#64748b; margin-top:12px;">
+    ගණිතය ඔබේ මිතුරෙකි. නිතරම අභ්‍යාස කරන්න! 🚀
+</p>
+
+<script>
+try {
+    katex.render(algebra.toTex('T_n = a + (n - 1)d'), document.getElementById('f1'));
+    katex.render(algebra.toTex('S_n = \\frac{n}{2}[2a + (n - 1)d]'), document.getElementById('f2'));
+    katex.render(algebra.toTex('T_n = ar^{n-1}'), document.getElementById('f3'));
+    katex.render(algebra.toTex('S_n = \\frac{a(r^n - 1)}{r - 1}'), document.getElementById('f4'));
+} catch(e) {}
+</script>
+</body>
+</html>

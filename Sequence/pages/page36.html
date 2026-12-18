@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ගුණෝත්තර ශ්‍රේඪි හඳුනා ගන්න. </h2>
+<p style='background:#ffc;padding:5px'>අනුයාත පද අතර සමාන අනුපාතයක් ඇති සංඛ්‍යා රටාව ගුණෝත්තර ශ්‍රේඪියකි.</p> 
+<p>2, 6, 18 ........  රටාවේ  අනුයාත පද  දෙකක්  ගෙන ඒවා අතර සම්බන්ධය බලන්න. <br>6 &divide; 2 = 3  ,&nbsp;  18 &divide; 6 =  3  .  <br> මෙහි පොදු අනුපාතය = 3. ඉදිරි පදය 54 වේ.</p>
+<p>
+ගුණෝත්තර  ශ්‍රේඪියක් දැයි පරීක්ෂා කරන්න.</p>
+<p style='background:#fcc;padding:5px;width:200px;'>ක්‍රියාකාරකම් : <span id='num'>1</span>
+</p>
+<table border=1 width='370px' height='' style='font-size:16px;border-collapse:collapse'>
+<tr>
+<td width='50px'><input type='text' id='tx1' value=1 /></td>
+<td width='50px'><input type='text' id='tx2' value=2 /></td>
+<td width='50px' ><input type='text' id='tx3' value=4 /></td>
+<th id='tx4' colspan=3></th>
+</tr>
+<tr><th colspan=2>පොදු අනුපාතය</th><th bgcolor='#ffc' id='tx5'></th><th colspan=3 rowspan=2 id='tx7'></th></tr>
+<tr><th colspan=2>ඉදිරි පදය </th><th bgcolor='#ffc' id='tx6'></th></tr>
+</table><br>
+<button onclick='check()' >පරීක්ෂා කරන්න</button>
+<button onclick='nxt()' disabled=true id='but'>වෙනත් පද</button><br><br>
+<span>කැමති පද 3ක් ද යෙදිය හැක.</span>
+<script>
+var a = 1; var b = 2; var c = 4; var r=2;
+var n=0;var m=1;
+function nxt(){
+n++;m++;if(n>50){n=1;m=1}
+but.disabled=true;
+num.innerHTML=m;
+tx5.innerHTML=""; tx4.innerHTML="";
+tx6.innerHTML="";tx7.innerHTML="";
+var dd= 1+ Math.floor(Math.random()*4) ;
+if(n<10){
+a=1+Math.floor(Math.random()*5) ;
+r=2+Math.floor(Math.random()*5) ;
+if(dd%2 == 0){b=a*r;c=b*r}else{b=a*r;c=(b*r)-2}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+else if(n<20){
+a=1+Math.floor(Math.random()*5) ;
+d=2+Math.floor(Math.random()*5)*(-1) ;
+if(dd%2 == 0){b=a*r;c=b*r}else{b=a*r;c=(b*r)+2}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+else if(n<30){
+a=1+Math.floor(Math.random()*10)*(-1) ;
+d=2+Math.floor(Math.random()*10) ;
+if(dd%2 == 0){b=a*r;c=b*r}else{b=a*r;c=(b*r)-1}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+
+else {
+a=1+Math.floor(Math.random()*20);
+d=2+Math.floor(Math.random()*10) ;
+if(dd%2 == 0){b=a*r;c=b*r}else{b=a*r;c=(b*r)-2}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+}
+function check(){
+but.disabled=false;
+a=eval(tx1.value);
+b=eval(tx2.value);
+c=eval(tx3.value);
+if((b/a)==(c/b)){
+tx5.innerHTML=b/a; 
+tx4.innerHTML="ගුණෝත්තර ශ්‍රේඪියකි.";
+tx6.innerHTML=c*(b/a);
+tx7.innerHTML="සමාන අනුපාතයක් ඇත.";
+}else{
+tx5.innerHTML=""; tx4.innerHTML="ගුණෝත්තර ශ්‍රේඪියක් නොවේ.";
+tx6.innerHTML="";tx7.innerHTML="සමාන අනුපාතයක් නැත.";
+}
+}
+
+</script>
+  </body></html>

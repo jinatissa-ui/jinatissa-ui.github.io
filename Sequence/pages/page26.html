@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2> එකතුව දුන් විට පළමු පදය සෙවීම.  </h2>
+<h2 style='position:absolute;top:30px;left:250px;color:red;width:30px;height:30px;border:solid thin;background:white; border-radius:40px;padding:20px;display:none' id='marks'></h2>
+
+
+<p style='background:#cfc;padding:5px;width:200px;'>අභ්‍යාස: <span id='num'>1</span>
+</p>
+<p>
+පොදු අන්තරය
+<input type='text' id='tx1' value=3 readonly=true/> වූ සමාන්තර ශ්‍රේඪියක මුල් පද 
+<input type='text' id='tx2' value=5 readonly=true/>
+හි  එකතුව 
+<input type='text' id='tx3' value=40 readonly=true/> නම් 
+පළමු පදය  සොයන්න.</p>
+
+
+<span id='td'></span>
+<input type='text' id='t1' value='' /><span id='cw1' style='color:red;font-size:12px;'></span>
+
+&nbsp;&nbsp; <span id='tn' width='20px'> </span>
+<input type='text' id='t2' value='' /><span id='cw2' style='color:red;font-size:12px;'></span>
+
+&nbsp;&nbsp;<span id='ts'> </span>
+<input type='text' id='t3' value=''  /><span id='cw3' style='color:red;font-size:12px;'></span>
+<br>
+
+<table border=0 width='' height='' cellpadding=2 style='font-size:18px;border-collapse:collapse'>
+<tr>
+<td id='tx9' style='text-align:right' width='30px'>&nbsp;</td>
+
+<td colspan=6 ><span id='tt1'  style=''>&nbsp;</span></td></tr>
+
+
+
+<tr>
+<td id='ka' style='text-align:right'>&nbsp;</td>
+
+<td colspan=6 ><span id='k1'  style=''>&nbsp;</span></td></tr>
+
+<tr>
+<td rowspan=2 style='text-align:right'> =</td>
+
+<th width='40px' style='border-bottom:solid thin'><input type='text' id='t4' value='' />
+</th>
+<td width='20px'><span style='font-size:12px;color:red' id='cw4'></span></td>
+<td rowspan=2 width='30px'>&ndash; </td>
+<th width='60px' style='border-bottom:solid thin'><input type='text' id='t5' value='' />
+
+</th>
+<td colspan=2><span style='font-size:12px;color:red' id='cw5'></span></td>
+</tr>
+
+<tr>
+<th ><input type='text' id='t6' onkeyup="key1()" value=''  style='border-bottom:solid thin'/>
+
+</th>
+<td>
+<span style='font-size:12px;color:red' id='cw6'></span>
+</td>
+<th>2</th>
+<td colspan=2></td>
+</tr>
+
+<tr>
+
+<td rowspan=2 style='text-align:right'>=</td>
+<th width='' colspan=4 style='border-bottom:solid thin'>
+<span style='font-size:12px;color:red' id='cw7'></span>
+<input type='text' id='t7' value='' /> &ndash;
+
+<input type='text' id='t8' value='' />
+
+</th>
+<td colspan=2><span style='font-size:12px;color:red' id='cw8'></span></td>
+
+</tr>
+
+<tr>
+
+<th colspan=4><input type='text' id='t9' value='' readonly=true />
+
+</th>
+<td colspan=2><span style='font-size:12px;color:red' id='cw9'></span></td>
+
+</tr>
+
+<tr>
+
+<td rowspan=2 style='text-align:right'>=</td>
+<th width='' style='border-bottom:solid thin'><input type='text' id='t10' value='' /> 
+
+</th>
+
+<td colspan=5><span style='font-size:12px;color:red' id='cw10'></span></td>
+
+</tr>
+
+<tr>
+<th><input type='text' id='t11' value='' readonly=true />
+</th>
+<td colspan=4><span style='font-size:12px;color:red' id='cw11'></span></td>
+
+</tr>
+
+<tr>
+
+<td style='text-align:right'>=</td>
+<th width='' style='border-bottom:double'><input type='text' id='t12' value='' /> 
+
+</th>
+<td colspan=5><span style='font-size:12px;color:red' id='cw12'></span></td>
+
+</tr>
+
+</table><br>
+<button onclick='check()' id='but1'>හරි වැරදි</button>
+<button onclick='nxt()' disabled=true id='but2'>වෙනත් පද</button>
+<p>
+
+<script>
+katex.render(algebra.toTex('d ='),td);
+katex.render(algebra.toTex('n ='),tn);
+katex.render(algebra.toTex('S_n ='),ts);
+//katex.render(algebra.toTex('(T_3) = a + 2d'),box4);
+
+var ex= '\\small \\frac{n}{2}\\{ 2a + (n-1)d\\}';
+katex.render(algebra.toTex(ex),tt1);
+katex.render(algebra.toTex('\\small S_n ='),tx9);
+
+katex.render(algebra.toTex('\\small a ='),ka);
+katex.render(algebra.toTex('\\small \\frac{S_n}{n} - \\frac{(n-1)d}{2}'),k1);
+
+function key1(){
+t9.value=(t6.value)*2;
+t11.value=(t6.value)*2;
+}
+
+
+
+var a = 3; var d = 2; var n = 5; var s= 35;
+var nn=0;var m=1;
+function nxt(){
+nn++;m++;
+but2.disabled=true;but1.disabled=false;
+num.innerHTML=m;
+mark=0;
+marks.style.display='none';
+marks.innerHTML='';
+t1.value=""; t2.value=""; 
+t3.value=""; t4.value=""; 
+t5.value=""; t6.value="";
+t7.value=""; t8.value="";
+t9.value=""; t10.value="";t11.value=""; t12.value="";
+
+
+cw1.innerHTML="&nbsp;";cw2.innerHTML="&nbsp;";
+cw3.innerHTML="&nbsp;";cw4.innerHTML="&nbsp;";
+cw5.innerHTML="&nbsp;";cw6.innerHTML="&nbsp;";
+cw7.innerHTML="&nbsp;";cw8.innerHTML="&nbsp;";
+cw9.innerHTML="&nbsp;";cw10.innerHTML="&nbsp;";
+cw11.innerHTML="&nbsp;";cw12.innerHTML="&nbsp;";
+if(nn<10){
+a=1+Math.floor(Math.random()*5) ;
+d=1+Math.floor(Math.random()*5) ;
+n=4+Math.floor(Math.random()*5) ;
+tx1.value= d;
+tx2.value= n;
+tx3.value= (n/2)*(2*a +(n-1)*d);
+}
+else if(nn<20){
+a=1+Math.floor(Math.random()*10) ;
+d=Math.floor(Math.random()*10)-10 ;
+
+n=4+Math.floor(Math.random()*5) ;
+tx1.value= d;
+tx2.value= n;
+tx3.value= (n/2)*(2*a +(n-1)*d);
+
+}
+else if(nn<30){
+a=1+Math.floor(Math.random()*10)-10 ;
+d=1+Math.floor(Math.random()*10) ;
+n=4+Math.floor(Math.random()*10) ;
+tx1.value= d;
+tx2.value= n;
+tx3.value= (n/2)*(2*a +(n-1)*d);
+}
+else if(nn<40){
+a=1+Math.floor(Math.random()*10)-10 ;
+d=1+Math.floor(Math.random()*10)-10 ;
+n=4+Math.floor(Math.random()*20) ;
+tx1.value= d;
+tx2.value= n;
+tx3.value= (n/2)*(2*a +(n-1)*d);
+}
+else if(nn<50){
+a=10+Math.floor(Math.random()*20);
+d=1+Math.floor(Math.random()*20)-10 ;
+n=4+Math.floor(Math.random()*20) ;
+tx1.value= d;
+tx2.value= n;
+tx3.value= (n/2)*(2*a +(n-1)*d);
+}
+else{
+a=10+Math.floor(Math.random()*30)-20;
+d=1+Math.floor(Math.random()*30)-20 ;
+n=4+Math.floor(Math.random()*30) ;
+tx1.value= d;
+tx2.value= n;
+tx3.value= (n/2)*(2*a +(n-1)*d);
+}
+}
+var mark=0;
+function check(){
+but2.disabled=false;but1.disabled=true;
+d=eval(tx1.value);
+n=eval(tx2.value);
+s=eval(tx3.value);
+if(t1.value==d){cw1.innerHTML='&check; ';}else{cw1.innerHTML='&cross; ';}
+if(t2.value==n){cw2.innerHTML='&check; ';}else{cw2.innerHTML='&cross; ';}
+if(t3.value==s){cw3.innerHTML='&check; ';}else{cw3.innerHTML='&cross; ';}
+
+
+if(t4.value==s){cw4.innerHTML='&check; 1';mark++;}else{cw4.innerHTML='&cross; 0';}
+if(t5.value==(n-1)*d){cw5.innerHTML='&check; 2';mark=mark+2;}else{cw5.innerHTML='&cross; 0';}
+if(t6.value==n){cw6.innerHTML='&check; 1';mark++;}else{cw6.innerHTML='&cross; 0';}
+
+
+if(t7.value==s*2){cw7.innerHTML='&check; 1';mark++;}else{cw7.innerHTML='&cross; 0';}
+if(t8.value==(n-1)*d*n){cw8.innerHTML='&check; 1';mark++;}else{cw8.innerHTML='&cross; 0';}
+
+if(t10.value==(s*2)-((n-1)*d*n)){cw10.innerHTML='&check; 2';mark=mark+2;}else{cw10.innerHTML='&cross; 0';}
+
+var tot=((s*2)-(n-1)*d*n)/(n*2);
+
+if(t12.value==tot){cw12.innerHTML='&check; 2';mark=mark+2;}else{cw12.innerHTML='&cross; 0';}
+
+marks.style.display='block';
+marks.innerHTML=(mark)+'/10';
+katex.render(algebra.toTex('\\frac{'+mark+'}{10}'),marks);
+
+}
+
+</script>
+  </body></html>

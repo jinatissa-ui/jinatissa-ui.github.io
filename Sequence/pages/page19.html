@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	td{text-align:right;}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමාන්තර ශ්‍රේඪියක පදවල එකතුව. </h2>
+
+<p>5, 7, 9, 11, 13 මෙම සමාන්තර ශ්‍රේඪියේ පද පහේ එකතුව 45. මෙය ලබා ගැනීමේ පහසු ක්‍රමයක් ඇත.</p>
+
+
+<table border=1 width='' height='' style='font-size:18px;border-collapse:collapse'>
+<tr>
+<td>5</td>
+<td/>7</td>
+<td>9</td>
+<td>11</td>
+<td>13</td>
+<td rowspan= 3 >(18 &times 5) &divide 2 = 45 <br>මුල පදය අග පදයට එකතු කර<br>  එය පද ගණනින් ගුණ කර<br> 2න් බෙදීම</td>
+</tr>
+<tr>
+<td>13</td>
+<td/>11</td>
+<td>9</td>
+<td>7</td>
+<td>5</td>
+</tr>
+<tr>
+<td>18</td>
+<td/>18</td>
+<td>18</td>
+<td>18</td>
+<td>18</td>
+</tr>
+</table>
+
+<p>
+සමාන්තර ශ්‍රේඪියක පළමු පදය  <span id='box1' ></span> , පොදු අන්තරය  <span id='box2' ></span>, පද ගණන   <span id='box3' ></span>, අවසන් පදය  <span id='box4' ></span>,    එකතුව <span id='box5' ></span> නම්
+
+</p>
+<table border=1 width='' height='' style='font-size:13px;border-collapse:collapse'>
+<tr>
+<td id='t1'></td>
+<td id='t2'></td>
+<td id='t3'></td>
+<td id='t4'></td>
+
+</tr>
+<tr>
+<td id='t5'></td>
+<td id='t6'></td>
+<td id='t7'></td>
+<td id='t8'></td>
+
+</tr>
+<tr>
+<td id='t9'></td>
+<td id='t10'></td>
+<td id='t11'></td>
+<td id='t12'></td>
+
+</tr>
+
+</table>
+<span id='box6'></span> හෝ <span id='box7'></span>
+<br><br>
+<span id='box8' style='background:#ffc;padding:10px; border:solid thin'></span>
+<span id='box9' style='background:#ffc;padding:10px; border:solid thin'></span>
+<script>
+katex.render(algebra.toTex('\\small a'),t1);
+katex.render(algebra.toTex('\\small a + d'),t2);
+katex.render(algebra.toTex('\\small a + 2d'),t3);
+katex.render(algebra.toTex('\\small a + (n-1)d'),t4);
+
+katex.render(algebra.toTex('\\small a + (n-1)d'),t5);
+katex.render(algebra.toTex('\\small a + (n-2)d'),t6);
+katex.render(algebra.toTex('\\small a + (n-3)d'),t7);
+katex.render(algebra.toTex('\\small a '),t8);
+
+katex.render(algebra.toTex('\\small 2a + (n-1)d'),t9);
+katex.render(algebra.toTex('\\small 2a + (n-1)d'),t10);
+katex.render(algebra.toTex('\\small 2a + (n-1)d'),t11);
+katex.render(algebra.toTex('\\small 2a + (n-1)d '),t12);
+
+
+katex.render(algebra.toTex('\\small a'),box1);
+katex.render(algebra.toTex('\\small d'),box2);
+katex.render(algebra.toTex('\\small n'),box3);
+katex.render(algebra.toTex('\\small l'),box4);
+katex.render(algebra.toTex('\\small S_n'),box5);
+katex.render(algebra.toTex('\\small (2a+(n-1)d) \\times  n \\div 2 '),box6);
+katex.render(algebra.toTex('\\small  (a+l)\\times  n\\div 2'),box7);
+katex.render(algebra.toTex('\\small S_n = \\frac{n}{2}\\{ 2a + (n-1)d\\}'),box8);
+katex.render(algebra.toTex('\\small S_n = \\frac{n}{2}(a + l)'),box9);
+
+</script>
+  </body></html>

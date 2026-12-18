@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#cfc;width:40px;font-size:16px;border:solid thin;text-align:center}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ගුණෝත්තර ශ්‍රේඪියක පොදු අනුපාතය  සෙවීම. </h2>
+
+
+<p style='background:#cfc;padding:5px;width:200px;'>අභ්‍යාස: <span id='num'>1</span>
+</p>
+<table border=0 width='370px' height='' cellpadding=2 style='font-size:18px;border-collapse:collapse'>
+<tr>
+<td><input type='text' id='tx1' value=1 style='background:#ccf'/></td>
+<td><input type='text' id='tx2' value=3 style='background:#ccf'/></td>
+<td><input type='text' id='tx3' value=9 style='background:#ccf'/></td>
+<td >..... ගුණෝත්තර ශ්‍රේඨියේ</td></tr>
+<tr>
+<td colspan=4>පොදු අනුපාතය ( <span id='t1'></span>) සොයන්න.</td></tr>
+<tr>
+<td id='t2'></td>
+<td style='border-bottom:double'><input type='text' id='tx4' /> </td>
+<td  id='cw' style='color:red'></td>
+<td >නිවැරදි  පිළිතුරු ගණන - <span id='cc' style='color:red'></span></td>
+</tr>
+
+
+</table><br>
+<button onclick='check()' id='but1'>හරි වැරදි</button>
+<button onclick='nxt()' disabled=true id='but2'>වෙනත් පද</button>
+<br><br>
+<p style='background:#cfc;padding:5px;width:200px;'>අභ්‍යාස: <span id='num2'>1</span>
+</p>
+<table border=0 width='370px' height='' cellpadding=2 style='font-size:18px;border-collapse:collapse'>
+<tr>
+<td><input type='text' id='tx12' value=1 style='background:#ccf'/></td>
+<td><input type='text' id='tx22' value=3 style='background:#ccf'/></td>
+<td><input type='text' id='tx32' value=9 style='background:#ccf'/></td>
+<td >..... ගුණෝත්තර ශ්‍රේඨියේ</td></tr>
+<tr>
+<td colspan=4>ඊළඟ පදය (4වන පදය<span id='ta1'></span>)  සොයන්න.</td></tr>
+<tr>
+<td id='ta2'></td>
+<td style='border-bottom:double'><input type='text' id='tx42' /> </td>
+<td  id='cw2' style='color:red'></td>
+<td >නිවැරදි  පිළිතුරු ගණන - <span id='cc2' style='color:red'></span></td>
+</tr>
+
+
+</table><br>
+<button onclick='check2()' id='but12'>හරි වැරදි</button>
+<button onclick='nxt2()' disabled=true id='but22'>වෙනත් පද</button>
+
+
+<script>
+katex.render(algebra.toTex('r '),t1);
+katex.render(algebra.toTex('r ='),t2);
+
+var a = 1; var r = 3; var n = 3;
+var nn=0;var m=1;
+function nxt(){
+nn++;m++;
+but2.disabled=true;
+but1.disabled=false;
+tx4.focus();
+num.innerHTML=m;
+
+
+tx4.value=""; 
+cw.innerHTML="&nbsp;";
+if(nn<10){
+
+a=1+Math.floor(Math.random()*5) ;
+r=1+Math.floor(Math.random()*5) ;
+
+tx1.value= a;
+tx2.value= a*r;
+tx3.value= a*r*r;
+
+}
+else if(nn<20){
+a=1+Math.floor(Math.random()*5) ;
+r=1+Math.floor(Math.random()*5)*(-1) ;
+
+
+tx1.value= a;
+tx2.value= a*r;
+tx3.value= a*r*r;
+
+
+}
+else if(nn<30){
+a=1+Math.floor(Math.random()*5)*(-1) ;
+r=1+Math.floor(Math.random()*5) ;
+
+tx1.value= a;
+tx2.value= a*r;
+tx3.value= a*r*r;
+
+}
+else if(nn<40){
+a=1+Math.floor(Math.random()*5)*(-1) ;
+r=1+Math.floor(Math.random()*5)*(-1) ;
+
+tx1.value= a;
+tx2.value= a*r;
+tx3.value= a*r*r;
+
+}
+else if(nn<50){
+a=5+Math.floor(Math.random()*10);
+r=1+Math.floor(Math.random()*10)*(-1) ;
+
+tx1.value= a;
+tx2.value= a*r;
+tx3.value= a*r*r;
+
+}
+else{
+a=8+Math.floor(Math.random()*20);
+r=1+Math.floor(Math.random()*10) ;
+
+tx1.value= a;
+tx2.value= a*r;
+tx3.value= a*r*r;
+
+}
+}
+var c=0;var w=0;
+function check(){
+but2.disabled=false;
+but1.disabled=true;
+//a=eval(tx1.value);
+r=eval(tx2.value)/eval(tx1.value);
+
+if(tx4.value==r){c++;
+cw.innerHTML='&check;';
+cc.innerHTML=c;
+}else{cw.innerHTML='&cross;';}
+
+
+}
+//--------- 2------
+
+katex.render(algebra.toTex(' - T_4 '),ta1);
+katex.render(algebra.toTex('T_4 ='),ta2);
+
+var a2 = 1; var d2 = 1; var n2 = 1;
+var nn2=0;var m2=1;
+function nxt2(){
+nn2++;m2++;
+but22.disabled=true;
+but12.disabled=false;
+tx42.focus();
+num2.innerHTML=m2;
+
+
+tx42.value=""; 
+cw2.innerHTML="&nbsp;";
+if(nn<10){
+
+a=1+Math.floor(Math.random()*5) ;
+r=1+Math.floor(Math.random()*5) ;
+
+tx12.value= a;
+tx22.value= a*r;
+tx32.value= a*r*r;
+
+}
+else if(nn<20){
+a=1+Math.floor(Math.random()*5) ;
+r=1+Math.floor(Math.random()*5)*(-1) ;
+
+
+tx12.value= a;
+tx22.value= a*r;
+tx32.value= a*r*r;
+
+
+}
+else if(nn<30){
+a=1+Math.floor(Math.random()*5)*(-1) ;
+r=1+Math.floor(Math.random()*5) ;
+
+tx12.value= a;
+tx22.value= a*r;
+tx32.value= a*r*r;
+
+}
+else if(nn<40){
+a=1+Math.floor(Math.random()*5)*(-1) ;
+r=1+Math.floor(Math.random()*5)*(-1) ;
+
+tx12.value= a;
+tx22.value= a*r;
+tx32.value= a*r*r;
+
+}
+else if(nn<50){
+a=5+Math.floor(Math.random()*10);
+r=1+Math.floor(Math.random()*10)*(-1) ;
+
+tx12.value= a;
+tx22.value= a*r;
+tx32.value= a*r*r;
+
+}
+else{
+a=8+Math.floor(Math.random()*20);
+r=1+Math.floor(Math.random()*10) ;
+
+tx12.value= a;
+tx22.value= a*r;
+tx32.value= a*r*r;
+
+}
+}
+var c2=0;var t4=0;
+function check2(){
+but22.disabled=false;
+but12.disabled=true;
+//a=eval(tx1.value);
+d2=eval(tx22.value)/eval(tx12.value);
+t4=eval(tx32.value)*d2;
+if(tx42.value==t4){c2++;
+cw2.innerHTML='&check;';
+cc2.innerHTML=c2;
+}else{cw2.innerHTML='&cross;';}
+}
+</script>
+  </body></html>

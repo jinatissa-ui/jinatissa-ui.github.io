@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමාන්තර ශ්‍රේඪියක පදවල එකතුව. </h2>
+
+<p>5, 7, 9, 11, 13 මෙම සමාන්තර ශ්‍රේඪියේ පද පහේ එකතුව 45. මෙය සූත්‍ර ඇසුරින් සොයමු.</p>
+
+
+<table border=0 width='' height='' style='font-size:18px;border-collapse:collapse'>
+<tr>
+<td id='t1'></td><td id='t2'></td><td id='t3'></td><td id='t4'></td>
+</tr><tr>
+<td id='t5' style='text-align:right'></td><td colspan=3 id='t6'></td>
+</tr><tr>
+<td id='t7' style='text-align:right'></td><td colspan=3 id='t8'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td colspan=3 id='t9'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td colspan=3 id='t10'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td colspan=3 id='t11'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td colspan=3 id='t12'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td style='border-bottom:double' id='t13'></td><td colspan=2></td>
+</tr>
+<tr><td colspan=4>අවසාන පදය දන්නා නිසා</td></tr>
+<tr>
+<td id='box1' style='text-align:right'></td><td colspan=3 id='box2'></td>
+</tr><tr><tr>
+<td id='box3' style='text-align:right'></td><td colspan=3 id='box4'></td>
+</tr><tr><tr>
+<td  style='text-align:right'></td><td colspan=3 id='box5'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td colspan=3 id='box6'></td>
+</tr><tr>
+<td  style='text-align:right'></td><td style='border-bottom:double' id='box7'></td><td colspan=2></td>
+</tr>
+
+</table>
+
+
+<script>
+katex.render(algebra.toTex('\\small a = 5 , \\space'),t1);
+katex.render(algebra.toTex('\\space \\small d = 2,'),t2);
+katex.render(algebra.toTex('\\space \\small n = 5,'),t3);
+katex.render(algebra.toTex('\\space \\small l = 13'),t4);
+
+katex.render(algebra.toTex('\\small \\color{#c80015} S_n '),t5);
+katex.render(algebra.toTex('\\small \\color{#c80015} = \\frac{n}{2}\\{ 2a + (n-1)d\\}'),t6);
+
+katex.render(algebra.toTex('\\small S_5 '),t7);
+katex.render(algebra.toTex('\\small = \\frac{5}{2}\\{ 2\\times 5 + (5-1)2\\}'),t8);
+
+
+katex.render(algebra.toTex('\\small = \\frac{5}{2}\\{ 10 + (4)\\times2\\}'),t9);
+
+katex.render(algebra.toTex('\\small = \\frac{5}{2}\\{ 10 + 8\\}'),t10);
+katex.render(algebra.toTex('\\small = \\frac{5}{2}\\{ 18\\}'),t11);
+katex.render(algebra.toTex('\\small = \\frac{90}{2}'),t12);
+katex.render(algebra.toTex('\\small = 45'),t13);
+
+katex.render(algebra.toTex('\\small \\color{#c80015}  S_n '),box1);
+katex.render(algebra.toTex('\\small  \\color{#c80015} = \\frac{n}{2}( a + l)'),box2);
+katex.render(algebra.toTex('\\small S_5 '),box3);
+katex.render(algebra.toTex('\\small = \\frac{5}{2}( 5 + 13)'),box4);
+katex.render(algebra.toTex('\\small = \\frac{5}{2}( 18)'),box5);
+katex.render(algebra.toTex('\\small = \\frac{90}{2}'),box6);
+katex.render(algebra.toTex('\\small = 45'),box7);
+
+
+</script>
+  </body></html>

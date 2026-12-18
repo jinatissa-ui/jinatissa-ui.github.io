@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමාන්තර ශ්‍රේඪි හඳුනා ගන්න. </h2>
+<p style='background:#ffc;padding:5px'>අනුයාත පද අතර සමාන පරතරයක් ඇති සංඛ්‍යා රටාව සමාන්තර ශ්‍රේඪියකි.</p> 
+<p>5, 8, 11 ........  රටාවේ  අනුයාත පද  දෙකක්  ගෙන ඒවා අතර වෙනස බලන්න. <br>8 - 5 = 3  ,&nbsp;  11 - 8 =  3   පරතරය සමානය. <br>එය <b>පොදු අන්තරය</b> ලෙස හැඳින් වේ. මෙහි පොදු අන්තරය = 3. ඉදිරි පදය14 වේ.</p>
+<p>
+සමාන්තර ශ්‍රේඪියක් දැයි පරීක්ෂා කරන්න.</p>
+<p style='background:#fcc;padding:5px;width:200px;'>ක්‍රියාකාරකම් : <span id='num'>1</span>
+</p>
+<table border=1 width='360px' height='' style='font-size:16px;border-collapse:collapse'>
+<tr>
+<td width='50px'><input type='text' id='tx1' value=1 /></td>
+<td width='50px'><input type='text' id='tx2' value=3 /></td>
+<td width='50px' ><input type='text' id='tx3' value=5 /></td>
+<th id='tx4' colspan=3></th>
+</tr>
+<tr><th colspan=2>පොදු අන්තරය</th><th bgcolor='#ffc' id='tx5'></th><th colspan=3 rowspan=2 id='tx7'></th></tr>
+<tr><th colspan=2>ඉදිරි පදය </th><th bgcolor='#ffc' id='tx6'></th></tr>
+</table><br>
+<button onclick='check()' >පරීක්ෂා කරන්න</button>
+<button onclick='nxt()' disabled=true id='but'>වෙනත් පද</button>
+<p>ඔබට කැමති පද 3ක් ද යෙදිය හැක.</p>
+<script>
+var a = 1; var b = 3; var c = 5; var d=2;
+var n=0;var m=1;
+function nxt(){
+n++;m++;if(n>50){n=1;m=1}
+but.disabled=true;
+num.innerHTML=m;
+tx5.innerHTML=""; tx4.innerHTML="";
+tx6.innerHTML="";tx7.innerHTML="";
+var dd= 1+ Math.floor(Math.random()*5) ;
+if(n<10){
+a=Math.floor(Math.random()*10) ;
+d=1+Math.floor(Math.random()*10) ;
+if(dd%2 == 0){b=a+d;c=b+d}else{b=a+d;c=b+d+4}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+else if(n<20){
+a=Math.floor(Math.random()*10) ;
+d=Math.floor(Math.random()*10)-10 ;
+if(dd%2 == 0){b=a+d;c=b+d}else{b=a+d;c=b+d+5}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+else if(n<30){
+a=Math.floor(Math.random()*10)-10 ;
+d=1+Math.floor(Math.random()*10) ;
+if(dd%2 == 0){b=a+d;c=b+d}else{b=a+d;c=b+d+3}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+else if(n<40){
+a=Math.floor(Math.random()*10)-10 ;
+d=1+Math.floor(Math.random()*10)-10 ;
+if(dd%2 == 0){b=a+d;c=b+d}else{b=a+d+3;c=b+d+5}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+else if(n<50){
+a=10+Math.floor(Math.random()*20);
+d=1+Math.floor(Math.random()*20)-10 ;
+if(dd%2 == 0){b=a+d;c=b+d}else{b=a+d+4;c=b+d+1}
+tx1.value= a;
+tx2.value= b;
+tx3.value= c;
+}
+}
+function check(){
+but.disabled=false;
+a=eval(tx1.value);
+b=eval(tx2.value);
+c=eval(tx3.value);
+if((b-a)==(c-b)){
+tx5.innerHTML=b-a; 
+tx4.innerHTML="සමාන්තර ශ්‍රේඪියකි.";
+tx6.innerHTML=c+(b-a);
+tx7.innerHTML="සමාන පරතරයක් ඇත.";
+}else{
+tx5.innerHTML=""; tx4.innerHTML="සමාන්තර ශ්‍රේඪියක් නොවේ.";
+tx6.innerHTML="";tx7.innerHTML="සමාන පරතරයක් නැත.";
+}
+}
+
+</script>
+  </body></html>
