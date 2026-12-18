@@ -1,4 +1,4 @@
-var CACHE_NAME = 'sequence-book-v1';
+var CACHE_NAME = 'sequence-book-v2';
 var CACHE_PREFIX = 'sequence-book-';
 var APP_SHELL = [
   './',
