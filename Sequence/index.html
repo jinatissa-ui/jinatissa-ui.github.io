@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf3f7">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./images/app-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./images/app-icon-192.png">
+<script src="js/showModalDialog.js" ></script>
+<script src='js/main.js'></script>
+<link type ='text/css' rel= 'stylesheet' href='css/book.css'>
+<style>
+
+.imgbtn {
+	width:34px;
+	height:34px;
+	border:1;
+	object-fit:contain;
+	touch-action:manipulation;
+	}
+.imgbtn:hover{
+	transition: transform 0.6s;
+  	transform: scale(1.2);
+	cursor:pointer;
+	box-shadow: 2px 0px 0px 0 gold;
+	}
+@media (max-width:768px) {
+	body { min-width:0 !important; overflow-x:hidden !important; }
+	.mobile-reader-wrap {
+		width:100vw;
+		min-height:100dvh;
+		display:flex;
+		align-items:flex-start;
+		justify-content:flex-start;
+		overflow:hidden;
+	}
+	.reader-scale {
+		width:945px;
+		transform-origin:top left;
+		margin:0 auto;
+	}
+	.reader-scale table { max-width:none !important; }
+	.fbook { touch-action:pan-y; }
+	.imgbtn {
+		width:30px;
+		height:30px;
+	}
+}
+.install-link {
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	min-height:34px;
+	margin-left:6px;
+	padding:5px 10px;
+	border:1px solid #6b93c5;
+	border-radius:18px;
+	background:#eef6ff;
+	color:#1d4ed8;
+	font-size:12px;
+	font-weight:bold;
+	text-decoration:none;
+	cursor:pointer;
+	vertical-align:middle;
+	touch-action:manipulation;
+}
+
+
+</style>
+</head>
+<body onload='lod()'>
+<script>
+var bnum;
+function lod(){
+var s='';var num=29;
+bnum=num+2; 
+try{
+ if(localStorage.getItem('sequence-book-sound')==='off'){
+  snd.style.display='none';
+  s2.src='images/sound1.gif';
+  s2.title='හඬ ඇතිව';
+  s=1;
+ }
+}catch(e){}
+
+for(i=(num+1); i>2; i--){
+s +="<div id='box"+(i)+"' style=''><div  style='' class='fpage-front' id='pages1' ><p style='position:absolute;top:-5px;left:430px'><b> "+(i+(i-3))+"</b></p><object style='position:absolute;top:25px;left:30px;width:400px;height:570px;'  data='pages/page"+(i+(i-3))+".html'   ></object><center><img src='images/zoom.png' width='40px' style='position:absolute;top:570px;cursor:pointer' onclick='zoo(this)' tabIndex="+(i+(i-3))+"/></center></div><div   class='fpage-back' id='pages2' > <p  style='position:absolute;top:-5px;left:15px'><b>"+(i+(i-2))+"</b></p><object style='position:absolute;top:25px;left:20px;width:400px;height:570px;'  data='pages/page"+(i+(i-2))+".html'   ></object><center><img src='images/zoom.png' width='40px' style='position:absolute;top:570px;cursor:pointer' onclick='zoo(this)' tabIndex="+(i+(i-2))+"/></center></div></div>"
+  
+}
+
+mypag.innerHTML=s;
+
+var ar= new Array('සමාන්තර ශ්‍රේඪි හඳුනා ගැනීම.','සමාන්තර ශ්‍රේඪි ගොඩ නැගීම.','සමාන්තර ශ්‍රේඪියේ පදයක් සෙවීම.','සමාන්තර ශ්‍රේඪියේ  පළමු පදය සෙවීම.','සමාන්තර ශ්‍රේඪියේ  පොදු අන්තරය සෙවීම.','සමාන්තර ශ්‍රේඪියේ  පද ගණන සෙවීම.','පද දෙකක් දුන්විට ශ්‍රේඪිය සෙවීම.','සමාන්තර මධ්‍යන්‍යය','පද එකතුව සෙවීම.','එකතුව දුන් විට පළමු පදය සෙවීම.','එකතුව දුන් විට පොදු අන්තරය සෙවීම.','එකතුව දුන් විට පද ගණන සෙවීම.','විශේෂ අවස්ථාවක්.','ගුණෝත්තර ශ්‍රේඪි හඳුනා ගැනීම.','ගුණෝත්තර ශ්‍රේඪියක පදයක් සෙවීම.','ගුණෝත්තර ශ්‍රේඪියක පළමු පදය සෙවීම','ගුණෝත්තර ශ්‍රේඪියක පොදු අනුපාතය සෙවීම.','ගුණෝත්තර ශ්‍රේඪියක පද ගණන සෙවීම.','පද දෙකක් දුන්විට ශ්‍රේඪිය සෙවීම.','ගුණෝත්තර මධ්‍යන්‍යය' ,'පද එකතුව සෙවීම.','එකතුව දුන් විට පළමු පදය සෙවීම.');
+var ar2= new Array(3,6,7,9,11,13,15,17,19,25,27,29,33,36,39,41,43,45,47,49,51,55);
+for(i=0;i<22;i++){
+cont.innerHTML+="<li style='cursor:pointer;width:320px' onmouseMove='contmove(this)' onmouseOut='contout(this)' onclick='contclick(this)' tabIndex="+(ar2[i])+" >"+ar[i]+"</li>";
+}
+fitPhoneReader();
+}
+
+
+
+//--------------turn forward----
+
+var n=0;var z=0;
+function nxt(){
+snd.innerHTML="<embed src='images/flip.wav' width=0 height=0/>";
+n += 1;z += 1;
+if(n>bnum){z=z-1;
+n=bnum;snd.innerHTML="";
+}; 
+eval('box'+n).setAttribute('class','flip-next');
+eval('box'+n).style.zIndex = z;
+
+pag2.style.left =(parseFloat(pag2.style.left)- 0.5)+'px';
+pag1.style.left =(parseFloat(pag1.style.left)- 0.5)+'px';
+
+}
+
+function bac(){
+snd.innerHTML="<embed src='images/flip.wav' width=0 height=0/>";
+n-=1; 
+z += 1;
+	if(n<0){
+		n=0;z=z-1;snd.innerHTML="";
+		}
+
+eval('box'+(n+1)).setAttribute('class','flip-back');
+eval('box'+(n+1)).style.zIndex = z;
+
+pag2.style.left =(parseFloat(pag2.style.left)+ 0.3)+'px';
+pag1.style.left =(parseFloat(pag1.style.left)+ 0.3)+'px';
+
+}
+//----------last page---
+
+function last(){
+if(n==bnum){snd.innerHTML="";}else{snd.innerHTML="<embed src='images/flip2.wav' width=0 height=0/>";}
+n=(bnum);z=0;
+for(i=1;i<= (bnum);i++){
+z++;
+eval('box'+i).setAttribute('class','flip-next');
+eval('box'+i).style.zIndex=z;
+}
+
+pag2.style.left ='0px';
+pag1.style.left ='425px';
+}
+//-------- first page-----
+function first(){
+if(n==0){snd.innerHTML="";}else{snd.innerHTML="<embed src='images/flip2.wav' width=0 height=0/>";}
+n=0;z=0;
+for(i=(bnum);i>0;i--){
+z++;
+eval('box'+i).setAttribute('class','flip-back');
+eval('box'+i).style.zIndex = z;
+}
+pag2.style.left ='10px';
+pag1.style.left ='438px';
+}
+//-----------------
+function contmove(me){me.style.backgroundColor='#ddd'}
+function contout(me){me.style.backgroundColor='#fff'}
+function contclick(me){snd.innerHTML="<embed src='images/flip2.wav' width=0 height=0/>";
+var pg=parseInt(me.tabIndex/2)+1;
+var p1=parseInt(me.tabIndex/2)+1;
+var p2=bnum-(parseInt(me.tabIndex/2)+1);
+for(i=2;i<=pg;i++){z++;
+eval('box'+i).setAttribute('class','flip-next');
+eval('box'+i).style.zIndex=z;
+pag2.style.left =(parseFloat(pag2.style.left)- (0.01)*(pg))+'px';
+pag1.style.left =(parseFloat(pag1.style.left)- (0.01)*(pg))+'px';
+}
+n=i-1;
+for(k=1;k<=(bnum);k++){
+z++;
+}
+}
+//---------------zoom-
+
+function zoo(me){
+
+	  spawn(function*() {
+	    var ret = yield window.showModalDialog("pages/page"+me.tabIndex+".html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+function lodi(){
+up.document.body.style.WebkitTransform ='scale(1.3)translate(12%,12%)';
+
+}
+function test()	{location.reload();}
+var s=0;
+function fsound2(){
+s++;if(s>1)s=0;
+if(s==1){
+snd.style.display='none';
+s2.src="images/sound1.gif ";s2.title="හඬ ඇතිව"
+try{localStorage.setItem('sequence-book-sound','off')}catch(e){}
+}else{s2.src="images/sound2.gif ";snd.style.display='block';s2.title="හඬ නැතිව"}
+try{localStorage.setItem('sequence-book-sound','on')}catch(e){}}
+
+function fitPhoneReader(){
+	var reader=document.getElementById('readerScale');
+	if(!reader)return;
+	if(window.innerWidth<=768){
+		var scale=Math.min(1,(window.innerWidth-12)/945);
+		reader.style.transform='scale('+scale+')';
+		reader.style.width='945px';
+		reader.style.margin='0';
+		reader.style.marginLeft=((window.innerWidth-(945*scale))/2)+'px';
+		reader.style.marginBottom=(620*scale-620)+'px';
+	}else{
+		reader.style.transform='';
+		reader.style.width='';
+		reader.style.margin='';
+		reader.style.marginLeft='';
+		reader.style.marginBottom='';
+	}
+}
+window.addEventListener('resize',fitPhoneReader);
+window.addEventListener('orientationchange',fitPhoneReader);
+
+var deferredInstallPrompt=null;
+function installSequenceBook(){
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.finally(function(){deferredInstallPrompt=null;});
+  return;
+ }
+ if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
+  alert('මෙම පොත දැනටමත් ස්ථාපනය කර ඇත.');
+  return;
+ }
+ window.location.href='https://jinatissa-ui.github.io/Sequence/';
+}
+window.addEventListener('beforeinstallprompt',function(event){
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ var link=document.getElementById('installSequenceLink');
+ if(link)link.textContent='📲 ස්ථාපනය කරන්න';
+});
+window.addEventListener('appinstalled',function(){
+ deferredInstallPrompt=null;
+ var link=document.getElementById('installSequenceLink');
+ if(link)link.textContent='✅ ස්ථාපනය කළා';
+});
+if('serviceWorker' in navigator && window.isSecureContext){
+ navigator.serviceWorker.register('./service-worker.js').catch(function(){});
+}
+
+function addPageSwipe(){
+ var book=document.querySelector('.fbook');
+ if(!book)return;
+ var startX=0,startY=0;
+ book.addEventListener('pointerdown',function(e){
+  startX=e.clientX;startY=e.clientY;
+ },{passive:true});
+ book.addEventListener('pointerup',function(e){
+  var dx=e.clientX-startX;
+  var dy=e.clientY-startY;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.25){
+   if(dx<0)nxt();else bac();
+  }
+ },{passive:true});
+}
+window.addEventListener('load',addPageSwipe);
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight')nxt();
+ if(e.key==='ArrowLeft')bac();
+});
+
+</script>
+
+<div class="mobile-reader-wrap">
+<center class="reader-scale" id="readerScale">
+<table class="reader-table" width='945px' border=0 style=''>
+<tr><td style='padding-bottom:5px'>
+<div class="fbook" style='float:right'>
+
+<div class="" id='box31' style='box-shadow: 2px 6px 8px 0px #aaa;backface-visibility: hidden;'>
+    <div class="fpage-front" style=' background-image: -webkit-linear-gradient(left, #ccc ,#eef 10%);box-shadow: 6px 6px 8px 0 #aaa;'>
+	
+      <img src='images/pag.png' style='position:absolute;left:438px;top:6px;' id='pag1' />
+	  <div class='fpage-front' style='top:10px;width:455px;height:605px'  >
+	  
+	  <div style='position:absolute;top:110px;left:60px' >
+	 <img src=' ./images/call.jpg'  />
+	  </div>
+	  
+	  
+	  </div>
+	  
+    </div>
+    <div class="fpage-back" style='background-image:url(images/back2.jpg)' >
+     
+    </div>
+  </div>
+  
+  
+  
+  <span id='mypag'></span>
+  
+  
+<div id='box2' style=''><div  style='' class='fpage-front' id='pages1'><br>
+<font size=5 style='position:absolute;top:60px;left:150px'>පටුන</font>
+
+<ol id='cont' style='position:absolute;top:100px;left:60px;font-family:consolas;'></ol>
+</div>
+
+<div   class='fpage-back' id='pages2' >
+
+
+
+</div></div>
+
+
+  <div class="" id='box1' style='backface-visibility: hidden;box-shadow: 0 6px 8px 0 #aaa;'>
+    <div class="fpage-front" style='background-image:url(images/back.jpg)'>
+	
+     
+    </div>
+    <div class="fpage-back" style=' background-image: -webkit-linear-gradient(right, #ccc ,#eef 10%);box-shadow: 0 6px 8px 0 #aaa;' >
+	 
+	
+	<img src='images/pag.png' style='position:absolute;left:20px;top:6px;' id='pag2' /> 
+	  <div class='page-back' style='top:10px;width:455px;height:605px;left:15px'  >
+	 
+	  <p style='position:absolute;top:200px;left:80px;font-size:20px;text-align:justify;width:300px'>
+&nbsp; &nbsp; &nbsp; 6 - 11 ශ්‍රේණිවල ගණිතයට අදාළ සමාන්තර ශ්‍රේඪි හා ගුණෝත්තර ශ්‍රේඪි  පාඩම්  සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස ඇතුළත් කර ඇත. <br><br><br>උපාලි ජිනතිස්ස.</p>
+	  </div>
+	      
+    </div>
+  </div>
+  
+
+</td></tr>
+<tr>
+<th bgcolor='#ddf'style='padding:2px'>
+<img src='images/first.png'  class='imgbtn' onclick='first()' onmouseup='first2()' title='මුලට' />
+<img src='images/back.png' class='imgbtn' onclick='bac()' onmouseup='bac2()' title='ආපසු' /> 
+<img src='images/next.png'  class='imgbtn' onclick='nxt()'title='ඉදිරියට' />
+<img src='images/last.png'  class='imgbtn' onclick='last()' title='අගට' />
+<img src='images/first.png'  class='imgbtn' onclick='test()'title='අළුත් පොතක්' />
+<img src='images/sound2.gif' style='width:27px' onclick='fsound2()'  class='imgbtn' title='හඬ නැතිව'  id='s2'/><span id='snd' style='width:0;height:0'></span>
+<a id='installSequenceLink' class='install-link' href='https://jinatissa-ui.github.io/Sequence/' onclick='installSequenceBook();return false;' title='ජංගම දුරකථනයට Install කරන්න'>📲 Install</a>
+</th>
+</tr>
+
+<tr><th>
+
+</th></tr></table>
+</center>
+</div>
+
+</body>
+</html>

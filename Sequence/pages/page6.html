@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමාන්තර ශ්‍රේඪි ගොඩ නැගීම. </h2>
+
+<p>පළමු පදය  2 වූ  පොදු අන්තරය 3 වූ සමාන්තර ශ්‍රේඨිය ගොඩනගන්න.<br>
+2, 2+3, 2+3+3, .... &rarr; &nbsp;
+2, 5, 8, .......</p>
+
+<p style='background:#fcc;padding:5px;width:200px;'>ක්‍රියාකාරකම් : <span id='num'>1</span>
+</p>
+<table border=0 width='360px' height='60px' style='font-size:20px;border-collapse:collapse'>
+<tr>
+<td>පළමු පදය</td>
+<td width='50px'><input type='text' id='tx1' value=3 /></td>
+<td>&nbsp; පොදු අන්තරය</td>
+<td width='50px' ><input type='text' id='tx2' value=5 /></td>
+
+</tr>
+<tr><td colspan=4 id='tx3' bgcolor='#ffc'>&nbsp;</td></tr>
+
+</table><br>
+<button onclick='check()' >පරීක්ෂා කරන්න</button>
+<button onclick='nxt()' disabled=true id='but'>වෙනත් පද</button><span>&nbsp;  කැමති පද  යෙදිය හැක.</span>
+<p>
+සමාන්තර ශ්‍රේඪියක පළමු පදය  <span id='box1' ></span> හා පොදු අන්තරය  <span id='box2' ></span> නම්<br>
+දෙවන පදය  <span id='box3' ></span><br> තෙවන පදය  <span id='box4' ></span> <br>n වන පදය  <span id='box5'></span>
+</p>
+<span id='box6' style='background:#ffc;padding:10px; border:solid thin'></span>
+<script>
+katex.render(algebra.toTex('a'),box1);
+katex.render(algebra.toTex('d'),box2);
+katex.render(algebra.toTex('(T_2) = a + d'),box3);
+katex.render(algebra.toTex('(T_3) = a + 2d'),box4);
+katex.render(algebra.toTex('(T_n) = a + (n-1)d'),box5);katex.render(algebra.toTex('\\therefore T_n = a + (n-1)d'),box6);
+var a = 3; var d = 5; 
+var n=0;var m=1;
+function nxt(){
+n++;m++;
+but.disabled=true;
+num.innerHTML=m;
+tx3.innerHTML="&nbsp;"; 
+
+if(n<10){
+a=Math.floor(Math.random()*10) ;
+d=1+Math.floor(Math.random()*10) ;
+tx1.value= a;
+tx2.value= d;
+
+}
+else if(n<20){
+a=Math.floor(Math.random()*10) ;
+d=Math.floor(Math.random()*10)-10 ;
+
+tx1.value= a;
+tx2.value= d;
+
+}
+else if(n<30){
+a=Math.floor(Math.random()*10)-10 ;
+d=1+Math.floor(Math.random()*10) ;
+tx1.value= a;
+tx2.value= d;
+}
+else if(n<40){
+a=Math.floor(Math.random()*10)-10 ;
+d=1+Math.floor(Math.random()*10)-10 ;
+tx1.value= a;
+tx2.value= d;
+}
+else if(n<50){
+a=10+Math.floor(Math.random()*20);
+d=1+Math.floor(Math.random()*20)-10 ;
+tx1.value= a;
+tx2.value= d;
+}
+else{
+a=10+Math.floor(Math.random()*50)-20;
+d=1+Math.floor(Math.random()*30)-20 ;
+tx1.value= a;
+tx2.value= d;
+}
+}
+function check(){
+but.disabled=false;
+a=eval(tx1.value);
+d=eval(tx2.value);
+
+tx3.innerHTML=a +", "+(a+d)+", " + (a+d+d)+", ......."; 
+
+
+}
+
+</script>
+  </body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mystyle.css'>
+<script src="../js/page-fit.js"></script>
+
+    <script src="../js/button-sounds.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{background:#ccf;width:50px;font-size:16px;border:solid thin;text-align:center}
+	fs{font-size:14px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ගුණෝත්තර ශ්‍රේඪියක පදයක් සෙවීම. </h2>
+
+<p>මුල් පද 3 දී ඇති ගුණෝත්තර ශ්‍රේඨියක  ඕනෑම පදයක් සෙවීම . </p>
+
+<p style='background:#fcc;padding:5px;width:200px;'>ක්‍රියාකාරකම් : <span id='num'>1</span>
+</p>
+<table border=0 width='370px' height='' cellpadding=2 style='font-size:18px;border-collapse:collapse'>
+<tr>
+<td><input type='text' id='tx1' value=2 /></td>
+<td><input type='text' id='tx2' value=4 /></td>
+<td><input type='text' id='tx3' value=8 /></td>
+<td colspan=3>.... ගුණෝත්තර ශ්‍රේඨියේ</td></tr>
+<tr>
+<td><input type='text' id='tx4' value=5 /></td>
+<td colspan=5> වැනි පදය සොයන්න.</td></tr>
+<tr>
+<td colspan=2>පළමු පදය(a)</td>
+<th width='50px' bgcolor='#ffc' style='border:solid thin' id='tx5'></th>
+<td colspan=2> පොදු අනුපාතය(r)</td>
+<th width='50px' bgcolor='#ffc' style='border:solid thin' id='tx6'></th>
+
+</tr>
+<tr><td colspan=6></td></tr>
+<tr><td colspan=2>පද ගණන(n)</td>
+<th width='50px' bgcolor='#ffc' style='border:solid  thin' id='tx7'></th>
+<th colspan=3 id='tx8' style='font-size:14px;color:red' >&nbsp;</th></tr>
+<tr><td colspan=6></td></tr>
+<tr>
+<td id='tx9'>&nbsp;</td>
+<td>=</td>
+<td colspan=4 ><span id='t1'  style=''>&nbsp;</span></td></tr>
+<tr>
+<td id='tx10'>&nbsp;</td>
+<td>=</td>
+<td colspan=4 ><span id='t2'  style=''>&nbsp;</span></td></tr>
+
+
+<tr><td >&nbsp;</td>
+<td>=</td>
+<td colspan=4 ><span id='t3' style=''>&nbsp;</span></td></tr>
+<tr>
+
+<td >&nbsp;</td>
+<td>=</td>
+<td colspan=4 ><span id='t4' style=''>&nbsp;</span></td></tr>
+
+<tr><td >&nbsp;</td>
+<td>=</td>
+<td colspan=4 ><span id='t5' style='border-bottom:double'></span></td></tr>
+
+</table><br>
+<button onclick='check()' >සොයන්න</button>
+<button onclick='nxt()' disabled=true id='but'>වෙනත් පද</button><span>&nbsp;  කැමති පද  යෙදිය හැක.</span>
+<p>
+
+<script>
+//katex.render(algebra.toTex('a'),box1);
+//katex.render(algebra.toTex('d'),box2);
+//katex.render(algebra.toTex('(T_2) = a + d'),box3);
+//katex.render(algebra.toTex('(T_3) = a + 2d'),box4);
+//katex.render(algebra.toTex('(T_n) = a + (n-1)d'),box5);
+var ex= '\\small ar^{n-1}';
+katex.render(algebra.toTex(ex),t1);
+katex.render(algebra.toTex('\\small T_n '),tx9);
+var a = 2; var d = 3; var n = 5;
+var nn=0;var m=1;
+function nxt(){
+nn++;m++;
+but.disabled=true;
+num.innerHTML=m;
+
+t2.innerHTML="&nbsp;"; 
+t3.innerHTML="&nbsp;"; 
+t4.innerHTML="&nbsp"; t5.innerHTML=""; 
+tx5.innerHTML="&nbsp";
+tx6.innerHTML="&nbsp";
+tx7.innerHTML="&nbsp";
+tx8.innerHTML="&nbsp";
+
+tx10.innerHTML="&nbsp";
+if(nn<10){
+a=1+Math.floor(Math.random()*5) ;
+d=1+Math.floor(Math.random()*5) ;
+n=4+Math.floor(Math.random()*5) ;
+tx1.value= a;
+tx2.value= a*d;
+tx3.value= a*d*d;
+tx4.value= n
+}
+else if(nn<20){
+a=1+Math.floor(Math.random()*10) ;
+d=(1+Math.floor(Math.random()*5))*(-1) ;
+
+n=4+Math.floor(Math.random()*5) ;
+tx1.value= a;
+tx2.value= a*d;
+tx3.value= a*d*d;
+tx4.value= n
+
+}
+else if(nn<30){
+a=(1+Math.floor(Math.random()*10))*(-1) ;
+d=1+Math.floor(Math.random()*5) ;
+n=4+Math.floor(Math.random()*5) ;
+tx1.value= a;
+tx2.value= a*d;
+tx3.value= a*d*d;
+tx4.value= n
+}
+else if(nn<40){
+a=(1+Math.floor(Math.random()*5))*(-1) ;
+d=(1+Math.floor(Math.random()*5))*(-1) ;
+n=4+Math.floor(Math.random()*5) ;
+tx1.value= a;
+tx2.value= a*d;
+tx3.value= a*d*d;
+tx4.value= n
+}
+else if(nn<50){
+a=5+Math.floor(Math.random()*10);
+d=1+Math.floor(Math.random()*10)*(-1) ;
+n=4+Math.floor(Math.random()*10) ;
+tx1.value= a;
+tx2.value= a*d;
+tx3.value= a*d*d;
+tx4.value= n
+}
+else{
+a=5+Math.floor(Math.random()*20)*(-1);
+d=1+Math.floor(Math.random()*10)*(-1) ;
+n=4+Math.floor(Math.random()*10) ;
+tx1.value= a;
+tx2.value= a*d;
+tx3.value= a*d*d;
+tx4.value= n
+}
+}
+function check(){
+but.disabled=false;
+a=eval(tx1.value);
+d=eval(tx2.value)/eval(tx1.value);
+n=eval(tx4.value);
+
+if(d==eval(tx3.value)/eval(tx2.value)){
+tx5.innerHTML=a ; 
+tx6.innerHTML=d ; 
+tx7.innerHTML=n ;
+var r=Math.pow(d,(n-1));
+//var e = eval(new algebra.parse(d+'^('+(n-1)+')'));
+//var e2=eval(new algebra.parse(a+'+'+d+'^('+(n-1)+')'));
+var ex1='\\small'+a+' \\times'+d+'^{'+n+'-1}';
+var ex2='\\small'+a+' \\times'+d+'^{'+(n-1)+'}';
+var ex3='\\small'+a+' \\times '+r;
+var ex4='\\small'+(a*r) ; 
+
+
+
+
+
+katex.render(algebra.toTex('\\small T_{'+n+'}' ),tx10);
+
+katex.render(algebra.toTex(ex1),t2);
+katex.render(algebra.toTex(ex2),t3);
+katex.render(algebra.toTex(ex3),t4);
+katex.render(algebra.toTex(ex4),t5);
+tx8.innerHTML="";
+}else{
+tx8.innerHTML="ගුණෝත්තර ශ්‍රේඨියක් නොවේ.";
+
+t2.innerHTML="&nbsp;"; 
+t3.innerHTML="&nbsp;"; 
+t4.innerHTML="&nbsp"; t5.innerHTML=""; 
+tx5.innerHTML="&nbsp";
+tx6.innerHTML="&nbsp";
+tx7.innerHTML="&nbsp";
+
+
+tx10.innerHTML="&nbsp";
+}
+}
+
+</script>
+  </body></html>
