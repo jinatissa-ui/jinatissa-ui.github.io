@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	td{cursor:pointer;background:#ddddff}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>අභ්‍යාස</h2>
+<p>ලැබෙන ප්‍රශ්නයට නිවැරදි පිළිතුර පහළින් තෝරා  ඒ මත ක්ලික් කර හරි වැරදි බලන්න.</p>
+<div id='box1' ></div><br>
+<div id='box2' style='color:blue;'></div>
+<div id='box3' style='color:red;font-size:30px'></div>
+
+<div  style='position:absolute;top:260px;'>
+<button onclick='prob()' id='bt1' disabled=disabled'>ගැටළු</button><br><br>
+<span id='ansbox'></span><br>
+<button onclick='check()' id='bt2' style=''>හරි වැරදි</button>
+</div>
+
+ <script>
+  
+ 
+ 
+var t='';
+ var ar1=new Array("2(x-3)-3(y-2)","x(x-y)+2x(x+y)" ,"x(x+y-3)+2x" ,"5(x-y)-2(x-y)" ,"0.5x+1.5x" ,"0.5 (2x-4)-x+5" ,"(x+y)(x+2y)" ,"2x(3x-y)-y(y-3x)" ,"3(2x+1)-0.5(2x+2)" ,"(x-y)^2+x(x+y)")
+ //var num1= new Array(3,9,10,8,4,1,6,2,5,7);
+ var num= new Array('ans8','ans7','ans1','ans10','ans5','ans2','ans9','ans3','ans4','ans6')
+ katex.render(algebra.toTex('1). \\space '+ar1[0]),box1);
+ 
+ window.onload= function(){
+ var s="<table border=1 style='border-collapse:collapse' width='350px' cellpadding='5px' ><tr><th colspan=2>පිළිතුරු</th></tr>"
+ for(i=1;i<10;i=i+2){
+  s+="<tr><td id='ans"+i+"' onclick='answer(this)'>"+i+"</td><td id='ans"+(i+1)+"' onclick='answer(this)'>"+(i)+"</td></tr>";
+
+ 
+ }
+ ansbox.innerHTML=s+"</table>";
+ 
+for(k=1;k<11;k++){
+//eval('ans'+num1[k-1])
+  katex.render(algebra.toTex(new algebra.parse(ar1[k-1])), eval(num[k-1]));
+}
+ }
+ 
+var n=1;var mark=0;var ind='';
+function prob(){
+n++;if(n>10){n=1;mark=0;}
+katex.render(algebra.toTex(n+'). \\space '+ ar1[n-1]),box1);
+box2.innerHTML='';box3.innerHTML='';
+bt2.disabled=false;
+bt1.disabled=true;
+}
+
+function answer(me){
+box2.innerHTML= "=  " + me.innerHTML ;
+ind=me.id;
+box3.innerHTML='';
+}
+
+function check(){
+if(ind==num[n-1]){katex.render(algebra.toTex('\\checkmark'),box3);mark=mark+10;}else{katex.render(algebra.toTex('\\times'),box3);}
+if(n==10){box3.innerHTML+= ' ලකුණු  '+ mark+'%'}
+bt1.disabled=false;
+bt2.disabled=true;
+}
+
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

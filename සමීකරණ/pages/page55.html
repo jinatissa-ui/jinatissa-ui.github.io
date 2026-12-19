@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+<script src="../fact/BigInteger.js"></script>
+<script src="../fact/algebrite.bundle-for-browser.js"></script>
+<script src="../fact/algebrite.js"></script>
+<script src="../fact/fraction.js"></script>  
+<script src="../fact/polynomial.js"></script>
+<script src="../fact/solve.js"></script>
+
+
+
+<script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සාධක වෙන් කර විසඳමු.</h2>
+<p>සමීකරණයකට ක්ලික් කර එය ලබා ගන්න.<br><font color='blue'> ඔබට කැමැති සමීකරණයක්ද යෙදිය හැක.
+</font></p>
+<table border=0 bgcolor='#eeffee' style='font-size:14px' width='300px'>
+<tr>
+<td id='tx1' style='text-align:right;cursor:pointer' onclick='q1()'></td><td>=</td><td id='t1'></td> 
+<td id='tx2' style='text-align:right;cursor:pointer' onclick='q2()'></td><td>=</td><td id='t2'></td> 
+</tr>
+<tr>
+<td id='tx3' style='text-align:right;cursor:pointer' onclick='q3()'></td><td>=</td><td id='t3'></td>
+<td id='tx4' style='text-align:right;cursor:pointer' onclick='q4()'></td><td>=</td><td id='t4'></td> 
+</tr>
+<tr>
+<td id='tx5' style='text-align:right;cursor:pointer' onclick='q5()'></td><td>=</td><td id='t5'></td>
+<td id='tx6' style='text-align:right;cursor:pointer' onclick='q6()'></td><td>=</td><td id='t6'></td> 
+</tr>
+<tr>
+<td id='tx7' style='text-align:right;cursor:pointer' onclick='q7()'></td><td>=</td><td id='t7'></td>
+<td id='tx8' style='text-align:right;cursor:pointer' onclick='q8()'></td><td>=</td><td id='t8'></td> 
+</tr>
+<tr>
+<td id='tx9' style='text-align:right;cursor:pointer' onclick='q9()'></td><td>=</td><td id='t9'></td>
+<td id='tx10' style='text-align:right;cursor:pointer' onclick='q10()'></td><td>=</td><td id='t10'></td> 
+</tr>
+</table>
+<script>
+katex.render(algebra.toTex('x^2+2x'),tx1);
+katex.render(algebra.toTex('0'),t1);
+katex.render(algebra.toTex('x^2-5x'),tx2);
+katex.render(algebra.toTex('0'),t2);
+katex.render(algebra.toTex('x^2-9'),tx3);
+katex.render(algebra.toTex('0'),t3);
+katex.render(algebra.toTex('x^2-5x+6'),tx4);
+katex.render(algebra.toTex('0'),t4);
+katex.render(algebra.toTex('x^2+7x+10'),tx5);
+katex.render(algebra.toTex('0'),t5);
+katex.render(algebra.toTex('x^2+4x+4'),tx6);
+katex.render(algebra.toTex('0'),t6);
+katex.render(algebra.toTex('x^2-3x-18'),tx7);
+katex.render(algebra.toTex('0'),t7);
+katex.render(algebra.toTex('x^2+3x-40'),tx8);
+katex.render(algebra.toTex('0'),t8);
+katex.render(algebra.toTex('2x^2+7x+5'),tx9);
+katex.render(algebra.toTex('0'),t9);
+katex.render(algebra.toTex('2x^2-15x-8'),tx10);
+katex.render(algebra.toTex('0'),t10);
+function q1(){
+poly.value='x^2+2x';
+txt2.value='0';
+
+cl();
+}
+function q2(){
+poly.value='x^2-5x';
+txt2.value='0';
+cl();
+}
+function q3(){
+poly.value='x^2-9';
+txt2.value='0';
+cl();
+}
+function q4(){
+poly.value='x^2-5x+6';
+txt2.value='0';
+cl();
+}
+function q5(){
+poly.value='x^2+7x+10';
+txt2.value='0';
+cl();
+}
+function q6(){
+poly.value='x^2+4x+4';
+txt2.value='0';
+cl();
+}
+function q7(){
+poly.value='x^2-3x-18';
+txt2.value='0';
+cl();
+}
+function q8(){
+poly.value='x^2+3x-40';
+txt2.value='0';
+cl();
+}
+function q9(){
+poly.value='2x^2+7x+5';
+txt2.value='0';
+cl();
+}
+function q10(){
+poly.value='2x^2-15x-8';
+txt2.value='0';
+cl();
+}
+</script>
+
+<br>
+<input type='text'  id='poly' size=14 value= 'x^2-1' style='font-size:16px;text-align:right;background:#ddddff;border:solid thin gray' />
+<span style='font-size:16px;'>=</span>
+<input type='text'  id='txt2' size=1 value= 0 style='font-size:16px;background:#ddddff;border:solid thin gray' readonly=true/>
+
+
+<br><br>
+<table border=0 style='font-size:16px' cellpadding='2px'>
+
+
+<tr><td><button onclick='test1()'  id='btn1' style='cursor:pointer;'>පියවර 1</button></td><td colspan=2>සමීකරණය ලබා ගන්න.</td></tr>
+<tr> 
+<td><button onclick='test2()'  id='btn2' style='cursor:pointer;display:none'>පියවර 2</button></td>
+<td id='box1' style='text-align:right' colspan=2></td>
+</tr>
+<tr> 
+<td><button onclick='test3()' id='btn3' style='cursor:pointer;display:none'>පියවර 3</button ></td>
+<td id='box2' style='text-align:right' colspan=2></td>
+</tr>
+ <tr>
+<td></td>
+<td id='box3' style=' '></td><td id='box4' style=' '></td>
+</tr>
+<tr>
+<td></td>
+<td id='box5' style=''></td><td id='box6' style=''></td>
+</tr>
+<tr>
+<td colspan=3><button onclick='cl()' id='btn4' style='cursor:pointer;display:none'>නැවත</button > </td>
+
+</tr>
+
+
+</table>
+<div id="factorized" style='display:none'></div>
+<div id="bx1"  style='display:none'></div>
+<div id="bx2"  style='display:none'></div>	  
+<script>
+
+</script>
+<script>
+var e1,e2,e3,e4;
+var ex1 ;
+var ex2 ;
+function test1(){
+ex1 = (poly.value);
+katex.render(algebra.toTex(ex1+'= 0'),box1);
+btn2.style.display='block';
+}
+function test2(){
+calculate();
+var answer1,answer2; 
+var ex2=poly.value;
+var ex3=factorized.innerHTML;
+katex.render(algebra.toTex(ex3 +'= 0'),box2);
+
+btn3.style.display='block';
+}
+
+
+
+function test3(){
+
+var t=bx1.innerHTML+'(-('+ bx2.innerHTML+'))'
+//var t=(txt.value) 
+var t2=bx2.innerHTML;
+//var t2=(txt2.value); 
+var e = new algebra.parse(t);
+if (e==0){
+katex.render(algebra.toTex('x=0,'),box3);
+katex.render(algebra.toTex('x=0,'),box5);
+}else{
+katex.render(algebra.toTex(e +'= 0,'),box3);
+var eq1 = new Equation(e, 0);
+answer1 = eq1.solveFor("x");
+katex.render(algebra.toTex('x='+ answer1+','),box5);
+
+}
+
+var e2=new algebra.parse(t2);
+katex.render(algebra.toTex(e2 +'= 0'),box4);
+
+
+var eq2 = new Equation(e2, 0);
+answer2 = eq2.solveFor("x");
+katex.render(algebra.toTex('x='+ answer2),box6);
+
+box5.style.borderBottom='double';
+box6.style.borderBottom='double';
+btn4.style.display='block';
+}
+function cl(){
+btn2.style.display='none';
+btn3.style.display='none';
+btn4.style.display='none';
+
+box1.innerHTML='';
+box2.innerHTML='';
+box3.innerHTML='';
+box4.innerHTML='';
+box5.innerHTML='';
+box6.innerHTML='';
+box5.style.borderBottom='';
+box6.style.borderBottom='';
+}
+</script>
+
+<script>
+</script>
+ 
+  </body></html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{font-size:14px;text-align:center;background:#ddddff;border:solid thin gray;width:30px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සූත්‍රයට ආදේශ කිරීම.</h2>
+<p>ඔබට කැමති අගයන්ද යෙදිය හැක.</p>
+<div style='height:200px'>
+<table border=0 style='font-size:16px' >
+<tr><td></td>
+<td> &nbsp; &nbsp; <i>l</i> = <input type='text' id='txt1' size=1 value=12 /></td>
+<td>&nbsp; &nbsp;<i>b</i> = <input type='text' id='txt2' size=1  value=8 /></td>
+<td>&nbsp; &nbsp;<button onclick='test1()' >ආදේශය</button></td>
+</tr>
+<tr><td id='bx1' style='text-align:right'></td>
+<td id='box1' colspan=3></td>
+
+</tr>
+<tr><td id='bx2' style='text-align:right'></td>
+<td colspan=3 id='box2'></td>
+</tr>
+<tr><td id='bx3' style='text-align:right'></td>
+<td colspan=3 id='box3'></td>
+</tr>
+<tr><td id='bx4' style='text-align:right'></td>
+<td colspan=1 id='box4'></td><td></td><td></td>
+</tr>
+</table>
+
+</div>
+
+<script>
+var q='P ='
+katex.render(algebra.toTex(q),bx1);
+var q1='2l+2b'
+katex.render(algebra.toTex(q1),box1);
+
+function test1(){
+var n1= eval(txt1.value);
+var n2= eval(txt2.value);
+katex.render(algebra.toTex('='),box2);
+var ans1= '2 \\times'+ n1 +'+ 2 \\times '+n2 ;
+katex.render(algebra.toTex(ans1),box2);
+
+katex.render(algebra.toTex('='),bx3);
+var ans2= 2 * n1 +'+ '+ 2 * n2 ;
+katex.render(algebra.toTex(ans2),box3);
+katex.render(algebra.toTex('='),bx4);
+var ans3= 2 * n1 + 2 * n2 ;
+katex.render(algebra.toTex(ans3),box4);
+box4.style.borderBottom='double';
+}
+
+</script>
+
+<table border=0 style='font-size:16px'>
+<tr><td><i>a</i> = <input type='text' id='tx1' size=1 value=5 /> </td>
+<td> &nbsp; <i>n</i> = <input type='text' id='tx2' size=1 value=10 /></td>
+<td>&nbsp; &nbsp;<i>d</i> = <input type='text' id='tx3' size=1  value=2 /></td>
+<td>&nbsp; <button onclick='test2()' >ආදේශය</button></td>
+</tr>
+<tr><td id='b1' style='text-align:right'></td>
+<td id='bo1' colspan=3></td>
+
+</tr>
+<tr><td id='b2' style='text-align:right'></td>
+<td colspan=3 id='bo2'></td>
+</tr>
+<tr><td id='b3' style='text-align:right'></td>
+<td colspan=3 id='bo3'></td>
+</tr>
+<tr><td id='b4' style='text-align:right'></td>
+<td colspan=3 id='bo4'></td>
+</tr>
+<tr><td id='b5' style='text-align:right'></td>
+<td colspan=1 id='bo5'></td><td></td><td></td>
+</tr>
+</table>
+
+<script>
+var q='l ='
+katex.render(algebra.toTex(q),b1);
+var q1='a+(n-1)d'
+katex.render(algebra.toTex(q1),bo1);
+
+function test2(){
+var nn1= eval(tx1.value);
+var nn2= eval(tx2.value);
+var nn3= eval(tx3.value);
+katex.render(algebra.toTex('='),b2);
+var ans1= nn1+'+('+nn2+'- 1)'+nn3 ;
+katex.render(algebra.toTex(ans1),bo2);
+
+katex.render(algebra.toTex('='),b3);
+var ans2= nn1+'+('+(nn2-1)+')'+nn3 ;
+katex.render(algebra.toTex(ans2),bo3);
+
+katex.render(algebra.toTex('='),b4);
+var ans3= nn1+'+'+(nn2-1)* nn3 ;
+katex.render(algebra.toTex(ans3),bo4);
+
+katex.render(algebra.toTex('='),b5);
+var ans4= nn1+((nn2-1)* nn3) ;
+katex.render(algebra.toTex(ans4),bo5);
+bo5.style.borderBottom='double';
+}
+
+</script>
+
+
+
+
+
+
+
+  </body></html>

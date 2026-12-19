@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>අභ්‍යාස.</h2>
+
+<p>
+පළමුව හිස් තැනට ක්ලික් කර නිවැරදි වීජීය ප්‍රකාශනය තෝරා ඒ මත ක්ලික් කරන්න.</p>
+<p>
+<table border=0 style='' cellspacing='3px'>
+<tr><td width='20px' style='vertical-align:top '>1). </td><td width='180px'>නිමල් මට වඩා අවුරුදු 2ක් වැඩිමහල් ය. නිමල්ගේ වයස අවු.</td><th width='70px' id='an1' onclick='sel(this)' bgcolor='#ddddff' style='cursor:pointer'>&nbsp;</th><td id='answer1' onclick='ans1(this)' style='cursor:pointer'><i>a</i> + <i>b</i></td><td id='cw1' style='color:red' >&nbsp;</td></tr>
+
+<tr><td style='vertical-align:top '>2). </td><td>රු. 2ක් වියදම් වූ පසු මාළඟ ඉතිරි මුදල රු.</td><th id='an2' onclick='sel(this)' bgcolor='#ddddff' style='cursor:pointer'>&nbsp;</th><td id='answer2' onclick='ans1(this)' style='cursor:pointer'>2<i>x</i> + 1</td><td id='cw2' style='color:red'>&nbsp;</td></tr>
+
+<tr><td style='vertical-align:top '>3). </td><td>බස් රථ දෙකක මගීන්ගේ එකතුව.</td><th id='an3' onclick='sel(this)' bgcolor='#ddddff' style='cursor:pointer' >&nbsp;</th><td id='answer3' onclick='ans1(this)' style='cursor:pointer'>&nbsp;</td><td id='cw3' style='color:red'>&nbsp;</td></tr>
+
+<tr><td style='vertical-align:top '>4). </td><td>මුදලකින් 2න් පංගුවක් මට ලැබුණි. එයින් රු. 1ක් වියදම් වූ පසු ඉතිරිවන මුදල රු. </td><th id='an4' onclick='sel(this)'  bgcolor='#ddddff' style='cursor:pointer'>&nbsp;</th><td id='answer4' onclick='ans1(this)' style='cursor:pointer'><i>y</i> - 2</td><td id='cw4' style='color:red'>&nbsp;</td></tr>
+
+<tr><td style='vertical-align:top '>5). </td><td>මුදලක් සමව දෙකට බෙදූ වි ට රු. 1 ක් ඉතිරි විය. බෙදූ මුදල රු.</td><th id='an5' onclick='sel(this)' bgcolor='#ddddff' style='cursor:pointer'>&nbsp;</th><td id='answer5' onclick='ans1(this)'  style='cursor:pointer'><i>p</i> + 2</td><td id='cw5' style='color:red'>&nbsp;</td></tr>
+<tr><th colspan=5 ><button onclick='check()' id='btn1'>හරි වැරදි</button><button onclick='again()' id='btn2' style='display:none'>නැවත</button></th></tr>
+</table>
+<span id='kans' style='display:none'></span>
+<hr>
+
+<table border=0 style='font-size:16px'>
+<tr>
+<td width='20px' id='box1' >1).</td> 
+<td id='box2' width='200px'><i>x</i> = 2 නම්  <i>x</i> + 8 හි අගය.</td> 
+<td>
+<select style='width:50px;font-size:14px;background:#ddddff' id='selec' >
+<option>?</option>
+<option>-1</option>
+<option>6</option>
+<option>10</option>
+<option>1</option>
+<option>5</option>
+</select>
+</td> 
+<td id='box3' style='color:red'> </td> 
+<td>
+<button onclick='che()' id='bt1'>හරි වැරදි</button>
+<button onclick='nxt()' id='bt2' style='display:none'>වෙනත්</button>
+
+</td>
+</table>
+<span id='q1' style='display:none' ><i>x</i> = 2 නම්  <i>x</i> + 8 හි අගය.</span>
+<span id='q2' style='display:none' ><i>a</i> = 5 නම්  <i>a</i> - 4 හි අගය.</span>
+<span id='q3' style='display:none' ><i>m</i> = 6 නම්   5 - <i>m</i> හි අගය.</span>
+<span id='q4' style='display:none' ><i>p</i> = 3 නම්  2<i>p</i> - 1 හි අගය.</span>
+<span id='q5' style='display:none' ></span>
+
+<script>
+
+katex.render(algebra.toTex(' \\frac x 2 + 3 '),q5);
+selec.selectedIndex=0;
+
+
+var num=1;
+var ma=0;
+
+function nxt(){
+bt2.style.display='none';
+bt1.style.display='block';
+selec.disabled=false;
+selec.selectedIndex=0;
+box3.innerHTML='';
+num++;
+if(num>5){num=1;ma=0;
+
+
+}
+
+box1.innerHTML=num+').';
+if(num==1){box2.innerHTML=q1.innerHTML;mark.innerHTML='';}
+if(num==2){box2.innerHTML=q2.innerHTML;}
+if(num==3){box2.innerHTML=q3.innerHTML;}
+if(num==4){box2.innerHTML=q4.innerHTML;}
+if(num==5){box2.innerHTML='<i>x</i> = 6 නම්  ' + q5.innerHTML + ' හි අගය.';}
+}
+
+function che(){
+
+bt1.style.display='none';
+bt2.style.display='block';
+selec.disabled=true;
+if(num==1 && selec.value==10){katex.render(algebra.toTex('\\checkmark'),box3);ma++;}
+
+else if(num==2 && selec.value==1){katex.render(algebra.toTex('\\checkmark'),box3);ma++;}
+else if(num==3 && selec.value==-1){katex.render(algebra.toTex('\\checkmark'),box3);ma++;}
+else if(num==4 && selec.value==5){katex.render(algebra.toTex('\\checkmark'),box3);ma++;}
+else if(num==5 && selec.value==6){katex.render(algebra.toTex('\\checkmark'),box3);ma++; }
+else{katex.render(algebra.toTex('\\times'),box3); }
+if(num==5){mark.innerHTML='ලකුණු '+(ma*20)+'%';}
+}
+</script>
+
+
+
+
+<script>
+katex.render(algebra.toTex('\\frac x 2  - 1'),answer3);
+
+katex.render(algebra.toTex('\\frac x 2  - 1'),kans);
+var n=0; 
+function sel(me){
+if(me.id=='an1'){
+n=1;
+me.bgColor='#ffcccc';
+an2.bgColor='#ddddff';
+an3.bgColor='#ddddff';
+an4.bgColor='#ddddff';
+an5.bgColor='#ddddff';
+}
+if(me.id=='an2'){
+n=2;
+me.bgColor='#ffcccc';
+an1.bgColor='#ddddff';
+an3.bgColor='#ddddff';
+an4.bgColor='#ddddff';
+an5.bgColor='#ddddff';
+}
+if(me.id=='an3'){
+n=3;
+me.bgColor='#ffcccc';
+an2.bgColor='#ddddff';
+an1.bgColor='#ddddff';
+an4.bgColor='#ddddff';
+an5.bgColor='#ddddff';
+}
+
+if(me.id=='an4'){
+n=4;
+me.bgColor='#ffcccc';
+an2.bgColor='#ddddff';
+an3.bgColor='#ddddff';
+an1.bgColor='#ddddff';
+an5.bgColor='#ddddff';
+}
+if(me.id=='an5'){
+n=5;
+me.bgColor='#ffcccc';
+an2.bgColor='#ddddff';
+an3.bgColor='#ddddff';
+an4.bgColor='#ddddff';
+an1.bgColor='#ddddff';
+}
+}
+
+function ans1(me){
+if(n==1){an1.innerHTML= me.innerHTML;me.innerHTML='';}
+if(n==2){an2.innerHTML= me.innerHTML;me.innerHTML='';}
+if(n==3){an3.innerHTML= me.innerHTML;me.innerHTML='';}
+if(n==4){an4.innerHTML= me.innerHTML;me.innerHTML='';}
+if(n==5){an5.innerHTML= me.innerHTML;me.innerHTML='';}
+}
+
+
+
+//katex.render(algebra.toTex(a1+' + '+ 2 ),bx1);
+//katex.render(algebra.toTex(ans),box1);
+
+function check(){
+answer1.innerHTML='';
+answer2.innerHTML='';
+answer3.innerHTML='';
+answer4.innerHTML='';
+answer5.innerHTML='';
+btn2.style.display='block';
+btn1.style.display='none';
+if(an1.innerHTML=='<i>p</i> + 2'){katex.render(algebra.toTex('\\checkmark'),cw1);}else{katex.render(algebra.toTex('\\times'),cw1);}
+if(an2.innerHTML=='<i>y</i> - 2'){katex.render(algebra.toTex('\\checkmark'),cw2);}else{katex.render(algebra.toTex('\\times'),cw2);}
+if(an3.innerHTML=='<i>a</i> + <i>b</i>'){katex.render(algebra.toTex('\\checkmark'),cw3);}else{katex.render(algebra.toTex('\\times'),cw3);}
+
+if(an4.innerHTML==kans.innerHTML){katex.render(algebra.toTex('\\checkmark'),cw4);}else{katex.render(algebra.toTex('\\times'),cw4);}
+if(an5.innerHTML=='2<i>x</i> + 1'){katex.render(algebra.toTex('\\checkmark'),cw5);}else{katex.render(algebra.toTex('\\times'),cw5);}
+
+}
+ function again(){
+ window.location.reload();
+ }
+</script>
+<span id='mark' style='font-size:18px;color:red'></span>
+  </body>

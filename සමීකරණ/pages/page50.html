@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	input{font-size:16px;background:#eeddff;border:solid thin gray}
+	button{width:70px;font-size:14px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමගාමී සමීකරණ විසඳමු.</h2>
+<p>ඔබට කැමති සමීකරණද යෙදිය හැක.</p>
+
+<table border=0 style='font-size:14px' cellpadding=''>
+
+<tr> 
+<td></td>
+<td><input type='text'  id='txt1'  style='text-align:right;width:80px' value='x + y' /></td>
+<td>=</td>
+<td><input type='text'  id='txt2' style='width:25px' value='8' /></td><td>
+<button onclick='other()'>වෙනත්</button></td>
+<td></td>
+<td></td>
+</tr>
+<tr> 
+<td></td>
+<td><input type='text'  id='txt3'  style='text-align:right;width:80px' value='x - y'  /></td>
+<td>=</td>
+<td><input type='text'  id='txt4' style='width:25px' value='2'  /></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr><td><button onclick='test1()' >පියවර 1</button></td><td colspan=6>සමීකරණ ලබා ගන්න.</td></tr>
+<tr> 
+<td></td>
+<td id='box1' style='text-align:right'></td>
+<td>=</td>
+<td id='box2'></td><td id='msg1'></td>
+<td style='font-size:20px'>&times;</td>
+<td><input type='text'  id='m1' style='width:25px' value=1 /></td>
+</tr>
+<tr> 
+<td></td>
+<td id='box3' style='text-align:right'></td>
+<td>=</td>
+<td id='box4'></td><td id='msg2'></td>
+<td style='font-size:20px'>&times;</td>
+<td><input type='text'  id='m2' style='width:25px' value=1 /></td>
+</tr>
+<tr><td><button onclick='test2()' id='bt2' style='display:none' >පියවර 2</button></td><td colspan=6>එක් අඥාතයක සංගුණක සමකරන්න.</td></tr>
+<tr> 
+<td></td>
+<td id='box5' style='text-align:right'></td>
+<td>=</td>
+<td id='box6'></td><td id='msg3'></td>
+<td></td>
+<td></td>
+</tr>
+<tr> 
+<td></td>
+<td id='box7' style='text-align:right'></td>
+<td>=</td>
+<td id='box8'></td><td id='msg4'></td>
+<td id='math' style='font-size:30px'>+</td>
+<td><button onclick='as()' style='width:30px' title='+ -'>?</button></td>
+</tr>
+<tr><td><button onclick='test3()' id='bt3' style='display:none' >පියවර 3</button></td><td></td><td></td><td colspan=4 id='msg5'></td></tr>
+<tr> 
+<td><button onclick='test4()' id='bt4' style='display:none' >පියවර 4</button></td>
+<td id='box9' style='text-align:right'></td>
+<td>=</td>
+<td id='box10'></td><td></td>
+<td></td>
+<td></td>
+</tr>
+<tr> 
+<td></td>
+<td id='box11' style='text-align:right'></td>
+<td>=</td>
+<td id='box12'></td><td></td>
+<td></td>
+<td></td></td>
+</tr>
+<tr><td><button onclick='test5()' id='bt5' style='display:none' >පියවර 5</button></td><td colspan=6>එම අගය 1 සමීකරණයට ආදේශ කරමු.</td></tr>
+<tr> 
+<td></td>
+<td id='box13' style='text-align:right'></td>
+<td>=</td>
+<td id='box14'></td><td></td>
+<td></td>
+<td></td>
+</tr>
+<tr> 
+<td></td>
+<td id='box15' style='text-align:right'></td>
+<td>=</td>
+<td id='box16'></td><td></td>
+<td></td>
+<td></td>
+</tr>
+<tr> 
+<td></td>
+<td id='box17'  colspan=3 style='text-align:right'></td>
+<td></td><td></td><td></td>
+</tr>
+</table>
+<script>
+katex.render(algebra.toTex('\\rarr \\small\\text{\\textcircled 1}'),msg1);
+katex.render(algebra.toTex('\\rarr \\small\\text{\\textcircled 2}'),msg2);
+katex.render(algebra.toTex('\\rarr \\small\\text{\\textcircled 3}'),msg3);
+katex.render(algebra.toTex('\\rarr \\small\\text{\\textcircled 4}'),msg4);
+katex.render(algebra.toTex(' \\small\\text{\\textcircled 3} + \\text{\\textcircled 4}'),msg5);
+</script>
+<script>
+var e1,e2,e3,e4;
+function test1(){
+var ex1 = (txt1.value);
+var ex2 = (txt2.value);
+var ex3 = (txt3.value);
+var ex4 = (txt4.value);
+e1 = new algebra.parse(ex1);
+e2 = new algebra.parse(ex2);
+e3 = new algebra.parse(ex3);
+e4 = new algebra.parse(ex4);
+katex.render(algebra.toTex(e1),box1);
+katex.render(algebra.toTex(e2),box2);
+katex.render(algebra.toTex(e3),box3);
+katex.render(algebra.toTex(e4),box4);
+bt2.style.display='block';
+}
+var ee1,ee2,ee3,ee4;
+function test2(){
+var n1 = (m1.value);var n2 = (m2.value);
+ee1 = new algebra.parse('('+e1+')*'+n1);
+ee2 = new algebra.parse('('+e2+')*'+n1);
+ee3 = new algebra.parse('('+e3+')*'+n2);
+ee4 = new algebra.parse('('+e4+')*'+n2);
+katex.render(algebra.toTex(ee1),box5);
+katex.render(algebra.toTex(ee2),box6);
+katex.render(algebra.toTex(ee3),box7);
+katex.render(algebra.toTex(ee4),box8);
+bt3.style.display='block';
+}
+var t=0;
+function as(){
+t++;if(t>1){t=0}
+if(t==0){math.innerHTML='+';
+katex.render(algebra.toTex('\\small\\text{\\textcircled 3} + \\text{\\textcircled 4}'),msg5);
+}
+if(t==1){math.innerHTML='-';
+katex.render(algebra.toTex('\\small\\text{\\textcircled 3} - \\text{\\textcircled 4}'),msg5);
+}
+
+}
+var ans1,ans2; 
+function test3(){
+var mat = (math.innerHTML);
+ans1 = new algebra.parse('('+ee1+')'+mat+'('+ ee3+')');
+ans2 = new algebra.parse('('+ee2+')'+mat+'('+ ee4+')');
+katex.render(algebra.toTex(ans1),box9);
+katex.render(algebra.toTex(ans2),box10);
+bt4.style.display='block';
+}
+var ans3='';var last1,last2;
+function test4(){
+var eq1 = new Equation(ans1, ans2);
+try{
+ans3 = eq1.solveFor("x");
+katex.render(algebra.toTex(ans3),box12);
+katex.render(algebra.toTex('x'),box11);
+last1='x='+ans3;
+}
+catch(ans3){
+ans3 = eq1.solveFor("y");
+katex.render(algebra.toTex(ans3),box12);
+katex.render(algebra.toTex('y'),box11);
+last1='y='+ans3;
+}
+bt5.style.display='block';
+}
+var ans4;var ans; 
+function test5(){
+var eq2 = new Equation(e1, e2);
+var eq1 = new Equation(ans1, ans2);
+try{
+ans3 = eq1.solveFor("x");
+ans =  eq2.eval({x: ans3});
+ans4 = ans.solveFor("y");
+katex.render(algebra.toTex('y'),box15);
+katex.render(algebra.toTex(ans4),box16);
+
+var ans5 =  e1.eval({x: ans3});
+katex.render(algebra.toTex(ans5),box13);
+katex.render(algebra.toTex(e2),box14);
+
+last2='y='+ans4;
+}
+catch(ans3){
+ans3 = eq1.solveFor("y");
+ans =  eq2.eval({y: ans3});
+ans4 = ans.solveFor("x");
+katex.render(algebra.toTex('x'),box15);
+katex.render(algebra.toTex(ans4),box16);
+
+var ans6 =  e1.eval({y: ans3});
+katex.render(algebra.toTex(ans6),box13);
+katex.render(algebra.toTex(e2),box14);
+last2='x='+ans4;
+
+}
+
+katex.render(algebra.toTex( last1+' \\space , \\space '+last2),box17);
+box17.style.borderBottom='double';
+}
+var n=0;
+function other(){
+bt2.style.display='none';
+bt3.style.display='none';
+bt4.style.display='none';
+bt5.style.display='none';
+box1.innerHTML='';
+box2.innerHTML='';
+box3.innerHTML='';
+box4.innerHTML='';
+box5.innerHTML='';
+box6.innerHTML='';
+box7.innerHTML='';
+box8.innerHTML='';
+box9.innerHTML='';
+box10.innerHTML='';
+box11.innerHTML='';
+box12.innerHTML='';
+box13.innerHTML='';
+box14.innerHTML='';
+box15.innerHTML='';
+box16.innerHTML='';
+box17.innerHTML='';
+box17.style.borderBottom='';
+m1.value=1;m2.value=1;
+katex.render(algebra.toTex('\\small\\text{\\textcircled 3} + \\text{\\textcircled 4}'),msg5);
+
+
+n++;
+if(n==1){
+txt1.value='4x  + 5y';
+txt2.value='17';
+txt3.value='3x + 2y';
+txt4.value='11';
+
+ }
+if(n==2){
+txt1.value='8x  - 3y';
+txt2.value='7';
+txt3.value='6x + 5y';
+txt4.value='-2';
+
+ }
+
+if(n==3){
+txt1.value='5y  + 3x';
+txt2.value='27';
+txt3.value='x + 2y';
+txt4.value='10';
+
+ }
+ if(n==4){
+txt1.value='-7x  + 3y';
+txt2.value='9';
+txt3.value='4x - y';
+txt4.value='-8';
+
+ }
+if(n==5){
+txt1.value='1/3 x  + 2y';
+txt2.value='4';
+txt3.value='x - 3y';
+txt4.value='3';
+n=0;
+ } 
+ }
+</script>
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

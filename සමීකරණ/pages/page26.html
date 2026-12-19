@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px;font-size:18px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>වීජීය ප්‍රකාශන ගණකයක්</h2>
+<p>ඕනෑම වීජීය ප්‍රකාශනයක්  සුළුකරවා ගනිමු.</p>
+<p><u>යතුරුපුවරුව භාවිතයෙන් පහත දැක්වෙන සංකේත පමණක් යොදන්න.</u></p>
+<ul>
+<li>+ - ගුණකිරීමට *  සහ  ( )  බෙදීමට     / </li>
+<li>බලය දැක්වීමට ^  උදා. 5^2</li>
+<li>භාග සඳහා උදා. 3+ 1/2 + 1/4</li>
+<li>ඉංග්‍රීසි අකුරු(සිම්පල් අකුරු ගැලපේ)</li>
+<li style='color:red'>ආදේශ කිරීමට ප්‍රකාශනයේ <i>x</i> පමණක් යොදන්න</li>
+</ul>
+
+<span id='tx' style='display:none'>2x -2(x-5) +1/2(x+6) + x^2 +  x/2* 3</span>
+<input type='text' id='txt' value="" style='width:350px;background:#eeeeff;border:solid thin gray;font-size:14px'/>
+<table border=0 style='font-size:14px' height='100px'>
+
+<tr>
+<td></td>
+<td ><button onclick='test()' style='width:200px;'>වීජීය ප්‍රකාශනය</button></td> <td ><button onclick='cl()' style=''>නැවත</button></td></tr>
+
+<tr>
+<td></td><td id='box1' colspan=2 ></td></tr>
+
+<tr>
+<td id='eq'></td>
+<td><span id='box2' style=''></span></td>
+<td></td>
+</tr>
+
+</table>
+<button onclick='test2()' style=''>ආදේශය</button> <i>x</i> = <input type='text' id='txt2' value="2" style='width:30px;background:#eeeeff;border:solid thin gray;font-size:14px'/> නම්<br>
+එම වීජීය ප්‍රකාශනයේ අගය  =&nbsp; <span id='ans'></span>
+<script>
+window.onload=function(){txt.value=tx.innerHTML}
+
+function test(){
+var a1 = (txt.value);
+
+var e = new algebra.parse(a1);
+katex.render(algebra.toTex(a1),box1);
+katex.render(algebra.toTex(e),box2);
+eq.innerHTML='=';
+box2.style.borderBottom='double';
+}
+function cl(){
+eq.innerHTML='';
+box2.style.borderBottom='';
+box1.innerHTML='';box2.innerHTML='';
+}
+function test2(){
+var a1 = (txt.value);
+var a2 = eval(txt2.value);
+var e = new algebra.parse(a1);
+var ans1 = e.eval({x: a2});
+katex.render(algebra.toTex(ans1),ans);
+}
+
+</script>
+<script>
+</script>
+
+  </body>

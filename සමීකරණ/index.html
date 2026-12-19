@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>වීජීය ප්‍රකාශන හා සමීකරණ</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="images/app-icon-192.png">
+  <link rel="apple-touch-icon" href="images/app-icon-192.png">
+  <style>
+    :root { --ink:#172554; --primary:#4f46e5; --paper:#fffdf7; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    html,body { width:100%; height:100%; margin:0; overflow:hidden; font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",system-ui,sans-serif; color:var(--ink); }
+    body { background:radial-gradient(circle at 15% 15%,#fde68a 0 7%,transparent 18%),radial-gradient(circle at 85% 85%,#fbcfe8 0 8%,transparent 22%),linear-gradient(145deg,#dbeafe,#fef3c7 55%,#fce7f3); }
+    .doodles { position:fixed; inset:0; pointer-events:none; opacity:.16; font-size:28px; overflow:hidden; }
+    .doodles span { position:absolute; animation:float 7s ease-in-out infinite; }
+    @keyframes float { 50% { transform:translateY(-10px) rotate(8deg); } }
+    .shell { position:relative; height:100dvh; display:flex; flex-direction:column; gap:8px; padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom)); }
+    .top { height:58px; flex:none; max-width:620px; width:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:18px; background:rgba(255,255,255,.92); border:1px solid rgba(255,255,255,.95); box-shadow:0 8px 24px rgba(30,41,59,.12); }
+    .brand { min-width:0; display:flex; align-items:center; gap:8px; }
+    .brand-badge { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg,#818cf8,#ec4899); color:white; font-size:20px; box-shadow:0 4px 10px rgba(79,70,229,.25); }
+    .brand h1 { margin:0; font-size:15px; line-height:1.15; max-width:220px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .brand small { display:block; color:#64748b; margin-top:2px; }
+    .actions { display:flex; gap:6px; align-items:center; }
+    .round { width:42px; height:42px; border:0; border-radius:50%; background:#fff; color:#4338ca; box-shadow:0 3px 0 #c7d2fe,0 5px 12px rgba(30,41,59,.1); font-size:21px; cursor:pointer; }
+    .round:active,.nav:active { transform:translateY(3px); box-shadow:none; }
+    .round.on { background:#dcfce7; color:#166534; box-shadow:0 3px 0 #86efac; }
+    .install { display:none; width:auto; padding:0 12px; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:white; font-size:13px; font-weight:800; box-shadow:0 3px 0 #3730a3; }
+    .stage { min-height:0; flex:1; width:min(100%,620px); margin:0 auto; display:flex; align-items:center; justify-content:center; }
+    .card { width:100%; height:100%; max-height:calc(100dvh - 150px); border-radius:22px; overflow:hidden; background:var(--paper); border:3px solid rgba(255,255,255,.95); box-shadow:0 16px 38px rgba(30,41,59,.18),0 3px 0 rgba(148,163,184,.28); position:relative; }
+    .pagebox { width:100%; height:100%; position:relative; overflow:hidden; background:white; }
+    iframe { border:0; width:400px; height:570px; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(var(--scale,1)); transform-origin:center center; background:white; }
+    .cover { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px; background:linear-gradient(145deg,#eff6ff,#fff7ed 48%,#fdf2f8); }
+    .cover-illus { width:min(240px,58vw); max-height:260px; object-fit:contain; filter:drop-shadow(0 12px 12px rgba(30,41,59,.16)); }
+    .cover h2 { font-size:clamp(24px,7vw,38px); margin:14px 0 8px; color:#312e81; }
+    .cover p { margin:0; font-size:16px; color:#475569; }
+    .toc { height:100%; overflow-y:auto; padding:20px 18px 30px; background:linear-gradient(160deg,#fff 0,#eff6ff 100%); }
+    .toc h2 { margin:0 0 14px; text-align:center; color:#312e81; }
+    .toc-grid { display:grid; gap:8px; padding:0; margin:0; list-style:none; }
+    .toc-grid button { width:100%; min-height:48px; display:flex; align-items:center; gap:10px; text-align:left; border:1.5px solid #e2e8f0; border-radius:14px; padding:8px 12px; background:white; color:#1e293b; font:700 14px "Noto Sans Sinhala",sans-serif; box-shadow:0 3px 0 #dbeafe; cursor:pointer; }
+    .toc-grid button:active { transform:translateY(2px); box-shadow:none; }
+    .toc-num { width:28px; height:28px; flex:none; display:grid; place-items:center; border-radius:50%; background:#4f46e5; color:white; font-size:12px; }
+    .bottom { height:66px; flex:none; max-width:620px; width:100%; margin:0 auto; display:grid; grid-template-columns:64px 1fr 64px; align-items:center; gap:8px; }
+    .nav { height:58px; border:0; border-radius:18px; background:white; color:#3730a3; box-shadow:0 5px 0 #c7d2fe,0 8px 18px rgba(30,41,59,.12); cursor:pointer; font-size:26px; }
+    .nav:disabled { opacity:.38; box-shadow:0 3px 0 #e2e8f0; cursor:default; }
+    .progress { height:58px; border-radius:18px; background:rgba(255,255,255,.92); display:flex; flex-direction:column; justify-content:center; gap:7px; padding:8px 12px; box-shadow:0 5px 14px rgba(30,41,59,.10); }
+    .progress-row { display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#475569; }
+    .track { height:8px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
+    .bar { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#22c55e,#38bdf8,#ec4899); transition:width .25s ease; }
+    @media (orientation:portrait) and (max-height:650px) { .top { height:52px; } .brand-badge { width:34px;height:34px; } .bottom { height:58px; } .nav { height:52px; } .progress { height:52px; } }
+  </style>
+</head>
+<body>
+  <div class="doodles" aria-hidden="true"><span style="left:7%;top:12%">×</span><span style="left:82%;top:18%">÷</span><span style="left:11%;top:78%">x²</span><span style="left:88%;top:72%">=</span><span style="left:48%;top:92%">+</span></div>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-badge">×</div>
+        <div><h1>වීජීය ප්‍රකාශන හා සමීකරණ</h1><small id="chapter">පොත ආරම්භ කරන්න</small></div>
+      </div>
+      <div class="actions">
+        <button id="sound" class="round on" aria-label="හඬ" title="හඬ">🔊</button>
+        <button id="install" class="round install" aria-label="දුරකථනයට Install කරන්න">Install</button>
+      </div>
+    </header>
+    <section class="stage">
+      <div class="card"><div id="pagebox" class="pagebox"></div></div>
+    </section>
+    <nav class="bottom" aria-label="පිටු පාලනය">
+      <button id="back" class="nav" aria-label="පෙර පිටුව">‹</button>
+      <div class="progress"><div class="progress-row"><span id="pagename">ආරම්භය</span><span id="pagecount">1 / 68</span></div><div class="track"><div id="bar" class="bar"></div></div></div>
+      <button id="next" class="nav" aria-label="මීළඟ පිටුව">›</button>
+    </nav>
+  </main>
+  <script>
+    const totalLessonPages=66;
+    const totalScreens=68;
+    let index=0, startX=0, soundOn=true, deferredPrompt=null;
+    const box=document.getElementById('pagebox');
+    const tocItems=[
+      ['වීජීය ප්‍රකාශන හඳුනා ගැනීම.',3],['වීජීය ප්‍රකාශන ගොඩ නැගීම.',4],['ආදේශකරීම.',5],['වීජීය ප්‍රකාශන සුලුකිරීම.',7],['අභ්‍යාස.',18],['සරල සමීකරණ.',27],['සමීකරණ ගොඩනැගීම හා විසඳීම.',35],['අභ්‍යාස.',39],['හරස්ගුණිතය.',41],['සමගාමී සමීකරණ.',45],['අභ්‍යාස.',52],['වර්ගජ සමීකරණ.',54],['අභ්‍යාස.',59],['සූත්‍ර.',60],['සූත්‍ර උක්ත කිරීම.',63],['අභ්‍යාස.',66]
+    ];
+    function playSound(kind){
+      if(!soundOn)return;
+      try { const audio=new Audio(kind==='next'?'images/flip.wav':'images/flip2.wav'); audio.volume=.35; audio.play(); } catch(e){}
+    }
+    function fitFrame(){
+      const frame=box.querySelector('iframe');
+      if(!frame)return;
+      const w=box.clientWidth,h=box.clientHeight;
+      frame.style.setProperty('--scale',Math.min(w/400,h/570));
+    }
+    function render(){
+      box.innerHTML='';
+      if(index===0){
+        box.innerHTML='<div class="cover"><img class="cover-illus" src="images/first.png" alt=""><h2>වීජීය ප්‍රකාශන<br>හා සමීකරණ</h2><p>6 - 11 ශ්‍රේණිවලට අන්තර්ක්‍රියාකාරී පාඩම්</p></div>';
+      }else if(index===1){
+        const li=tocItems.map((x,i)=>'<li><button data-page="'+x[1]+'"><span class="toc-num">'+(i+1)+'</span><span>'+x[0]+'</span></button></li>').join('');
+        box.innerHTML='<div class="toc"><h2>📚 පටුන</h2><ol class="toc-grid">'+li+'</ol></div>';
+        box.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{index=Number(b.dataset.page)-1; playSound('next');render();}));
+      }else{
+        const pageNumber=index+1;
+        const frame=document.createElement('iframe');
+        frame.src='pages/page'+pageNumber+'.html';
+        frame.title='පිටුව '+pageNumber;
+        box.appendChild(frame);
+        requestAnimationFrame(fitFrame);
+      }
+      document.getElementById('back').disabled=index===0;
+      document.getElementById('next').disabled=index===totalScreens-1;
+      document.getElementById('pagecount').textContent=(index+1)+' / '+totalScreens;
+      document.getElementById('bar').style.width=((index+1)/totalScreens*100)+'%';
+      const name=index===0?'ආරම්භය':index===1?'පටුන':'පිටුව '+(index+1);
+      document.getElementById('pagename').textContent=name;
+      document.getElementById('chapter').textContent=index===0?'පොත ආරම්භ කරන්න':index===1?'පාඩමක් තෝරන්න':'අන්තර්ක්‍රියාකාරී පාඩම';
+    }
+    function go(delta){ const old=index; index=Math.max(0,Math.min(totalScreens-1,index+delta)); if(index!==old){playSound(delta>0?'next':'back');render();} }
+    document.getElementById('back').addEventListener('click',()=>go(-1));
+    document.getElementById('next').addEventListener('click',()=>go(1));
+    document.getElementById('sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.classList.toggle('on',soundOn);e.currentTarget.textContent=soundOn?'🔊':'🔇';try{localStorage.setItem('equation-sound',soundOn?'on':'off')}catch(x){ }});
+    try{soundOn=localStorage.getItem('equation-sound')!=='off';document.getElementById('sound').classList.toggle('on',soundOn);document.getElementById('sound').textContent=soundOn?'🔊':'🔇'}catch(e){}
+    window.addEventListener('resize',fitFrame);
+    box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+    box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)go(dx<0?1:-1);},{passive:true});
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install').style.display='inline-flex';});
+    document.getElementById('install').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('install').style.display='none';}});
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+    render();
+  </script>
+</body>
+</html>

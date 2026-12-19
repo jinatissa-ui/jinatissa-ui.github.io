@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ආදේශකර අගය සොයමු.</h2>
+<p>ඉදිරියේ ඇති සංඛ්‍යා සියල්ල යොදා ආදේශකිරීමෙන් අගය ලැබෙන  ආකාරය බලන්න.</p>
+
+<table style='font-size:14px'>
+<tr >
+<td id='q1' width='260px'>
+</td>
+<td>
+<i>a</i> = <select id='sel1' onchange='change1()' style='font-size:14px'>
+<option>?</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+<option>-3</option>
+</select>
+</td>
+</tr>
+<tr height='60px'><td id='ans1' colspan=1></td></tr>
+
+
+<tr>
+<td id='q2' >
+</td>
+<td>
+<i>x</i> = <select id='sel2' onchange='change2()' style='font-size:14px'>
+<option>?</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+<option>-3</option>
+</select>
+</td>
+</tr>
+<tr height='60px'><td id='ans2' colspan=1></td></tr>
+
+<tr>
+<td id='q3' >
+</td>
+<td>
+<i>x</i> = <select id='sel3' onchange='change3()' style='font-size:14px'>
+<option>?</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+<option>-3</option>
+</select>
+</td>
+</tr>
+<tr height='60px'><td id='ans3' colspan=1></td></tr>
+
+<tr>
+<td id='q4' >
+</td>
+<td>
+<i>x</i> = <select id='sel4' onchange='change4()' style='font-size:14px'>
+<option>?</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+<option>-3</option>
+</select>
+</td>
+</tr>
+<tr height='60px'><td id='ans4' colspan=1></td></tr>
+
+</table>
+
+
+ <script>
+ 
+ katex.render(algebra.toTex(5+'). \\space (a+2)(a-1)'),q1); 
+ katex.render(algebra.toTex(6+'). \\space 2x^2-5x+1'),q2);
+ katex.render(algebra.toTex(7+'). \\space \\frac {x+3}{2}+ \\frac {x+1}{2}'),q3);
+ katex.render(algebra.toTex(8+'). \\space \\frac{2y+3}{y} -  \\frac3 y'),q4);
+function change1(){
+if(sel1.selectedIndex==0){ans1.innerHTML=''};
+var s1 = eval(sel1.value);
+var ex = '\\newline = (('+s1+')+2) \\times (('+s1+')-1)';
+var ex1 = new Expression(s1).add(2);
+var ex2 = new Expression(s1).subtract(1);
+ex2=ex1.multiply(ex2);
+var ans = ex2.simplify();
+katex.render(algebra.toTex(ex+'\\newline = \\underline{'+ans+'}'),ans1);
+}
+
+function change2(){
+if(sel2.selectedIndex==0){ans2.innerHTML=''};
+var s1 = eval(sel2.value);
+var ex = '\\newline = 2\\times ('+s1+')\\times('+s1+')- 5 \\times ('+s1+')+1';
+var ex1 = new Expression(s1).multiply(s1).multiply(2);
+var ex2 = new Expression(s1).multiply(5);
+ex2=ex1.subtract(ex2).add(1);
+var ans = ex2.simplify();
+katex.render(algebra.toTex(ex+'\\newline = \\underline{'+ans+'}'),ans2); 
+}
+
+function change3(){
+if(sel3.selectedIndex==0){ans3.innerHTML=''};
+var s1 = eval(sel3.value);
+var ex = '\\newline = \\frac{('+s1+')+ 3}{2} +  \\frac{('+s1+')+ 1}{2}';
+var ex1 = (new Expression(s1).add(3)).divide(2);
+var ex2 = (new Expression(s1).add(1)).divide(2);
+
+var ex3 = ex1.add(ex2);
+var ans = ex3.simplify();
+katex.render(algebra.toTex(ex+'\\newline = \\underline{'+ans+'}'),ans3); 
+}
+
+
+function change4(){
+if(sel4.selectedIndex==0){ans4.innerHTML=''};
+var s1 = eval(sel4.value);
+var ex = '\\newline = \\frac{2\\times ('+s1+')+3}{('+s1+')} - \\frac {3}{('+s1+')}';
+var ex1 = ((new Expression(s1).multiply(2)).add(3)).divide(s1);
+var ex2 = new Expression(3).divide(s1);
+var ex3 = ex1.subtract(ex2);
+var ans = ex3.simplify();
+katex.render(algebra.toTex(ex+'\\newline = \\underline{'+ans+'}'),ans4); 
+}
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

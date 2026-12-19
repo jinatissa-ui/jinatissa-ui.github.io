@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>වීජීය ප්‍රකාශන ගොඩ නඟමු.</h2>
+
+<p>
+පොතක මිළ රු.  &nbsp; &nbsp; 
+<select id='sel1' onchange='select1()' style='font-size:18px;border:solid thin gray;font-style:italic '>
+<option>x</option>
+<option>y</option>
+<option>z</option>
+<option>n</option>
+<option>25</option>
+</select>
+පෑනක මිළ රු. 
+<select id='sel2' onchange='select2()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>12</option>
+<option>t</option>
+<option>8</option>
+<option>15</option>
+<option>k</option>
+</select><br>
+පෑනකට වඩා පොතක මිළ දැකවෙන වීජ ප්‍රකාශනය රු.  
+<span id='box' class='' style='font-size:20px;'></span>
+</p>
+<hr>
+<p>
+පොතක මිළ  පෑනක මිළ මෙන්  
+<select id='sel3' onchange='select3()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>x</option>
+<option>y</option>
+</select>
+
+ගුණයකි. පෑනක් රු.  
+<select id='sel4' onchange='select4()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>a</option>
+<option>b</option>
+<option>12</option>
+<option>s</option>
+<option>k</option>
+</select>
+නම් පොතක මිළ රු.
+<span id='box2' class='' style='font-size:20px;'></span>
+</p>
+<hr>
+<p>
+මා ළඟ ඇති මුදල රු. 
+<select id='sel5' onchange='select5()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>x</option>
+<option>a</option>
+<option>y</option>
+<option>b</option>
+<option>8</option>
+</select>
+
+කි. එය යහළුවන්   
+<select id='sel6' onchange='select6()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>2</option>
+<option>4</option>
+<option>c</option>
+<option>3</option>
+<option>k</option>
+</select>
+ක් අතරේ සමව බෙදුවොත් එක් අයෙකුට ලැබෙන මුදල රු.
+<span id='box3' class='' style='font-size:20px;'></span>
+</p>
+<hr>
+<p>
+පොතක මිළ  පෑනක මිළ මෙන්  
+<select id='sel7' onchange='select7()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>x</option>
+<option>y</option>
+</select>
+
+ගුණයට වඩා  රු. 
+<select id='sel8' onchange='select8()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>x</option>
+<option>y</option>
+</select>
+
+
+
+ ක් වැඩි ය. පෑනක් රු.  
+<select id='sel9' onchange='select9()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>a</option>
+<option>b</option>
+<option>12</option>
+<option>s</option>
+<option>k</option>
+</select>
+නම් පොතක මිළ රු.
+<span id='box4' class='' style='font-size:20px;'></span>
+</p>
+<script>
+
+
+function select1(){
+var a1 = sel1.value;
+var a2 = sel2.value;
+var exp = new algebra.parse(a1+"-"+a2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box);
+
+}
+function select2(){
+var a1 = sel1.value;
+var a2 = sel2.value;
+var exp = new algebra.parse(a1+"-"+a2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box);
+
+}
+function select3(){
+var p1 = sel3.value;
+var p2 = sel4.value;
+var exp = new algebra.parse(p1+"*"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box2);
+}
+function select4(){
+var p1 = sel3.value;
+var p2 = sel4.value;
+var exp = new algebra.parse(p1+"*"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box2);
+}
+function select5(){
+var p1 = sel5.value;
+var p2 = sel6.value;
+//var exp = new Expression(p1).divide(p2);
+//var exp = new algebra.parse(p1+"/"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{\\frac {'+p1+'} {'+p2+'}}}'),box3);
+}
+function select6(){
+var p1 = sel5.value;
+var p2 = sel6.value;
+//var exp = new Expression(p1).divide(p2);
+//var exp = new algebra.parse(p1+"/"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{\\frac {'+p1+'} {'+p2+'}}}'),box3);
+}
+//----------------
+function select7(){
+var p1 = sel7.value;
+var p2 = sel8.value;
+var p3 = sel9.value;
+var exp = new algebra.parse(p3+"*"+p1+"+"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box4);
+}
+function select8(){
+var p1 = sel7.value;
+var p2 = sel8.value;
+var p3 = sel9.value;
+var exp = new algebra.parse(p3+"*"+p1+"+"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box4);
+}
+
+function select9(){
+var p1 = sel7.value;
+var p2 = sel8.value;
+var p3 = sel9.value;
+var exp = new algebra.parse(p3+"*"+p1+"+"+p2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box4);
+}
+window.onload=select1();
+window.onload=select3();
+window.onload=select5();
+window.onload=select7();
+</script>
+
+  </body>

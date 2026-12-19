@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>අභ්‍යාස.</h2>
+<p>හිස්තැන් පුරවා අවසානයේ හරි වැරදි බලන්න.</p>
+
+<table border=0 style='font-size:14px'>
+<tr><td>1).</td>
+<td id='q1' style='text-align:right;'></td>
+<td> = </td>
+<td id='a1' ></td><td></td>
+</tr>
+
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq1'  ></td>
+<td > = </td>
+<td  > <input type='text' id='ans1' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw1' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr><td>2).</td>
+<td id='q2' style='text-align:right;'></td>
+<td> = </td>
+<td id='a2'></td><td></td>
+</tr>
+
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq2'></td>
+<td> = </td>
+<td  > <input type='text' id='ans2' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw2' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr><td>3).</td>
+<td id='q3' style='text-align:right;'></td>
+<td> = </td>
+<td id='a3'></td><td></td>
+</tr>
+
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq3'></td>
+<td> = </td>
+<td  > <input type='text' id='ans3' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw3' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr><td>4).</td>
+<td id='q4' style='text-align:right;'></td>
+<td> = </td>
+<td id='a4'></td><td></td>
+</tr>
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq4'></td>
+<td> = </td>
+<td  > <input type='text' id='ans4' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw4' style='color:red;font-size:16px'></td>
+</tr>
+
+
+<tr><td>5).</td>
+<td id='q5' style='text-align:right;'></td>
+<td> = </td>
+<td id='a5'></td><td></td>
+</tr>
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq5'></td>
+<td> = </td>
+<td  > <input type='text' id='ans5' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw5' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr><td>6).</td>
+<td id='q6' style='text-align:right;'></td>
+<td> = </td>
+<td id='a6'></td><td></td>
+</tr>
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq6'></td>
+<td> = </td>
+<td  > <input type='text' id='ans6' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw6' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr><td>7).</td>
+<td id='q7' style='text-align:right;'></td>
+<td> = </td>
+<td id='a7'></td><td></td>
+</tr>
+<tr>
+<td style='border-bottom:solid thin'></td>
+<td  style='text-align:right;border-bottom:solid thin' id='qq7'></td>
+<td> = </td>
+<td  > <input type='text' id='ans7' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px' /></td>
+<td id='cw7' style='color:red;font-size:16px'></td>
+</tr>
+</table>
+<button onclick='check()' id='btn1'>හරි වැරදි</button>
+<button onclick='reset()' >නැවත</button>
+<span id='marks' style='color:red;font-size:25px'></span>
+ <script>
+ 
+ katex.render(algebra.toTex('5x-3(x-2)'),q1); 
+ katex.render(algebra.toTex('10'),a1); 
+ katex.render(algebra.toTex('x'),qq1); 
+
+
+katex.render(algebra.toTex('4(3a-5)-7'),q2); 
+ katex.render(algebra.toTex('3(2a-3)'),a2); 
+ katex.render(algebra.toTex('a'),qq2); 
+
+
+katex.render(algebra.toTex('2(y+3)'),q3); 
+ katex.render(algebra.toTex('3(y-1)'),a3); 
+ katex.render(algebra.toTex('y'),qq3); 
+
+
+katex.render(algebra.toTex('4-5(3-x)'),q4); 
+ katex.render(algebra.toTex('2(x-1)'),a4); 
+ katex.render(algebra.toTex('x'),qq4); 
+ 
+ katex.render(algebra.toTex('3(2x-3)-2(5-2x)'),q5); 
+ katex.render(algebra.toTex('4(2x-1)+1'),a5); 
+ katex.render(algebra.toTex('x'),qq5); 
+
+ 
+  katex.render(algebra.toTex('\\frac 1 2(p+6)+2p'),q6); 
+ katex.render(algebra.toTex('13'),a6); 
+ katex.render(algebra.toTex('p'),qq6); 
+ 
+ katex.render(algebra.toTex('\\cfrac {2(x+3)}{5}'),q7); 
+ katex.render(algebra.toTex('\\cfrac x 2'),a7); 
+ katex.render(algebra.toTex('x'),qq7); 
+ 
+
+
+function check(){
+var ma=0;
+if(eval(ans1.value)=='2'){katex.render(algebra.toTex('\\checkmark'),cw1);ma=eval(ma+14);}else{katex.render(algebra.toTex('\\times'),cw1);}
+if(eval(ans2.value)=='3'){katex.render(algebra.toTex('\\checkmark'),cw2);ma=eval(ma+14);}else{katex.render(algebra.toTex('\\times'),cw2);}
+
+
+if(eval(ans3.value)=='9'){katex.render(algebra.toTex('\\checkmark'),cw3);ma=eval(ma+14);}else{katex.render(algebra.toTex('\\times'),cw3);}
+if(eval(ans4.value)=='3'){katex.render(algebra.toTex('\\checkmark'),cw4);ma=eval(ma+14);}else{katex.render(algebra.toTex('\\times'),cw4);}
+
+if(eval(ans5.value)=='8'){katex.render(algebra.toTex('\\checkmark'),cw5);ma=eval(ma+14);}else{katex.render(algebra.toTex('\\times'),cw5);}
+if(eval(ans6.value)=='4'){katex.render(algebra.toTex('\\checkmark'),cw6);ma=eval(ma+15);}else{katex.render(algebra.toTex('\\times'),cw6);}
+if(eval(ans7.value)=='12'){katex.render(algebra.toTex('\\checkmark'),cw7);ma=eval(ma+15);}else{katex.render(algebra.toTex('\\times'),cw7);}
+
+marks.innerHTML= ' ලකුණු  '+(ma)+'%';
+btn1.disabled='disabled';
+}
+
+function reset(){
+ans1.value='';cw1.innerHTML='';
+ans2.value='';cw2.innerHTML=''; 
+ans3.value='';cw3.innerHTML='';
+ans4.value='';cw4.innerHTML='';
+ans5.value='';cw5.innerHTML='';
+ans6.value='';cw6.innerHTML='';
+ans7.value='';cw7.innerHTML='';
+marks.innerHTML='';ma=0;
+btn1.disabled=false;
+}
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

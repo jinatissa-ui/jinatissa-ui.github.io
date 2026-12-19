@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>වීජීය ප්‍රකාශන සුළුකරමු.</h2>
+
+<p>
+වීජීය ප්‍රකාශනයක්  එක පදයකින් ගුණකිරීමේදී ද වරහන් යොදා  ලියමින් ගුණකරන ආකාරය බලන්න.</p>
+<p>
+3<i>x</i> - <i>y</i> - 5 ප්‍රකාශනය 2<i>x</i> වලින් ගුණකරන්න. 
+</p>
+<img src='../images/weeja2.gif' border=1/>
+<p> වීජීය ප්‍රකාශන තෝරා  ගුණකරන්න.</p>
+<table border=0 style='font-size:16px;'><tr><td>&nbsp;</td>
+<td><select id='sel1' onchange='select1()' style='font-size:16px;border:solid thin gray;font-style:italic '>
+<option>3x + 2</option>
+<option>1 - 2x</option>
+<option>2y + 5</option>
+<option>5x + 2y</option>
+<option>3x - 2y + 3</option>
+</select>
+&times;</td><td>
+<select id='sel2' onchange='select2()' style='font-size:16px;font-style:italic;border:solid thin gray '>
+<option>2</option>
+<option>3</option>
+<option>-2</option>
+<option>3x</option>
+<option>2y</option>
+</select></td>
+<td><button onclick='add()'>ගුණකරන්න</button></td>
+</tr>
+<tr>
+<td id='num1' style='vertical-align:top'></td>
+<td id='box1' colspan=3></td>
+
+</tr>
+<tr>
+<td id='num2' style='vertical-align:top'></td>
+<td id='box2' colspan=3></td>
+</tr>
+
+
+</table>
+<script>
+
+var n=0;
+function add(){
+n++; 
+if(n>2){n=1;
+num1.innerHTML='';
+num2.innerHTML='';
+
+box1.innerHTML='';box2.innerHTML='';
+
+
+}
+var a1 = (sel1.value);
+var a2 = (sel2.value);
+
+//var exp = new Expression(a1);
+
+var a=(sel1.value) +" * "+sel2.value;
+var a3 = a2 + '('+a1+')';
+var e = new algebra.parse(a3);
+var ans = a3 +'\\newline =  \\space \\underline{\\underline{'+e+'}}'
+if(n==1){
+num1.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box1);
+}
+if(n==2){
+num2.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box2);
+}
+
+}
+
+
+</script>
+
+  </body>

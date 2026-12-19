@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>වීජීය ප්‍රකාශන සුළුකරමු.</h2>
+
+<p>
+&nbsp; &nbsp; වීජීය ප්‍රකාශනයක්   පද දෙකක් සහිත වීජීය ප්‍රකාශනයකින් ගුණකිරීමේදී ද වරහන් යොදා  ලියමින් ගුණකරන ආකාරය බලන්න.</p>
+<p>
+3<i>x</i> - <i>y</i> + 5 ප්‍රකාශනය 2<i>x</i> -  <i>y</i> වලින් ගුණකරන්න. 
+</p>
+<pre style='font-size:18px'>
+(2<i>x</i> -  <i>y</i>)(3<i>x</i> - <i>y</i> + 5)
+ <span id='t1'></span> 
+ <span id='t2'></span>  
+
+ 
+<input type='button'  value='1 පියවර'  title ='පළමුව 2x වලින් ගුණකරමු' onclick = 'step1()' id='b1' style='border:solid thin;cursor:pointer;background:#ffffcc' /><input type='button'  value='2 පියවර'  title ='දෙවනුව -y වලින් ගුණකරමු' onclick = 'step2()' id='b2' style='display:none;border:solid thin;cursor:pointer;background:#ffffcc' /><input type='button'  value='3 පියවර'  title ='සජාතීය පද එක් කරමු' onclick = 'step3()' id='b3' style='display:none;border:solid thin;cursor:pointer;background:#ffffcc' /><input type='button'  value='නැවත'  title ='නැවත හොඳින් බලන්න' onclick = 'step4()' id='b4' style='display:none;border:solid thin;cursor:pointer;background:#ffffcc' />
+</pre>
+<p style='color:red'>සෑම පදයකින් ම , සෑම පදයක් ම ගුණ විය යුතු ය.  <br>ගුණකිරීමේ ලකුණ සඳහා * ලකුණ  යොදා ඇත. <br><i>x</i> &times <i>x</i> යන්න  <i>xx</i> ලෙස යොදා  එය  <i>x</i>&sup2 ලෙස කෙටි කර ඇත.</p>
+
+<script>
+function step1(){
+t1.innerHTML="  6<i>x</i>&sup2 - 2<i>xy</i> + 10<i>x</i>";
+b1.style.display='none';
+b2.style.display='block';
+}
+function step2(){
+t1.innerHTML ="= 6<i>x</i>&sup2 - 2<i>xy</i> + 10<i>x</i> - 3<i>xy</i> + <i>y</i>&sup2 - 5<i>y</i>";
+b2.style.display='none';
+b3.style.display='block';
+}
+function step3(){
+t2.innerHTML ="= <u>6<i>x</i>&sup2 - 5<i>xy</i> + 10<i>x</i> - 5<i>y</i> + <i>y</i>&sup2</u> ";
+b3.style.display='none';
+b4.style.display='block';
+}
+function step4(){
+t1.innerHTML="";t2.innerHTML="";
+b4.style.display='none';
+b1.style.display='block';
+}
+
+
+</script>
+
+  </body>

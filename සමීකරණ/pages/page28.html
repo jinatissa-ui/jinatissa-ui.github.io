@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමීකරණ විසඳමු.</h2>
+
+
+<table style='font-size:16px' >
+<tr><td colspan=3><button onclick='nxt()' id='btn1'>අරඹන්න</button> </td><th style='color:black'>  &nbsp; &nbsp; &nbsp; &nbsp; විසඳෙන ආකාරය බලන්න</th></tr>
+<tr><td >&nbsp;</td><td >&nbsp;</td><td >&nbsp;</td><th>&nbsp;</th> </tr>
+<tr><td id='num1' width='30px'></td><td id='t1' ></td><td id='s1'></td>  <th id='msg1' ></th> </tr>
+<tr><td >&nbsp;</td><td id='t2'></td><td id='s2'></td> <th id='msg2'></th> </tr>
+<tr><td >&nbsp;</td><td id='t3'></td><td id='s3'></td><th></th> </tr>
+
+
+
+<tr><td id='num2'  width='30px'></td><td id='tt1' ></td><td id='ss1'></td><th id='msg3'></th> </tr>
+<tr><td >&nbsp;</td><td id='tt2'></td><td id='ss2'></td><th id='msg4'></th> </tr>
+<tr><td >&nbsp;</td><td id='tt3'></td><td id='ss3'></td><th></th> </tr>
+
+
+
+<tr><td id='num3'  width='30px'></td><td id='ttt1' ></td><td id='sss1'></td><th id='msg5'></th> </tr>
+<tr><td >&nbsp;</td><td id='ttt2'></td><td id='sss2'></td><th id='msg6'></th> </tr>
+<tr><td >&nbsp;</td><td id='ttt3'></td><td id='sss3'></td><th></th> </tr>
+
+<tr><td id='num4'  width='30px'></td><td id='tttt1' ></td><td id='ssss1'></td><th id='msg7'></th> </tr>
+<tr><td >&nbsp;</td><td id='tttt2'></td><td id='ssss2'></td><th id='msg8'></th> </tr>
+<tr><td >&nbsp;</td><td id='tttt3'></td><td id='ssss3'></td><th id='msg9' style='color:red'></th> </tr>
+</table>
+
+
+
+ <script>
+ var n=0;
+ function nxt(){
+ n++;
+var e1 = new Expression("x").add(3);
+var eq1 = new Equation(e1, 7);
+var ans1 = ' = '+eq1.solveFor("x");
+btn1.innerHTML='නැවතත්';
+if(n==1){
+num1.innerHTML='1).';
+katex.render(algebra.toTex(e1),t1);
+katex.render(algebra.toTex('= 7'),s1);
+msg1.innerHTML='එකතු වී ඇත්නම්';
+}
+if(n==2){
+katex.render(algebra.toTex('x'),t2);
+katex.render(algebra.toTex('= 7 - 3'),s2);
+msg2.innerHTML='අඩුකරමු.';
+}
+if(n==3){
+katex.render(algebra.toTex('x'),t3);
+katex.render(algebra.toTex(ans1),s3);
+t3.style.borderBottom='double';
+s3.style.borderBottom='double';
+}
+ var e2 = new Expression("y").subtract(5);
+var eq2 = new Equation(e2, 3);
+var ans2 = ' = '+eq2.solveFor("y");
+
+if(n==4){
+num2.innerHTML='2).';
+katex.render(algebra.toTex(e2),tt1);
+katex.render(algebra.toTex('= 3'),ss1);
+msg3.innerHTML='අඩු වී ඇත්නම්';
+}
+if(n==5){
+katex.render(algebra.toTex('y'),tt2);
+katex.render(algebra.toTex('= 3 + 5'),ss2);
+msg4.innerHTML='එකතුකරමු.';
+}
+if(n==6){
+katex.render(algebra.toTex('y'),tt3);
+katex.render(algebra.toTex(ans2),ss3);
+tt3.style.borderBottom='double';
+ss3.style.borderBottom='double';
+
+}
+  var e3 = new Expression("a").multiply(2);
+var eq3 = new Equation(e3, 6);
+var ans3 = ' = '+eq3.solveFor("a");
+
+if(n==7){
+num3.innerHTML='3).';
+katex.render(algebra.toTex(e3),ttt1);
+katex.render(algebra.toTex('= 6'),sss1);
+msg5.innerHTML='ගුණ වී ඇත්නම්';
+}
+if(n==8){
+katex.render(algebra.toTex('a'),ttt2);
+katex.render(algebra.toTex('= \\cfrac 6 2'),sss2);
+msg6.innerHTML='බෙදමු.';
+}
+if(n==9){
+katex.render(algebra.toTex('a'),ttt3);
+katex.render(algebra.toTex(ans3),sss3);
+ttt3.style.borderBottom='double';
+sss3.style.borderBottom='double';
+
+}
+ var e4 = new Expression("x").divide(4);
+var eq4 = new Equation(e4, 2);
+var ans4 = ' = '+eq4.solveFor("x");
+
+if(n==10){
+num4.innerHTML='4).';
+katex.render(algebra.toTex('\\cfrac x 4'),tttt1);
+katex.render(algebra.toTex('= 2'),ssss1);
+msg7.innerHTML='බෙදා ඇත්නම්';
+}
+if(n==11){
+katex.render(algebra.toTex('x'),tttt2);
+katex.render(algebra.toTex('= 2\\times 4'),ssss2);
+msg8.innerHTML='ගුණකරමු.';
+}
+if(n==12){
+katex.render(algebra.toTex('x'),tttt3);
+katex.render(algebra.toTex(ans4),ssss3);
+tttt3.style.borderBottom='double';
+ssss3.style.borderBottom='double';
+msg9.innerHTML='ප්‍රතිලෝම ගණිත කර්ම <br>සිදුකර ඇත.';
+}
+if(n>12){n=0; 
+num1.innerHTML='';num2.innerHTML='';
+num3.innerHTML='';num4.innerHTML='';
+
+t1.innerHTML=''; s1.innerHTML='';
+t2.innerHTML=''; s2.innerHTML='';
+t3.innerHTML=''; s3.innerHTML='';
+t3.style.borderBottom='';
+s3.style.borderBottom='';
+tt1.innerHTML=''; ss1.innerHTML='';
+tt2.innerHTML=''; ss2.innerHTML='';
+tt3.innerHTML=''; ss3.innerHTML='';
+tt3.style.borderBottom='';
+ss3.style.borderBottom='';
+ttt1.innerHTML=''; sss1.innerHTML='';
+ttt2.innerHTML=''; sss2.innerHTML='';
+ttt3.innerHTML=''; sss3.innerHTML='';
+ttt3.style.borderBottom='';
+sss3.style.borderBottom='';
+tttt1.innerHTML=''; ssss1.innerHTML='';
+tttt2.innerHTML=''; ssss2.innerHTML='';
+tttt3.innerHTML=''; ssss3.innerHTML='';
+tttt3.style.borderBottom='';
+ssss3.style.borderBottom='';
+msg1.innerHTML='';msg2.innerHTML='';
+msg3.innerHTML='';msg4.innerHTML='';
+msg5.innerHTML='';msg6.innerHTML='';
+msg7.innerHTML='';msg8.innerHTML='';
+msg9.innerHTML='';
+btn1.innerHTML='අරඹන්න';
+}
+ }
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

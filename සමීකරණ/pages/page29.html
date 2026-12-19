@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමීකරණ විසඳමු.</h2>
+
+
+<table style='font-size:16px' >
+<tr><td colspan=3><button onclick='nxt()' id='btn1'>අරඹන්න</button> </td><th style='color:black'>   &nbsp; විසඳෙන ආකාරය බලන්න</th></tr>
+<tr><td >&nbsp;</td><td >&nbsp;</td><td >&nbsp;</td><th>&nbsp;</th> </tr>
+
+<tr><td id='num1' width='20px'></td><td id='t1' ></td><td id='s1'></td>  <th id='msg1' ></th> </tr>
+<tr><td >&nbsp;</td><td id='t2'></td><td id='s2'></td> <th id='msg2'></th> </tr>
+<tr><td >&nbsp;</td><td id='t3'></td><td id='s3'></td><th></th> </tr>
+<tr><td >&nbsp;</td><td id='t4'></td><td id='s4'></td><th id='msg3'></th> </tr>
+<tr><td >&nbsp;</td><td id='t5'></td><td id='s5'></td><th></th> </tr>
+
+<tr><td >&nbsp;</td><td >&nbsp;</td><td >&nbsp;</td><th>&nbsp;</th> </tr>
+
+<tr><td id='num2'  width='20px'></td><td id='tt1' ></td><td id='ss1'></td><th id='msg4'></th> </tr>
+<tr><td >&nbsp;</td><td id='tt2'></td><td id='ss2'></td><th id='msg5'></th> </tr>
+<tr><td >&nbsp;</td><td id='tt3'></td><td id='ss3'></td><th></th> </tr>
+
+<tr><td >&nbsp;</td><td id='tt4'></td><td id='ss4'></td><th id='msg6'></th> </tr>
+
+<tr><td >&nbsp;</td><td id='tt5'></td><td id='ss5'></td><th id='msg7'></th> </tr>
+
+</table>
+
+
+
+ <script>
+ var n=0;
+ function nxt(){
+ n++;
+var e1 = new Expression("x").multiply(2).add(4);
+var eq1 = new Equation(e1, 10);
+var ans1 = ' = '+eq1.solveFor("x");
+btn1.innerHTML='නැවතත්';
+if(n==1){
+num1.innerHTML='1).';
+katex.render(algebra.toTex(e1),t1);
+katex.render(algebra.toTex('= 10'),s1);
+msg1.innerHTML='ගුණවී එකතු වී ඇත';
+}
+if(n==2){
+katex.render(algebra.toTex('2x'),t2);
+katex.render(algebra.toTex('= 10 - 4'),s2);
+msg2.innerHTML='පළමුව අඩු කරමු.';
+}
+if(n==3){
+katex.render(algebra.toTex('2x'),t3);
+katex.render(algebra.toTex('= 6'),s3);
+
+}
+if(n==4){
+katex.render(algebra.toTex('x'),t4);
+katex.render(algebra.toTex('=  \\cfrac 6 2'),s4);
+msg3.innerHTML='දෙවනුව බෙදමු.';
+}
+if(n==5){
+katex.render(algebra.toTex('x'),t5);
+katex.render(algebra.toTex(ans1),s5);
+t5.style.borderBottom='double';
+s5.style.borderBottom='double';
+}
+ 
+ 
+ var e2 = new Expression("y").divide(3).subtract(4);
+var eq2 = new Equation(e2, 1);
+var ans2 = ' = '+eq2.solveFor("y");
+
+if(n==6){
+num2.innerHTML='2).';
+katex.render(algebra.toTex(e2),tt1);
+katex.render(algebra.toTex('= 1'),ss1);
+msg4.innerHTML='බෙදා අඩුකර ඇත';
+}
+if(n==7){
+katex.render(algebra.toTex('\\cfrac y 3'),tt2);
+katex.render(algebra.toTex('= 1 + 4'),ss2);
+msg5.innerHTML='පළමුව එකතුකරමු.';
+}
+if(n==8){
+katex.render(algebra.toTex('\\cfrac y 3'),tt3);
+katex.render(algebra.toTex('= 5'),ss3);
+
+
+}
+ 
+if(n==9){
+
+katex.render(algebra.toTex('y'),tt4);
+katex.render(algebra.toTex('= 5 \\times 3'),ss4);
+msg6.innerHTML='දෙවනුව ගුණකරමු';
+}
+if(n==10){
+katex.render(algebra.toTex('y'),tt5);
+katex.render(algebra.toTex(ans2),ss5);
+tt5.style.borderBottom='double';
+ss5.style.borderBottom='double';
+msg7.innerHTML='ප්‍රතිලෝම ගණිත කර්ම <br>සිදුකර ඇත.';
+}
+
+
+if(n>10){n=0; 
+num1.innerHTML='';num2.innerHTML='';
+
+
+t1.innerHTML=''; s1.innerHTML='';
+t2.innerHTML=''; s2.innerHTML='';
+t3.innerHTML=''; s3.innerHTML='';
+t4.innerHTML=''; s4.innerHTML='';
+t5.innerHTML=''; s5.innerHTML='';
+t5.style.borderBottom='';
+s5.style.borderBottom='';
+tt1.innerHTML=''; ss1.innerHTML='';
+tt2.innerHTML=''; ss2.innerHTML='';
+tt3.innerHTML=''; ss3.innerHTML='';
+tt4.innerHTML=''; ss4.innerHTML='';
+tt5.innerHTML=''; ss5.innerHTML='';
+tt5.style.borderBottom='';
+ss5.style.borderBottom='';
+
+msg1.innerHTML='';msg2.innerHTML='';
+msg3.innerHTML='';msg4.innerHTML='';
+msg5.innerHTML='';msg6.innerHTML='';
+msg7.innerHTML='';
+btn1.innerHTML='අරඹන්න';
+}
+ }
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

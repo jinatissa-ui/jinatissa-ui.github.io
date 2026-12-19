@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	span{font-size:12px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>සමගාමී සමීකරණ  .</h2>
+<p>&nbsp; &nbsp; &nbsp; අයියා ගේ සහ මගේ වයසේ එකතුව අවු. 30 කි. මා අයියාට වඩා අවු. 6ක් බාලයි.  අයියාගේ වයස අවු. <i>x</i> ලෙසද  මගෙ වයස අවු.  <i>y</i> ලෙසද ගෙන සමීකරණ 2ක්  ගොඩ නගමු.<br>
+අපේ වයස එකතුව දක්වමු.  <i>x</i> + <i>y</i> = 30 <br>
+අපේ වයස වෙනස දක්වමු.  <i>x</i> - <i>y</i> = 6<br>
+මෙවැනි අඥාත එකට වැඩි ගණනක් ඇති සමීකරණ සමගාමී සමීකරණ වේ.
+</p>
+<pre style='font-size:16px;color:blue'>
+<i>x</i> + <i>y</i> = 30   ----- <span id='num1'></span>
+<i>x</i> - <i>y</i> =  6   ----- <span id='num2'></span>
+__________   ----- <span id='num3'></span>
+2<i>x</i>    = 36 (<i>y</i> අඥාතය ඉවත් විය.)
+  &there4; <i>x</i> = 18
+<i>x</i> = 18 <span id='num4'></span> සමීකරණයට ආදේශ කරමු.
+18 + <i>y</i> = 30
+   &there4; <i>y</i> = 12
+<u>අයියාගේ වයස අවු.18, මගේ වයස අවු. 12</u>
+</pre>
+<p>මෙලෙස එක් අඥාතයක සංගුණක සමානව ඇති විට සමීකරණ දෙක + හෝ -  කර එක් අඥාතයක් ඉවත් කළ හැක.</p>
+
+<script>
+katex.render(algebra.toTex('\\text{\\textcircled 1}'),num1);
+katex.render(algebra.toTex('\\text{\\textcircled 2}'),num2);
+katex.render(algebra.toTex('\\text{\\textcircled 1} + \\text{\\textcircled 2}'),num3);
+katex.render(algebra.toTex('\\text{\\textcircled 1}'),num4);
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

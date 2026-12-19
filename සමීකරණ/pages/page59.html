@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{width:25px;background:#ddddff;border:solid thin gray;font-size:14px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>අභ්‍යාස.</h2>
+<p>පහත වර්ගජ  සමීකරණ විසඳා හිස් තැන් පුරවා අවසානයේ හරි වැරදි බලන්න.</p>
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; <span id='marks' style='color:red;font-size:25px'>&nbsp;</span>
+<table border=0 style='font-size:16px' >
+<tr>
+<td>1).&nbsp; &nbsp;</td>
+<td id='q1' style='text-align:right;'></td>
+<td> = </td>
+<td id='z1'></td>
+<td> &nbsp; &nbsp; &nbsp; &nbsp; </td>
+<td id='x1'></td>
+<td > = </td>
+<td> <input type='text' id='an1' style='' />,</td>
+<td>&nbsp;<input type='text' id='ans1' style='' /></td>
+</tr>
+<tr>
+<td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td>
+<td id='c1' style='color:red;font-size:16px'></td>
+<td id='cw1' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr>
+<td>2).&nbsp; &nbsp;</td>
+<td id='q2' style='text-align:right;'></td>
+<td> = </td>
+<td id='z2'></td>
+<td> &nbsp; &nbsp; &nbsp; &nbsp; </td>
+<td id='x2'></td>
+<td > = </td>
+<td> <input type='text' id='an2' style='' />,</td>
+<td>&nbsp;<input type='text' id='ans2' style='' /></td>
+</tr>
+<tr>
+<td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td>
+<td id='c2' style='color:red;font-size:16px'></td>
+<td id='cw2' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr>
+<td>3).&nbsp; &nbsp;</td>
+<td id='q3' style='text-align:right;'></td>
+<td> = </td>
+<td id='z3'></td>
+<td> &nbsp; &nbsp; &nbsp; &nbsp; </td>
+<td id='x3'></td>
+<td > = </td>
+<td> <input type='text' id='an3' style='' />,</td>
+<td>&nbsp;<input type='text' id='ans3' style='' /></td>
+</tr>
+<tr>
+<td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td>
+<td id='c3' style='color:red;font-size:16px'></td>
+<td id='cw3' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr>
+<td>4).&nbsp; &nbsp;</td>
+<td id='q4' style='text-align:right;'></td>
+<td> = </td>
+<td id='z4'></td>
+<td> &nbsp; &nbsp; &nbsp; &nbsp; </td>
+<td id='x4'></td>
+<td > = </td>
+<td> <input type='text' id='an4' style='' />,</td>
+<td>&nbsp;<input type='text' id='ans4' style='' /></td>
+</tr>
+<tr>
+<td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td>
+<td id='c4' style='color:red;font-size:16px'></td>
+<td id='cw4' style='color:red;font-size:16px'></td>
+</tr>
+
+<tr>
+<td>5).&nbsp; &nbsp;</td>
+<td id='q5' style='text-align:right;'></td>
+<td> = </td>
+<td id='z5'></td>
+<td> &nbsp; &nbsp; &nbsp; &nbsp; </td>
+<td id='x5'></td>
+<td > = </td>
+<td> <input type='text' id='an5' style='' />,</td>
+<td>&nbsp;<input type='text' id='ans5' style='' /></td>
+</tr>
+<tr>
+<td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td>
+<td id='c5' style='color:red;font-size:16px'></td>
+<td id='cw5' style='color:red;font-size:16px'></td>
+</tr>
+</table>
+<button onclick='check()' id='btn1'>හරි වැරදි</button>
+<button onclick='reset()' >නැවත</button>
+
+ <script>
+ 
+ katex.render(algebra.toTex('x^2-4'),q1); 
+ katex.render(algebra.toTex('0'),z1); 
+ katex.render(algebra.toTex('x'),x1); 
+ 
+ katex.render(algebra.toTex('x^2-5x+4'),q2); 
+ katex.render(algebra.toTex('0'),z2); 
+ katex.render(algebra.toTex('x'),x2); 
+ 
+ katex.render(algebra.toTex('x^2-3x-10'),q3); 
+ katex.render(algebra.toTex('0'),z3); 
+ katex.render(algebra.toTex('x'),x3);  
+ 
+ katex.render(algebra.toTex('x^2+6x+8'),q4); 
+ katex.render(algebra.toTex('0'),z4); 
+ katex.render(algebra.toTex('x'),x4); 
+ 
+ katex.render(algebra.toTex('2x^2+7x-15'),q5); 
+ katex.render(algebra.toTex('0'),z5); 
+ katex.render(algebra.toTex('x'),x5); 
+ 
+ 
+function check(){
+var ma=0;
+
+
+if(eval(an1.value)=='2' && eval(ans1.value)=='-2' || eval(an1.value)=='-2' && eval(ans1.value)=='2'){katex.render(algebra.toTex('\\checkmark'),cw1);ma=eval(ma+20);}else{katex.render(algebra.toTex('\\times'),cw1);}
+
+if(eval(an2.value)=='4' && eval(ans2.value)=='1' || eval(an2.value)=='1' && eval(ans2.value)=='4'){katex.render(algebra.toTex('\\checkmark'),cw2);ma=eval(ma+20);}else{katex.render(algebra.toTex('\\times'),cw2);}
+
+if(eval(an3.value)=='5' && eval(ans3.value)=='-2' || eval(an3.value)=='-2' && eval(ans3.value)=='5'){katex.render(algebra.toTex('\\checkmark'),cw3);ma=eval(ma+20);}else{katex.render(algebra.toTex('\\times'),cw3);}
+
+if(eval(an4.value)=='-4' && eval(ans4.value)=='-2' || eval(an4.value)=='-2' && eval(ans4.value)=='-4'){katex.render(algebra.toTex('\\checkmark'),cw4);ma=eval(ma+20);}else{katex.render(algebra.toTex('\\times'),cw4);}
+
+if(eval(an5.value)=='1.5' && eval(ans5.value)=='-5' || eval(an5.value)=='-5' && eval(ans5.value)=='1.5'){katex.render(algebra.toTex('\\checkmark'),cw5);ma=eval(ma+20);}else{katex.render(algebra.toTex('\\times'),cw5);}
+marks.innerHTML= (ma)+'%';
+btn1.disabled='disabled';
+}
+
+function reset(){
+ans1.value='';cw1.innerHTML='';
+ans2.value='';cw2.innerHTML=''; 
+ans3.value='';cw3.innerHTML='';
+ans4.value='';cw4.innerHTML='';
+ans5.value='';cw5.innerHTML='';
+an1.value='';
+an2.value='';
+an3.value='';
+an4.value='';
+an5.value='';
+marks.innerHTML='';ma=0;
+btn1.disabled=false;
+}
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>
