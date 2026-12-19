@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{font-size:14px;text-align:center;background:#ddddff;border:solid thin gray;width:30px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සූත්‍ර උක්ත කිරීම.</h2>
+
+<pre style='font-size:14px'>
+ <span id='spn1'></span> සූත්‍රයේ  <span id='spn'></span> උක්ත කරමු.
+&there4;  <span id='spn2' style='color:blue' ></span>
+<span id='sp'></span> උක්ත කරමු.
+<span id='spn3'></span>  &there4; <span id='spn4' style='color:blue' ></span>
+
+</pre>
+
+
+<div style='height:200px'>
+<table border=0 style='font-size:14px' >
+<tr><td id='t'></td>
+<td> &nbsp; <i>V</i> = <input type='text' id='txt1' size=1 value=1540 /></td>
+<td>&nbsp;<i>h</i> = <input type='text' id='txt2' size=1  value=10 /></td>
+<td>&nbsp; &nbsp;<button onclick='test1()' >ආදේශය</button></td>
+</tr>
+<tr><td id='bx1' style='text-align:right'></td>
+<td id='box1' colspan =3></td>
+
+</tr>
+<tr><td id='bx2' style='text-align:right'></td>
+<td colspan=3 id='box2'></td>
+</tr>
+<tr><td id='bx3' style='text-align:right'></td>
+<td colspan=3 id='box3'></td>
+</tr>
+<tr><td id='bx4' style='text-align:right'></td>
+<td colspan=3 id='box4'></td>
+</tr>
+<tr><td id='bx5' style='text-align:right'></td>
+<td colspan=3 id='box5'></td>
+</tr>
+<tr><td id='bx6' style='text-align:right'></td>
+<td colspan=2 id='box6'></td><td></td>
+</tr>
+</table>
+
+</div>
+
+<script>
+katex.render(algebra.toTex('h'),spn);
+katex.render(algebra.toTex('r'),sp);
+katex.render(algebra.toTex('V=\\pi r^2 h'),spn1);
+katex.render(algebra.toTex('h=\\cfrac{V}{\\pi r^2}'),spn2);
+katex.render(algebra.toTex('r^2=\\cfrac{V}{\\pi h}'),spn3);
+katex.render(algebra.toTex('r=\\sqrt{\\cfrac{V}{\\pi h}}'),spn4);
+
+katex.render(algebra.toTex('\\pi = \\cfrac{22}{7}'),t);
+var q='r ='
+katex.render(algebra.toTex(q),bx1);
+var q1='\\sqrt{\\cfrac{V}{\\pi h}}'
+katex.render(algebra.toTex(q1),box1);
+
+function test1(){
+var n= 22/7 ;
+var n1= eval(txt1.value);
+var n2= eval(txt2.value);
+katex.render(algebra.toTex('='),bx2);
+var ans1= '\\sqrt{\\cfrac{'+n1+'}{\\frac{22}{7} \\times '+n2+ '}}';
+katex.render(algebra.toTex(ans1),box2);
+
+katex.render(algebra.toTex('='),bx3);
+var ans2= '\\sqrt{\\cfrac{'+n1+'\\times 7}{22 \\times '+n2+ '}}' ;
+katex.render(algebra.toTex(ans2),box3);
+
+katex.render(algebra.toTex('='),bx4);
+var ans3= '\\sqrt{\\cfrac{'+(n1*7)+'}{'+(22*n2)+ '}}' ;
+katex.render(algebra.toTex(ans3),box4);
+
+katex.render(algebra.toTex('='),bx5);
+var ans4= '\\sqrt{'+(n1*7)/(22*n2)+ '}' ;
+katex.render(algebra.toTex(ans4),box5);
+katex.render(algebra.toTex('='),bx6);
+var ans5= Math.sqrt((n1*7)/(22*n2)) ;
+katex.render(algebra.toTex(ans5),box6);
+
+box6.style.borderBottom='double';
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+  </body></html>

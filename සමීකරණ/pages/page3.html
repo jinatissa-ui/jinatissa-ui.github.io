@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<center>	<h1>වීජීය ප්‍රකාශන</h1></center>
+<h2>වීජීය ප්‍රකාශන හඳුනා ගනිමු.</h2>
+
+<p>
+මා ළඟ ඇති මුදල රුපියල් 5කි.<br>
+සුනිල් ළඟ ඇති මුදල නොදනී. එය රුපියල්  <i>x </i> ලෙස ගත් විට<br>
+අප දෙදෙනා ළඟ ඇති මුදල රුපියල්  <b>  <i>x </i> + 5</b> ලෙස දැක්විය හැක.</p>
+<p style='color:blue'> &nbsp; &nbsp; මෙහි මාළඟ ඇති මුදලේ අගය දන්නා අගයකි. එය ඥාතයක්  ලෙසත් සුනිල් ළඟ මුදලේ අගය නොදන්නා නිසා එය අඥාතයක් ලෙසත් හැඳින් වේ. අඥාත පද සඳහා ඉංග්‍රීසි සිම්පල් අකුරු යොදා ගැනේ.</p>
+<p>
+
+මා ළඟ ඇති මුදල රු.  &nbsp; &nbsp; 
+<select id='sel1' onchange='select1()' style='font-size:18px;border:solid thin gray '>
+<option>2</option>
+<option>7</option>
+<option>1</option>
+<option>4</option>
+<option>10</option>
+</select>;<br>
+සුනිල් ළඟ ඇති මුදල රු. 
+<select id='sel2' onchange='select2()' style='font-size:18px;font-style:italic;border:solid thin gray '>
+<option>x</option>
+<option>y</option>
+<option>p</option>
+<option>a</option>
+<option>k</option>
+</select><br>
+අප දෙදෙනා ළඟ ඇති මුදල දැකවෙන වීජ ප්‍රකාශනය රු.  
+<span id='box' class='' style='font-size:20px;'></span>
+</p>
+
+
+
+<script>
+
+
+function select1(){
+var a1 = sel1.value;
+var a2 = sel2.value;
+var exp = new Expression(sel1.value).add(a2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box);
+
+}
+function select2(){
+var a1 = sel1.value;
+var a2 = sel2.value;
+var exp = new Expression(sel1.value).add(a2);
+katex.render(algebra.toTex('\\underline{\\underline{'+exp+'}}'),box);
+
+}
+window.onload=select1()
+</script>
+
+  </body>

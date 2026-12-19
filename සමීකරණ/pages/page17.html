@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>භාග සහිත වීජීය ප්‍රකාශන</h2>
+<p>භාග සහිත වීජීය ප්‍රකාශන සුළුකරමු.</p>
+<p><u>අඥාතවල ඇති භාග සංගුණක වෙන් කර ,  භාග දැනීම යොදා  වෙනම  සුළුකර ගන්න.</u></p>
+<table width='' border=0> <tr><td style='vertical-align:top'>
+
+<table border=1 width='120px' style='border-collapse:collapse;border-color:gray'>
+
+<tr style='border-width:0'><td id='b1' style='border-right:0' title='1/5 * x '></td>
+<th id='select1' onclick='sel1(this)' width='30px' style='cursor:pointer;border-left:0'></th>
+</tr>
+
+<tr style='display:none;border-width:0' bgcolor='#ddddff' id='t1' ><td title='1/2*x + y '  id='b2' style='cursor:pointer;border:0'   onclick='sel2(this)' colspan=2></td>
+</tr>
+
+<tr style='display:none' id='t2' bgcolor='#ddddff'><td onclick='sel2(this)' id='b3' title='x/2 - 2y' colspan=2 style='cursor:pointer;border:0'></td>
+</tr>
+
+<tr style='display:none' id='t3' bgcolor='#ddddff'><td onclick='sel2(this)' id='b4' title='x/2 + 1/4 * y' colspan=2 style='cursor:pointer;border:0'></td>
+</tr>
+
+<tr style='display:none' id='t4' bgcolor='#ddddff'><td onclick='sel2(this)' id='b5' title='x/5 - 2/5 *x' colspan=2 style='cursor:pointer;border:0'></td>
+</tr>
+</table> 
+</td>
+<th style='vertical-align:top'> + </th>
+
+<td style='vertical-align:top'>
+
+<table border=1 width='120px' style='border-collapse:collapse;border-color:gray'>
+
+<tr style='border-width:0'><td id='bb1' style='border-right:0' title='3/5 * x '></td>
+<th id='select2' onclick='sell1(this)' width='30px' style='cursor:pointer;border-left:0'></th>
+</tr>
+
+<tr style='display:none;border-width:0'  id='tt1' bgcolor='#ddddff' ><td title='2/3 * y'  id='bb2' style='cursor:pointer;border:0'  onclick='sell2(this)' colspan=2></td>
+</tr>
+
+<tr style='display:none' id='tt2' bgcolor='#ddddff' ><td onclick='sell2(this)' id='bb3' title='x/2 +1/3 * y' colspan=2 style='cursor:pointer;border:0'></td>
+</tr>
+
+<tr style='display:none' id='tt3' bgcolor='#ddddff'><td onclick='sell2(this)' id='bb4' title='x/2 + 2*y' colspan=2 style='cursor:pointer;border:0'></td> 
+
+<tr style='display:none' id='tt4' bgcolor='#ddddff' ><td onclick='sell2(this)' id='bb5' title='x/2 - 1/6 * x' colspan=2 style='cursor:pointer;border:0'></td>
+</tr>
+</table> 
+
+
+</td><td style='vertical-align:top'><button onclick='test()'>සුළුකරන්න</button></td></tr></table>
+
+
+
+
+
+<script>
+katex.render(algebra.toTex('\\blacktriangledown'),select1);
+katex.render(algebra.toTex('\\blacktriangledown'),select2);
+//-----------------
+katex.render(algebra.toTex('\\frac 1 5 x '),b1);
+katex.render(algebra.toTex('\\frac 1 2 x + y'),b2);
+katex.render(algebra.toTex('\\frac x 2 - 2y'),b3);
+katex.render(algebra.toTex('\\frac x 2 + \\frac 1 4  y'),b4);
+katex.render(algebra.toTex('\\frac x 5 - \\frac {2x} {5}'),b5);
+ //----------
+ katex.render(algebra.toTex('\\frac {3x} {5}'),bb1);
+katex.render(algebra.toTex('\\frac {2y} {3} '),bb2);
+katex.render(algebra.toTex('\\frac x 2  + \\frac 1 3 y'),bb3);
+katex.render(algebra.toTex('\\frac x 2 + 2y'),bb4);
+katex.render(algebra.toTex('\\frac x 2 - \\frac 1 6 x'),bb5);
+ //-------------
+var ss=''; var st='';
+function sel1(){
+t1.style.display='block';
+t2.style.display='block';
+t3.style.display='block';
+t4.style.display='block';
+ss=b1.innerHTML;
+st=b1.title;
+box.innerHTML='';
+box1.innerHTML='';
+box2.innerHTML='';
+num.innerHTML='';
+eq1.innerHTML='';
+eq2.innerHTML='';
+}
+function sel2(me){
+b1.title=me.title
+b1.innerHTML=me.innerHTML
+me.innerHTML=ss;
+me.title=st;
+t1.style.display='none';
+t2.style.display='none';
+t3.style.display='none';
+t4.style.display='none';
+
+
+}
+//----------------------
+var ss2=''; var st2='';
+function sell1(){
+tt1.style.display='block';
+tt2.style.display='block';
+tt3.style.display='block';
+tt4.style.display='block';
+ss2=bb1.innerHTML;
+st2=bb1.title;
+
+box.innerHTML='';
+box1.innerHTML='';
+box2.innerHTML='';
+num.innerHTML='';
+eq1.innerHTML='';
+eq2.innerHTML='';
+}
+function sell2(me){
+bb1.title=me.title
+bb1.innerHTML=me.innerHTML
+me.innerHTML=ss2;
+me.title=st2;
+tt1.style.display='none';
+tt2.style.display='none';
+tt3.style.display='none';
+tt4.style.display='none';
+
+
+}
+
+//----------------
+var n=0;
+function test(){
+n++;
+num.innerHTML=n+'). ';
+eq1.innerHTML='=';
+eq2.innerHTML='=';
+var k1 = (b1.title);
+var k2 = (bb1.title);
+var k3 = "("+k1+") + ("+k2+")";
+var e = new algebra.parse(k3);
+var ex1 =new algebra.parse(k1);
+var ex2 =new algebra.parse(k2);
+var k4 = ex1.add(ex2,false);
+
+box.innerHTML=b1.innerHTML +' + '+ bb1.innerHTML;
+katex.render(algebra.toTex(k4),box1);
+katex.render(algebra.toTex(e),box2);
+
+}
+</script>
+
+
+
+
+<table style='position:absolute;top:270px;font-size:20px'>
+<tr><td id='num'></td><td id='box'> </td></tr>
+<tr><td id='eq1'></td><td id='box1'> </td></tr>
+<tr><td id='eq2'></td><td id='box2' style='color:blue'> </td></tr>
+</table>
+<script>
+
+
+</script>
+
+  </body>

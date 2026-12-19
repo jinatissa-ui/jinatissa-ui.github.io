@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>හරස් ගුණිතය යොදා විසඳීම.</h2>
+<p>භාග සහිත අවස්ථාවලදී හරස් ගුණිතයෙන් පහසුවෙන් විසඳිය හැක.</p>
+<img src='../images/haras.gif' width='150px'/>
+<p>එක්තරා මුදලක් සුනිල් හා නිමල් අතර  3:5 අනුපාතයට බෙදූ විට නිමල්ට  සුනිල්ට වඩා රු. 100ක් ලැබුණි නම් සුනිල්ට ලැබුණ මුදල කොපමණද?. බෙදූ මුදල කීයද? <br>
+<font color='blue' size=4>සුනිල්ට ලැබුණ මුදල රු. <i>x</i> නම්<br>
+ නිමල්ට ලැබුණු මුදල රු. <i>x</i>+ 100</font></p>
+
+<table cellpadding='10px' style='font-size:15px'>
+<tr><td>
+<div id='box1'></div>
+<div id='box2'></div>
+<div id='box3'></div>
+<div id='box4'></div>
+</td><td><font color='blue' size=4>හරස් ගුණිතය යොදමු. <br><br>
+සුනිල්ගේ මුදල රු. 150 <br>
+නිමල්ගේ මුදල රු. 250<br>
+බෙදූ මුදල රු. 400</font>
+</td>
+</tr>
+</table>
+ <script>
+ 
+ 
+
+
+
+katex.render(algebra.toTex('\\cfrac {x}{x+100} = \\cfrac 3 5'),box1);
+
+katex.render(algebra.toTex('5x= 3x+300'),box2);
+katex.render(algebra.toTex('2x= 300'),box3);
+katex.render(algebra.toTex('x= 150'),box4);
+
+
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

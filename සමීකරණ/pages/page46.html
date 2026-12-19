@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමගාමී සමීකරණ විසඳමු.</h2>
+
+
+<table style='font-size:14px' >
+<tr><td colspan=3><button onclick='nxt()' id='btn1'>අරඹන්න</button> </td><th style='color:black'>  &nbsp; &nbsp; &nbsp; &nbsp; විසඳෙන ආකාරය බලන්න</th></tr>
+
+<tr><td >&nbsp;</td><td >&nbsp;</td><td >&nbsp;</td><th>&nbsp;</th> </tr>
+
+<tr><td id='num1' width='30px'></td><td id='t1' style='text-align:right'></td><td id='s1'></td>  <th id='msg1' ></th> </tr>
+
+<tr><td >&nbsp;</td><td id='t2' style='text-align:right'></td><td id='s2'></td> <th id='msg2'></th> </tr>
+
+<tr><td >&nbsp;</td><td id='t3' style='text-align:right'></td><td id='s3'></td><th id='msg3'></th> </tr>
+<tr><td >&nbsp;</td><td id='t4' style='text-align:right'></td><td id='s4'></td> <th ></th> </tr>
+<tr><td >&nbsp;</td><td id='t5' style='text-align:right'></td><td id='s5'></td> <th id='msg4'></th> </tr>
+<tr><td >&nbsp;</td><td id='t6' style='text-align:right'></td><td id='s6'></td> <th ></th> </tr>
+<tr><td >&nbsp;</td><td id='t7' style='text-align:right'></td><td id='s7'></td> <th ></th> </tr>
+<tr><td colspan=4 >
+&nbsp; &nbsp; &nbsp; <span id='ans'></span></td>
+
+
+
+<tr><td >&nbsp;</td><td >&nbsp;</td><td >&nbsp;</td><th>&nbsp;</th> </tr>
+
+<tr><td id='num2' width='30px'></td><td id='tt1' style='text-align:right'></td><td id='ss1'></td>  <th id='msgg1' ></th> </tr>
+
+<tr><td >&nbsp;</td><td id='tt2' style='text-align:right'></td><td id='ss2'></td> <th id='msgg2'></th> </tr>
+
+<tr><td >&nbsp;</td><td id='tt3' style='text-align:right'></td><td id='ss3'></td><th id='msgg3'></th> </tr>
+<tr><td >&nbsp;</td><td id='tt4' style='text-align:right'></td><td id='ss4'></td> <th id='msggg3'></th> </tr>
+<tr><td >&nbsp;</td><td id='tt5' style='text-align:right'></td><td id='ss5'></td> <th id='msgg4' ></th> </tr>
+<tr><td >&nbsp;</td><td id='tt6' style='text-align:right'></td><td id='ss6'></td> <th ></th> </tr>
+<tr><td >&nbsp;</td><td id='tt7' style='text-align:right'></td><td id='ss7'></td> <th ></th> </tr>
+<tr><td colspan=4 >
+&nbsp; &nbsp; &nbsp; <span id='ans2'></span></td>
+</table>
+ <script>
+ var n=0;
+ function nxt(){
+ n++;
+
+btn1.innerHTML='නැවතත්';
+if(n==1){
+num1.innerHTML='1).';
+katex.render(algebra.toTex('3x+y'),t1);
+katex.render(algebra.toTex('= 11'),s1);
+
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 1}'),msg1);
+katex.render(algebra.toTex('x-y'),t2);
+katex.render(algebra.toTex('= 1'),s2);
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 2}'),msg2);
+}
+if(n==2){
+
+katex.render(algebra.toTex('4x'),t3);
+katex.render(algebra.toTex('=12'),s3);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}+\\small\\text{\\textcircled 2}'),msg3);
+}
+if(n==3){
+katex.render(algebra.toTex('x'),t4);
+katex.render(algebra.toTex('=3'),s4);
+
+s4.style.borderBottom='solid thin';
+}
+ 
+if(n==4){
+
+katex.render(algebra.toTex('9+y'),t5);
+katex.render(algebra.toTex('= 11'),s5);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}'),msg4);
+msg4.innerHTML+=' ට ආදේශකිරීමෙන්.';
+}
+if(n==5){
+katex.render(algebra.toTex('y'),t6);
+katex.render(algebra.toTex('= 2'),s6);
+
+s6.style.borderBottom='solid thin';
+
+}
+if(n==6){
+katex.render(algebra.toTex('x=3 \\space \\space y=2'),ans);
+ans.style.borderBottom='double';
+}
+ //-----------------
+if(n==7){
+num2.innerHTML='2).';
+katex.render(algebra.toTex('2x+y'),tt1);
+katex.render(algebra.toTex('= 13'),ss1);
+
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 1}'),msgg1);
+katex.render(algebra.toTex('x+y'),tt2);
+katex.render(algebra.toTex('= 8'),ss2);
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 2}'),msgg2);
+}
+if(n==8){
+
+katex.render(algebra.toTex('2x-x'),tt3);
+katex.render(algebra.toTex('=5'),ss3);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}-\\small\\text{\\textcircled 2}'),msgg3);
+}
+if(n==9){
+katex.render(algebra.toTex('x'),tt4);
+katex.render(algebra.toTex('=5'),ss4);
+
+ss4.style.borderBottom='solid thin';
+}
+ 
+if(n==10){
+
+katex.render(algebra.toTex('10+y'),tt5);
+katex.render(algebra.toTex('= 13'),ss5);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}'),msgg4);
+msgg4.innerHTML+=' ට ආදේශකිරීමෙන්.';
+}
+if(n==11){
+katex.render(algebra.toTex('y'),tt6);
+katex.render(algebra.toTex('= 3'),ss6);
+
+ss6.style.borderBottom='solid thin';
+
+}
+if(n==12){
+katex.render(algebra.toTex('x=5 \\space \\space y=3'),ans2);
+ans2.style.borderBottom='double';
+}
+ //-------------
+if(n==13){
+num1.innerHTML='';num2.innerHTML='';
+
+t1.innerHTML=''; s1.innerHTML='';
+t2.innerHTML=''; s2.innerHTML='';
+t3.innerHTML=''; s3.innerHTML='';
+t4.innerHTML=''; s4.innerHTML='';
+t5.innerHTML=''; s5.innerHTML='';
+t6.innerHTML=''; s6.innerHTML='';
+tt1.innerHTML=''; ss1.innerHTML='';
+tt2.innerHTML=''; ss2.innerHTML='';
+tt3.innerHTML=''; ss3.innerHTML='';
+tt4.innerHTML=''; ss4.innerHTML='';
+tt5.innerHTML=''; ss5.innerHTML='';
+tt6.innerHTML=''; ss6.innerHTML='';
+s4.style.borderBottom='';
+s6.style.borderBottom='';
+ss4.style.borderBottom='';
+ss6.style.borderBottom='';
+ans.style.borderBottom='';
+ans2.style.borderBottom='';
+ans.innerHTML='';ans2.innerHTML='';
+
+msg1.innerHTML='';msg2.innerHTML='';
+msg3.innerHTML='';msg4.innerHTML='';
+msgg1.innerHTML='';msgg2.innerHTML='';
+msgg3.innerHTML='';msgg4.innerHTML='';
+btn1.innerHTML='අරඹන්න';
+}
+
+//-------------
+if(n==14){
+num1.innerHTML='3).';
+katex.render(algebra.toTex('5a+2b'),t1);
+katex.render(algebra.toTex('= 1'),s1);
+
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 1}'),msg1);
+katex.render(algebra.toTex('2a-2b'),t2);
+katex.render(algebra.toTex('= 6'),s2);
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 2}'),msg2);
+}
+if(n==15){
+
+katex.render(algebra.toTex('7a'),t3);
+katex.render(algebra.toTex('=7'),s3);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}+\\small\\text{\\textcircled 2}'),msg3);
+}
+if(n==16){
+katex.render(algebra.toTex('a'),t4);
+katex.render(algebra.toTex('=1'),s4);
+
+s4.style.borderBottom='solid thin';
+}
+ 
+if(n==17){
+
+katex.render(algebra.toTex('5+2b'),t5);
+katex.render(algebra.toTex('= 1'),s5);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}'),msg4);
+msg4.innerHTML+=' ට ආදේශකිරීමෙන්.';
+}
+if(n==18){
+katex.render(algebra.toTex('2b'),t6);
+katex.render(algebra.toTex('= -4'),s6);
+
+
+
+}
+if(n==19){
+katex.render(algebra.toTex('b'),t7);
+katex.render(algebra.toTex('= -2'),s7);
+
+s7.style.borderBottom='solid thin';
+
+}
+if(n==20){
+katex.render(algebra.toTex('a=1 \\space \\space b=-2'),ans);
+ans.style.borderBottom='double';
+}
+ //-----------------
+ //-----------------
+if(n==21){
+num2.innerHTML='4).';
+katex.render(algebra.toTex('3x+y'),tt1);
+katex.render(algebra.toTex('= 27'),ss1);
+
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 1}'),msgg1);
+katex.render(algebra.toTex('3x+2y'),tt2);
+katex.render(algebra.toTex('= 30'),ss2);
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 2}'),msgg2);
+}
+if(n==22){
+
+katex.render(algebra.toTex('-y'),tt3);
+katex.render(algebra.toTex('=-3'),ss3);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}-\\small\\text{\\textcircled 2}'),msgg3);
+}
+if(n==23){
+katex.render(algebra.toTex('y'),tt4);
+katex.render(algebra.toTex('=3'),ss4);
+
+ss4.style.borderBottom='solid thin';
+}
+ 
+if(n==24){
+
+katex.render(algebra.toTex('3x+3'),tt5);
+katex.render(algebra.toTex('= 27'),ss5);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}'),msgg4);
+msgg4.innerHTML+=' ට ආදේශකිරීමෙන්.';
+}
+if(n==25){
+katex.render(algebra.toTex('3x'),tt6);
+katex.render(algebra.toTex('= 24'),ss6);
+
+
+
+}
+if(n==26){
+katex.render(algebra.toTex('x'),tt7);
+katex.render(algebra.toTex('= 8'),ss7);
+
+ss7.style.borderBottom='solid thin';
+
+}
+if(n==27){
+katex.render(algebra.toTex('x=8 \\space \\space y=3'),ans2);
+ans2.style.borderBottom='double';
+}
+ //-------------
+if(n==28){
+num1.innerHTML='';num2.innerHTML='';
+
+t1.innerHTML=''; s1.innerHTML='';
+t2.innerHTML=''; s2.innerHTML='';
+t3.innerHTML=''; s3.innerHTML='';
+t4.innerHTML=''; s4.innerHTML='';
+t5.innerHTML=''; s5.innerHTML='';
+t6.innerHTML=''; s6.innerHTML='';
+t7.innerHTML=''; s7.innerHTML='';
+tt1.innerHTML=''; ss1.innerHTML='';
+tt2.innerHTML=''; ss2.innerHTML='';
+tt3.innerHTML=''; ss3.innerHTML='';
+tt4.innerHTML=''; ss4.innerHTML='';
+tt5.innerHTML=''; ss5.innerHTML='';
+tt6.innerHTML=''; ss6.innerHTML='';
+tt7.innerHTML=''; ss7.innerHTML='';
+s4.style.borderBottom='';
+s6.style.borderBottom='';s7.style.borderBottom='';
+ss4.style.borderBottom='';
+ss6.style.borderBottom='';ss7.style.borderBottom='';
+ans.style.borderBottom='';
+ans2.style.borderBottom='';
+
+ans.innerHTML='';ans2.innerHTML='';
+
+msg1.innerHTML='';msg2.innerHTML='';
+msg3.innerHTML='';msg4.innerHTML='';
+msgg1.innerHTML='';msgg2.innerHTML='';
+msgg3.innerHTML='';msgg4.innerHTML='';
+btn1.innerHTML='අරඹන්න';
+}
+
+//-------------
+
+if(n==29){
+num1.innerHTML='5).';
+katex.render(algebra.toTex('2a-b'),t1);
+katex.render(algebra.toTex('= -1'),s1);
+
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 1}'),msg1);
+katex.render(algebra.toTex('b-a'),t2);
+katex.render(algebra.toTex('= -1'),s2);
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 2}'),msg2);
+}
+if(n==30){
+
+katex.render(algebra.toTex('a'),t3);
+katex.render(algebra.toTex('=-2'),s3);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}+\\small\\text{\\textcircled 2}'),msg3);
+s3.style.borderBottom='solid thin';
+}
+
+ 
+if(n==31){
+
+katex.render(algebra.toTex('-4-b'),t5);
+katex.render(algebra.toTex('= -1'),s5);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}'),msg4);
+msg4.innerHTML+=' ට ආදේශකිරීමෙන්.';
+}
+if(n==32){
+katex.render(algebra.toTex('-b'),t6);
+katex.render(algebra.toTex('= 3'),s6);
+
+
+
+}
+if(n==33){
+katex.render(algebra.toTex('b'),t7);
+katex.render(algebra.toTex('= -3'),s7);
+
+s7.style.borderBottom='solid thin';
+
+}
+if(n==34){
+katex.render(algebra.toTex('a=-2 \\space \\space b=-3'),ans);
+ans.style.borderBottom='double';
+}
+ //-----------------
+ //-----------------
+if(n==35){
+num2.innerHTML='6).';
+katex.render(algebra.toTex('4x'),tt1);
+katex.render(algebra.toTex('= y'),ss1);
+
+
+katex.render(algebra.toTex('3x-y'),tt2);
+katex.render(algebra.toTex('= -2'),ss2);
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 2}'),msgg2);
+}
+if(n==36){
+katex.render(algebra.toTex('-----\\small\\text{\\textcircled 1}'),msgg3);
+katex.render(algebra.toTex('4x-y'),tt3);
+katex.render(algebra.toTex('=0'),ss3);
+
+}
+if(n==37){
+katex.render(algebra.toTex('x'),tt4);
+katex.render(algebra.toTex('=2'),ss4);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}-\\small\\text{\\textcircled 2}'),msggg3);
+ss4.style.borderBottom='solid thin';
+}
+ 
+if(n==38){
+
+katex.render(algebra.toTex('8-y'),tt5);
+katex.render(algebra.toTex('= 0'),ss5);
+katex.render(algebra.toTex('\\small\\text{\\textcircled 1}'),msgg4);
+msgg4.innerHTML+=' ට ආදේශකිරීමෙන්.';
+}
+if(n==39){
+katex.render(algebra.toTex('-y'),tt6);
+katex.render(algebra.toTex('= -8'),ss6);
+
+
+
+}
+if(n==40){
+katex.render(algebra.toTex('y'),tt7);
+katex.render(algebra.toTex('= 8'),ss7);
+
+ss7.style.borderBottom='solid thin';
+
+}
+if(n==41){
+katex.render(algebra.toTex('x=2 \\space \\space y=8'),ans2);
+ans2.style.borderBottom='double';
+}
+ //-------------
+if(n==42){
+num1.innerHTML='';num2.innerHTML='';
+
+t1.innerHTML=''; s1.innerHTML='';
+t2.innerHTML=''; s2.innerHTML='';
+t3.innerHTML=''; s3.innerHTML='';
+t4.innerHTML=''; s4.innerHTML='';
+t5.innerHTML=''; s5.innerHTML='';
+t6.innerHTML=''; s6.innerHTML='';
+t7.innerHTML=''; s7.innerHTML='';
+tt1.innerHTML=''; ss1.innerHTML='';
+tt2.innerHTML=''; ss2.innerHTML='';
+tt3.innerHTML=''; ss3.innerHTML='';
+tt4.innerHTML=''; ss4.innerHTML='';
+tt5.innerHTML=''; ss5.innerHTML='';
+tt6.innerHTML=''; ss6.innerHTML='';
+tt7.innerHTML=''; ss7.innerHTML='';
+s4.style.borderBottom='';s3.style.borderBottom='';
+s6.style.borderBottom='';s7.style.borderBottom='';
+ss4.style.borderBottom='';
+ss6.style.borderBottom='';ss7.style.borderBottom='';
+ans.style.borderBottom='';
+ans2.style.borderBottom='';
+
+ans.innerHTML='';ans2.innerHTML='';
+
+msg1.innerHTML='';msg2.innerHTML='';
+msg3.innerHTML='';msg4.innerHTML='';
+msgg1.innerHTML='';msgg2.innerHTML='';
+msgg3.innerHTML='';msgg4.innerHTML='';msggg3.innerHTML='';
+btn1.innerHTML='අරඹන්න';
+n=0;
+}
+
+//-------------
+
+
+
+ }
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

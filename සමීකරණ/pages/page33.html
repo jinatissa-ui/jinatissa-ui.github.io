@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමීකරණය විසඳන  ආකාරය.</h2>
+
+<table width='350px' style='font-size:16px;border-collapse:collapse' border=1 cellpadding='5px'>
+<tr><td>උත්තරය.</td><td id='t'></td></tr>
+<tr><td>පළමුව 7ක් එකතුකරමු. </td><td id='t1'></td></tr>
+<tr><td>දෙවනුව 3න් බෙදමු. </td><td id='t2'></td></tr>
+<tr><td>තෙවනුව 5ක් අඩුකරමු.</td><td id='t3'></td></tr>
+<tr><td>හතරවෙනුව 2න් ගුණකරමු.</td><td id='t4'></td></tr>
+<tr><td ><i>a</i> අඥාතයේ අගය.</td><td id='t5'></td></tr>
+</table>
+<table>
+<tr><td id='tt1'></td><td id='ttt1'></td></tr>
+<tr><td id='tt2'></td><td id='ttt2'></td></tr>
+<tr><td id='tt3'></td><td id='ttt3'></td></tr>
+<tr><td id='tt4'></td><td id='ttt4'></td></tr>
+<tr><td id='tt5' style='border-bottom:double'></td><td id='ttt5' style='border-bottom:double'></td></tr>
+</table>
+
+ <script>
+katex.render(algebra.toTex('2'),t); 
+katex.render(algebra.toTex('2+7'),t1);
+katex.render(algebra.toTex('\\cfrac9 3'),t2);
+katex.render(algebra.toTex('3-5'),t3); 
+katex.render(algebra.toTex('-2 \\times 2'),t4); 
+katex.render(algebra.toTex('-4'),t5);  
+ 
+ 
+katex.render(algebra.toTex('3(\\cfrac a 2 +5) - 7 '),tt1); 
+katex.render(algebra.toTex(' = 2'),ttt1); 
+katex.render(algebra.toTex('3(\\cfrac a 2 +5)'),tt2); 
+katex.render(algebra.toTex('= 9'),ttt2); 
+katex.render(algebra.toTex('\\cfrac a 2 +5'),tt3); 
+katex.render(algebra.toTex('= 3'),ttt3);
+katex.render(algebra.toTex('\\cfrac a 2'),tt4); 
+katex.render(algebra.toTex('= -2'),ttt4);
+katex.render(algebra.toTex('\\therefore \\space a'),tt5); 
+katex.render(algebra.toTex('= -4'),ttt5);
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

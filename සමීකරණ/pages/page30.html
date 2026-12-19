@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:right;color:blue}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමීකරණයක් ගොඩ නැගෙන ආකාරය.</h2>
+
+<table width='350px' style='font-size:18px;border-collapse:collapse' border=1 cellpadding='5px'>
+<tr><td>අඥාතය <i>x</i> ලෙස ගනිමු.</td><td id='t'></td></tr>
+<tr><td>පළමුව 3න් ගුණකරමු. </td><td id='t1'></td></tr>
+<tr><td>දෙවනුව 2ක් එකතුකරමු. </td><td id='t2'></td></tr>
+<tr><td>තෙවනුව 5න් බෙදමු.</td><td id='t3'></td></tr>
+<tr><td>හතරවෙනුව 4ක් අඩුකරමු.</td><td id='t4'></td></tr>
+<tr><td colspan=2>උත්තරය 3නම් සමීකරණය දක්වමු.</td></tr>
+<tr><td colspan=2 id='t5'></td></tr>
+</table>
+<br>
+<span id='box'></span>&nbsp; &nbsp; <span style='font-size:18px'>විසඳන්න.</span>
+
+ <script>
+katex.render(algebra.toTex('x'),t); 
+katex.render(algebra.toTex('3x'),t1);
+katex.render(algebra.toTex('3x+2'),t2);
+katex.render(algebra.toTex('\\cfrac{3x+2}{5}'),t3); 
+katex.render(algebra.toTex('\\cfrac{3x+2}{5} - 4'),t4); 
+katex.render(algebra.toTex('\\cfrac{3x+2}{5} - 4 = 3'),t5);  
+ 
+ 
+katex.render(algebra.toTex('\\cfrac{3x+2}{5} - 4 = 3'),box); 
+
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

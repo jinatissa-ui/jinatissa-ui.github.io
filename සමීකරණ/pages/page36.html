@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමීකරණය විසඳා හරි වැරදි බලමු.</h2>
+<button onclick='nxt()' id='btn1'>අරඹන්න</button><br><br>
+<table width='300px' borderColor='#cccccc'style='font-size:16px;border-collapse:collapse;' border=0 cellpadding='5px'>
+
+<tr id='t' bgcolor='#ddffdd' ><td id='tt'></td><td id='ttt'></td></tr>
+<tr id='t1' bgcolor='#ddffdd'><td id='tt1'></td><td id='ttt1'></td></tr>
+<tr id='t2' bgcolor='#ddffdd'></td><td id='tt2'></td><td id='ttt2'></td></tr>
+<tr id='t3' bgcolor='#ddffdd'></td><td id='tt3'></td><td id='ttt3'></td></tr>
+<tr id='t4' bgcolor='#ddffdd'></td><td id='tt4'></td><td id='ttt4'></td></tr>
+<tr id='ans' bgcolor='#ddffdd'></td><td id='ans1'></td><td id='ans2'></td></tr>
+
+<tr id='tr2'><th colspan =2 id='msg'></th></tr>
+<tr id='t5' bgcolor='#ffdddd'></td><td id='tt5'></td><td id='ttt5'></td></tr>
+<tr id='t6' bgcolor='#ffdddd'></td><td id='tt6'></td><td id='ttt6'></td></tr>
+<tr id='t7' bgcolor='#ffdddd'></td><td id='tt7'></td><td id='ttt7'></td></tr>
+<tr id='t8' bgcolor='#ffdddd'></td><td id='tt8'></td><td id='ttt8'></td></tr>
+
+</table>
+<p id='box'></p>
+ <script>
+
+
+
+
+
+ 
+
+
+
+
+</script>
+
+
+
+
+
+<script>
+var n=0;
+function nxt(){
+n++;
+btn1.innerHTML='නැවත';box.innerHTML="";
+if(n==1){katex.render(algebra.toTex('\\frac 1 5 (3x-2)+4‍'),tt); 
+katex.render(algebra.toTex('= 6'),ttt); }
+if(n==2){katex.render(algebra.toTex('\\frac 1 5 (3x-2)'),tt1); 
+katex.render(algebra.toTex('= 6- 4'),ttt1);
+}
+if(n==3){katex.render(algebra.toTex('3x-2'),tt2);
+katex.render(algebra.toTex('= 2 \\times 5'),ttt2); 
+}
+if(n==4){katex.render(algebra.toTex('3x'),tt3); 
+katex.render(algebra.toTex('= 10 + 2'),ttt3);   
+}
+if(n==5){katex.render(algebra.toTex('x'),tt4);  
+katex.render(algebra.toTex('= 12 \\div 3'),ttt4);  
+}
+if(n==6){katex.render(algebra.toTex('x'),ans1);  
+katex.render(algebra.toTex('= \\color{red}4'),ans2);   
+ }
+  
+ 
+if(n==7){msg.innerHTML=" පිළිතුර ආදේශ කරමු."  }
+if(n==8){katex.render(algebra.toTex('\\frac 1 5 (3\\times {\\color{red}4} -2)+4'),tt5); 
+katex.render(algebra.toTex('=6'),ttt5);  
+}
+if(n==9){katex.render(algebra.toTex('\\frac 1 5 (10)+4'),tt6);
+katex.render(algebra.toTex('=6'),ttt6); 
+ }
+if(n==10){katex.render(algebra.toTex('2+4'),tt7); 
+katex.render(algebra.toTex('=6'),ttt7); 
+}
+if(n==11){katex.render(algebra.toTex('6'),tt8); 
+katex.render(algebra.toTex('=6'),ttt8); 
+
+tt8.style.color='red'
+ttt8.style.color='red'
+}
+if(n>11){
+n=0; 
+tt.innerHTML="";ttt.innerHTML="";
+tt1.innerHTML="";ttt1.innerHTML="";
+tt2.innerHTML="";ttt2.innerHTML="";
+tt3.innerHTML="";ttt3.innerHTML="";
+tt4.innerHTML="";ttt4.innerHTML="";
+tt5.innerHTML="";ttt5.innerHTML="";
+tt6.innerHTML="";ttt6.innerHTML="";
+tt7.innerHTML="";ttt7.innerHTML="";
+tt8.innerHTML="";ttt8.innerHTML="";
+
+ans1.innerHTML="";ans2.innerHTML="";
+msg.innerHTML="";
+btn1.innerHTML='අරඹන්න';
+box.innerHTML='ආදේශ කර නිවැරදිතාවය බැලිය හැක.'}
+}
+</script>
+
+  </body>

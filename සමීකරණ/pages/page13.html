@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+
+<p> වීජීය ප්‍රකාශන තෝරා  ගුණකරන්න.</p>
+<table border=0 style='font-size:14px;'><tr><td>&nbsp;</td>
+<td><select id='sel1' onchange='select1()' style='font-size:16px;border:solid thin gray;font-style:italic '>
+<option>x + 2</option>
+<option>x - 2</option>
+<option>x + y</option>
+<option>5x + 2y</option>
+<option>3x - 2y</option>
+</select>
+&times;</td><td>
+<select id='sel2' onchange='select2()' style='font-size:16px;font-style:italic;border:solid thin gray '>
+<option>x + 2</option>
+<option>x - 2</option>
+<option>x + y</option>
+<option>-2x - 3</option>
+<option>3x + 2y </option>
+</select></td>
+<td><button onclick='add()'>ගුණකරන්න</button></td>
+</tr>
+<tr>
+<td id='num1' style='vertical-align:top'></td>
+<td id='box1' colspan=3></td>
+
+</tr>
+<tr>
+<td id='num2' style='vertical-align:top'></td>
+<td id='box2' colspan=3></td>
+</tr>
+<tr>
+<td id='num3' style='vertical-align:top'></td>
+<td id='box3' colspan=3></td>
+</tr>
+<tr>
+<td id='num4' style='vertical-align:top'></td>
+<td id='box4' colspan=3></td>
+</tr>
+<tr>
+<td id='num5' style='vertical-align:top'></td>
+<td id='box5' colspan=3></td>
+</tr>
+<tr>
+<td id='num6' style='vertical-align:top'></td>
+<td id='box6' colspan=3></td>
+</tr>
+<tr>
+<td id='num7' style='vertical-align:top'></td>
+<td id='box7' colspan=3></td>
+</tr>
+</table>
+<script>
+
+var n=0;
+function add(){
+n++; 
+if(n>5){n=1;
+num1.innerHTML='';
+num2.innerHTML='';
+num3.innerHTML='';
+num4.innerHTML='';
+num5.innerHTML='';
+
+box1.innerHTML='';box2.innerHTML='';
+box3.innerHTML='';box4.innerHTML='';
+box5.innerHTML='';
+
+}
+var a1 = (sel1.value);
+var a2 = (sel2.value);
+
+var ex1 =new algebra.parse(a1);
+var ex2 =new algebra.parse(a2);
+var ex3 = ex2.multiply(ex1, false);
+var a3 = '('+a1 +')'+ '('+a2+')';
+var e = new algebra.parse(a3);
+
+
+var ans = a3 +'\\newline =  \\space '+ex3+'\\newline =  \\space \\underline{\\underline{'+e+'}}';
+if(n==1){
+num1.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box1);
+}
+if(n==2){
+num2.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box2);
+}
+if(n==3){
+num3.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box3);
+}
+if(n==4){
+num4.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box4);
+}
+if(n==5){
+num5.innerHTML=n+'). ';
+
+katex.render(algebra.toTex(ans),box5);
+}
+
+}
+
+
+</script>
+
+  </body>

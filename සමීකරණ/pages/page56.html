@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>විසඳන  පහසු ක්‍රමය .</h2>
+<p>
+  මේ සඳහා සූත්‍රයක් ඇත.
+</p>
+<div id='box1' style='font-size:16px'></div><br>
+<div id='box2' style='font-size:16px;background:#ffcccc;width:250px;padding:5px'></div>
+<p><i>x</i><sup>2</sup> - 5<i>x</i> + 6 = 0 විසඳන්න. <br>
+මෙහි 
+<i>a</i> = 1, <i>b</i> = -5, <i>c</i> = 6,   <br>
+එම අගයයන් ආදේශ කරමු.
+</p>
+<div id='box3' ></div>
+<div id='box4' ></div>
+<div id='box5'></div>
+<div id='box6'></div>
+<div id='box7' style='font-size:18px'><i>x</i> = 3 හෝ 2</div>
+<script>
+katex.render(algebra.toTex('ax^2 + bx+c =0'),box1);
+box1.innerHTML +=' ආකාරයේ වර්ගජ සමීකරණයට විසඳුම';
+var ex = " x = \\cfrac{-b \\pm  \\sqrt{b^2-4ac}}{2a}";
+katex.render(algebra.toTex(ex),box2);
+
+var ex1 = " x = \\cfrac{-(-5) \\pm  \\sqrt{(-5)^2-4\\times 1\\times 6}}{2\\times 1}";
+katex.render(algebra.toTex(ex1),box3);
+var ex2 = " \\space = \\cfrac{5 \\pm  \\sqrt{25-24}}{2}";
+katex.render(algebra.toTex(ex2),box4);
+var ex3 = " \\space = \\cfrac{5 \\pm  \\sqrt{1}}{2}";
+katex.render(algebra.toTex(ex3),box5);
+
+var ex4 = " \\space = \\cfrac{5 + 1}{2},\\space \\cfrac{5 - 1}{2}";
+katex.render(algebra.toTex(ex4),box6);
+
+
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body></html>

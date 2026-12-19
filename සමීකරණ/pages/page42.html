@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>හරස් ගුණිතය යොදා විසඳීම.</h2>
+<p>සමීකරණයක් මත ක්ලික් කර එය ලබා පසුව විසඳන්න. ඔබටද  අළුත් සමීකරණයක් යෙදිය හැක.</p>
+<table border=0 bgcolor='#eeffee'>
+<tr>
+<td>1).</td><td id='q1' onclick='qq1()' style='cursor:pointer'></td>
+<td>&nbsp; &nbsp;  &nbsp; 2).</td><td id='q2' onclick='qq2()'  style='cursor:pointer'></td></tr>
+<tr>
+<td>3).</td><td id='q3' onclick='qq3()'  style='cursor:pointer'></td>
+<td>&nbsp; &nbsp;  &nbsp; 4).</td><td id='q4' onclick='qq4()'  style='cursor:pointer'></td></tr>
+<tr>
+<td>5).</td><td id='q5' onclick='qq5()'  style='cursor:pointer'></td>
+<td>&nbsp; &nbsp;  &nbsp;6).</td><td id='q6' onclick='qq6()'  style='cursor:pointer'></td></tr>
+
+</table>
+
+<script>
+katex.render(algebra.toTex('\\cfrac {x-2}{4}  = \\cfrac 1 2'),q1);
+katex.render(algebra.toTex('\\cfrac {4}{x}  = \\cfrac {6} {2x-1}'),q2);
+katex.render(algebra.toTex('\\cfrac {x+2}{x-2}  = \\cfrac {3} {5}'),q3);
+katex.render(algebra.toTex('\\cfrac {3x-5}{2}  = \\cfrac {x-5} {4}'),q4);
+
+katex.render(algebra.toTex('\\cfrac {x+1}{x+2}  = \\cfrac {5} {4}'),q5);
+katex.render(algebra.toTex('\\cfrac {8}{2(x+3)}  = \\cfrac {3} {x+1}'),q6);
+
+</script>
+
+<table border=0 style='font-size:14px'>
+<tr>
+<td style='border-bottom:solid thin;padding-bottom:2px'> <input type='text' id='t1' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px;text-align:center' /></td><th rowspan=2>=</th>
+<td style='border-bottom:solid thin;padding-bottom:2px'><input type='text' id='tt1' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px;text-align:center' /></td><th rowspan=2>&nbsp; &nbsp; <button onclick='test()' id='btn1'>විසඳන්න</button></th>
+</tr>
+<tr>
+<td > <input type='text' id='t2' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px;text-align:center' /></td>
+<td ><input type='text' id='tt2' style='width:50px;background:#ddddff;border:solid thin gray;font-size:14px;text-align:center' /></td>
+</tr>
+
+
+</table><br>
+<table border=0 cellpadding='5px'>
+<tr><td id='box1' style='text-align:right'></td><td id='eq1'></td><td id='box2' ></td></tr>
+<tr><td id='box3' style='text-align:right'></td><td id='eq2'></td><td id='box4' ></td></tr>
+<tr><td id='box5' style='text-align:right'></td><td id='eq3'></td><td id='box6'></td></tr>
+</table>
+
+ <script>
+ function qq1(){
+ t1.value='x-2';
+ t2.value='4';
+ tt1.value='1';
+ tt2.value='2';
+ }
+ function qq2(){
+ t1.value='4';
+ t2.value='x';
+ tt1.value='6';
+ tt2.value='2x-1';
+ }
+ function qq3(){
+ t1.value='x+2';
+ t2.value='x-2';
+ tt1.value='3';
+ tt2.value='5';
+ }
+ function qq4(){
+ t1.value='3x-5';
+ t2.value='2';
+ tt1.value='x-5';
+ tt2.value='4';
+ }
+ function qq5(){
+ t1.value='x+1';
+ t2.value='x+2';
+ tt1.value='5';
+ tt2.value='4';
+ }
+ function qq6(){
+ t1.value='8';
+ t2.value='2(x+3)';
+ tt1.value='3';
+ tt2.value='x+1';
+ }
+function test(){
+
+var e1=(t1.value);
+var e2=t2.value;
+var ee1=tt1.value;
+var ee2=tt2.value;
+var ans1= algebra.parse('('+e1+') * ('+ee2+')');
+var ans2= algebra.parse('('+e2+') * ('+ee1+')');
+
+var eq = new Equation(ans1, ans2);
+var answer = eq.solveFor("x");
+
+eq1.innerHTML="=";
+katex.render(algebra.toTex('\\cfrac{'+e1+'}{'+e2+'}'),box1);
+katex.render(algebra.toTex('\\cfrac{'+ee1+'}{'+ee2+'}'),box2);
+eq2.innerHTML="=";
+katex.render(algebra.toTex(ans1),box3);
+katex.render(algebra.toTex(ans2),box4);
+eq3.innerHTML="=";
+katex.render(algebra.toTex('x'),box5);
+katex.render(algebra.toTex(answer),box6);
+box6.style.borderBottom='double';
+
+}
+
+function reset(){
+
+}
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

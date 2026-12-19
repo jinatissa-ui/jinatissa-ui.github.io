@@ -1,0 +1,49 @@
+
+p{
+	font-size:20px;
+	text-align:justify;
+	}
+	
+	button {
+    display: inline-block;
+    text-align: center;
+	width:100px;
+	height:25px;
+    vertical-align: middle;
+    
+    border: 1px solid #954c4c;
+    border-radius: 20px;
+    background: #f27c7c;
+    background: -webkit-gradient(linear, left top, left bottom, from(#f27c7c), to(#954c4c));
+    background: -moz-linear-gradient(top, #f27c7c, #954c4c);
+    background: linear-gradient(to bottom, #f27c7c, #954c4c);
+    -webkit-box-shadow: #664c4c 0px 1px 11px 0px;
+    -moz-box-shadow: #664c4c 0px 1px 11px 0px;
+    box-shadow: #664c4c 0px 1px 11px 0px;
+    text-shadow: #5d3030 1px 1px 1px;
+    font-size: 16px ;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+	cursor:pointer
+}
+button:hover {
+    border: 1px solid #ba5f5f;
+    background: #ff9595;
+    background: -webkit-gradient(linear, left top, left bottom, from(#ff9595), to(#b35b5b));
+    background: -moz-linear-gradient(top, #ff9595, #b35b5b);
+    background: linear-gradient(to bottom, #ff9595, #b35b5b);
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase
+}
+button:active {
+    background: #954c4c;
+    background: -webkit-gradient(linear, left top, left bottom, from(#954c4c), to(#954c4c));
+    background: -moz-linear-gradient(top, #954c4c, #954c4c);
+    background: linear-gradient(to bottom, #954c4c, #954c4c);
+    text-transform: uppercase
+}
+button:focus {
+    text-transform: uppercase
+}

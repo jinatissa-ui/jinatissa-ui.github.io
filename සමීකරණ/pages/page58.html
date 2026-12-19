@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>වර්ගජ සමීකරණ විසඳමු.</h2>
+ <table border=0 >
+ <tr>
+ 
+ <td colspan=3><button onclick='start()' id='btn1'>අරඹන්න</button></td></tr>
+ 
+ <tr>
+ <td id='num'></td><td colspan=2 id='bx1'></td>
+ </tr>
+ <tr>
+ <td>&nbsp;</td><td colspan=2 id='bx2'></td>
+ </tr>
+ <tr>
+ <td>&nbsp;</td><td id='bx3' style='text-align:right'></td><td id='bx4'></td>
+</tr>
+<tr>
+ <td>&nbsp;</td><td id='bx5' style='text-align:right'></td><td id='bx6'></td>
+</tr>
+<tr>
+ <td>&nbsp;</td><td id='bx7' style='text-align:right'></td><td id='bx8'></td>
+</tr>
+<tr>
+ <td>&nbsp;</td><td id='bx9' style='text-align:right'></td><td id='bx10'></td>
+</tr>
+<tr>
+ <td>&nbsp;</td><td id='bx11' style='text-align:right'></td><td id='bx12'></td>
+</tr>
+<tr>
+ <td>&nbsp;</td><td id='bx13' style='text-align:right'></td><td id='bx14'></td>
+</tr>
+<tr>
+ <td>&nbsp;</td><td  style='text-align:right'>&nbsp;</td><td><span id='bx15'></span><span id='bx16'></span><span id='bx17' ></span></td>
+</tr>
+</table>
+ 
+
+
+
+
+
+<script>
+var n=0;
+function start(){
+btn1.innerHTML="නැවත";
+n++;
+if(n==1){num.innerHTML='1). ';
+katex.render(algebra.toTex('x^2+5x-7=0'),bx1);
+}
+if(n==2){
+katex.render(algebra.toTex('a=1, \\space b=5, \\space c=-7'),bx2);
+}
+if(n==3){
+katex.render(algebra.toTex('x='),bx3);
+var ex = " \\cfrac{-b \\pm  \\sqrt{b^2-4ac}}{2a}";
+katex.render(algebra.toTex(ex),bx4);
+}
+if(n==4){
+katex.render(algebra.toTex('='),bx5);
+var ex = "\\cfrac{-5 \\pm  \\sqrt{5^2-4\\times 1\\times (-7)}}{2\\times 1}";
+katex.render(algebra.toTex(ex),bx6);
+}
+if(n==5){
+katex.render(algebra.toTex('='),bx7);
+var ex = "\\cfrac{-5 \\pm  \\sqrt{25+28}}{2}";
+katex.render(algebra.toTex(ex),bx8);
+}
+if(n==6){
+katex.render(algebra.toTex('='),bx9);
+var ex = "\\cfrac{-5 \\pm  \\sqrt{53}}{2}";
+katex.render(algebra.toTex(ex),bx10);
+}
+if(n==7){
+katex.render(algebra.toTex('x='),bx11);
+var ex = "\\cfrac{-5 +7.28}{2} ,\\space x=\\cfrac{-5 -7.28}{2}";
+katex.render(algebra.toTex(ex),bx12);
+}
+if(n==8){
+katex.render(algebra.toTex('x='),bx13);
+var ex = "\\cfrac{2.28}{2} ,\\space x=\\cfrac{-12.28}{2}";
+katex.render(algebra.toTex(ex),bx14);
+}
+if(n==9){
+katex.render(algebra.toTex('x= \\space '),bx15);
+
+katex.render(algebra.toTex('1.14 '),bx16);
+bx16.innerHTML+=" හෝ  ";
+katex.render(algebra.toTex(' -6.14'),bx17);
+bx15.style.borderBottom='double';
+bx16.style.borderBottom='double';
+bx17.style.borderBottom='double';
+}
+if(n==10){
+bx1.innerHTML="";bx2.innerHTML="";
+bx3.innerHTML="";bx4.innerHTML="";
+bx5.innerHTML="";bx6.innerHTML="";
+bx7.innerHTML="";bx8.innerHTML="";
+bx9.innerHTML="";bx10.innerHTML="";
+bx11.innerHTML="";bx12.innerHTML="";
+bx13.innerHTML="";bx14.innerHTML="";
+bx15.innerHTML="";bx16.innerHTML="";
+bx17.innerHTML="";num.innerHTML='';
+bx15.style.borderBottom='';
+bx16.style.borderBottom='';
+bx17.style.borderBottom='';
+}
+//--------------
+if(n==11){num.innerHTML='2). ';
+katex.render(algebra.toTex('2x^2-5x+1=0'),bx1);
+}
+if(n==12){
+katex.render(algebra.toTex('a=2, \\space b=-5, \\space c=1'),bx2);
+}
+if(n==13){
+katex.render(algebra.toTex('x='),bx3);
+var ex = " \\cfrac{-b \\pm  \\sqrt{b^2-4ac}}{2a}";
+katex.render(algebra.toTex(ex),bx4);
+}
+if(n==14){
+katex.render(algebra.toTex('='),bx5);
+var ex = "\\cfrac{-(-5) \\pm  \\sqrt{(-5)^2-4\\times 2\\times 1}}{2\\times 2}";
+katex.render(algebra.toTex(ex),bx6);
+}
+if(n==15){
+katex.render(algebra.toTex('='),bx7);
+var ex = "\\cfrac{5 \\pm  \\sqrt{25-8}}{4}";
+katex.render(algebra.toTex(ex),bx8);
+}
+if(n==16){
+katex.render(algebra.toTex('='),bx9);
+var ex = "\\cfrac{5 \\pm  \\sqrt{17}}{4}";
+katex.render(algebra.toTex(ex),bx10);
+}
+if(n==17){
+katex.render(algebra.toTex('x='),bx11);
+var ex = "\\cfrac{5 +4.12}{4} ,\\space x=\\cfrac{5 -4.12}{4}";
+katex.render(algebra.toTex(ex),bx12);
+}
+if(n==18){
+katex.render(algebra.toTex('x='),bx13);
+var ex = "\\cfrac{9.12}{4} ,\\space x=\\cfrac{0.88}{4}";
+katex.render(algebra.toTex(ex),bx14);
+}
+if(n==19){
+katex.render(algebra.toTex('x= \\space '),bx15);
+
+katex.render(algebra.toTex('2.28'),bx16);
+bx16.innerHTML+=" හෝ  ";
+katex.render(algebra.toTex('0.22'),bx17);
+bx15.style.borderBottom='double';
+bx16.style.borderBottom='double';
+bx17.style.borderBottom='double';
+}
+if(n==20){
+bx1.innerHTML="";bx2.innerHTML="";
+bx3.innerHTML="";bx4.innerHTML="";
+bx5.innerHTML="";bx6.innerHTML="";
+bx7.innerHTML="";bx8.innerHTML="";
+bx9.innerHTML="";bx10.innerHTML="";
+bx11.innerHTML="";bx12.innerHTML="";
+bx13.innerHTML="";bx14.innerHTML="";
+bx15.innerHTML="";bx16.innerHTML="";
+bx17.innerHTML="";num.innerHTML='';
+bx15.style.borderBottom='';
+bx16.style.borderBottom='';
+bx17.style.borderBottom='';
+}
+
+//--------------
+if(n==21){num.innerHTML='3). ';
+katex.render(algebra.toTex('2x^2+3x-8=0'),bx1);
+}
+if(n==22){
+katex.render(algebra.toTex('a=2, \\space b=3, \\space c=-8'),bx2);
+}
+if(n==23){
+katex.render(algebra.toTex('x='),bx3);
+var ex = " \\cfrac{-b \\pm  \\sqrt{b^2-4ac}}{2a}";
+katex.render(algebra.toTex(ex),bx4);
+}
+if(n==24){
+katex.render(algebra.toTex('='),bx5);
+var ex = "\\cfrac{-3 \\pm  \\sqrt{(3)^2-4\\times 2\\times (-8)}}{2\\times 2}";
+katex.render(algebra.toTex(ex),bx6);
+}
+if(n==25){
+katex.render(algebra.toTex('='),bx7);
+var ex = "\\cfrac{-3 \\pm  \\sqrt{9+64}}{4}";
+katex.render(algebra.toTex(ex),bx8);
+}
+if(n==26){
+katex.render(algebra.toTex('='),bx9);
+var ex = "\\cfrac{-3 \\pm  \\sqrt{73}}{4}";
+katex.render(algebra.toTex(ex),bx10);
+}
+if(n==27){
+katex.render(algebra.toTex('x='),bx11);
+var ex = "\\cfrac{-3 +8.54}{4} ,\\space x=\\cfrac{-3 -8.54}{4}";
+katex.render(algebra.toTex(ex),bx12);
+}
+if(n==28){
+katex.render(algebra.toTex('x='),bx13);
+var ex = "\\cfrac{5.54}{4} ,\\space x=\\cfrac{-11.54}{4}";
+katex.render(algebra.toTex(ex),bx14);
+}
+if(n==29){
+katex.render(algebra.toTex('x= \\space '),bx15);
+
+katex.render(algebra.toTex('1.38'),bx16);
+bx16.innerHTML+=" හෝ  ";
+katex.render(algebra.toTex('-2.88'),bx17);
+bx15.style.borderBottom='double';
+bx16.style.borderBottom='double';
+bx17.style.borderBottom='double';
+}
+if(n==30){
+bx1.innerHTML="";bx2.innerHTML="";
+bx3.innerHTML="";bx4.innerHTML="";
+bx5.innerHTML="";bx6.innerHTML="";
+bx7.innerHTML="";bx8.innerHTML="";
+bx9.innerHTML="";bx10.innerHTML="";
+bx11.innerHTML="";bx12.innerHTML="";
+bx13.innerHTML="";bx14.innerHTML="";
+bx15.innerHTML="";bx16.innerHTML="";
+bx17.innerHTML="";num.innerHTML='';
+bx15.style.borderBottom='';
+bx16.style.borderBottom='';
+bx17.style.borderBottom='';
+}
+//--------------
+if(n==31){num.innerHTML='4). ';
+katex.render(algebra.toTex('5x^2+4x-2=0'),bx1);
+}
+if(n==32){
+katex.render(algebra.toTex('a=5, \\space b=4, \\space c=-2'),bx2);
+}
+if(n==33){
+katex.render(algebra.toTex('x='),bx3);
+var ex = " \\cfrac{-b \\pm  \\sqrt{b^2-4ac}}{2a}";
+katex.render(algebra.toTex(ex),bx4);
+}
+if(n==34){
+katex.render(algebra.toTex('='),bx5);
+var ex = "\\cfrac{-4 \\pm  \\sqrt{(4)^2-4\\times 5\\times (-2)}}{2\\times 5}";
+katex.render(algebra.toTex(ex),bx6);
+}
+if(n==35){
+katex.render(algebra.toTex('='),bx7);
+var ex = "\\cfrac{-4 \\pm  \\sqrt{16+40}}{10}";
+katex.render(algebra.toTex(ex),bx8);
+}
+if(n==36){
+katex.render(algebra.toTex('='),bx9);
+var ex = "\\cfrac{-4 \\pm  \\sqrt{56}}{10}";
+katex.render(algebra.toTex(ex),bx10);
+}
+if(n==37){
+katex.render(algebra.toTex('x='),bx11);
+var ex = "\\cfrac{-4 +7.48}{10} ,\\space x=\\cfrac{-4 -7.48}{10}";
+katex.render(algebra.toTex(ex),bx12);
+}
+if(n==38){
+katex.render(algebra.toTex('x='),bx13);
+var ex = "\\cfrac{3.48}{10} ,\\space x=\\cfrac{-11.48}{10}";
+katex.render(algebra.toTex(ex),bx14);
+}
+if(n==39){
+katex.render(algebra.toTex('x= \\space '),bx15);
+
+katex.render(algebra.toTex('0.348'),bx16);
+bx16.innerHTML+=" හෝ  ";
+katex.render(algebra.toTex('-1.148'),bx17);
+bx15.style.borderBottom='double';
+bx16.style.borderBottom='double';
+bx17.style.borderBottom='double';
+}
+if(n==40){
+bx1.innerHTML="";bx2.innerHTML="";
+bx3.innerHTML="";bx4.innerHTML="";
+bx5.innerHTML="";bx6.innerHTML="";
+bx7.innerHTML="";bx8.innerHTML="";
+bx9.innerHTML="";bx10.innerHTML="";
+bx11.innerHTML="";bx12.innerHTML="";
+bx13.innerHTML="";bx14.innerHTML="";
+bx15.innerHTML="";bx16.innerHTML="";
+bx17.innerHTML="";num.innerHTML='';
+bx15.style.borderBottom='';
+bx16.style.borderBottom='';
+bx17.style.borderBottom='';
+}
+
+//--------------
+if(n==41){num.innerHTML='5). ';
+katex.render(algebra.toTex('4x^2-3x-2=0'),bx1);
+}
+if(n==42){
+katex.render(algebra.toTex('a=4, \\space b=-3, \\space c=-2'),bx2);
+}
+if(n==43){
+katex.render(algebra.toTex('x='),bx3);
+var ex = " \\cfrac{-b \\pm  \\sqrt{b^2-4ac}}{2a}";
+katex.render(algebra.toTex(ex),bx4);
+}
+if(n==44){
+katex.render(algebra.toTex('='),bx5);
+var ex = "\\cfrac{-(-3) \\pm  \\sqrt{(-3)^2-4\\times 4\\times (-2)}}{2\\times 4}";
+katex.render(algebra.toTex(ex),bx6);
+}
+if(n==45){
+katex.render(algebra.toTex('='),bx7);
+var ex = "\\cfrac{3 \\pm  \\sqrt{9+32}}{8}";
+katex.render(algebra.toTex(ex),bx8);
+}
+if(n==46){
+katex.render(algebra.toTex('='),bx9);
+var ex = "\\cfrac{3 \\pm  \\sqrt{41}}{8}";
+katex.render(algebra.toTex(ex),bx10);
+}
+if(n==47){
+katex.render(algebra.toTex('x='),bx11);
+var ex = "\\cfrac{3 +6.4}{8} ,\\space x=\\cfrac{3 -6.4}{8}";
+katex.render(algebra.toTex(ex),bx12);
+}
+if(n==48){
+katex.render(algebra.toTex('x='),bx13);
+var ex = "\\cfrac{9.4}{8} ,\\space x=\\cfrac{-3.4}{8}";
+katex.render(algebra.toTex(ex),bx14);
+}
+if(n==49){
+katex.render(algebra.toTex('x= \\space '),bx15);
+
+katex.render(algebra.toTex('1.17'),bx16);
+bx16.innerHTML+=" හෝ  ";
+katex.render(algebra.toTex('-0.42'),bx17);
+bx15.style.borderBottom='double';
+bx16.style.borderBottom='double';
+bx17.style.borderBottom='double';
+}
+if(n==50){
+bx1.innerHTML="";bx2.innerHTML="";
+bx3.innerHTML="";bx4.innerHTML="";
+bx5.innerHTML="";bx6.innerHTML="";
+bx7.innerHTML="";bx8.innerHTML="";
+bx9.innerHTML="";bx10.innerHTML="";
+bx11.innerHTML="";bx12.innerHTML="";
+bx13.innerHTML="";bx14.innerHTML="";
+bx15.innerHTML="";bx16.innerHTML="";
+bx17.innerHTML="";num.innerHTML='';
+bx15.style.borderBottom='';
+bx16.style.borderBottom='';
+bx17.style.borderBottom='';
+n=0;
+}
+
+
+
+}
+
+</script>
+
+  </body></html>

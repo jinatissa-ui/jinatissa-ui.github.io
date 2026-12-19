@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>අභ්‍යාස.</h2>
+<p>ආදේශ කර ලැබෙන අගය හිස්තැනට යොදා අවසානයේ හරි වැරදි බලන්න.</p>
+
+<table style='font-size:16px'>
+<tr>
+<td id='q1' width='220px'>
+</td>
+<td>
+<i>x</i> = 3
+</td>
+</tr>
+<tr height='40px'><td  >&nbsp; &nbsp; = &nbsp; <input type='text' id='ans1' style='width:50px;background:#ddddff;border:solid thin gray;font-size:16px' /></td><td id='cw1' style='color:red;font-size:25px'></td></tr>
+
+
+<tr>
+<td id='q2' >
+</td>
+<td>
+<i>y</i> = 5
+</td></tr>
+<tr height='40px'><td  >&nbsp; &nbsp; = &nbsp; <input type='text' id='ans2' style='width:50px;background:#ddddff;border:solid thin gray;font-size:16px' /></td><td id='cw2' style='color:red;font-size:25px'></td></tr>
+
+<tr>
+<td id='q3' >
+</td>
+<td>
+<i>a</i> = -2
+</td>
+</tr>
+<tr height='40px'><td  >&nbsp; &nbsp; = &nbsp; <input type='text' id='ans3' style='width:50px;background:#ddddff;border:solid thin gray;font-size:16px' /></td><td id='cw3' style='color:red;font-size:25px'></td></tr>
+
+<tr>
+<td id='q4' >
+</td>
+<td>
+<i>b</i> = 2
+</td>
+</tr>
+<tr height='40px'><td  >&nbsp; &nbsp; = &nbsp; <input type='text' id='ans4' style='width:50px;background:#ddddff;border:solid thin gray;font-size:16px' /></td><td id='cw4' style='color:red;font-size:25px'></td></tr>
+
+<tr>
+<td id='q5' >
+</td>
+<td>
+<i>x</i> = -1
+</td>
+</tr>
+<tr height='40px'><td  >&nbsp; &nbsp; = &nbsp; <input type='text' id='ans5' style='width:50px;background:#ddddff;border:solid thin gray;font-size:16px' /></td><td id='cw5' style='color:red;font-size:25px'></td></tr>
+
+
+</table>
+<button onclick='check()' id='btn1'>හරි වැරදි</button>
+<button onclick='reset()' >නැවත</button>
+<span id='marks' style='color:red;font-size:25px'></span>
+ <script>
+ 
+ katex.render(algebra.toTex(1+'). \\space 2x + 3 + x'),q1); 
+ katex.render(algebra.toTex(2+'). \\space 2(y+3)-(2-y)'),q2);
+ katex.render(algebra.toTex(3+'). \\space 3(2a-3)-2(a+3)'),q3);
+ katex.render(algebra.toTex(4+'). \\space b(b-3)+3b'),q4);
+ katex.render(algebra.toTex(5+'). \\space x^2 -3x +4'),q5);
+
+katex.render(algebra.toTex(ex+'\\newline = \\underline{'+ans+'}'),ans2); 
+
+
+
+
+function check(){
+var ma=0;
+var a1 = algebra.parse("2x + 3 + x");
+var an1 = a1.eval({x: 3});
+if(eval(ans1.value)==an1){katex.render(algebra.toTex('\\checkmark'),cw1);ma++;}else{katex.render(algebra.toTex('\\times'),cw1);}
+
+var a2 = algebra.parse("2(y+3)-(2-y)");
+var an2 = a2.eval({y: 5});
+if(eval(ans2.value)==an2){katex.render(algebra.toTex('\\checkmark'),cw2);ma++;}else{katex.render(algebra.toTex('\\times'),cw2);}
+
+var a3 = algebra.parse("3(2a-3)-2(a+3)");
+var an3 = a3.eval({a: -2});
+if(eval(ans3.value)==an3){katex.render(algebra.toTex('\\checkmark'),cw3);ma++;}else{katex.render(algebra.toTex('\\times'),cw3);}
+
+var a4 = algebra.parse("b(b-3)+3b");
+var an4 = a4.eval({b: 2});
+if(eval(ans4.value)==an4){katex.render(algebra.toTex('\\checkmark'),cw4);ma++;}else{katex.render(algebra.toTex('\\times'),cw4);}
+
+var a5 = algebra.parse("x^2 -3x +4");
+var an5 = a5.eval({x: -1});
+if(eval(ans5.value)==an5){katex.render(algebra.toTex('\\checkmark'),cw5);ma++;}else{katex.render(algebra.toTex('\\times'),cw5);}
+
+marks.innerHTML= ' ලකුණු  '+(ma*20)+'%';
+btn1.disabled='disabled';
+}
+
+function reset(){
+ans1.value='';cw1.innerHTML='';
+ans2.value='';cw2.innerHTML=''; 
+ans3.value='';cw3.innerHTML='';
+ans4.value='';cw4.innerHTML='';
+ans5.value='';cw5.innerHTML='';
+marks.innerHTML='';
+btn1.disabled=false;
+}
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>

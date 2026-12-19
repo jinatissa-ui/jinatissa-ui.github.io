@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px;font-size:18px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+td{text-align:right}
+	
+	</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සමීකරණ විසඳිමේ ගණකයක්</h2>
+<p>ඕනෑම සරල සමීකරණයක්  විසඳවා ගනිමු.</p>
+<p><u>යතුරුපුවරුව භාවිතයෙන් පහත දැක්වෙන සංකේත පමණක් යොදන්න.</u></p>
+<ul>
+<li style='color:red'>අඥාතය සඳහා <i>x</i> පමණක් යොදන්න.</li>
+<li>එකතුකිරීමට  +  </li>
+<li>අඩුකිරීමට   - </li>
+<li>ගුණකිරීමට *  සහ  ( )  </li>
+<li> බෙදීමට     / </li>
+<li>භාග සඳහා උදා. 3+ 1/2 + 1/4</li>
+
+
+</ul>
+
+<span id='tx' style='display:none'>5x -2(x+5)=8 </span>
+<input type='text' id='txt' value="" style='width:350px;background:#eeeeff;border:solid thin gray;font-size:14px'/><br><br><button onclick='test()' style='width:200px;'>විසඳන්න</button><button onclick='cl()' style=''>නැවත</button>
+<table border=0 style='font-size:14px' height='100px'>
+
+
+<tr>
+<td id='box1'  ></td></tr>
+<tr>
+<td id='box2'  ></td></tr>
+<tr>
+<td id='box3' ></td></tr>
+
+</table>
+
+<script>
+window.onload=function(){txt.value=tx.innerHTML}
+
+function test(){
+var a1 = (txt.value);
+
+var e = new algebra.parse(a1);
+katex.render(algebra.toTex(a1),box1);
+katex.render(algebra.toTex(e),box2);
+var ans = e.solveFor("x");
+katex.render(algebra.toTex('x='+ans),box3);
+
+box3.style.borderBottom='double';
+}
+function cl(){
+
+box3.style.borderBottom='';
+box1.innerHTML='';box2.innerHTML='';box3.innerHTML='';
+}
+
+
+</script>
+<script>
+</script>
+
+  </body>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{font-size:14px;text-align:center;background:#ddddff;border:solid thin gray;width:30px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>සූත්‍ර උක්ත කිරීම.</h2>
+<p>සූත්‍රයේ ඇති වෙනත් විචලයයක් මුලට ගෙනවිත් සම කිරීම උක්ත කිරීමයි. </p>
+<pre style='font-size:18px'>
+ <span id='spn1'></span> සූත්‍රයේ  <span id='spn'></span> උක්ත කරමු.
+ <span id='spn2'></span>
+&there4; <span id='spn3'></span>
+එලෙසම <span id='sp'></span> උක්ත කරමු.
+&there4; <span id='spn4'></span>
+</pre>
+
+
+<div style='height:200px'>
+<table border=0 style='font-size:16px' >
+<tr><td></td>
+<td> &nbsp; &nbsp; <i>P</i> = <input type='text' id='txt1' size=1 value=40 /></td>
+<td>&nbsp; &nbsp;<i>b</i> = <input type='text' id='txt2' size=1  value=4 /></td>
+<td>&nbsp; &nbsp;<button onclick='test1()' >ආදේශය</button></td>
+</tr>
+<tr><td id='bx1' style='text-align:right'></td>
+<td id='box1' colspan =3></td>
+
+</tr>
+<tr><td id='bx2' style='text-align:right'></td>
+<td colspan=3 id='box2'></td>
+</tr>
+<tr><td id='bx3' style='text-align:right'></td>
+<td colspan=3 id='box3'></td>
+</tr>
+<tr><td id='bx4' style='text-align:right'></td>
+<td colspan=1 id='box4'></td><td></td><td></td>
+</tr>
+</table>
+
+</div>
+
+<script>
+katex.render(algebra.toTex('l'),spn);
+katex.render(algebra.toTex('b'),sp);
+katex.render(algebra.toTex('P=2l+2b'),spn1);
+katex.render(algebra.toTex('2l=P-2b'),spn2);
+katex.render(algebra.toTex('l=\\frac 1 2 P-b'),spn3);
+katex.render(algebra.toTex('b=\\frac 1 2 P-l'),spn4);
+var q='l ='
+katex.render(algebra.toTex(q),bx1);
+var q1='\\frac 1 2 P-b'
+katex.render(algebra.toTex(q1),box1);
+
+function test1(){
+var n1= eval(txt1.value);
+var n2= eval(txt2.value);
+katex.render(algebra.toTex('='),bx2);
+var ans1= '\\frac 1 2 \\times '+n1+'-'+n2 ;
+katex.render(algebra.toTex(ans1),box2);
+
+katex.render(algebra.toTex('='),bx3);
+var ans2=  n1/2 +'- '+  n2 ;
+katex.render(algebra.toTex(ans2),box3);
+katex.render(algebra.toTex('='),bx4);
+var ans3= (n1/2) -  n2 ;
+katex.render(algebra.toTex(ans3),box4);
+box4.style.borderBottom='double';
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+  </body></html>

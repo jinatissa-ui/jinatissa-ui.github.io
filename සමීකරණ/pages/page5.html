@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ආදේශ කර අගය සොයමු.</h2>
+
+<p>
+වීජීය ප්‍රකාශනයක අඥාතයට අගයක්  ආදේශකර එහි අගය සොයමු.</p>
+<p>
+
+මා ළඟ  රු. <i>x</i> තිබුණි.   රු. 5ක් වියදම් වූ පසු ඉතිරි මුදල දක්වන වීජීය ප්‍රකාශනය  ලියන්න. මාළඟ රු. 12 ක් තිබුණි නම් දැන් ඉතිරිව ඇති මුදල සොයන්න.</p>
+<pre style='font-size:18px'>
+ඉතිරි මුදල  = <i>x</i> - 5  
+<i>x</i> = 12 නම්
+<i>x</i> - 5 = 12 - 5 
+      = 7
+</pre>
+<table border=1 width='360px' style='border-collapse:collapse;font-size:13px' >
+<tr><th>&nbsp;</th><th>වීජීය ප්‍රකාශනය</th><th>අඥාතයේ අගය</th><th>ආදේශය</th><th>අගය</th></tr>
+<tr><th>1).</th><th><i>x</i> + 2 </th><th><i>x</i> = <select id='sel1' onchange='select1()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>-1</option>
+<option>-2</option>
+</select></th>
+<th id='bx1' style='font-size:12px'></th>
+<th id='box1' style='color:red'>&nbsp;</th></tr>
+<tr><th>2).</th><th><i>y</i> + 8 </th><th><i>y</i> = <select id='sel2' onchange='select2()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>0</option>
+<option>2</option>
+<option>5</option>
+<option>7</option>
+<option>4</option>
+<option>-3</option>
+<option>-8</option>
+</select></th>
+<th id='bx2' style='font-size:12px'></th>
+<th id='box2' style='color:red'>&nbsp;</th></tr>
+
+<tr><th>3).</th><th><i>p</i> - 5 </th><th><i>p</i> = <select id='sel3' onchange='select3()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>9</option>
+<option>8</option>
+<option>5</option>
+<option>3</option>
+<option>2</option>
+<option>-1</option>
+<option>-2</option>
+</select></th>
+<th id='bx3' style='font-size:12px'></th>
+<th id='box3' style='color:red'>&nbsp;</th></tr>
+
+<tr><th>4).</th><th>7 - <i>x</i></th><th><i>x</i> = <select id='sel4' onchange='select4()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>5</option>
+<option>4</option>
+<option>7</option>
+<option>9</option>
+<option>8</option>
+<option>-1</option>
+<option>-2</option>
+</select></th>
+<th id='bx4' style='font-size:12px'></th>
+<th id='box4' style='color:red'>&nbsp;</th></tr>
+
+<tr><th>5).</th><th>2<i>x</i> -1</th><th><i>x</i> = <select id='sel5' onchange='select5()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>5</option>
+<option>4</option>
+<option>7</option>
+<option>1</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+</select></th>
+<th id='bx5' style='font-size:12px'></th>
+<th id='box5' style='color:red'>&nbsp;</th></tr>
+
+<tr><th>6).</th><th id='q6' style='font-size:12px' >&nbsp;</th><th><i>a</i> = <select id='sel6' onchange='select6()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>8</option>
+<option>6</option>
+<option>4</option>
+<option>2</option>
+<option>1</option>
+<option>0</option>
+<option>-2</option>
+</select></th>
+<th id='bx6' style='font-size:12px'></th>
+<th id='box6' style='color:red'>&nbsp;</th></tr>
+
+<tr><th>7).</th><th><i>x</i> +  3<i>y</i></th><th><i>x</i> = <select id='sel7' onchange='select7()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>5</option>
+<option>4</option>
+<option>3</option>
+<option>1</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+</select>
+<i>y</i> = <select id='sel8' onchange='select8()' style='font-size:14px;border:solid thin gray '>
+<option>?</option>
+<option>5</option>
+<option>4</option>
+<option>3</option>
+<option>1</option>
+<option>0</option>
+<option>-1</option>
+<option>-2</option>
+</select>
+
+</th>
+<th id='bx7' style='font-size:12px'></th>
+<th id='box7' style='color:red'>&nbsp;</th></tr>
+
+</table>
+
+
+
+
+<script>
+katex.render(algebra.toTex('\\frac a 2  + 3'),q6);
+
+function select1(){
+if(sel1.selectedIndex == 0){bx1.innerHTML=''; box1.innerHTML='';}
+var a1 = eval(sel1.value);
+var expr = new Expression("x");
+var expr1 = expr.add(2);
+var ans = expr1.eval({x:a1});
+
+katex.render(algebra.toTex(a1+' + '+ 2 ),bx1);
+katex.render(algebra.toTex(ans),box1);
+
+}
+function select2(){
+if(sel2.selectedIndex==0){bx2.innerHTML=''; box2.innerHTML='';}
+var a1 = eval(sel2.value);
+var expr = new Expression("y");
+var expr1 = expr.add(8);
+var ans = expr1.eval({y:a1});
+katex.render(algebra.toTex(a1+' + '+ 8 ),bx2);
+katex.render(algebra.toTex(ans),box2);
+
+}
+function select3(){
+if(sel3.selectedIndex==0){bx3.innerHTML=''; box3.innerHTML='';}
+var a1 = eval(sel3.value);
+var expr = new Expression("p");
+var expr1 = expr.subtract(5);
+var ans = expr1.eval({p:a1});
+katex.render(algebra.toTex(a1+' - '+ 5),bx3);
+katex.render(algebra.toTex(ans),box3);
+
+}
+
+function select4(){
+if(sel4.selectedIndex==0){bx4.innerHTML=''; box4.innerHTML='';}
+var a1 = eval(sel4.value);
+var expr = new Expression("x");
+var expr1 = expr.subtract(7).multiply(-1);
+var ans = expr1.eval({x:a1});
+if(a1<0){katex.render(algebra.toTex(7 +' - (' +a1+')'),bx4);}
+else{katex.render(algebra.toTex(7 +' - ' +a1),bx4);}
+katex.render(algebra.toTex(ans),box4);
+
+}
+function select5(){
+if(sel5.selectedIndex==0){bx5.innerHTML=''; box5.innerHTML='';}
+var a1 = eval(sel5.value);
+var expr = new Expression("x").multiply(2);
+var expr1 = expr.subtract(1);
+var ans = expr1.eval({x:a1});
+katex.render(algebra.toTex('('+2+'\\times'+a1+') - 1'),bx5);
+katex.render(algebra.toTex(ans),box5);
+
+}
+function select6(){
+if(sel6.selectedIndex==0){bx6.innerHTML=''; box6.innerHTML='';}
+var a1 = eval(sel6.value);
+var expr = new Expression("a").divide(2);
+var expr1 = expr.add(3);
+var ans = expr1.eval({a:a1});
+katex.render(algebra.toTex('('+a1+'\\div'+2+') + 3'),bx6);
+katex.render(algebra.toTex(ans),box6);
+
+}
+function select7(){
+if(sel7.selectedIndex==0){bx7.innerHTML=''; box7.innerHTML='';}
+var a1 = eval(sel7.value);
+var a2 = eval(sel8.value);
+var expr1 = new Expression("x");
+var expr2 = new Expression("y").multiply(3);
+var expr3 = expr1.add(expr2);
+var ans = expr3.eval({x:a1,y:a2});
+katex.render(algebra.toTex(a1+'+('+3+'\\times' +a2+')'),bx7);
+katex.render(algebra.toTex(ans),box7);
+
+}
+function select8(){
+if(sel8.selectedIndex==0){bx7.innerHTML=''; box7.innerHTML='';}
+var a1 = eval(sel7.value);
+var a2 = eval(sel8.value);
+var expr1 = new Expression("x");
+var expr2 = new Expression("y").multiply(3);
+var expr3 = expr1.add(expr2);
+var ans = expr3.eval({x:a1,y:a2});
+katex.render(algebra.toTex(a1+'+('+3+'\\times' +a2+')'),bx7);
+katex.render(algebra.toTex(ans),box7);
+
+}
+</script>
+
+  </body>

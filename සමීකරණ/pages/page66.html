@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	input{font-size:14px;text-align:center;background:#ddddff;border:solid thin gray;width:30px}
+	
+
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>අභ්‍යාස.</h2>
+&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<span id='marks' style='color:red;font-size:18px'></span>
+
+<table border=0 style='font-size:14px;' >
+<tr>
+<td>1).</td>
+<td colspan=2> 
+<span id='box1'></span>&nbsp; &nbsp; <span>මෙහි </span> <span id='t1'></span> &nbsp;උක්ත කරන්න </td>
+<td>&nbsp; </td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan=2>
+<span id='opt11' onclick='op11()' style='background:#ffffcc;padding:5px;cursor:pointer'></span> &nbsp; &nbsp;
+<span id='opt12' onclick='op12()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>&nbsp; &nbsp;
+<span id='opt13' onclick='op13()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>
+</td>
+<td id='cw1' style='color:red;font-size:20px'></td>
+</tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+
+<tr>
+<td>2).</td>
+<td colspan=2> 
+<span id='box2'></span>&nbsp; &nbsp; <span>මෙහි </span> <span id='t2'></span> &nbsp;උක්ත කරන්න </td>
+<td>&nbsp; </td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan=2>
+<span id='opt21' onclick='op21()' style='background:#ffffcc;padding:5px;cursor:pointer'></span> &nbsp; &nbsp;
+<span id='opt22' onclick='op22()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>&nbsp; &nbsp;
+<span id='opt23' onclick='op23()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>
+</td>
+<td id='cw2' style='color:red;font-size:20px'></td>
+</tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr>
+<td>3).</td>
+<td colspan=2> 
+<span id='box3'></span>&nbsp; &nbsp; <span>මෙහි </span> <span id='t3'></span> &nbsp;උක්ත කරන්න </td>
+<td>&nbsp; </td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan=2>
+<span id='opt31' onclick='op31()' style='background:#ffffcc;padding:5px;cursor:pointer'></span> &nbsp; &nbsp;
+<span id='opt32' onclick='op32()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>&nbsp; &nbsp;
+<span id='opt33' onclick='op33()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>
+</td>
+<td id='cw3' style='color:red;font-size:20px'></td>
+</tr>
+
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr>
+<td>4).</td>
+<td colspan=2> 
+<span id='box4'></span>&nbsp; &nbsp; <span>මෙහි </span> <span id='t4'></span> &nbsp;උක්ත කරන්න </td>
+<td>&nbsp; </td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan=2>
+<span id='opt41' onclick='op41()' style='background:#ffffcc;padding:5px;cursor:pointer'></span> &nbsp; &nbsp;
+<span id='opt42' onclick='op42()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>&nbsp; <br>
+<span id='opt43' onclick='op43()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>
+</td>
+<td id='cw4' style='color:red;font-size:20px'></td>
+</tr>
+<tr><td colspan=3>&nbsp;</td></tr>
+<tr>
+<td>5).</td>
+<td colspan=2> 
+<span id='box5'></span>&nbsp; &nbsp; <span>මෙහි </span> <span id='t5'></span> &nbsp;උක්ත කරන්න </td>
+<td>&nbsp; </td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td colspan=2>
+<span id='opt51' onclick='op51()' style='background:#ffffcc;padding:5px;cursor:pointer'></span> &nbsp; &nbsp;
+<span id='opt52' onclick='op52()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>&nbsp; 
+<span id='opt53' onclick='op53()' style='background:#ffffcc;padding:5px;cursor:pointer'></span>
+</td>
+<td id='cw5' style='color:red;font-size:20px'></td>
+</tr>
+<tr><td colspan=3><button onclick='check()'>හරිවැරදි</button> <button onclick='again()'>නැවත</button></td></tr>
+</table>
+
+
+<script>
+katex.render(algebra.toTex('h'),t1);
+katex.render(algebra.toTex('A= \\frac 1 2 lh'),box1);
+katex.render(algebra.toTex('h= \\frac 1 2 al'),opt11);
+katex.render(algebra.toTex('h= \\frac {2A}{l}'),opt12);
+katex.render(algebra.toTex('h= 2Al'),opt13);
+//-------------
+katex.render(algebra.toTex('a'),t2);
+katex.render(algebra.toTex('S= \\frac n 2 (a+l)'),box2);
+katex.render(algebra.toTex('a= \\frac {Sn} {2}-l'),opt21);
+katex.render(algebra.toTex('a= \\frac {2(S-l)}{n}'),opt22);
+katex.render(algebra.toTex('a= \\frac {2S} {n}-l'),opt23);
+
+//-------------
+katex.render(algebra.toTex('x'),t3);
+katex.render(algebra.toTex('y= mx+c'),box3);
+katex.render(algebra.toTex('x= \\frac {y} {m}-c'),opt31);
+katex.render(algebra.toTex('x= \\frac {y-c}{m}'),opt32);
+katex.render(algebra.toTex('x= my+c'),opt33);
+
+//-------------
+katex.render(algebra.toTex('C'),t4);
+katex.render(algebra.toTex('F= \\frac 9 5 C +32'),box4);
+katex.render(algebra.toTex('C= \\frac {5} {9}(F-32)'),opt41);
+katex.render(algebra.toTex('C= \\frac {5}{9}F-32'),opt42);
+katex.render(algebra.toTex('C= (\\frac {F-32}{5})\\times9'),opt43);
+//-------------
+katex.render(algebra.toTex('r'),t5);
+katex.render(algebra.toTex('A= \\pi r^2'),box5);
+katex.render(algebra.toTex('r= \\frac {A} {\\pi ^2}'),opt51);
+katex.render(algebra.toTex('r= \\frac {\\sqrt{A}}{\\pi}'),opt52);
+katex.render(algebra.toTex('r= \\sqrt{\\frac {A}{\\pi})}'),opt53);
+
+var c1,c2,c3,c4,c5;
+function op11(){
+opt12.style.display='none';
+opt13.style.display='none'
+}
+function op12(){
+opt11.style.display='none';
+opt13.style.display='none'
+c1=1;
+}
+function op13(){
+opt12.style.display='none';
+opt11.style.display='none'
+}
+//------------
+function op21(){
+opt22.style.display='none';
+opt23.style.display='none'
+}
+function op22(){
+opt21.style.display='none';
+opt23.style.display='none'
+
+}
+function op23(){
+opt22.style.display='none';
+opt21.style.display='none'
+c2=1;
+}
+//------------
+function op31(){
+opt32.style.display='none';
+opt33.style.display='none'
+}
+function op32(){
+opt31.style.display='none';
+opt33.style.display='none'
+c3=1;
+}
+function op33(){
+opt32.style.display='none';
+opt31.style.display='none'
+
+}
+//------------
+function op41(){
+opt42.style.display='none';
+opt43.style.display='none'
+c4=1;
+}
+function op42(){
+opt41.style.display='none';
+opt43.style.display='none'
+
+}
+function op43(){
+opt42.style.display='none';
+opt41.style.display='none'
+
+}
+//------------
+function op51(){
+opt52.style.display='none';
+opt53.style.display='none'
+
+}
+function op52(){
+opt51.style.display='none';
+opt53.style.display='none'
+
+}
+function op53(){
+opt52.style.display='none';
+opt51.style.display='none'
+c5=1;
+}
+var mark=0;
+function check(){
+if(c1==1){katex.render(algebra.toTex('\\checkmark'),cw1);
+mark++;}else{katex.render(algebra.toTex('\\times'),cw1)}
+if(c2==1){katex.render(algebra.toTex('\\checkmark'),cw2);mark++;}else{katex.render(algebra.toTex('\\times'),cw2)}
+if(c3==1){katex.render(algebra.toTex('\\checkmark'),cw3);mark++;}else{katex.render(algebra.toTex('\\times'),cw3)}
+if(c4==1){katex.render(algebra.toTex('\\checkmark'),cw4);mark++;}else{katex.render(algebra.toTex('\\times'),cw4)}
+if(c5==1){katex.render(algebra.toTex('\\checkmark'),cw5);mark++;}else{katex.render(algebra.toTex('\\times'),cw5)}
+marks.innerHTML=mark*20 +'%';
+}
+
+function again(){
+location.reload();
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+  </body></html>

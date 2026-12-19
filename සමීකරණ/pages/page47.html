@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<script src="../katex/katex.js"></script>
+
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.css'>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  </head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	
+	span{font-size:14px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>සමගාමී සමීකරණ  විසඳීම.</h2>
+<p>&nbsp; &nbsp; &nbsp; එක් අඥාතයකවත් සංගුණක සමාන නැති අවස්ථාවලදී සමීකරණ විසඳීම සඳහා  එක් අඥාතයක සංගුණක සම කළ යුතු වේ .
+</p>
+<pre style='font-size:18px;color:blue'>
+5<i>x</i> - 3<i>y</i>  =  9   ----- <span id='num1'></span>
+3<i>x</i> + 2<i>y</i>  = 13   ----- <span id='num2'></span>
+<i>y</i> අඥාතයේ සංගුණක සම කිරීම සඳහා  
+<span id='num3'></span>
+10<i>x</i> - 6<i>y</i> = 18   ----- <span id='num4'></span>
+ 9<i>x</i> + 6<i>y</i> = 13   ----- <span id='num5'></span>
+ _______________  <span id='num6'></span>
+19<i>x</i>      = 57 (<i>y</i> අඥාතය ඉවත් විය.)
+     &there4; <i>x</i> = 3
+  <i>x</i> = 3 <span id='num7'></span> සමීකරණයට ආදේශ කරමු.
+15  - 3<i>y</i> = 9
+     -3<i>y</i> = -6
+     &there4; <i>y</i> = 2
+<u> <i>x</i> = 3   <i>y</i> = 2 </u>
+</pre>
+<p></p>
+
+<script>
+katex.render(algebra.toTex('\\text{\\textcircled 1}'),num1);
+katex.render(algebra.toTex('\\text{\\textcircled 2}'),num2);
+katex.render(algebra.toTex('\\text{\\textcircled 1} \\times 2    \\space , \\space \\text{\\textcircled 2 }\\times 3'),num3);
+katex.render(algebra.toTex('\\text{\\textcircled 3}'),num4);
+katex.render(algebra.toTex('\\text{\\textcircled 4}'),num5);
+katex.render(algebra.toTex('\\text{\\textcircled 3} + \\text{\\textcircled 4 }'),num6);
+
+katex.render(algebra.toTex('\\text{\\textcircled 1}'),num7);
+</script>
+
+
+
+
+
+<script>
+
+
+</script>
+
+  </body>
