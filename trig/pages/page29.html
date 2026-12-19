@@ -1,0 +1,546 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+.btn3{font-size:12px;height:22px}
+</style>
+<script>
+
+
+
+
+</script>
+</head>
+<body >
+
+
+
+<p class='div1'>&nbsp; &nbsp; &nbsp; සිරස්තලයේ පරිමාණ  රූප අඳිමු.</p>
+<p style='font-size:16px' id="qq">1). කණුවට 5m දුරින් සිට එහි මුදුන දකින ආරෝහණ කෝණය 39&deg; නම් කණුවේ උස(h) සොයන්න. <font color='red'>පරිමාණය  1 : 100</font> යොදන්න.</p>
+
+
+
+
+
+<svg width='380px' height='345px' id="svg1" style=""
+
+>
+
+
+<circle cx=111 cy=310 r=20 fill='none' stroke='black' id='manang' />
+
+
+<rect x=82 y=285 width=60 height=25 fill="white" id="cover1"/>
+<rect x=82 y=310 width=60 height=25 fill="white" id="cover2"/>
+
+<line x1=111 y1=310 x2=-350 y2=310 stroke="#f88" id='mang' />
+<line x1=35 y1=310 x2=338 y2=310 stroke="#ddd" id='mlevel' />
+<text x=95 y=15 style='font-size:16;fill:#00f'  id='txtang' ></text>
+<text x=260 y=18 fill='red' id='cwa' ></text>
+<text x=165 y=35 style='font-size:20;fill:#f00'  id='marks' ></text>
+<rect x=0 y=0 width=35 height=350 fill="white" />
+
+<g id="ruler" style=''  transform='translate(-10,10)'>
+<rect x=10 y=300 height=80 width=396  style="stroke:gray; fill:none;"/>
+<rect x=10 y=332 height=18 width=396  style="stroke:none; fill:#ddddff;fill-opacity: 0.3;  "/>
+<text x=40 y=330 >0 &nbsp; &nbsp; &nbsp; 1 &nbsp; &nbsp; &nbsp;  2 &nbsp; &nbsp; &nbsp; &nbsp;3 &nbsp; &nbsp; &nbsp; &nbsp;4 &nbsp; &nbsp; &nbsp; &nbsp;5 &nbsp; &nbsp; &nbsp; 6 &nbsp;   &nbsp; &nbsp; 7  &nbsp; &nbsp; &nbsp; &nbsp;8 &nbsp; &nbsp; &nbsp; 9 &nbsp; &nbsp; &nbsp; 10</text>
+
+<text x=40 y=357 >0 &nbsp; &nbsp; &nbsp; 1 &nbsp; &nbsp; &nbsp;  2 &nbsp; &nbsp; &nbsp; &nbsp;3 &nbsp; &nbsp; &nbsp; &nbsp;4 &nbsp; &nbsp; &nbsp; &nbsp;5 &nbsp; &nbsp; &nbsp; 6 &nbsp;   &nbsp; &nbsp; 7  &nbsp; &nbsp; &nbsp; &nbsp;8 &nbsp; &nbsp; &nbsp; 9 &nbsp; &nbsp; &nbsp; 10</text>
+<text x=50 y=342  style='font-size:12;fill:#aaa'>cm</text>
+
+</g>
+
+
+<use xlink:href="#ruler" x=-345 y=-355 transform="rotate(-90)"/>
+
+
+
+
+<use xlink:href="#ruler" x=-345 y=28 transform="rotate(-90)"/>
+<line x1=35 y1=310 x2=35 y2=235 stroke-width=3 stroke='red' id='bld' />
+
+<circle cx=111 cy=310 r=4 fill='#222' id='man' stroke='blue'/>
+
+<line x1=111 y1=310 x2=111 y2=310 stroke-width=2 stroke='#aaa' id='mh' />
+<text x=40 y=280 id="hh" fill='#aaa'> h = 2cm</text>
+<text x=50 y=305 id="bb" fill='#aaa'> b = 2cm</text>
+<text x=260 y=320 id="hh2" fill='#aaa'> </text>
+
+<text x=105 id='cwh' fill='red'></text>
+<text y=300 id='cwb' fill='red'></text>
+<text x=300 id='cwh2' fill='red'></text>
+</svg>
+<script>
+for(i=45;i<430; i=i+37.8){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",i);
+a.setAttribute("y1",300);
+a.setAttribute("x2",i);
+a.setAttribute("y2",320);
+a.setAttribute("stroke","gray");
+ruler.appendChild(a);
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",360);
+b.setAttribute("x2",i);
+b.setAttribute("y2",380);
+b.setAttribute("stroke","gray");
+ruler.appendChild(b);
+
+}
+for(i=45;i<425; i=i+3.78){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",i);
+a.setAttribute("y1",300);
+a.setAttribute("x2",i);
+a.setAttribute("y2",310);
+a.setAttribute("stroke","gray");
+ruler.appendChild(a);
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",370);
+b.setAttribute("x2",i);
+b.setAttribute("y2",380);
+b.setAttribute("stroke","gray");
+ruler.appendChild(b);
+}
+
+for(i=64;i<425; i=i+37.8){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",i);
+a.setAttribute("y1",300);
+a.setAttribute("x2",i);
+a.setAttribute("y2",315);
+a.setAttribute("stroke","gray");
+ruler.appendChild(a);
+
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",365);
+b.setAttribute("x2",i);
+b.setAttribute("y2",380);
+b.setAttribute("stroke","gray");
+ruler.appendChild(b);
+
+}
+</script>
+<table border=1 id='tab1' style='border-collapse:collapse;width:360px'>
+<tr><th>
+කණුව</th>
+<th  id='manh'>නිරීක්ෂකයා ගේ උස නොගන්න</th>
+<th  style="">කෝණය</th>
+</tr>
+<tr><td>
+<button onclick="bup()" class='btn3'>&#8679;</button><button onclick="bdown()" class='btn3'>&#8681;</button></td>
+
+<td id="box1" style=""><button onclick="mup()" class='btn3'>&#8679;</button><button onclick="mdown()" class='btn3'>&#8681;</button><button onclick="mright()" class='btn3'>&#8680;</button><button onclick="mleft()" class='btn3'>&#8678;</button></td>
+
+
+<td  style=""><button onclick="aup()" class='btn3'>&#8679;</button><button onclick="adown()" class='btn3'>&#8681;</button></td>
+
+</tr>
+
+
+
+</table>
+<button class='btn2' style='width:80px' onclick='nxt()'  id='b1' disabled >වෙනත්</button>&nbsp;&nbsp;<button class='btn2' style='width:80px' onclick='check()' id='b2'>හරිවැරදි</button><span id="q1">&nbsp;කණුවේ උස = </span><input type='text' class='tx' id='ans1' /><span id='unit' >m</span>
+<span id="cw" style='color:red'></span>
+
+<script>
+var ma=0;
+var m1=0;var m2=0;var m3=0;var m4=0;var m5=0;var m6=0;var m7=0;var m8=0;var m9=0;var m5=10;var tot=0;
+var n=1;var s="";
+function nxt(){n++;if(n>11){n=1;window.location.reload();}
+b2.disabled=false;b1.disabled=true;
+n1=0;n2=0;n3=0;n4=0;ma=0;
+marks.innerHTML="";
+cwh.innerHTML="";cwb.innerHTML="";
+cwa.innerHTML="";cw.innerHTML="";
+ans1.value="";txtang.innerHTML="";
+cwh2.innerHTML="";
+bld.setAttribute("y2",235);
+hh.innerHTML="h = 2cm";
+hh.setAttribute("y",280);
+man.setAttribute("cx",111);
+man.setAttribute("cy",310);
+bb.innerHTML="b = 2cm";
+bb.setAttribute("x",50);
+hh2.setAttribute("y2",320);
+mh.setAttribute("y2",310);
+
+mh.setAttribute("x1",111);
+mh.setAttribute("x2",111);
+hh2.innerHTML="";
+mlevel.setAttribute("y2",310);
+mlevel.setAttribute("y1",310);
+mang.setAttribute("y2",310);
+mang.setAttribute("y1",310);
+mang.setAttribute("x1",111);
+
+cover1.setAttribute("x",82);
+cover1.setAttribute("y",285);
+cover2.setAttribute("x",82);
+cover2.setAttribute("y",310);
+
+manang.setAttribute("cx",111);
+manang.setAttribute("cy",310);
+mang.setAttribute("transform","rotate(0, 111,310)");
+cover1.setAttribute("transform","rotate(0, 111,310)");
+cover2.setAttribute("transform","rotate(0, 111,310)");
+
+
+if(n==1){
+qq.innerHTML="1). කණුවට 5m දුරින් සිට එහි මුදුන දකින ආරෝහණ කෝණය 39&deg; නම් කණුවේ උස(h) සොයන්න.  පරිමාණය " +"1 :100".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; කණුවේ උස = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==2){
+qq.innerHTML="2). 12m ක් උස කණුවක පාමුළ සිට එක්තරා දුරක සිට කණුවේ මුදුන පෙනෙන ආරෝහණ කෝණය 60&deg;. එම දුර(b) සොයන්න. පරිමාණය " +"1 :200".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; පාමුළ සිට දුර = ";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==3){
+qq.innerHTML="3). කණුවට 3m දුරින් සිට එහි මුදුන දකින ආරෝහණ කෝණය 41&deg; නම් කණුවේ උස(h) සොයන්න.  පරිමාණය " +"1 :50".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; කණුවේ උස = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==4){
+qq.innerHTML="4). 17.5m ක් උස කණුවක පාමුළ සිට එක්තරා දුරක සිට කණුවේ මුදුන පෙනෙන ආරෝහණ කෝණය 45&deg;. එම දුර සොයන්න. පරිමාණය " +"1 :500".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; පාමුළ සිට දුර = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==5){
+qq.innerHTML="5). 12m ක් උස කණුවක පාමුළ සිට 9m දුරක සිට කණුවේ මුදුන පෙනෙන ආරෝහණ කෝණය  සොයන්න. පරිමාණය " +"1 :300".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; ආරෝහණ &#8737; =";
+unit.innerHTML="&deg;";
+}
+if(n==6){
+qq.innerHTML="6). කණුවට 4m දුරින් සිට 1.5m ක් උස නිරීක්ෂකයා එහි මුදුන දකින ආරෝහණ කෝණය 45&deg; නම් කණුවේ උස සොයන්න.  පරිමාණය " +"1 :100".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; කණුවේ උස = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස ගන්න";
+}
+if(n==7){
+qq.innerHTML="7). කණුවට 15m දුරින් ඇති 18m උස කුළුණක් මත සිට කණුව මුදුන දකින අවරෝහණ කෝණය 22&deg; නම් කණුවේ උස සොයන්න.  පරිමාණය " +"1 :300".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; කණුවේ උස = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==8){
+qq.innerHTML="8).  20m උස කණුවට 16m දුරින් ඇති  කුළුණක් මත සිට කණුව පාමුළ දකින අවරෝහණ කෝණය 37&deg; නම් කුළුණට වඩා කණුව කොපමණ උසද?.  පරිමාණය " +"1 :400".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; වැඩි  උස = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==9){
+qq.innerHTML="9).  15m උස කණුවට යම් දුරකින්  ඇති  27m උස කුළුණක් මත සිට කණුව මුදුන දකින අවරෝහණ &#8737; 22&deg; නම් කුළුණත් කණුවත් අතර දුර සොයන්න.  පරිමාණය " +"1 :600".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; අතර දුර = ";
+unit.innerHTML="m";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==10){
+qq.innerHTML="10).  3.6m උස කණුවට 3.6m දුරකින්  ඇති  5.2m උස කුළුණක් මත සිට කණුව මුදුන දකින අවරෝහණ කෝණය  සොයන්න.  පරිමාණය " +"1 :80".fontcolor('red')+" යොදන්න.";
+q1.innerHTML="&nbsp; අවරෝහණ &#8737; = ";
+unit.innerHTML="&deg;";
+manh.innerHTML="නිරීක්ෂකයා ගේ උස නොගන්න";
+}
+if(n==11){
+svg1.style.display="none";
+tab1.style.display="none";
+q1.innerHTML="";unit.innerHTML="";cw.innerHTML="";
+b2.style.display="none";
+ans1.style.display="none";
+b1.innerHTML="නැවතත්";b1.disabled=false;
+s="<table style='fon-size:16px'><tr><th colspan=2>ඔබේ ලකුණු තත්ත්වය.</th></tr>";
+for(i=1;i<11;i++){
+s+="<tr><td>ප්‍රශ්න අංක "+i+"</td><td style='text-align:right'>"+eval("m"+i)+"%</td></tr>";
+tot+=eval("m"+i);
+}
+s+="<tr><td></td><td></td></tr><tr><th>මුළු ලකුණු</th><td style='color:red;text-align:right;font-size:20px'>"+(tot/10)+"%</td></tr></table>";
+qq.innerHTML=s;
+
+}
+}
+
+function check(){
+b1.disabled=false;b2.disabled=true;
+if(n==1){
+if(ans1.value==4){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 4cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+20;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 5cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+20; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(n4==39){cwa.innerHTML="&check;";ma=ma+20;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%"; m1=ma;
+}
+//-----q2
+else if(n==2){
+if(ans1.value==7){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 6cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+20;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 3.5cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+20; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(n4==60){cwa.innerHTML="&check;";ma=ma+20;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m2=ma;
+}
+//-----q3
+else if(n==3){
+if(ans1.value==2.6){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 5.2cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+20;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 6cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+20; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(n4==41){cwa.innerHTML="&check;";ma=ma+20;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m3=ma;
+}
+//-----q4
+else if(n==4){
+if(ans1.value==17.5){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 3.5cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+20;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 3.5cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+20; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(n4==45){cwa.innerHTML="&check;";ma=ma+20;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m4=ma;
+}
+//-----q5
+else if(n==5){
+if(ans1.value==53){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 4cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+20;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 3cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+20; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(n4==53){cwa.innerHTML="&check;";ma=ma+20;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m5=ma;
+}
+//-----q6
+else if(n==6){
+if(ans1.value==5.5){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 5.5cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+15;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 4cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+15; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(hh2.innerHTML=="h2 = 1.5cm"){cwh2.innerHTML="&check;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);ma=ma+15; }else{cwh2.innerHTML="&cross;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);}
+
+if(n4==45){cwa.innerHTML="&check;";ma=ma+15;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m6=ma;
+}
+//-----q7
+else if(n==7){
+if(ans1.value==12){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 4cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+15;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 5cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+15; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(hh2.innerHTML=="h2 = 6cm"){cwh2.innerHTML="&check;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);ma=ma+15; }else{cwh2.innerHTML="&cross;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);}
+
+if(n4==-22){cwa.innerHTML="&check;";ma=ma+15;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m7=ma;
+}
+//-----q8
+else if(n==8){
+if(ans1.value==8){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 5cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+15;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 4cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+15; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(hh2.innerHTML=="h2 = 3cm"){cwh2.innerHTML="&check;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);ma=ma+15; }else{cwh2.innerHTML="&cross;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);}
+
+if(n4==-37){cwa.innerHTML="&check;";ma=ma+15;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m8=ma;
+}
+
+//-----q9
+else if(n==9){
+if(ans1.value==30){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 2.5cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+15;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 5cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+15; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(hh2.innerHTML=="h2 = 4.5cm"){cwh2.innerHTML="&check;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);ma=ma+15; }else{cwh2.innerHTML="&cross;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);}
+
+if(n4==-22){cwa.innerHTML="&check;";ma=ma+15;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m9=ma;
+}
+
+else if(n==10){
+if(ans1.value==24){cw.innerHTML="&check;";ma=ma+40;}else{cw.innerHTML="&cross;"}
+
+if(hh.innerHTML=="h = 4.5cm"){cwh.innerHTML="&check;";cwh.setAttribute('y',hh.getAttribute('y')); ma=ma+15;}else{cwh.innerHTML="&cross;";cwh.setAttribute('y',hh.getAttribute('y'));}
+
+if(bb.innerHTML=="b = 4.5cm"){cwb.innerHTML="&check;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);ma=ma+15; }else{cwb.innerHTML="&cross;";cwb.setAttribute('x',eval(bb.getAttribute('x'))+60);}
+
+if(hh2.innerHTML=="h2 = 6.5cm"){cwh2.innerHTML="&check;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);ma=ma+15; }else{cwh2.innerHTML="&cross;";cwh2.setAttribute('y',eval(hh2.getAttribute('y'))+18);}
+
+if(n4==-24){cwa.innerHTML="&check;";ma=ma+15;}else{cwa.innerHTML="&cross;"}
+marks.innerHTML=ma+"%";m10=ma;
+}
+
+}
+
+//----building---
+var n1=0;
+function bup(){
+n1--;if(n1<-60){n1=-60}
+bld.setAttribute("y2",235+n1*3.78);
+hh.innerHTML="h = "+((2)-(n1/10))+"cm";
+hh.setAttribute("y",280+n1*1.89);
+}
+function bdown(){
+n1++;if(n1>0){n1=0}
+bld.setAttribute("y2",235+n1*3.78);
+hh.innerHTML="h = "+((2)-(n1/10))+"cm";
+hh.setAttribute("y",280+n1*1.89);
+}
+//--------------man
+var n2=0;
+function mup(){
+n2--;if(n2<-70){n2=-70}
+
+cover1.setAttribute("y",285+n2*3.78);
+cover2.setAttribute("y",310+n2*3.78);
+manang.setAttribute("cy",310+n2*3.78);
+
+man.setAttribute("cy",310+n2*3.78);
+mang.setAttribute("y2",310+n2*3.78);
+mang.setAttribute("y1",310+n2*3.78);
+mlevel.setAttribute("y2",310+n2*3.78);
+mlevel.setAttribute("y1",310+n2*3.78);
+mh.setAttribute("y2",310+n2*3.78);
+
+hh2.setAttribute("y",320+n2*1.89);
+hh2.innerHTML="h2 = "+(0-n2/10)+"cm";
+
+mang.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+if(n4<0){
+cover2.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+}else{
+cover1.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+}
+
+
+}
+function mdown(){
+n2++;if(n2>0){n2=0;}
+
+cover1.setAttribute("y",285+n2*3.78);
+cover2.setAttribute("y",310+n2*3.78);
+
+
+manang.setAttribute("cy",310+n2*3.78);
+
+man.setAttribute("cy",310+n2*3.78);
+mang.setAttribute("y2",310+n2*3.78);
+mang.setAttribute("y1",310+n2*3.78);
+mlevel.setAttribute("y2",310+n2*3.78);
+mlevel.setAttribute("y1",310+n2*3.78);
+mh.setAttribute("y2",310+n2*3.78);
+mang.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+hh2.setAttribute("y",320+n2*1.89);
+hh2.innerHTML="h2 = "+(0-n2/10)+"cm";
+if(n4<0){
+cover2.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+}else{
+cover1.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+}
+if(n2>-1){hh2.innerHTML="";}
+}
+
+var n3=0;
+function mleft(){
+n3--;if(n3<0){n3=0}
+
+cover1.setAttribute("x",82+n3*3.78);
+cover2.setAttribute("x",82+n3*3.78);
+
+manang.setAttribute("cx",111+n3*3.78);
+man.setAttribute("cx",111+n3*3.78);
+mh.setAttribute("x1",111+n3*3.78);
+mh.setAttribute("x2",111+n3*3.78);
+
+mang.setAttribute("x1",man.getAttribute('cx'));
+mang.setAttribute("y1",man.getAttribute('cy'));
+mang.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+if(n4<0){
+cover2.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+}else{
+cover1.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+}
+
+
+bb.innerHTML="b = "+((2)+(n3/10))+"cm";
+bb.setAttribute("x",50+n3*1.89);
+
+}
+function mright(){
+n3++;if(n3>60){n3=60}
+cover1.setAttribute("x",82+n3*3.78);
+cover2.setAttribute("x",82+n3*3.78);
+manang.setAttribute("cx",111+n3*3.78);
+man.setAttribute("cx",111+n3*3.78);
+mh.setAttribute("x1",111+n3*3.78);
+mh.setAttribute("x2",111+n3*3.78);
+mang.setAttribute("x1",man.getAttribute('cx'));
+mang.setAttribute("y1",man.getAttribute('cy'));
+mang.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+if(n4<0){
+cover2.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+}else{
+cover1.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+}
+
+bb.innerHTML="b = "+((2)+(n3/10))+"cm";
+bb.setAttribute("x",50+n3*1.89);
+
+}
+//----- angale
+var n4=0;
+function aup(){
+n4++;if(n4>80){n4=80}
+mang.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+if(n4<0){
+cover2.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");txtang.innerHTML="අවරෝහණ කෝණය &nbsp;&nbsp; "+n4*-1+"&deg;";
+}else{
+cover1.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+txtang.innerHTML="ආරෝහණ කෝණය &nbsp;&nbsp; "+n4+"&deg;";
+}
+
+}
+
+function adown(){
+n4--;if(n4<-80){n4=-80}
+mang.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+
+if(n4<0){
+cover2.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")"); txtang.innerHTML="අවරෝහණ කෝණය  &nbsp;&nbsp;"+n4*-1+"&deg;";
+}else{
+cover1.setAttribute("transform","rotate("+n4+", "+man.getAttribute('cx')+", "+man.getAttribute('cy')+")");
+txtang.innerHTML="ආරෝහණ කෝණය &nbsp;&nbsp;"+n4+"&deg;";
+}
+
+}
+</script>
+
+
+</body>

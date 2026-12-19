@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7054d8">
+<meta name="description" content="සිංහලෙන් ගණිතය ඉගෙන ගන්නා අන්තර්ක්‍රියාකාරී පොත">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/app-192.png">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: sans-serif;
+    background-color: #fff3cc;
+  }
+  body {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(5px, 1.8vmin, 16px);
+    background-image:
+      radial-gradient(circle, rgba(255, 190, 65, 0.42) 2px, transparent 2.5px),
+      linear-gradient(135deg, #fff5d5 0%, #d8f4ff 52%, #f6e5ff 100%);
+    background-size: 30px 30px, cover;
+  }
+  body::before {
+    content: "✦   ✿   ✧   ★   ✦   ✿   ✧   ★   ✦";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    color: #eea933;
+    opacity: 0.34;
+    font-size: clamp(22px, 5vw, 48px);
+    letter-spacing: clamp(12px, 5vw, 72px);
+    line-height: 2.1;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    transform: rotate(-8deg) scale(1.2);
+  }
+  .book-container {
+    width: 100%;
+    max-width: 500px;
+    height: 100%;
+    max-height: 760px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgba(75, 58, 126, 0.18);
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    overflow: hidden;
+  }
+  #box {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    text-align: left;
+    overflow: hidden;
+    position: relative;
+    padding: 6px;
+  }
+  .cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* කලින් තිබූ contain වෙනුවට මෙය යොදන්න */
+  display: block;
+}
+  #frm {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+  .toc-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #003366;
+  }
+  .toc-list {
+  padding-left: 46px; /* කලින් තිබූ 20px වෙනුවට වැඩි අගයක් (උදා: 32px - 40px) දෙන්න */
+  margin: 0;
+}
+  .toc-item {
+  cursor: pointer;
+  width: 100%;
+  padding: 7px 6px 7px 24px; /* ඉහළ, දකුණ, යට, වම (වම් padding එක 14px කළෙමි) */
+  margin-bottom: 2px;
+  border-radius: 4px;
+  list-style-type: decimal;
+  font-size: 15px;
+}
+  .nav-bar {
+    flex-shrink: 0;
+    background: linear-gradient(100deg, #f8eaff, #e6f4ff);
+    padding: 7px 4px;
+    display: flex;
+    justify-content: center; /* බොත්තම් විහිදී නොයා මැද එක ළඟ තබයි */
+    align-items: center;
+    gap: clamp(2px, 1vw, 8px);
+    border-top: 1px solid #ded5f5;
+  }
+  .imgbtn {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .nav-control,
+  .sound-toggle {
+    display: inline-flex;
+    flex: 0 1 44px;
+    width: 44px;
+    min-width: 36px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #503b95;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-control:hover,
+  .sound-toggle:hover {
+    background: rgba(112, 84, 216, 0.12);
+  }
+  .nav-control:focus-visible,
+  .sound-toggle:focus-visible {
+    outline: 3px solid #7054d8;
+    outline-offset: 1px;
+  }
+  .sound-toggle {
+    font-size: 22px;
+  }
+  .install-app {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: min(360px, calc(100vw - 20px));
+  }
+  #install-app-button {
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #503b95;
+    color: #fff;
+    font: inherit;
+    font-weight: bold;
+    box-shadow: 0 3px 12px rgba(35, 25, 70, 0.24);
+    cursor: pointer;
+  }
+  #install-app-button:focus-visible {
+    outline: 3px solid #7054d8;
+    outline-offset: 2px;
+  }
+  #install-help {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #ded5f5;
+    border-radius: 10px;
+    background: #fff;
+    color: #29233d;
+    font-size: 14px;
+    line-height: 1.45;
+    box-shadow: 0 3px 12px rgba(35, 25, 70, 0.18);
+  }
+  @supports (height: 100dvh) {
+    html, body {
+      height: 100dvh;
+    }
+  }
+  @media (max-width: 360px) {
+    .nav-bar {
+      gap: 2px;
+      padding-right: 2px;
+      padding-left: 2px;
+    }
+    .nav-control,
+    .sound-toggle {
+      flex-basis: 40px;
+      width: 40px;
+      height: 40px;
+    }
+    .imgbtn {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  @media (max-height: 520px) {
+    .nav-bar {
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+    .nav-control,
+    .sound-toggle {
+      height: 38px;
+    }
+  }
+</style>
+</head>
+<body onload='lod()'>
+<div class="install-app">
+  <button id="install-app-button" type="button">Install App</button>
+  <p id="install-help" role="status" hidden></p>
+</div>
+
+<script>
+var n = 0; // 0 = පිටකවරය, 1 = පටුන, 2 සිට 61 = පිටු
+var maxPages = 61;
+var flipAudio;
+var soundsEnabled = false;
+
+var ar = [
+  'දිශා.', 'තිරස් හා සිරස්තල.', 'දිගංශය', 'පරිමාණ රූප.', 
+  'ආරෝහණ හා අවරෝහණ කෝණ.', 'ත්‍රිකෝණමිතිය.', 'ටෑන් අනුපාතය.', 
+  'සයින් අනුපාතය.', 'කෝසයින් අනුපාතය.', 'ගැටළු විසඳීම.'
+];
+var ar2 = [3, 11, 17, 23, 27, 31, 34, 40, 46, 57];
+
+function fitIframeContent(iframe) {
+  try {
+    var doc = iframe.contentDocument || iframe.contentWindow.document;
+    if (!doc || !doc.body) return;
+
+    doc.documentElement.style.overflow = 'hidden';
+    doc.body.style.overflow = 'hidden';
+    doc.body.style.margin = '0';
+
+    var contentWidth = doc.documentElement.scrollWidth || doc.body.scrollWidth;
+    var contentHeight = doc.documentElement.scrollHeight || doc.body.scrollHeight;
+    var boxWidth = iframe.clientWidth;
+    var boxHeight = iframe.clientHeight;
+
+    if (contentWidth > 0 && contentHeight > 0 && boxWidth > 0 && boxHeight > 0) {
+      var scaleX = boxWidth / contentWidth;
+      var scaleY = boxHeight / contentHeight;
+      var scale = Math.min(scaleX, scaleY, 1) * 0.98;
+
+      doc.body.style.transformOrigin = 'top center';
+      doc.body.style.transform = 'scale(' + scale + ')';
+      doc.body.style.width = (boxWidth / scale) + 'px';
+    }
+  } catch (e) {
+    // file:// මාදිලියේදී ඇතැම් බ්‍රවුසරවල iframe ඇතුළත වෙනස්කම් සීමා විය හැක
+  }
+}
+
+function showPage() {
+  var box = document.getElementById("box");
+  box.innerHTML = "";
+
+  if (n == 0) {
+    box.innerHTML = "<img src='images/bac.png' class='cover-img' />";
+  } 
+  else if (n == 1) {
+    var html = "<div class='toc-title'><br><br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; පටුන<br><br></div><ul class='toc-list'>";
+    for (var i = 0; i < ar.length; i++) {
+      html += "<li class='toc-item' onmousemove='contmove(this)' onmouseout='contout(this)' onclick='contclick(this)' tabIndex='" + ar2[i] + "'>" + ar[i] + " (පිටුව " + ar2[i] + ")</li>";
+    }
+    html += "</ul>";
+    box.innerHTML = html;
+  } 
+  else if (n >= 2) {
+    box.innerHTML = "<iframe id='frm' src='pages/page" + n + ".html' scrolling='no' onload='fitIframeContent(this)'></iframe>";
+  }
+}
+
+window.addEventListener('resize', function() {
+  var frm = document.getElementById('frm');
+  if (frm) {
+    fitIframeContent(frm);
+  }
+});
+
+function lod() {
+  n = 0;
+  flipAudio = document.getElementById('page-flip-sound');
+  showPage();
+}
+
+function nxt() {
+  if (n < maxPages) {
+    n += 1;
+    showPage();
+    playPageFlipSound();
+  }
+}
+
+function bac() {
+  if (n > 0) {
+    n -= 1;
+    showPage();
+    playPageFlipSound();
+  }
+}
+
+function first() {
+  if (n !== 0) {
+    n = 0;
+    showPage();
+    playPageFlipSound();
+  }
+}
+
+function last() {
+  if (n !== maxPages) {
+    n = maxPages;
+    showPage();
+    playPageFlipSound();
+  }
+}
+
+function toggleSound() {
+  soundsEnabled = !soundsEnabled;
+  var button = document.getElementById('sound-toggle');
+  button.textContent = soundsEnabled ? '🔊' : '🔇';
+  button.setAttribute('aria-pressed', String(soundsEnabled));
+  button.setAttribute('aria-label', soundsEnabled ? 'ශබ්දය අක්‍රිය කරන්න' : 'ශබ්දය ක්‍රියාත්මක කරන්න');
+  button.title = soundsEnabled ? 'ශබ්දය අක්‍රිය කරන්න' : 'ශබ්දය ක්‍රියාත්මක කරන්න';
+}
+
+function playPageFlipSound() {
+  if (!soundsEnabled || !flipAudio) return;
+  flipAudio.currentTime = 0;
+  var playback = flipAudio.play();
+  if (playback && typeof playback.catch === 'function') {
+    playback.catch(function(error) {
+      console.warn('පිටු පෙරළීමේ ශබ්දය වාදනය කළ නොහැකි විය.', error);
+    });
+  }
+}
+
+function contmove(me) {
+  me.style.backgroundColor = '#ddd';
+}
+
+function contout(me) {
+  me.style.backgroundColor = 'transparent';
+}
+
+function contclick(me) {
+  var destination = parseInt(me.getAttribute("tabIndex"), 10);
+  if (destination !== n) {
+    n = destination;
+    showPage();
+    playPageFlipSound();
+  }
+}
+
+function test() {
+  location.reload();
+}
+
+function cls() {
+  window.close();
+}
+</script>
+
+<div class="book-container">
+  <div id="box" role="region" aria-label="පොතේ පිටු"></div>
+  <nav class="nav-bar" aria-label="පොත් පාලක">
+    <button class="nav-control" type="button" onclick="first()" title="මුලට" aria-label="පළමු පිටුවට යන්න">
+      <img src="images/first.png" class="imgbtn" alt="" aria-hidden="true">
+    </button>
+    <button class="nav-control" type="button" onclick="bac()" title="ආපසු" aria-label="පෙර පිටුවට යන්න">
+      <img src="images/back.png" class="imgbtn" alt="" aria-hidden="true">
+    </button>
+    <button class="nav-control" type="button" onclick="nxt()" title="ඉදිරියට" aria-label="ඊළඟ පිටුවට යන්න">
+      <img src="images/next.png" class="imgbtn" alt="" aria-hidden="true">
+    </button>
+    <button class="nav-control" type="button" onclick="last()" title="අගට" aria-label="අවසන් පිටුවට යන්න">
+      <img src="images/last.png" class="imgbtn" alt="" aria-hidden="true">
+    </button>
+    <button id="sound-toggle" class="sound-toggle" type="button" onclick="toggleSound()" aria-label="ශබ්දය ක්‍රියාත්මක කරන්න" aria-pressed="false" title="ශබ්දය ක්‍රියාත්මක කරන්න">🔇</button>
+    <button class="nav-control" type="button" onclick="test()" title="අළුත් පොතක්" aria-label="පොත නැවත අරඹන්න">
+      <img src="images/first.png" class="imgbtn" alt="" aria-hidden="true">
+    </button>
+    <button class="nav-control" type="button" onclick="cls()" title="ඉවත්වීම" aria-label="ඉවත්වීම">
+      <img src="images/clos.png" class="imgbtn" alt="" aria-hidden="true">
+    </button>
+  </nav>
+  <audio id="page-flip-sound" src="images/flip.wav" preload="auto"></audio>
+  <script>
+    var deferredInstallPrompt = null;
+    var installAppButton = document.getElementById('install-app-button');
+    var installHelp = document.getElementById('install-help');
+
+    function showInstallInstructions() {
+      var userAgent = navigator.userAgent;
+      var instructions;
+
+      if (/iPhone|iPad|iPod/i.test(userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        instructions = 'In Safari, tap Share, then Add to Home Screen.';
+      } else if (/Android/i.test(userAgent) && /Firefox/i.test(userAgent)) {
+        instructions = 'In Firefox for Android, open the menu and choose Install or Add to Home screen.';
+      } else if (/Android/i.test(userAgent)) {
+        instructions = 'In Chrome or Edge for Android, open the browser menu and choose Install app or Add to Home screen.';
+      } else if (/Edg|Chrome/i.test(userAgent)) {
+        instructions = 'In Chrome or Edge, use the install icon in the address bar or choose Install app from the browser menu.';
+      } else {
+        instructions = 'Open your browser menu and choose Add to Home Screen or Install this site as an app, if available.';
+      }
+
+      installHelp.textContent = instructions;
+      installHelp.hidden = false;
+    }
+
+    window.addEventListener('beforeinstallprompt', function(event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+    });
+
+    installAppButton.addEventListener('click', async function() {
+      if (!deferredInstallPrompt) {
+        showInstallInstructions();
+        return;
+      }
+
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        await promptEvent.prompt();
+        var choice = await promptEvent.userChoice;
+        if (choice.outcome === 'dismissed') showInstallInstructions();
+      } catch (error) {
+        console.error('The app install prompt could not be opened.', error);
+        showInstallInstructions();
+      }
+    });
+
+    window.addEventListener('appinstalled', function() {
+      installHelp.hidden = true;
+      installAppButton.textContent = 'App Installed';
+      installAppButton.disabled = true;
+    });
+
+    window.addEventListener('load', function() {
+      var isLocalhost = /^(localhost|127(?:\.\d{1,3}){3}|\[::1\])$/.test(location.hostname);
+      if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && !isLocalhost)) return;
+      navigator.serviceWorker.register('./sw.js').catch(function(error) {
+        console.error('Offline support could not be started.', error);
+      });
+    });
+  </script>
+</div>
+
+</body>
+</html>

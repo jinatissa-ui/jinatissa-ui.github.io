@@ -1,0 +1,175 @@
+﻿<html>
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+<link rel='stylesheet' href='../css/mystyle.css' />
+</head>
+<body>
+
+<style>span{font-family:Courier New</style>
+<p class='div0'>&nbsp; &nbsp; &nbsp; ත්‍රිකෝණමිතික අනුපාත.  සයින්(sin)අනුපාතය.</p>
+
+<p>&nbsp; &nbsp; ඍජුකෝණී ත්‍රිකෝණයේ සුළුකෝණයක විශාලත්වය එහි සම්මුඛ පාදය හා කර්ණයේ දිග අතර අනුපාතයට  පිහිටයි. මෙම අනුපාතය එම කෝණයේ සයින් අනුපාතයයි.</p>
+
+<svg width=380 height=300> 
+
+ <text x=30 y=30 fill='blue' id='txtang' >BAC&#8737; = 30&deg;</text>
+ 
+<g id='grid'></g>
+<script>
+for(i=1;i<390; i=i+30){
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i);
+b.setAttribute("y1",0);
+b.setAttribute("x2",i);
+b.setAttribute("y2",300);
+b.setAttribute("stroke","#eee");
+grid.appendChild(b);
+}
+for(i=1;i<300; i=i+30){
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",0);
+a.setAttribute("y1",i);
+a.setAttribute("x2",360);
+a.setAttribute("y2",i);
+a.setAttribute("stroke","#eee");
+grid.appendChild(a);
+}
+var l=0;var dig, tn;var n=0;var m=0; var ac, ac2;
+var tang=30;
+var ar=new Array(30,40,45,50,60);
+var ar2=new Array(20,30,40,50,100);
+
+function nxt(){
+g1.innerHTML="";m=m+4;
+n=n+7.5;if(n>240){
+n=0;m=0;
+}
+baset.setAttribute('x',25+(m/3));
+baset.setAttribute('y',210-(m/3));
+ht.setAttribute('x',122+(n));
+
+
+
+base.setAttribute('x2',120+n);
+bt.setAttribute('x',120+n);
+ct.setAttribute('x',120+n);
+ct.setAttribute('y',180-(m));
+dig=(3.14159265358979) / 180 ;
+l=((base.getAttribute('x2'))-(base.getAttribute('x1')))/30;
+tn=Math.tan(tang*dig);
+ac=Math.sqrt(l*l + (240-(240-(l*tn)))*(240-(240-(l*tn)))).toFixed(1);
+
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute('x1', base.getAttribute('x2'));
+a.setAttribute('y1', 240);
+a.setAttribute('x2', base.getAttribute('x2'));
+a.setAttribute('y2', 240-(l*tn*30));
+a.setAttribute('stroke', 'blue');
+g1.appendChild(a);
+hypot.setAttribute('x2',base.getAttribute('x2'))
+hypot.setAttribute('y2',240-(l*tn*30))
+
+ab.innerHTML=ac;
+bc.innerHTML=(240-(240-(l*tn))).toFixed(1);
+
+ans.innerHTML=((240-(240-(l*tn)))/Math.sqrt(l*l + (240-(240-(l*tn)))*(240-(240-(l*tn))))).toFixed(2);
+
+baset.innerHTML=ac+'cm';
+ht.innerHTML=(240-(240-(l*tn))).toFixed(1)+'cm';
+ht.setAttribute('y',220-m/2);
+
+var hh=hypot.getAttribute('y2');
+ct.setAttribute('y',hh);
+
+}
+//-------------
+var num=1;
+function nxt2(){
+
+
+num++;if(num>5){num=1; m=1;}
+
+m=ar2[num-1];
+tang=ar[num-1];
+g1.innerHTML="";
+baset.setAttribute('x',45-(m/4));
+baset.setAttribute('y',210-(m/3));
+ht.setAttribute('x',122+(n));
+
+
+
+base.setAttribute('x2',120+n);
+bt.setAttribute('x',120+n);
+ct.setAttribute('x',120+n);
+ct.setAttribute('y',180-(m));
+dig=(3.14159265358979) / 180 ;
+l=((base.getAttribute('x2'))-(base.getAttribute('x1')))/30;
+tn=Math.tan(tang*dig);
+ac=Math.sqrt(l*l + (240-(240-(l*tn)))*(240-(240-(l*tn)))).toFixed(1);
+
+var a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute('x1', base.getAttribute('x2'));
+a.setAttribute('y1', 240);
+a.setAttribute('x2', base.getAttribute('x2'));
+a.setAttribute('y2', 240-(l*tn*30));
+a.setAttribute('stroke', 'blue');
+g1.appendChild(a);
+hypot.setAttribute('x2',base.getAttribute('x2'))
+hypot.setAttribute('y2',240-(l*tn*30))
+
+ab.innerHTML=ac;
+bc.innerHTML=(240-(240-(l*tn))).toFixed(1);
+
+ans.innerHTML=((240-(240-(l*tn)))/Math.sqrt(l*l + (240-(240-(l*tn)))*(240-(240-(l*tn))))).toFixed(2);
+
+baset.innerHTML=ac+'cm';
+ht.innerHTML=(240-(240-(l*tn))).toFixed(1)+'cm';
+ht.setAttribute('y',220-m/2);
+
+var hh=hypot.getAttribute('y2');
+ct.setAttribute('y',hh);
+
+aang.innerHTML=ar[num-1]+"&deg;";
+txtang.innerHTML="BAC&#8737; = "+ar[num-1]+"&deg;";
+if(num==2){apath.setAttribute("d"," M 70 210 A 50 50 0 0 1 80 241");}
+else if(num==3){apath.setAttribute("d","M 67 207 A 50 50 0 0 1 80 240");
+}
+else if(num==4){apath.setAttribute("d","M 64 203 A 50 50 0 0 1 80 241");
+}
+else if(num==5){apath.setAttribute("d","M 57 198 A 50 50 0 0 1 80 241");
+}
+else{apath.setAttribute("d","M 74 216 A 50 50 0 0 1 80 240");
+}
+ans2.innerHTML="sin "+ar[num-1]+"&deg; = "+ans.innerHTML;
+}
+
+
+
+</script>
+<line x1=30 y1=240 x2=120 y2=240 stroke='blue' id='base'/>
+<line x1=30 y1=240 x2=120 y2=189.8 stroke='blue'  id='hypot'/>
+<g id='g1' ><line x1=120 y1=240 x2=120 y2=189.8 stroke='blue' id='base'/></g>
+<text x=15 y=260 fill='black' >A</text>
+<text x=130 y=260 fill='black' id='bt' >B</text>
+<text x=130 y=185 fill='black' id='ct' >C</text>
+<text x=45 y=210 fill='black' id='baset' font-family='arial' font-size=10>3.4cm</text>
+<text x=122 y=220 fill='black' id='ht' font-family='arial' font-size=10 >1.7cm</text>
+
+<text x=50 y=238 font-size=12 id='aang' > 30&deg;</text>
+<path id='apath'  d=" M 74 216 A 50 50 0 0 1 80 240" fill='none' stroke='black'/>
+
+</svg>
+
+<table border=0 width=360>
+<tr><th style='border-bottom:solid thin'>ස.පා.</th><th rowspan=2>=</th><th style='border-bottom:solid thin'>BC</th><th rowspan=2>=</th>    <th style='border-bottom:solid thin'><span id='bc'>1.7</span></th><th rowspan=2>=</th><th rowspan=2><span id='ans'>0.5</span></th><th rowspan=2 style="border:solid thin red"><span id='ans2'>sin 30&deg; = 0.5</span></th></tr>
+<tr><th>කර්ණ.</th><th>AC</th>       <th><span id='ab'>3.4</span></th>    </tr>
+</table>
+                
+  <button onclick='nxt()'
+class='btn2'>sin අනුපාතය</button> <button onclick='nxt2()'
+class='btn2'>වෙනත් කෝණ</button>     
+  
+
+</body>
+</html>

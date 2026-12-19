@@ -1,0 +1,159 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body >
+
+
+
+<p class='div1'>&nbsp; &nbsp; &nbsp; දිගංශය මැනීමට කෝණ මනුවක් .</p>
+
+<table><tr><td>
+<svg width='380px' height='400px' id="svg1" style="" >
+<text x=5 y=15 fill="#0000bf">N</text>
+<line x1=10 y1=20 x2=10 y2= 70 stroke='black' />
+<line x1=10 y1=20 x2=5 y2= 25 stroke='black' />
+<line x1=10 y1=20 x2=15 y2= 25 stroke='black' />
+ <image x=30 y=-10 width=50 height=50  xlink:href="../images/gate.png"  />
+ <image x=330 y=0 width=50 height=50  xlink:href="../images/garaj.png"  />
+<image x=340 y=250 width=50 height=50  xlink:href="../images/tree.png"  />
+<image x=270 y=340 width=50 height=50  xlink:href="../images/well.png"  />
+<image x=40 y=340 width=50 height=50  xlink:href="../images/tower.png"  />
+<g id="g1" transform="translate(160,-30)scale(0.8)rotate(90 180 180)" >
+<path d="M50 330 A30,30 0 1,1 450,330 "  style='stroke:gray;fill:none'/>
+<path d="M50 330 A30,30 0 1,0 450,330Z "  style='stroke:gray;fill:none'/>
+<defs>
+<path d="M80 330 A30,30 0 1,1 420,330Z " id="tp" />
+</defs>
+<text x="0px" y="0px" style="font-size:12px">
+      <textPath xlink:href="#tp" >
+      0 &nbsp; &nbsp; &nbsp;&nbsp;10 &nbsp; &nbsp; &nbsp; 20 &nbsp; &nbsp; &nbsp; 30 &nbsp; &nbsp; &nbsp; 40&nbsp; &nbsp; &nbsp; 50&nbsp;&nbsp; &nbsp; &nbsp; 60&nbsp;&nbsp; &nbsp; &nbsp; 70&nbsp; &nbsp; &nbsp;  80 &nbsp; &nbsp; &nbsp;&nbsp;  90 &nbsp &nbsp; 100 &nbsp;&nbsp; 110 &nbsp; &nbsp; 120 &nbsp; &nbsp; 130 &nbsp;  &nbsp;140&nbsp; &nbsp;  150 &nbsp;  &nbsp; 160&nbsp; &nbsp; 170
+    &nbsp; 18
+ </textPath>
+    </text>
+
+<defs>
+<path d="M73 330 A30,30 0 1,0 427,330 " id="tp3" />
+</defs>
+<text x="0px" y="0px" style="font-size:12px">
+      <textPath xlink:href="#tp3" >
+      &nbsp; &nbsp; &nbsp; &nbsp;  350 &nbsp; &nbsp; 340 &nbsp; &nbsp; 330 &nbsp; &nbsp;320&nbsp;&nbsp;  &nbsp; 310&nbsp; &nbsp;&nbsp; 300&nbsp; &nbsp;&nbsp;&nbsp;  290&nbsp; &nbsp; 280 &nbsp;  &nbsp; 270 &nbsp;&nbsp; 260&nbsp;  &nbsp; 250&nbsp;&nbsp; &nbsp; 240&nbsp; &nbsp; &nbsp;&nbsp;230 &nbsp;&nbsp;   &nbsp;220&nbsp; &nbsp; &nbsp;210&nbsp;  &nbsp; 200 &nbsp; &nbsp; &nbsp;190&nbsp; &nbsp; &nbsp;   0
+    
+ </textPath>
+    </text>
+
+
+
+<path d="M200 330 A30,30 0 1,1 300,330 "  style='stroke:gray;fill:none'/>
+<path d="M200 330 A30,30 0 1,0 300,330 "  style='stroke:gray;fill:none'/>
+
+</g>
+<circle cx=184 cy=170 r=3 fill='black' />
+<path d="M180,340 180,2 Q184,0 188,2 188,2 188,340 Q184,345 180,340 Q184,335  188,340Z   " stroke="black" fill="none" id="strow"/>
+<image x=170 y=340 width=30 height=30  xlink:href="../images/eye.png" id="eye" />
+</svg>
+</td></tr><tr><th><span id='box'>කරකවමින් රූප දෙස බලන්න.</span></th></tr>
+
+<tr><th><button class='btn2' style='width:30px' onclick='ang1()' id='bt1' title="දක්ෂිණාවර්තව" >&orarr;</button> --- <button class='btn2' style='width:30px' onclick='ang2()' id='bt2' title="වාමාවර්තව" >&olarr;</button></th></tr>
+</table>
+
+
+
+<script>
+var a="";
+for(i=0;i<190; i=i+10){
+a=document.createElementNS('http://www.w3.org/2000/svg','line');
+a.setAttribute("x1",200);
+a.setAttribute("y1",330);
+a.setAttribute("x2",94);
+a.setAttribute("y2",330);
+a.setAttribute("stroke","gray");
+a.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(a);
+}
+var b="";
+for(i=0;i<180; i=i+5){
+b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",70);
+b.setAttribute("y1",330);
+b.setAttribute("x2",54);
+b.setAttribute("y2",330);
+b.setAttribute("stroke","gray");
+b.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(b);
+}
+var c="";
+for(i=0;i<180; i=i+1){
+c=document.createElementNS('http://www.w3.org/2000/svg','line');
+c.setAttribute("x1",60);
+c.setAttribute("y1",330);
+c.setAttribute("x2",54);
+c.setAttribute("y2",330);
+c.setAttribute("stroke","gray");
+c.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(c);
+}
+var d="";
+for(i=190;i<360; i=i+10){
+d=document.createElementNS('http://www.w3.org/2000/svg','line');
+d.setAttribute("x1",200);
+d.setAttribute("y1",330);
+d.setAttribute("x2",94);
+d.setAttribute("y2",330);
+d.setAttribute("stroke","gray");
+d.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(d);
+}
+var e="";
+for(i=180;i<360; i=i+5){
+e=document.createElementNS('http://www.w3.org/2000/svg','line');
+e.setAttribute("x1",70);
+e.setAttribute("y1",330);
+e.setAttribute("x2",54);
+e.setAttribute("y2",330);
+e.setAttribute("stroke","gray");
+e.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(e);
+}
+var f="";
+for(i=180;i<360; i=i+1){
+f=document.createElementNS('http://www.w3.org/2000/svg','line');
+f.setAttribute("x1",60);
+f.setAttribute("y1",330);
+f.setAttribute("x2",54);
+f.setAttribute("y2",330);
+f.setAttribute("stroke","gray");
+f.setAttribute("transform","rotate("+i+",250,330)");
+g1.appendChild(f);
+}
+var n=0;
+function ang1(){
+n++;if(n>360){n=0}
+strow.setAttribute("transform","rotate("+n+" 184, 170)");
+eye.setAttribute("transform","rotate("+n+" 184, 170)");
+if(n==50){box.innerHTML="050&deg;ක දිගංශයකින් ගරාජය".fontcolor("blue"); }
+else if(n==120){box.innerHTML="120&deg;ක දිගංශයකින් ගස".fontcolor("blue");}
+else if(n==150){box.innerHTML="150&deg;ක දිගංශයකින් ළිඳ".fontcolor("blue");}
+else if(n==210){box.innerHTML="210&deg;ක දිගංශයකින් විදුලි කනුව".fontcolor("blue");}
+else if(n==320){box.innerHTML="320&deg;ක දිගංශයකින් ගේට්ටුව".fontcolor("blue");}
+else{box.innerHTML="කරකවමින් රූප දෙස බලන්න.".fontcolor("black");}
+}
+function ang2(){
+n--;if(n<0){n=360}
+strow.setAttribute("transform","rotate("+n+" 184, 170)");
+eye.setAttribute("transform","rotate("+n+" 184, 170)");
+if(n==50){box.innerHTML="050&deg;ක දිගංශයකින් ගරාජය".fontcolor("blue");}
+else if(n==120){box.innerHTML="120&deg;ක දිගංශයකින් ගස".fontcolor("blue");}
+else if(n==150){box.innerHTML="150&deg;ක දිගංශයකින් ළිඳ".fontcolor("blue");}
+else if(n==210){box.innerHTML="210&deg;ක දිගංශයකින් විදුලි කනුව".fontcolor("blue");}
+else if(n==320){box.innerHTML="320&deg;ක දිගංශයකින් ගේට්ටුව".fontcolor("blue");}
+else{box.innerHTML="කරකවමින් රූප දෙස බලන්න.".fontcolor("black");}
+}
+</script>
+
+
+</body>
