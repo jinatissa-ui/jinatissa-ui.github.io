@@ -1,0 +1,100 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body onmousemove="mmov(event)">
+
+
+
+<p class='div1'>  &nbsp; &nbsp; &nbsp; ප්‍රධාන දිශා හතර අනුව දෙයක් හෝ කෙනෙක් තිබෙන හෝ සිටින දිශාව කියමු.</p>
+<p>සත්තු වත්තේ සතුන් සිටින්නේ ළමයාට කුමන දිශාවෙන් දැයි බලන්න.</p>
+
+<img src='../images/boy1.gif' id='pic' style='position:absolute;top:260px;left:150px;height:50px;width:50px;border:solid thin;border-radius:30px'/>
+<img src='../images/tiger1.gif' id='pic1'style='position:absolute;top:180px;left:130px;height:60px'/>
+<img src='../images/deer31.gif' id='pic2'style='position:absolute;top:250px;left:240px;height:60px'/>
+<img src='../images/monkey1.gif' id='pic3'style='position:absolute;top:250px;left:60px;height:70px'/>
+<img src='../images/elephant1.gif' id='pic4'style='position:absolute;top:320px;left:140px'/>
+<svg width='50px' height='60px' style='position:absolute;top:160px;left:280px'>
+<text x=20 y=10 stroke='blue'>උ</text>
+<path d="M25,20 22,30 28,30Z" stroke:'none'/>
+<line x1=25 y1=28 x2=25 y2=50 stroke='black' />
+</svg>
+
+<div style='position:absolute;top:400px'>
+<table width='360px'><tr>
+<th><span style='font-size:15px;'>උතුරින්</span></th>
+<th><span style='font-size:15px;'>දකුණින්</span></th>
+<th><span style='font-size:15px;'> නැගෙනහිරින්</span></th>
+<th><span style='font-size:15px;'>බස්නාහිරින්</span></th></tr>
+<tr><td><select id='sel1' onchange='selec1()'>
+<option>?</option>
+<option>අලියා</option>
+<option>කොටියා</option>
+<option>මුවා</option>
+<option>වඳුරා</option>
+</select></td><td>
+<select id='sel2' onchange='selec2()'>
+<option>?</option>
+<option>අලියා</option>
+<option>කොටියා</option>
+<option>මුවා</option>
+<option>වඳුරා</option>
+</select></td><td>
+<select id='sel3' onchange='selec3()'>
+<option>?</option>
+<option>අලියා</option>
+<option>කොටියා</option>
+<option>මුවා</option>
+<option>වඳුරා</option>
+</select></td><td>
+<select id='sel4' onchange='selec4()'>
+<option>?</option>
+<option>අලියා</option>
+<option>කොටියා</option>
+<option>මුවා</option>
+<option>වඳුරා</option>
+</select></td></tr>
+<tr><th id='box1'>&nbsp;</th><th id='box2'>&nbsp;</th><th id='box3'>&nbsp;</th><th id='box4'>&nbsp;</th></tr>
+
+
+</table></div>
+<script>
+
+var c,w; 
+c="<svg width='30px' height='30px'><g transform='translate(5,5)scale(0.5)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
+w="<svg width='30px' height='30px'><g transform='translate(5,5)scale(0.5)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
+var num=0;
+function selec1(){
+if(sel1.selectedIndex==2){
+box1.innerHTML=c;
+pic1.src='../images/tiger.gif';num++;
+}else{box1.innerHTML=w}
+if(num==4){pic.src='../images/boy.gif';}
+}
+function selec2(){
+if(sel2.selectedIndex==1){
+box2.innerHTML=c;
+pic4.src='../images/elephant.gif';num++;
+}else{box2.innerHTML=w}
+if(num==4){pic.src='../images/boy.gif';}
+}
+function selec3(){
+if(sel3.selectedIndex==3){
+box3.innerHTML=c;
+pic2.src='../images/deer3.gif';num++;
+}else{box3.innerHTML=w}
+if(num==4){pic.src='../images/boy.gif';}
+}
+function selec4(){
+if(sel4.selectedIndex==4){
+box4.innerHTML=c;
+pic3.src='../images/monkey.gif';num++;
+}else{box4.innerHTML=w}
+if(num==4){pic.src='../images/boy.gif';}
+}
+</script>
+</body>

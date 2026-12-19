@@ -1,0 +1,157 @@
+﻿
+<html>
+<head>
+
+
+<link rel='stylesheet' href='../css/mystyle.css' />
+</head>
+<body onload='lod()'>
+
+<style>span{font-family:Courier New}
+.tt{
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;background:#efe;
+}
+.dd{
+  position: -webkit-sticky;
+  position: sticky;
+  left: 0;background:#efe;
+}
+
+</style>
+<p class='div0'>&nbsp; &nbsp;සයින් හා කෝසයින් අතර සම්බන්ධය.</p>
+
+<script>
+function lod(){lod1()}
+var l=0;var dig, tn;
+
+var col=0;var s='';var s2='';
+function lod1(){
+dig=(3.14159265358979) / 180 ;
+s="<table border=1 id='tab' style='border-collapse : collapse;font-size:12px'   ><tr><th class='tt'></th>";
+for(i=0; i<7;i++){
+s+="<th style='cursor:pointer' onclick='kala(this)' title='"+(i)+"' class='tt'  >"+(i*10)+"&prime; </th>";
+
+
+}
+for(i=0; i<10;i++){
+
+s+="<th class='tt' id='k"+i+"'>"+(i)+"&prime;</th>";
+
+}
+
+s+="</tr>";
+for(d=0; d<90; d++){
+
+s += "<tr id='tr"+d+"'><th  class='dd' style='cursor:pointer' onclick='ang(this)' id='td"+d+"'>"+d+"</th><td >"+Math.sin(d*dig).toFixed(4)+"</td><td >"+Math.sin((d+1/6)*dig).toFixed(4)+"</td><td >"+Math.sin((d+1/3)*dig).toFixed(4)+"</td><td >"+Math.sin((d+1/2)*dig).toFixed(4)+"</td><td >"+Math.sin((d+2/3)*dig).toFixed(4)+"</td><td >"+Math.sin((d+5/6)*dig).toFixed(4)+"</td><td id='c"+d+"'>"+Math.sin((d+1/1)*dig).toFixed(4)+"</td><th bgColor='#fee' >"+(89-d)+"</th><td id='p1"+d+"'>"+((Math.sin((d+1/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p2"+d+"'>"+((Math.sin((d+2/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p3"+d+"'>"+((Math.sin((d+3/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p4"+d+"'>"+((Math.sin((d+4/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p5"+d+"'>"+((Math.sin((d+5/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p6"+d+"'>"+((Math.sin((d+6/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p7"+d+"'>"+((Math.sin((d+7/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p8"+d+"'>"+((Math.sin((d+8/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td><td id='p9"+d+"'>"+((Math.sin((d+9/60)*dig)-Math.sin(d*dig)).toFixed(4)*10000).toFixed(0)+"</td></tr>"  ;
+
+}
+
+s+="<tr bgColor='#fee'><th></th>";
+
+for(i=6; i>-1;i--){
+s+="<th style='cursor:pointer'    >"+(i*10)+"&prime; </th>";
+
+}
+for(i=0; i<10;i++){
+
+s+="<th  id='j"+i+"'>"+(i)+"&prime;</th>";
+
+}
+
+
+sin.innerHTML=s +"</tr></table>";
+//c89.innerHTML="&infin;";
+for(i=85;i<90;i++){
+eval('p1'+i).innerHTML="";
+eval('p2'+i).innerHTML="";
+eval('p3'+i).innerHTML="";
+eval('p4'+i).innerHTML="";
+eval('p5'+i).innerHTML="";
+eval('p6'+i).innerHTML="";
+eval('p7'+i).innerHTML="";
+eval('p8'+i).innerHTML="";
+eval('p9'+i).innerHTML="";
+
+}
+
+//sin.scrollTop=n*22;
+
+k0.innerHTML='';
+j0.innerHTML='';
+
+}
+
+
+
+var a,b,c;
+var des=0;
+var n=0;
+function nxt(){
+lod1();
+
+a=2+Math.floor(Math.random()*87);
+
+sin.scrollTop=(a-1)*18;
+
+
+eval('tr'+a).bgColor="#bfb";
+eval('tr'+(a-1)).bgColor="pink";
+tab.rows[a+1].cells[1].bgColor='red';
+tab.rows[a].cells[7].bgColor='red';
+var ans=tab.rows[a+1].cells[1].innerHTML;
+box1.innerHTML= "sin "+a+"&deg;";
+box2.innerHTML= "cos "+(90-a)+"&deg; = "+ans;
+}
+
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+  <table><tr><td>              
+ <svg width='130px' height='115px'>
+ <g transform='translate(-30,-10)scale(0.6)'>
+ <line fill="none" id="svg_2" opacity="0.95" stroke="#000000" x1="200" x2="200" y1="40" y2="200"/>
+  <line fill="none" id="svg_3" opacity="0.95" stroke="#000000" x1="100" x2="200" y1="200" y2="200"/>
+  <line fill="none" id="svg_4" opacity="0.95" stroke="#000000" x1="200" x2="100" y1="40" y2="200"/>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_5" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="206.5" xml:space="preserve" y="38.40625">P</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_6" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="210" xml:space="preserve" y="205">Q</text>
+  <text fill="#000000" font-family="serif" font-size="20" id="svg_7" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="87.5" xml:space="preserve" y="208.40625">R</text>
+  <line fill="none" id="svg_8" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="190.5" x2="190.5" y1="198.40625" y2="190.40625"/>
+  <line fill="none" id="svg_10" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="190.25" x2="199.75" y1="190.25" y2="190.25"/>
+  <text fill="#000000" font-family="serif" font-size="18" id="svg_11" opacity="0.95" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="125" xml:space="preserve" y="195.25">60&deg;</text>
+  </g>
+ </svg>
+ </td><td>
+ <table style='font-family:Courier New;'>
+ <tr><td>RPQ&ang; &nbsp; &nbsp;=</td><td> 90&deg;</td><td> - 60&deg; = 30&deg;</td></tr>
+ <td rowspan=2>sin 60&deg; =</td><td style='border-bottom:solid thin'>PQ</td><td></td></tr>
+ <tr><td>PR</td><td></td></tr>
+ <td rowspan=2>cos 30&deg; =</td><td style='border-bottom:solid thin'>PQ</td><td></td></tr>
+ <tr><td>PR</td><td></td></tr>
+ <tr style='color:blue'><td>&therefore; sin 60&deg;</td><td>=</td><td>cos 30&deg;</td></tr>
+ </table>
+ </td>
+ </tr></table>
+ <span>මෙම අනුපාත  එකම වගුවක දැක්විය හැක.</span><br><br>
+ <span style='padding:2px;background:#efe;border:solid thin'>සයින් වගුව - මධ්‍යන්‍ය අන්තර එකතු කරන්න.</span><br><br>
+ <div id='sin' style=' width:370px;height:130px;overflow:scroll;font-family:Courier New;border:solid thin'></div><br>
+ <span style='padding:2px;background:#fee;border:solid thin'>කෝසයින් වගුව - මධ්‍යන්‍ය අන්තර අඩු කරන්න.</span><br><br>
+ <table style='font-family:Courier New;'>
+ <tr><th><button onclick='nxt()' class='btn2' id='b1'>වෙනත්</button>&nbsp; &nbsp; </th><th id='box1' style='border-bottom:double'>sin <i>&theta;</i></th><th style='border-bottom:double'>=</th>
+ <th id='box2' style='border-bottom:double'>cos (90&deg; - <i>&theta;</i>)</th></tr></table>
+ 
+</body>
+</html>

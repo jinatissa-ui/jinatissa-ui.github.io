@@ -1,0 +1,25 @@
+{
+  "name": "සිංහල ගණිත පොත",
+  "short_name": "ගණිත පොත",
+  "description": "සිංහලෙන් ගණිතය ඉගෙන ගන්නා අන්තර්ක්‍රියාකාරී පොත",
+  "lang": "si",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff3cc",
+  "theme_color": "#7054d8",
+  "icons": [
+    {
+      "src": "icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
