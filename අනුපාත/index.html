@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#c8232c"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>අනුපාත හා සමානුපාත</title>
+<meta name="claude:search" content="Sinhala interactive school maths book on ratio and proportion for grades 6 to 11. Each page has worked examples, step-by-step reveals and random practice questions with sounds and stars. Colourful, phone-friendly, installable as a web app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;800&display=swap">
+<style>
+/* Layout: one tall book frame, scrolling page card, bottom nav row. Palette: sky ground, ink navy, three section colours (coral, teal, violet), sun yellow for definitions. */
+:root{
+  --bg:#e6f1ff;--card:#ffffff;--ink:#1b2350;--mut:#56608f;--line:#d5dff2;
+  --c0:#f0563f;--c1:#0e9f8e;--c2:#6c4df0;--sec:var(--c0);
+  --box:#fff1a8;--boxink:#4a3a00;--ok:#14935f;--bad:#dc3a45;--sun:#ffc830;
+  --soft:#f3f7ff;--shadow:0 10px 30px rgba(27,35,80,.14);
+  --font:'Noto Sans Sinhala','Iskoola Pota','Nirmala UI','Noto Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1230;--card:#181f46;--ink:#eef1ff;--mut:#a6b0dc;--line:#2c3566;
+  --c0:#ff7a63;--c1:#2dd4bf;--c2:#9a85ff;--box:#4a4018;--boxink:#ffe58a;--ok:#3ddc97;--bad:#ff6b73;--soft:#202957;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1230;--card:#181f46;--ink:#eef1ff;--mut:#a6b0dc;--line:#2c3566;
+  --c0:#ff7a63;--c1:#2dd4bf;--c2:#9a85ff;--box:#4a4018;--boxink:#ffe58a;--ok:#3ddc97;--bad:#ff6b73;--soft:#202957;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;
+  padding-block:0;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px));overflow:hidden}
+.app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding-block:8px}
+.frame{flex:1;min-height:0;position:relative;background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;border:3px solid var(--sec)}
+.pg{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px 16px 28px;-webkit-overflow-scrolling:touch;animation:in .28s ease-out}
+.pg.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+h2{margin:0 0 12px;font-size:1.35rem;font-weight:800;line-height:1.4;display:flex;gap:10px;align-items:center;text-wrap:balance}
+h2 .no{flex:none;min-width:2.2rem;height:2.2rem;border-radius:50%;background:var(--sec);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800}
+p{margin:.5em 0}
+.box{background:var(--box);color:var(--boxink);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:600}
+.blue{color:var(--c2)}
+.mut{color:var(--mut);font-size:.9rem}
+.eqs{display:grid;gap:4px;margin:8px 0;font-variant-numeric:tabular-nums}
+.eqs div{background:var(--soft);border-radius:10px;padding:6px 12px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.eqs small{color:var(--mut);font-size:.85em}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 3px}
+.fr>:first-child{border-bottom:2px solid currentColor;padding-bottom:1px}
+.btn{font:inherit;font-weight:800;border:0;cursor:pointer;color:#fff;background:var(--sec);padding:9px 20px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.22);min-height:44px;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn.alt{background:var(--sun);color:#3a2d00}
+.btn[disabled]{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.in{font:inherit;width:3.6em;max-width:100%;text-align:center;padding:3px 4px;border-radius:9px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:38px;font-variant-numeric:tabular-nums}
+.in.w{width:5.4em}.in.ww{width:7em}
+.in:focus{outline:3px solid var(--sun);border-color:var(--sun)}
+.in.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.in.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.ex{margin-top:18px;border:2px dashed var(--sec);border-radius:18px;padding:12px 12px 14px;background:var(--soft)}
+.exh{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--sec);margin-bottom:6px}
+.cnt{display:flex;gap:10px;font-size:.95rem}.cnt u{text-decoration:none}
+.cnt .g{color:var(--ok)}.cnt .r{color:var(--bad)}
+.exq{display:grid;gap:10px}
+.q{display:block;line-height:2.3}
+.q>.n{font-weight:800;color:var(--sec);margin-right:6px}
+.exb{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.msg{min-height:1.6em;margin-top:8px;font-weight:800}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.stp{background:var(--soft);border-left:5px solid var(--sec);padding:6px 12px;border-radius:10px;margin:6px 0;animation:in .3s ease-out}
+.stp[hidden]{display:none}
+.stwrap{margin-top:10px}
+.stwrap .btn{margin-top:8px}
+.pans{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;min-height:48px;margin:8px 0}
+.pan{width:38px;height:30px;background:#9097a8;clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);animation:pop .3s ease-out}
+.pan.s{background:#e0a93a}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{font:inherit;font-weight:800;border:2px solid var(--sec);color:var(--sec);background:var(--card);border-radius:999px;padding:2px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sec);color:#fff}
+.ppl{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.ppl i{width:22px;height:30px;border-radius:11px 11px 4px 4px;background:var(--sec);animation:pop .25s ease-out}
+.pen{width:10px;height:36px;background:linear-gradient(var(--sun) 0 70%,#444 70%);border-radius:3px 3px 1px 1px;transform:rotate(12deg);animation:pop .25s ease-out}
+.big{font-size:1.6rem;font-weight:800;color:var(--sec);text-align:center;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border:2px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--soft)}
+td.r{text-align:right}
+.tw{overflow-x:auto}
+select.in{width:auto;min-width:5em}
+.nav{display:grid;grid-template-columns:repeat(5,1fr) auto auto;gap:6px;align-items:center;background:var(--card);border-radius:18px;padding:6px;box-shadow:var(--shadow)}
+.nav button{font:inherit;border:0;background:var(--soft);color:var(--ink);height:46px;border-radius:14px;font-size:1.3rem;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.nav button:active{background:var(--sun);color:#3a2d00}
+.nav button[disabled]{opacity:.35}
+.nav #cur{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.2;font-size:.95rem;min-width:4.6em;background:transparent;font-variant-numeric:tabular-nums;cursor:default;pointer-events:none}
+.nav svg{width:22px;height:22px;fill:currentColor}
+.stars{font-weight:800;color:#c68a00;font-size:.95rem;padding:0 6px;white-space:nowrap}
+:root[data-theme="dark"] .stars{color:var(--sun)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{color:var(--sun)}}
+/* cover */
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;background:linear-gradient(160deg,#c8232c,#7a1050 60%,#3d1a86);overflow:hidden}
+.cover h1{font-size:2.5rem;line-height:1.35;margin:0;color:#ffe033;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.3);text-wrap:balance}
+.cover .sub{font-size:1rem;max-width:22em;opacity:.95}
+.cover .au{font-size:1.2rem;color:#ffe033;font-weight:600}
+.sym{position:absolute;font-weight:800;color:rgba(255,255,255,.16);font-size:4rem;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-18px) rotate(8deg)}}
+.cover .btn{font-size:1.2rem;padding:12px 30px;background:#ffe033;color:#4a2a00}
+/* contents */
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.toc h3{margin:14px 0 4px;font-size:1.05rem;color:var(--sec)}
+.toc button{font:inherit;width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:0;background:var(--soft);color:var(--ink);border-radius:12px;padding:6px 12px;min-height:42px;cursor:pointer}
+.toc button b{flex:none;min-width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--sec);color:#fff;font-size:.85rem}
+.end{display:grid;gap:18px;padding-top:10px}
+.end div{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;user-select:text}
+.end .ic{font-weight:800;font-size:1.4rem;color:var(--sec);min-width:1.6em;text-align:center}
+.fx{position:fixed;pointer-events:none;z-index:50;width:10px;height:14px;border-radius:2px;animation:cf 1.2s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pg,.stp,.pan,.ppl i,.pen,.sym{animation:none}.fx{display:none}}
+</style>
+</head><body>
+
+<div class="app" id="app">
+  <div class="frame" id="frame"></div>
+  <nav class="nav" aria-label="පිටු මාරු කිරීම">
+    <button id="bF" aria-label="පළමු පිටුව">«</button>
+    <button id="bB" aria-label="පෙර පිටුව">‹</button>
+    <button id="bC" aria-label="පටුන">≡</button>
+    <button id="bN" aria-label="ඊළඟ පිටුව">›</button>
+    <button id="bL" aria-label="අවසාන පිටුව">»</button>
+    <button id="cur"><span id="curt">0 / 30</span><span class="stars" id="stars"></span></button>
+    <button id="bS" aria-label="හඬ" title="හඬ"><svg viewBox="0 0 24 24" id="spk"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path id="wv" d="M15 8.5a5 5 0 010 7M17.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </nav>
+</div>
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const num=s=>{s=String(s).trim().replace(',','.');return s===''?NaN:Number(s)};
+const eq=(s,x)=>Math.abs(num(s)-x)<1e-6;
+const feq=(n,d,N,D)=>{n=num(n);d=num(d);return d!==0&&n===n&&d===d&&Math.abs(n*D-N*d)<1e-9};
+const I=(k,c='')=>`<input class="in ${c}" data-k="${k}" inputmode="decimal" autocomplete="off" aria-label="පිළිතුර">`;
+const F=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const FI=k=>F(I(k+'n'),I(k+'d'));
+const fmt=n=>Number(n).toLocaleString('en-US').replace(/,/g,' ');
+const rate=(a,b)=>`${a} : ${b}`;
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+try{muted=localStorage.getItem('anu_mute')==='1'}catch(e){}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,t0=0,type='sine',g=.18){if(muted)return;const c=ac();if(!c)return;const o=c.createOscillator(),v=c.createGain(),t=c.currentTime+t0;
+  o.type=type;o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const snd={
+ tap:()=>tone(660,.07,0,'triangle',.12),
+ flip:()=>{tone(300,.12,0,'sine',.1);tone(480,.12,.06,'sine',.1)},
+ pop:()=>tone(520+Math.random()*200,.1,0,'triangle',.15),
+ ok:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.22,i*.08,'triangle',.2))},
+ bad:()=>{tone(220,.18,0,'sawtooth',.1);tone(165,.25,.14,'sawtooth',.1)},
+ win:()=>{[523,659,784,659,784,1047].forEach((f,i)=>tone(f,.25,i*.09,'square',.1))}
+};
+/* ---------- feedback ---------- */
+let stars=0;try{stars=+localStorage.getItem('anu_stars')||0}catch(e){}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cs=['#ff5a4d','#ffc830','#22c3a6','#7a5cff','#3aa0ff'];
+  for(let i=0;i<30;i++){const d=document.createElement('i');d.className='fx';d.style.left=(30+Math.random()*40)+'vw';d.style.top='45vh';
+    d.style.background=cs[i%5];d.style.setProperty('--dx',(Math.random()*240-120)+'px');d.style.setProperty('--dy',(Math.random()*-220-20)+'px');
+    document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}}
+function showStars(){const e=$('#stars');if(e)e.textContent='⭐ '+stars}
+/* ---------- components ---------- */
+function steps(host,list,label='උදාහරණ බලන්න'){
+  host.classList.add('stwrap');
+  host.innerHTML=list.map(l=>`<div class="stp" hidden>${l}</div>`).join('')+`<button class="btn alt">${label}</button>`;
+  const b=host.querySelector('button'),els=[...host.querySelectorAll('.stp')];let i=0;
+  b.onclick=()=>{
+    if(i>=els.length){els.forEach(e=>e.hidden=true);i=0;b.textContent=label;snd.tap();return}
+    els[i].hidden=false;els[i].scrollIntoView({block:'nearest',behavior:'smooth'});i++;snd.pop();
+    b.textContent=i>=els.length?'නැවත බලන්න':'ඊළඟ පියවර ▶'};
+}
+function ex(host,gen,o={}){
+  let q,ok=0,bad=0,done=false;
+  host.classList.add('ex');
+  host.innerHTML=`<div class="exh"><span>${o.title||'පුහුණුවට'}</span><span class="cnt"><b class="g">නිවැරදි <u>0</u></b><b class="r">වැරදි <u>0</u></b></span></div><div class="exq"></div><div class="exb"><button class="btn go">හරි/වැරදි</button><button class="btn alt more">${o.again||'වෙනත්'}</button></div><div class="msg" aria-live="polite"></div>`;
+  const msg=(t,c='')=>{const m=host.querySelector('.msg');m.textContent=t;m.className='msg '+c};
+  const load=()=>{q=gen();host.querySelector('.exq').innerHTML=q.html;done=false;msg('');
+    host.querySelectorAll('.in').forEach(i=>i.addEventListener('input',()=>i.classList.remove('ok','bad')));
+    host.querySelectorAll('.in').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')host.querySelector('.go').click()}))};
+  host.querySelector('.go').onclick=()=>{
+    ac();const v={};const ins=[...host.querySelectorAll('.in')];ins.forEach(i=>v[i.dataset.k]=i.value);
+    const r=q.chk(v);let all=true;
+    ins.forEach(i=>{const g=!!r[i.dataset.k];i.classList.toggle('ok',g);i.classList.toggle('bad',!g);if(!g)all=false});
+    if(all){snd.ok();confetti();if(!done){ok++;stars++;done=true;try{localStorage.setItem('anu_stars',stars)}catch(e){}showStars()}
+      msg(pick(['ශාබාස්! 🎉','නියමයි! ⭐','ඉතා හොඳයි!','හරියටම හරි!']),'ok')}
+    else{snd.bad();bad++;msg(pick(['නැවත උත්සාහ කරන්න','ආයෙත් බලන්න, පුළුවන්!','රතු පාට ඒවා නැවත බලන්න']),'bad')}
+    host.querySelector('.g u').textContent=ok;host.querySelector('.r u').textContent=bad};
+  host.querySelector('.more').onclick=()=>{snd.flip();load()};
+  load();
+}
+const Q=(n,h)=>`<div class="q">${n?`<span class="n">${n}).</span>`:''}${h}</div>`;
+/* ---------- pages ---------- */
+const SEC=[
+ {n:'අනුපාතය',c:'--c0'},{n:'අනුලෝම සමානුපාතය',c:'--c1'},{n:'ප්‍රතිලෝම සමානුපාතය',c:'--c2'}];
+const P=[];
+const add=(sec,t,b)=>P.push({sec,t,b});
+
+add(0,'අනුපාතය',r=>{
+ r.innerHTML=`<p>සිමෙන්ති බදාමයක් සඳහා සිමෙන්ති තාච්චි එකකට වැලි තාච්චි 6ක් එකතු කර ඇත.</p>
+ <p>බදාමයේ එම ගුණයම (ශක්තියම) තබා ගැනීම සඳහා කලවම් කර ගත යුතු සිමෙන්ති හා වැලි තාච්චි ගණන දැන ගනිමු.</p>
+ <div class="row"><b>සිමෙන්ති තාච්චි ගණන <span class="big" id="c1">0</span></b><b>වැලි තාච්චි ගණන <span class="big" id="c2">0</span></b></div>
+ <div class="pans" id="pans"></div><button class="btn" id="go">බලන්න</button>`;
+ let busy=false;
+ r.querySelector('#go').onclick=()=>{if(busy)return;busy=true;ac();const pans=r.querySelector('#pans');pans.innerHTML='';
+  r.querySelector('#c1').textContent=0;r.querySelector('#c2').textContent=0;
+  const add1=(s,i)=>setTimeout(()=>{const d=document.createElement('span');d.className='pan'+(s?' s':'');pans.appendChild(d);snd.pop();
+    r.querySelector(s?'#c2':'#c1').textContent=s?i:1;if(s&&i===6)busy=false},i*450+(s?500:0));
+  add1(0,0);for(let i=1;i<=6;i++)add1(1,i)};
+});
+add(0,'අනුපාතය යනු',r=>{
+ r.innerHTML=`<div class="box">එකම ඒකකයකින් දක්වා ඇති ද්‍රව්‍ය දෙකක හෝ කීපයක ප්‍රමාණ අතර ඇති සංඛ්‍යාත්මක සම්බන්ධයයි.</div><div id="s"></div>`;
+ steps(r.querySelector('#s'),['කලින් ගත් උදාහරණයේ බදාමය සඳහා යොදන සිමෙන්ති හා වැලි අතර අනුපාතය 1 අනු 6 ලෙස කියැවේ.','එය <b>1 : 6</b> ලෙස ලියැවේ.']);
+});
+const eqList=(rows)=>`<div class="eqs">${rows.map((x,i)=>`<div><span>${i+1}).</span>${x}</div>`).join('')}</div>`;
+add(0,'තුල්‍ය අනුපාත',r=>{
+ r.innerHTML=`<div class="box">දී ඇති අනුපාතයක පද 0 හැර වෙනත් සංඛ්‍යාවකින් ගුණකිරීමෙන් හෝ බෙදීමෙන් ඊට තුල්‍ය වූ අනුපාත ලැබේ.</div>
+ <b>උදාහරණ</b>${eqList(['1 : 2 = 3 : 6 <small>(× 3)</small>','2 : 3 : 5 = 10 : 15 : 25 <small>(× 5)</small>','10 : 15 = 2 : 3 <small>(÷ 5)</small>','2 : 4 : 6 = 1 : 2 : 3 <small>(÷ 2)</small>','1kg හා 250g අතර අනුපාතය 1000 : 250 = 4 : 1 <small>(÷ 250)</small>'])}<div id="e"></div>`;
+ ex(r.querySelector('#e'),()=>{const a=ri(1,5),b=ri(1,6),k=ri(2,6);
+  return{html:Q(1,`${a} : ${b} = ${a*k} : ${I('x')}`),chk:v=>({x:eq(v.x,b*k)})}},{title:'අභ්‍යාස'});
+});
+add(0,'සරල අනුපාතය',r=>{
+ r.innerHTML=`<div class="box">තුල්‍ය අනුපාත අතරින් කුඩාම පූර්ණ සංඛ්‍යා ඇති අනුපාතය සරල අනුපාතයයි. මෙය මහා පොදු සාධකයෙන් බෙදීමෙන් ලබා ගත හැක.</div>
+ <b>උදාහරණ</b>${eqList(['6 : 8 = 3 : 4 <small>(÷ 2)</small>','6 : 12 : 9 = 2 : 4 : 3 <small>(÷ 3)</small>','30 : 45 = 2 : 3 <small>(÷ 15)</small>','2 : 4 : 6 = 1 : 2 : 3 <small>(÷ 2)</small>','1kg හා 250g අතර අනුපාතය 1000 : 250 = 4 : 1 <small>(÷ 250)</small>'])}<div id="e"></div>`;
+ ex(r.querySelector('#e'),()=>{let a=ri(1,6),b=ri(1,7);while(gcd(a,b)!==1||a===b){a=ri(1,6);b=ri(1,7)}const k=ri(2,6);
+  return{html:Q(1,`${a*k} : ${b*k} = ${a} : ${I('x')}`),chk:v=>({x:eq(v.x,b)})}},{title:'අභ්‍යාස'});
+});
+add(0,'අනුපාතය භාගයක් ලෙස',r=>{
+ r.innerHTML=`<p class="blue">A, B හා C අතර මුදලක් බෙදන අනුපාතය 1 : 2 : 3 නම් මුළු මුදල 1+2+3 = 6 ක් ලෙස ගත් විට</p>
+ <div class="row blue"><span>A ට ලැබෙන භාගය ${F(1,6)}</span><span>B ට ලැබෙන භාගය ${F(2,6)}</span><span>C ට ලැබෙන භාගය ${F(3,6)}</span></div>
+ <p class="blue">මෙම භාග භාවිතයෙන් බෙදූ මුදලේ කොටස් ගණනය කළ හැක.</p><div id="e"></div>`;
+ ex(r.querySelector('#e'),()=>{const a=ri(1,6);let b=ri(1,7);while(b===a)b=ri(1,7);const s=a+b;
+  return{html:`<div class="q">X හා Y අතර මුදල් බෙදන අනුපාතය <b>${a} : ${b}</b></div>
+   <div class="q">X ට ලැබෙන කොටස = ${FI('x')}</div><div class="q">Y ට ලැබෙන කොටස = ${FI('y')}</div>`,
+   chk:v=>({xn:feq(v.xn,v.xd,a,s),xd:feq(v.xn,v.xd,a,s),yn:feq(v.yn,v.yd,b,s),yd:feq(v.yn,v.yd,b,s)})}});
+});
+add(0,'අනුපාතයට බෙදීම',r=>{
+ r.innerHTML=`<p class="blue">නිමල් දින 2ක් හා කමල් දින 3ක් වැඩ කර එක්තරා වැඩක් නිම කරන ලදි. එම වැඩය සඳහා රු. 5000 ක මුදලක් ලැබුණි. දෙදෙනාම වැඩ කළ දින ගණනේ අනුපාතයට අනුව එම මුදල බෙදා දෙමු.</p><div id="s"></div>`;
+ steps(r.querySelector('#s'),['නිමල් වැඩ කළ දින ගණන = 2<br>කමල් වැඩ කළ දින ගණන = 3','දින ගණනේ අනුපාතය = <b>2 : 3</b><br>බෙදීමට ඇති මුදල = 5000',`නිමල්ගේ කොටස = ${F(2,5)}<br>කමල්ගේ කොටස = ${F(3,5)}`,`නිමල්ට ලැබිය යුතු මුදල = 5000 × ${F(2,5)} = <b>රු. 2000</b>`,`කමල්ට ලැබිය යුතු මුදල = 5000 × ${F(3,5)} = <b>රු. 3000</b>`]);
+});
+add(0,'අනුපාතයට බෙදීම අභ්‍යාස 1',r=>{
+ r.innerHTML='<div id="e"></div>';
+ ex(r.querySelector('#e'),()=>{const a=ri(1,5);let b=ri(1,6);while(b===a)b=ri(1,6);const s=a+b,T=s*ri(10,60);
+  return{html:`${Q(1,`රු. <b>${T}</b> ක් A, B අතර <b>${a} : ${b}</b> අනුපාතයට බෙදන්න.`)}
+   <div class="q">A ට ලැබෙන කොටස = ${FI('a')}</div><div class="q">B ට ලැබෙන කොටස = ${FI('b')}</div>
+   <div class="q">A ට ලැබෙන මුදල රු. ${I('am','w')}</div><div class="q">B ට ලැබෙන මුදල රු. ${I('bm','w')}</div>`,
+   chk:v=>({an:feq(v.an,v.ad,a,s),ad:feq(v.an,v.ad,a,s),bn:feq(v.bn,v.bd,b,s),bd:feq(v.bn,v.bd,b,s),am:eq(v.am,T*a/s),bm:eq(v.bm,T*b/s)})}},{title:'අභ්‍යාස 1'});
+});
+add(0,'අනුපාතයට බෙදීම අභ්‍යාස 2',r=>{
+ r.innerHTML='<div id="e"></div>';
+ ex(r.querySelector('#e'),()=>{const a=ri(1,5);let b=ri(1,6);while(b===a)b=ri(1,6);const s=a+b,k=ri(10,60),A=a*k;
+  return{html:`${Q(1,`යම් මුදලක් A, B අතර <b>${a} : ${b}</b> අනුපාතයට බෙදූ විට A ට ලැබෙන මුදල රු. <b>${A}</b> නම්`)}
+   <div class="q">A ට ලැබෙන කොටස = ${FI('a')}</div><div class="q">B ට ලැබෙන කොටස = ${FI('b')}</div>
+   <div class="q">i. බෙදූ මුදල රු. ${I('t','w')}</div><div class="q">ii. B ට ලැබෙන මුදල රු. ${I('bm','w')}</div>`,
+   chk:v=>({an:feq(v.an,v.ad,a,s),ad:feq(v.an,v.ad,a,s),bn:feq(v.bn,v.bd,b,s),bd:feq(v.bn,v.bd,b,s),t:eq(v.t,k*s),bm:eq(v.bm,k*b)})}},{title:'අභ්‍යාස 2'});
+});
+add(0,'අනුපාතයට බෙදීම තව දුරටත්',r=>{
+ r.innerHTML=`<p class="blue">නිමල් රු. 200 000 ක් යොදා ව්‍යාපාරයක් ඇරඹීය. ඊට මාස 2කට පසු කමල් රු. 150 000 ක් යොදා එම ව්‍යාපාරයට සම්බන්ධ විය. වසරක් අවසානයේ ලැබූ රු. 260 000ක ලාභය දෙදෙනා යෙදූ මුදල් හා කාලය අතර අනුපාතයට බෙදා දෙමු.</p><div id="s"></div>`;
+ steps(r.querySelector('#s'),['නිමල් යෙදූ මුදල = 200 000<br>කමල් යෙදූ මුදල = 150 000<br>මුදල් අනුපාතය = 200 000 : 150 000 = <b>4 : 3</b>','කාලය මාස අතර = 12 : 10 = <b>6 : 5</b>','බෙදන අනුපාතය = 4×6 : 3×5 = 24 : 15 = <b>8 : 5</b>',`නිමල්ට මුදල = 260 000 × ${F(8,13)} = <b>රු. 160 000</b>`,`කමල්ට මුදල = 260 000 × ${F(5,13)} = <b>රු. 100 000</b>`]);
+});
+add(0,'සංයුක්ත අනුපාත',r=>{
+ r.innerHTML=`<p class="blue">රු. 650 ක් සුනිල්, නිමල් හා කමල් අතර ගන්නේ සුනිල් හා නිමල් අතර 2 : 3 අනුපාතයටත්, නිමල් හා කමල් අතර 2 : 1 අනුපාතයටත් ය. තිදෙනාට ලැබෙන මුදල් වෙන වෙනම සොයමු.</p><div id="s"></div>`;
+ steps(r.querySelector('#s'),['පොදුවේ ඇති අනුපාතය (නිමල්) සම කරමු.','සුනිල් හා නිමල් = 2 : 3 &nbsp;— × 2<br>නිමල් හා කමල් = 2 : 1 &nbsp;— × 3','සුනිල්, නිමල්, කමල් = <b>4 : 6 : 3</b>','බෙදූ මුදල = 650',`සුනිල්ට = 650 × ${F(4,13)} = <b>රු. 200</b>`,`නිමල්ට = 650 × ${F(6,13)} = <b>රු. 300</b>`,`කමල්ට = 650 × ${F(3,13)} = <b>රු. 150</b>`]);
+});
+add(0,'සංයුක්ත අනුපාත අභ්‍යාස',r=>{
+ r.innerHTML='<div id="e"></div>';
+ ex(r.querySelector('#e'),()=>{const a=ri(1,4),b=ri(1,3),c=ri(1,4),d=ri(1,4);const x=a*c,y=b*c,z=b*d,g=gcd(gcd(x,y),z),X=x/g,Y=y/g,Z=z/g,m=ri(2,9)*10,A=X*m,T=(X+Y+Z)*m;
+  return{html:`${Q(1,`යම් මුදලක් A, B, C අතර බෙදන ලදි.`)}<div class="q">A, B අතර අනුපාතය <b>${a} : ${b}</b></div><div class="q">B, C අතර අනුපාතය <b>${c} : ${d}</b></div>
+   <div class="q">A ට ලැබෙන මුදල රු. <b>${A}</b> නම් බෙදූ මුදල සොයන්න.</div>
+   <div class="q">A, B, C අතර සරල අනුපාතය ${I('x')} : ${I('y')} : ${I('z')}</div><div class="q">බෙදූ මුදල රු. ${I('t','w')}</div>`,
+   chk:v=>({x:eq(v.x,X),y:eq(v.y,Y),z:eq(v.z,Z),t:eq(v.t,T)})}});
+});
+add(0,'මිශ්‍ර අභ්‍යාස',r=>{
+ r.innerHTML='<div id="e"></div>';
+ ex(r.querySelector('#e'),()=>({html:
+  `${Q(1,'තුල්‍ය අනුපාත ලැබෙන සේ හිස් තැන් පුරවන්න.')}<div class="q">i. 3 : 5 = 12 : ${I('a')}</div><div class="q">ii. 2 : 3 : 5 = ${I('b')} : ${I('c')} : 20</div>
+   ${Q(2,'සරල අනුපාත ලැබෙන සේ හිස් තැන් පුරවන්න.')}<div class="q">i. 12 : 15 = 4 : ${I('d')}</div><div class="q">ii. 16 : 8 : 24 = ${I('e')} : ${I('f')} : 3</div>
+   ${Q(3,'බදාමය සඳහා සිමෙන්ති හා වැලි අතර අනුපාතය 1 : 5 කි. වැලි තාච්චි 20 ක් සඳහා අවශ්‍ය සිමෙන්ති තාච්චි ගණන '+I('g'))}
+   ${Q(4,'රු. 1500ක් දිනිඳු හා තරිඳු අතර 3 : 2 අනුපාතයට බෙදූවිට තරිඳුට වඩා දිනිඳුට ලැබෙන මුදල රු. '+I('h','w'))}
+   ${Q(5,'මිශ්‍ර සායම් 10 l ක සුදු හා රතු මිශ්‍රක ඇත. එහි රතු සායම් 4 l ඇත්නම් සුදු හා රතු මිශ්‍ර කර ඇති සරල අනුපාතය '+I('i')+' : '+I('j'))}`,
+  chk:v=>({a:eq(v.a,20),b:eq(v.b,8),c:eq(v.c,12),d:eq(v.d,5),e:eq(v.e,2),f:eq(v.f,1),g:eq(v.g,4),h:eq(v.h,300),i:eq(v.i,3),j:eq(v.j,2)})}),{title:'මිශ්‍ර අභ්‍යාස',again:'නැවත'});
+});
+/* section 1 */
+add(1,'අනුලෝම සමානුපාතය',r=>{
+ r.innerHTML=`<div class="big" style="margin-top:20vh;font-size:2.2rem">අනුලෝම සමානුපාතය</div><p class="mut" style="text-align:center">අපි ඉදිරියට යමු! ›</p>`;
+});
+add(1,'අනුපාතික',r=>{
+ r.innerHTML=`<div class="box">එකම ඒකක නොවන ප්‍රමාණ අතර සම්බන්ධය අනුපාතික ලෙස හැඳින් වේ.</div><p>පැන්සලක් රු. 5 යි.</p>
+ <div class="row"><b>පැන්සල් ගණන <span class="big" id="n">1</span></b><b>මිල රු. <span class="big" id="m">5</span></b></div>
+ <div class="pans" id="pc"></div><div class="chips" id="ch"></div>`;
+ const pc=r.querySelector('#pc'),ch=r.querySelector('#ch');
+ const set=n=>{r.querySelector('#n').textContent=n;r.querySelector('#m').textContent=5*n;pc.innerHTML='';for(let i=0;i<n;i++)pc.insertAdjacentHTML('beforeend','<span class="pen"></span>');
+  ch.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.n==n));snd.pop()};
+ for(let n=1;n<=8;n++)ch.insertAdjacentHTML('beforeend',`<button class="chip" data-n="${n}" aria-pressed="false">${n}</button>`);
+ ch.onclick=e=>{const b=e.target.closest('.chip');if(b){ac();set(+b.dataset.n)}};set(1);
+});
+add(1,'අනුලෝම සමානුපාතය',r=>{
+ r.innerHTML=`<div class="box">එකිනෙකට වෙනස් රාශි දෙකක් එකම අනුපාතයකට වැඩිවේ නම් හෝ අඩුවේ නම් එම රාශි අනුලෝම සමානුපාත ලෙස හැඳින් වේ.</div>
+ <p>ඉහත උදාහරණයේ පැන්සල් 1 රු. 5 කි.</p><div id="s"></div>`;
+ steps(r.querySelector('#s'),['පැන්සල් ගණන අතර අනුපාතය = <b>3 : 5</b>','එම මිල අතර අනුපාතය = 15 : 25','15 : 25 = <b>3 : 5</b>','දෙකම එකම අනුපාතයක් නිසා මේවා <b>අනුලෝම සමානුපාතයි</b>.'],'උදාහරණ');
+});
+add(1,'ඒකීය ක්‍රමය',r=>{
+ r.innerHTML=`<div class="box">ඒකකයක අගය සොයා ගැටළු විසඳීමේ ක්‍රමය ඒකීය ක්‍රමයයි.</div><p>පැන්සල් 3ක මිල රු. 15 කි. පැන්සල් 6ක මිල සොයන්න.</p><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),[`පැන්සල් 1ක මිල = ${F(15,3)} <small class="blue">(බෙදනවා)</small> = රු. 5`,'පැන්සල් 6ක මිල = 5 × 6 <small class="blue">(ගුණ කරනවා)</small> = <b>රු. 30</b>'],'බලන්න');
+ ex(r.querySelector('#e'),()=>{const n=ri(2,6),p=ri(3,20),m=ri(n+1,12);
+  return{html:`${Q(1,`පොත් ${n}ක මිල රු. <b>${n*p}</b> කි. පොත් ${m}ක මිල කීයද?`)}<div class="q">පොත් 1ක මිල රු. ${I('a')}</div><div class="q">පොත් ${m}ක මිල රු. ${I('b','w')}</div>`,chk:v=>({a:eq(v.a,p),b:eq(v.b,p*m)})}});
+});
+add(1,'සමානුපාතය මගින් විසඳීම',r=>{
+ r.innerHTML=`<p>සිතියමක සෙ.මී. 5කින් සැබෑ දුර කි.මී. 400ක් කියැවේ. සෙ.මී. 8කින් ලැබෙන සැබෑ දුර කොපමණද?</p><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),['සැබෑ දුර කි.මී. x නම් සමානුපාතය අනුව<br><b>5 : 8 = 400 : x</b>',`${F(5,8)} = ${F(400,'x')}`,'හරස් ගුණනයෙන්:<br>5x = 400 × 8<br>5x = 3200','x = 3200 ÷ 5 = 640','සැබෑ දුර <b>කි.මී. 640</b>'],'බලන්න');
+ ex(r.querySelector('#e'),()=>{const n=ri(2,6),p=ri(3,20),m=ri(n+1,12);
+  return{html:`${Q(1,`පොත් ${n}ක මිල රු. ${n*p} කි. පොත් ${m}ක මිල රු. y යැයි සිතමු.`)}<div class="q">${n} : ${m} = ${n*p} : y &nbsp; y = ${I('y','w')}</div>`,chk:v=>({y:eq(v.y,p*m)})}});
+});
+add(1,'වීජීය ක්‍රමය',r=>{
+ r.innerHTML=`<p>අනුලෝම සමානුපාතයේ ගැටළු විසඳීමේදී ඒකීය ක්‍රමය භාවිත කළෙමු. එක් ඒකකයක අගය ගැටළුව තුළ නියත අගයක් වේ. වෙනත් ප්‍රමාණයක අගය සෙවීමට එම නියතය එම ප්‍රමාණයෙන් ගුණ කළ යුතු බව ඉගෙන ගත්තෙමු. මේ සඳහා සංකේත යොදමු.</p>
+ <p>පොත් <b>a</b> වල මිල රු. <b>b</b> නම් පොත් <b>x</b> වල මිල සොයමු. එම මිල <b>y</b> නම් එක් පොතක මිල <b>k = ${F('b','a')}</b></p><div class="box" style="text-align:center">y = kx</div><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),['a = 3, b = 60, x = 5','k = '+F(60,3)+' = 20','y = 20 × 5 = <b>100</b>'],'උදාහරණ');
+ ex(r.querySelector('#e'),()=>{const a=ri(2,6),k=ri(3,20),x=ri(a+1,12);
+  return{html:`${Q(1,`පොත් ${a}ක මිල රු. <b>${a*k}</b> කි. පොත් ${x}ක මිල කීයද? y යැයි සිතමු.`)}<div class="q">k = ${I('k')} &nbsp; y = ${I('y','w')}</div>`,chk:v=>({k:eq(v.k,k),y:eq(v.y,k*x)})}});
+});
+const RT=[['USD','ඇමරිකන් ඩොලර් 1',193.95],['JPY','ජපන් යෙන් 1',1.85],['AUD','ඔස්ට්‍රේලියානු ඩොලර් 1',147.53],['CNY','චීන යුවාන් 1',30.04],['INR','ඉන්දියානු රුපියල් 1',2.66],['SGD','සිංගප්පූරු ඩොලර් 1',145.62],['EUR','යුරෝ 1 (යුරෝපය)',233.50],['GBP','ස්ටර්ලින් පවුම 1 (බ්‍රිතාන්‍ය)',265.05],['KWD','කුවේට් ඩිනාර් 1',639.90]];
+add(1,'විනිමය අනුපාතික',r=>{
+ r.innerHTML=`<p>රට රටවල් අතර මුදල් භුවමාරු කරන අනුපාතයයි. මෙය දිනෙන් දින වෙනස් වන්නකි. රටවල් කීපයක මුදල් ඒකක 1ක වටිනාකම ශ්‍රී ලංකා රුපියල්වලින් (LKR) දැක්වේ.</p><p class="mut">2021.02.03 දින අන්තර්ජාලයෙන් ගත් සටහනකි.</p>
+ <div class="tw"><table><tr><th></th><th>LKR</th></tr>${RT.map(x=>`<tr><td>${x[0]} — ${x[1]}</td><td class="r">${x[2].toFixed(2)}</td></tr>`).join('')}</table></div>
+ <p><b>මුදල් පරිවර්තනය</b></p>
+ <div class="row"><select class="in" id="cu" aria-label="මුදල් වර්ගය">${RT.map(x=>`<option>${x[0]}</option>`).join('')}</select><input class="in w" id="v1" value="1" inputmode="decimal"><span>→ LKR</span><b class="big" id="o1" style="margin:0"></b></div>
+ <div class="row" style="margin-top:12px"><span>LKR</span><input class="in w" id="v2" value="1" inputmode="decimal"><span>→ <b id="cu2">USD</b></span><b class="big" id="o2" style="margin:0"></b></div>
+ <p class="mut" id="how"></p>`;
+ const cu=r.querySelector('#cu'),v1=r.querySelector('#v1'),v2=r.querySelector('#v2');
+ const upd=()=>{const t=RT.find(x=>x[0]===cu.value)[2];r.querySelector('#cu2').textContent=cu.value;
+  const a=num(v1.value),b=num(v2.value);r.querySelector('#o1').textContent=isNaN(a)?'':(a*t).toFixed(2);r.querySelector('#o2').textContent=isNaN(b)?'':(b/t).toFixed(4);
+  r.querySelector('#how').textContent=`1 ÷ ${t.toFixed(2)}`};
+ [cu,v1,v2].forEach(e=>e.addEventListener('input',()=>{upd();snd.tap()}));upd();
+});
+add(1,'මිශ්‍ර අභ්‍යාස',r=>{
+ r.innerHTML='<div id="e"></div>';
+ ex(r.querySelector('#e'),()=>({html:[
+  Q(1,`5 : 8 = 60 : ${I('a')}`),Q(2,`${F(8,15)} = ${F(16,'y')} &nbsp; y = ${I('b')}`),
+  Q(3,`රෙදි 8 m ක මිල රු. 944 ක් වේ. රෙදි 1 m ක මිල කොපමණද? රු. ${I('c')}`),
+  Q(4,`කම්බි කනුවක බර 48 kg ක් වේ. එවැනි කනු 14 ක බර ${I('d','w')} kg`),
+  Q(5,`තේ පැකැට්ටුවක තේ කුඩු 40 g ක් දමා ඇත. එවැනි පැකැට් 300 ක් සඳහා යන තේ කුඩු ප්‍රමාණය කොපමණද? ${I('e','w')} kg`),
+  Q(6,`සීනි කි.ග්‍රෑ. 5ක් මිල රු. 478 ක් වේ. සීනි කි.ග්‍රෑ. 30ක මිල සොයන්න. රු. ${I('f','w')}`),
+  Q(7,`ජපන් යෙන් 1ක් රු. 1.85 වූ දිනක යෙන් 1500ක වටිනාකම රු. ${I('g','w')}`),
+  Q(8,`ඉන්දියානු රු. 1ක් ශ්‍රී ලංකා රු. 2.50 ක් වූ දිනක ශ්‍රී ලංකා රු. 500 ක වටිනාකම ඉන්දියානු රු. ${I('h','w')}`)].join(''),
+  chk:v=>({a:eq(v.a,96),b:eq(v.b,30),c:eq(v.c,118),d:eq(v.d,672),e:eq(v.e,12),f:eq(v.f,2868),g:eq(v.g,2775),h:eq(v.h,200)})}),{title:'මිශ්‍ර අභ්‍යාස',again:'නැවත'});
+});
+/* section 2 */
+add(2,'ප්‍රතිලෝම සමානුපාතය',r=>{
+ r.innerHTML=`<div class="big" style="margin-top:20vh;font-size:2.2rem">ප්‍රතිලෝම සමානුපාතය</div><p class="mut" style="text-align:center">අපි ඉදිරියට යමු! ›</p>`;
+});
+add(2,'ප්‍රතිලෝම සමානුපාතය',r=>{
+ r.innerHTML=`<div class="box">රාශි දෙකක එක් රාශියක් යම් අනුපාතයකට වැඩිවන විට අනෙක් රාශිය එම අනුපාතයටම අඩුවේ හෝ එක් රාශියක් යම් අනුපාතයකට අඩුවන විට අනෙක් රාශිය එම අනුපාතයටම වැඩිවේ නම් ඒ ප්‍රතිලෝම සමානුපාතයයි.</div>
+ <p>එක් වැඩක් නිම කිරීමට මිනිසුන් 1 අයෙකුට දින 24 ක් ගත වේ.</p><p>මිනිසුන් ගණන තෝරන්න:</p><div class="chips" id="ch"></div>
+ <div class="row"><b>මිනිසුන් <span class="big" id="mn">1</span></b><b>දින <span class="big" id="dy">24</span></b></div><div class="ppl" id="pp"></div>`;
+ const ch=r.querySelector('#ch'),pp=r.querySelector('#pp');
+ const set=n=>{r.querySelector('#mn').textContent=n;r.querySelector('#dy').textContent=24/n;pp.innerHTML='';for(let i=0;i<n;i++)pp.insertAdjacentHTML('beforeend','<i></i>');
+  ch.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.n==n));snd.pop()};
+ [1,2,3,4,6,8,12,24].forEach(n=>ch.insertAdjacentHTML('beforeend',`<button class="chip" data-n="${n}" aria-pressed="false">${n}</button>`));
+ ch.onclick=e=>{const b=e.target.closest('.chip');if(b){ac();set(+b.dataset.n)}};set(1);
+});
+add(2,'ප්‍රතිලෝම සමානුපාතය ලබා ගැනීම',r=>{
+ r.innerHTML=`<p>ඉහත ගැටළුවේ එම වැඩය ප්‍රමාණ කිරීම සඳහා 24 නියතය ලැබුණි. එය එම වැඩය සඳහා ගතවන <b>මිනිස් දින</b> ගණනයි.</p><p>මිනිසුන් 3 කට දින 8 හා මිනිසුන් 12 කට දින 2 යන්න සමානුපාත කරමු.</p><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),['3 : 12 &nbsp; හා &nbsp; 8 : 2 &nbsp; මේවා සමානුපාත නොවේ.','සමානුපාත වීමට එකක අගයන් මාරුකළ යුතුය.',`${F(3,12)} = ${F(2,8)} &nbsp; <small>මෙසේ මාරු කර ගත් නිසා ප්‍රතිලෝම සමානුපාතයක් ලෙස හැඳින් වේ.</small>`],'බලන්න');
+ ex(r.querySelector('#e'),()=>{const T=pick([24,36,48,60,72]),ds=[1,2,3,4,6,8,9,12].filter(d=>T%d===0);let a=pick(ds),b=pick(ds);while(a===b)b=pick(ds);
+  return{html:`${Q(1,`මිනිස් දින <b>${T}</b> ක වැඩක් සඳහා මිනිසුන් යෙදවීම අනුව සමානුපාතය දක්වන්න.`)}<div class="q"><b>${a} : ${b}</b> = ${I('x')} : ${I('y')}</div><p class="mut">(දින ගණන ලියන්න)</p>`,chk:v=>({x:eq(v.x,T/a),y:eq(v.y,T/b)})}},{title:'අභ්‍යාසයට'});
+});
+const invGen=(mode)=>()=>{const m1=pick([2,3,4,5,6]),d1=ri(2,9),W=m1*d1;const ms=[1,2,3,4,5,6,8,9,10,12,15,18].filter(m=>W%m===0&&m!==m1);const m2=pick(ms),d2=W/m2;return{m1,d1,m2,d2,W}};
+add(2,'ගැටළු විසඳීම 1',r=>{
+ r.innerHTML=`<p>එක් වැඩක් නිම කිරීමට මිනිසුන් 5 දෙනෙකුට දින 12 ක් ගත වේ. මිනිසුන් 6 දෙනෙකුට එය නිම කිරීමට දින කීයක් ගත වේද?</p><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),['මිනිසුන් 5 කට දින ගණන = 12','මිනි. 1අයෙකුට දින (මිනිස් දින) = 12 × 5 = 60','මිනි. 6 කට දින = 60 ÷ 6 = <b>10</b>'],'බලන්න');
+ ex(r.querySelector('#e'),()=>{const g=invGen()();return{html:`${Q(1,`වැඩක් සඳහා මිනිසුන් ${g.m1} කට දින ${g.d1} ක් ගත වේ. මිනිසුන් ${g.m2} කට ඒ සඳහා දින කීයක් ගත වේද?`)}<div class="q">1 අයෙකුට දින (මිනිස් දින) ${I('a')}</div><div class="q">${g.m2} දෙනෙකුට ගතවන දින ${I('b')}</div>`,chk:v=>({a:eq(v.a,g.W),b:eq(v.b,g.d2)})}});
+});
+add(2,'ගැටළු විසඳීම 2',r=>{
+ r.innerHTML=`<p>එක් වැඩක් නිම කිරීමට මිනිසුන් 5 දෙනෙකුට දින 12 ක් ගත වේ. මිනිසුන් 6 දෙනෙකුට එය නිම කිරීමට දින කීයක් ගත වේද? සමානුපාත අාකාරයට ලියමු.</p><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),['මිනි. 6 කට දින ගණන x නම්','5 : 6 = x : 12 &nbsp;<small>(මාරු කර)</small>',`${F(5,6)} = ${F('x',12)}`,'6x = 5 × 12 = 60','x = 60 ÷ 6 = <b>10</b>'],'බලන්න');
+ ex(r.querySelector('#e'),()=>{const g=invGen()();return{html:`${Q(1,`වැඩක් සඳහා මිනිසුන් ${g.m1} කට දින ${g.d1} ක් ගත වේ. මිනිසුන් ${g.m2} කට ඒ සඳහා දින x ක් ගත වේ.`)}<div class="q">${F('x',g.d1)} = ${FI('f')}</div><div class="q">x = ${I('x')}</div>`,
+  chk:v=>({fn:feq(v.fn,v.fd,g.m1,g.m2),fd:feq(v.fn,v.fd,g.m1,g.m2),x:eq(v.x,g.d2)})}});
+});
+add(2,'ගැටළු විසඳීම 3 වීජීය ක්‍රමය',r=>{
+ r.innerHTML=`<p>එක් වැඩක් නිම කිරීමට මිනිසුන් x දෙනෙකුට දින y ක් ගත වේ. මෙහි මිනිස් දින ගණන <b>xy</b> නියතයකි. එය <b>k</b> නම් <b>k = xy</b>, &nbsp; x = ${F('k','y')} හෝ y = ${F('k','x')}</p><div id="s"></div><div id="e"></div>`;
+ steps(r.querySelector('#s'),['මිනි. 5 කට දින 12<br>k = 12 × 5 = 60','මිනි. 6 (x) දින ගණන (y)<br>y = '+F('k','x')+' = '+F(60,6)+' = <b>10</b>'],'උදාහරණ');
+ ex(r.querySelector('#e'),()=>{const g=invGen()();return{html:`${Q(1,`වැඩක් සඳහා මිනිසුන් ${g.m1} කට දින ${g.d1} ක් ගත වේ. මිනිසුන් ${g.m2} කට ඒ සඳහා දින කීයක් ගත වේද?`)}<div class="q">k = ${I('k')}</div><div class="q">x = ${g.m2} &nbsp; නම් &nbsp; y = ${I('y')}</div>`,chk:v=>({k:eq(v.k,g.W),y:eq(v.y,g.d2)})}});
+});
+add(2,'ප්‍රතිලෝම සමානුපාතය උදාහරණ',r=>{
+ r.innerHTML=`<p class="blue">නේවාසිකාගාරයක සිසුන් 20ක් සඳහා දින 6 කට කෑම ඇත. තව සිසුන් 4 දෙනෙක් ඇතුළත් වූයේ නම් එම ආහාර දින කීයකට සැහේද?</p><div id="s"></div>`;
+ steps(r.querySelector('#s'),['සිසුන් 20 ක් සඳහා දින = 6','සිසුන් 1ක් සඳහා දින = 20 × 6 = 120','සිසුන් 24 ක් සඳහා දින = 120 ÷ 24 = <b>දින 5</b>'],'උදාහරණ බලන්න');
+});
+add(2,'මිශ්‍ර අභ්‍යාස',r=>{
+ r.innerHTML='<div id="e"></div>';
+ ex(r.querySelector('#e'),()=>({html:[
+  Q(1,`AD : DB = AE : EC වේ. AD = 6cm, DB = 3cm, EC = 2cm, AE = ${I('a')} cm`),
+  Q(2,`පොත් 3ක මිල රු. 45 නම් පොත් 2ක මිල සොයා හිස්තැන් පුරවන්න.<br>y : 45 = ${I('b')} : ${I('c')} &nbsp; y = ${I('d')}`),
+  Q(3,`මිනිසුන් 4ක් දින 3කදී නිම කරන වැඩක් දින 2කදී නිමකිරීමට අවශ්‍ය මිනිසුන් ගණන සොයා හිස්තැන් පුරවන්න.<br>x : 4 = ${I('e')} : ${I('f')} &nbsp; x = ${I('g')}`),
+  Q(4,`පොත් 50ක් රු. 3000 ට ගෙන පොතක් රු. 110 ට විකුණයි. පොතකින් ලබන ලාභය කොපමණද? රු. ${I('h','w')}`),
+  Q(5,`නේවාසිකයින් 50කට දින 12ක ආහාර ඇත. ඉන් 10ක් ඉවත්වුණි නම් එම ආහාර දින කීයකට සැහේද? දින ${I('i')}`),
+  Q(6,`වැඩක් මිනිසුන් 5කට දින 8කදී නිම කළ හැක. දින 2කට පසු දෙදෙනෙක් ඉවත් විය. වැඩය නිම කිරීමට දින කීයක් ගතවේද? දින ${I('j')}`)].join(''),
+  chk:v=>({a:eq(v.a,4),b:eq(v.b,2),c:eq(v.c,3),d:eq(v.d,30),e:eq(v.e,3),f:eq(v.f,2),g:eq(v.g,6),h:eq(v.h,50),i:eq(v.i,15),j:eq(v.j,10)})}),{title:'මිශ්‍ර අභ්‍යාස',again:'නැවත'});
+});
+/* ---------- screens ---------- */
+const N=P.length; // 28
+const TOTAL=N+2; // cover=0, contents=1, pages 2..29, end=30 => last index = N+2
+let cur=0,sec=0;
+function setSec(i){sec=i;$('#frame').style.setProperty('--sec',`var(${SEC[i].c})`)}
+function go(i,back){
+  i=Math.max(0,Math.min(N+2,i));const f=$('#frame');
+  if(i===N+2&&cur!==N+2)setTimeout(()=>snd.win(),150);else if(i!==cur)snd.flip();
+  const pg=document.createElement('div');pg.className='pg'+(back?' back':'');
+  if(i===0){setSec(0);pg.className='cover';pg.innerHTML=`<span class="sym" style="left:8%;top:8%">:</span><span class="sym" style="right:10%;top:16%;animation-delay:-2s">÷</span><span class="sym" style="left:14%;bottom:12%;animation-delay:-4s">×</span><span class="sym" style="right:12%;bottom:18%">=</span>
+    <h1>අනුපාත<br>හා<br>සමානුපාත</h1><p class="sub">6 ශ්‍රේණිය සිට 11 ශ්‍රේණිය දක්වා අනුපාත හා සමානුපාත පාඩම් සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස.</p><div class="au">උපාලි ජිනතිස්ස</div><button class="btn" id="st">ආරම්භ කරමු ›</button>`;
+    pg.querySelector('#st').onclick=()=>{ac();go(1)}}
+  else if(i===1){setSec(0);pg.innerHTML=`<h2>පටුන</h2><div class="toc" id="toc"></div>`;
+    const t=pg.querySelector('#toc');let last=-1,h='';
+    P.forEach((p,k)=>{if(p.sec!==last){h+=`<h3 style="--sec:var(${SEC[p.sec].c})">${SEC[p.sec].n}</h3>`;last=p.sec}
+      h+=`<button data-i="${k+2}" style="--sec:var(${SEC[p.sec].c})"><b>${k+1}</b>${p.t}</button>`});
+    t.innerHTML=h;t.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)}}
+  else if(i===N+2){setSec(2);pg.innerHTML=`<h2>සතුටින් උගනිමු</h2><div class="end">
+    <div><span class="ic">@</span><span>jinatissa@yahoo.com</span></div><div><span class="ic">☎</span><span>071 8371318</span></div><div><span class="ic">✉</span><span>Upali Jinatissa<br>Polgolla, Kanadeniyawala.</span></div></div>
+    <p class="mut" style="margin-top:18px">ඔබ ලැබූ ⭐ ගණන: <b id="fin"></b></p><button class="btn" id="re">නැවත මුලට</button>`;
+    pg.querySelector('#fin').textContent=stars;pg.querySelector('#re').onclick=()=>go(0,true);confetti()}
+  else{const p=P[i-2];setSec(p.sec);pg.innerHTML=`<h2><span class="no">${i-1}</span><span>${p.t}</span></h2><div id="pb"></div>`;p.b(pg.querySelector('#pb'))}
+  f.innerHTML='';f.appendChild(pg);cur=i;showStars();
+  $('#curt').textContent=i===0?'කවරය':i===1?'පටුන':i===N+2?'අවසානය':`${i-1} / ${N}`;
+  $('#bF').disabled=$('#bB').disabled=i===0;$('#bN').disabled=$('#bL').disabled=i===N+2;
+  try{localStorage.setItem('anu_pg',i)}catch(e){}
+}
+$('#bF').onclick=()=>go(0,true);$('#bB').onclick=()=>go(cur-1,true);$('#bC').onclick=()=>go(1,cur>1);
+$('#bN').onclick=()=>go(cur+1);$('#bL').onclick=()=>go(N+2);
+function mute(){$('#wv').style.display=muted?'none':'';try{localStorage.setItem('anu_mute',muted?'1':'0')}catch(e){}}
+$('#bS').onclick=()=>{muted=!muted;mute();if(!muted){ac();snd.pop()}};mute();
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1,true)});
+let tx=0,ty=0;
+$('#frame').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('#frame').addEventListener('touchend',e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>70&&Math.abs(dy)<45){dx<0?go(cur+1):go(cur-1,true)}},{passive:true});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let start=0;try{start=+localStorage.getItem('anu_pg')||0}catch(e){}
+go(start>=0&&start<=N+2?start:0);
+</script>
+
+</body></html>
