@@ -28,7 +28,7 @@
     .round { width:42px; height:42px; border:0; border-radius:50%; background:#fff; color:#4338ca; box-shadow:0 3px 0 #c7d2fe,0 5px 12px rgba(30,41,59,.1); font-size:21px; cursor:pointer; }
     .round:active,.nav:active { transform:translateY(3px); box-shadow:none; }
     .round.on { background:#dcfce7; color:#166534; box-shadow:0 3px 0 #86efac; }
-    .install { display:none; width:auto; padding:0 12px; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:white; font-size:13px; font-weight:800; box-shadow:0 3px 0 #3730a3; }
+    .install { display:inline-flex; width:auto; padding:0 12px; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:white; font-size:13px; font-weight:800; box-shadow:0 3px 0 #3730a3; }
     .stage { min-height:0; flex:1; width:min(100%,620px); margin:0 auto; display:flex; align-items:center; justify-content:center; }
     .card { width:100%; height:100%; max-height:calc(100dvh - 150px); border-radius:22px; overflow:hidden; background:var(--paper); border:3px solid rgba(255,255,255,.95); box-shadow:0 16px 38px rgba(30,41,59,.18),0 3px 0 rgba(148,163,184,.28); position:relative; }
     .pagebox { width:100%; height:100%; position:relative; overflow:hidden; background:white; }
@@ -50,6 +50,12 @@
     .progress-row { display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#475569; }
     .track { height:8px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
     .bar { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#22c55e,#38bdf8,#ec4899); transition:width .25s ease; }
+    .install-help { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:20px; background:rgba(15,23,42,.58); }
+    .install-help[hidden] { display:none; }
+    .install-card { width:min(100%,380px); padding:22px; border:3px solid white; border-radius:22px; background:linear-gradient(145deg,#fff,#eff6ff); box-shadow:0 18px 50px rgba(15,23,42,.28); text-align:center; }
+    .install-card h2 { margin:0 0 10px; color:#312e81; font-size:20px; }
+    .install-card p { margin:0 0 18px; color:#334155; line-height:1.7; font-size:15px; }
+    .install-close { min-height:42px; padding:0 22px; border:0; border-radius:14px; background:#4f46e5; color:white; font:700 14px "Noto Sans Sinhala",sans-serif; box-shadow:0 3px 0 #3730a3; }
     @media (orientation:portrait) and (max-height:650px) { .top { height:52px; } .brand-badge { width:34px;height:34px; } .bottom { height:58px; } .nav { height:52px; } .progress { height:52px; } }
   </style>
 </head>
@@ -75,6 +81,13 @@
       <button id="next" class="nav" aria-label="මීළඟ පිටුව">›</button>
     </nav>
   </main>
+  <div id="installHelp" class="install-help" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+    <div class="install-card">
+      <h2 id="installTitle">දුරකථනයට Install කරන්න</h2>
+      <p id="installInstructions"></p>
+      <button id="installClose" class="install-close" type="button">හරි</button>
+    </div>
+  </div>
   <script>
     const totalLessonPages=66;
     const totalScreens=68;
@@ -125,8 +138,30 @@
     window.addEventListener('resize',fitFrame);
     box.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
     box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)go(dx<0?1:-1);},{passive:true});
-    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('install').style.display='inline-flex';});
-    document.getElementById('install').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('install').style.display='none';}});
+    const installButton=document.getElementById('install');
+    const installHelp=document.getElementById('installHelp');
+    const installInstructions=document.getElementById('installInstructions');
+    function showInstallHelp(){
+      const isAppleMobile=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+      installInstructions.textContent=isAppleMobile
+        ?'Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.'
+        :'බ්‍රවුසරයේ ⋮ මෙනුව විවෘත කර “Install app” හෝ “Add to Home screen” තෝරන්න. එය නොපෙනේ නම් Chrome බ්‍රවුසරයෙන් මෙම පිටුව විවෘත කරන්න.';
+      installHelp.hidden=false;
+      document.getElementById('installClose').focus();
+    }
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+    window.addEventListener('appinstalled',()=>{deferredPrompt=null;installButton.hidden=true;});
+    installButton.addEventListener('click',async()=>{
+      if(!deferredPrompt){showInstallHelp();return;}
+      const promptEvent=deferredPrompt;
+      deferredPrompt=null;
+      await promptEvent.prompt();
+      const choice=await promptEvent.userChoice;
+      if(choice.outcome==='accepted')installButton.hidden=true;
+    });
+    document.getElementById('installClose').addEventListener('click',()=>{installHelp.hidden=true;installButton.focus();});
+    installHelp.addEventListener('click',e=>{if(e.target===installHelp){installHelp.hidden=true;installButton.focus();}});
+    window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!installHelp.hidden){installHelp.hidden=true;installButton.focus();}});
     if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
     render();
   </script>
