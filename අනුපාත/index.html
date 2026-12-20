@@ -3,7 +3,6 @@
 <title>අනුපාත හා සමානුපාත</title>
 <meta name="claude:search" content="Sinhala interactive school maths book on ratio and proportion for grades 6 to 11. Each page has worked examples, step-by-step reveals and random practice questions with sounds and stars. Colourful, phone-friendly, installable as a web app.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;800&display=swap">
 <style>
 /* Layout: one tall book frame, scrolling page card, bottom nav row. Palette: sky ground, ink navy, three section colours (coral, teal, violet), sun yellow for definitions. */
 :root{
@@ -90,6 +89,8 @@ select.in{width:auto;min-width:5em}
 .stars{font-weight:800;color:#c68a00;font-size:.95rem;padding:0 6px;white-space:nowrap}
 :root[data-theme="dark"] .stars{color:var(--sun)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stars{color:var(--sun)}}
+.install{align-self:center;font:inherit;font-size:.8rem;font-weight:700;line-height:1.2;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:30px;cursor:pointer}
+.install:active{background:var(--soft)}
 /* cover */
 .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;background:linear-gradient(160deg,#c8232c,#7a1050 60%,#3d1a86);overflow:hidden}
 .cover h1{font-size:2.5rem;line-height:1.35;margin:0;color:#ffe033;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.3);text-wrap:balance}
@@ -123,6 +124,7 @@ select.in{width:auto;min-width:5em}
     <button id="cur"><span id="curt">0 / 30</span><span class="stars" id="stars"></span></button>
     <button id="bS" aria-label="හඬ" title="හඬ"><svg viewBox="0 0 24 24" id="spk"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path id="wv" d="M15 8.5a5 5 0 010 7M17.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </nav>
+  <button class="install" id="install" type="button">📲 දුරකථනයට ස්ථාපනය</button>
 </div>
 <script>
 /* ---------- helpers ---------- */
@@ -433,6 +435,21 @@ $('#frame').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touch
 $('#frame').addEventListener('touchend',e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>70&&Math.abs(dy)<45){dx<0?go(cur+1):go(cur-1,true)}},{passive:true});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+$('#install').onclick=async()=>{
+  if(installPrompt){
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt=null;
+    return;
+  }
+  if(window.matchMedia('(display-mode:standalone)').matches||window.navigator.standalone){
+    alert('මෙම යෙදුම දැනටමත් දුරකථනයේ ස්ථාපනය කර ඇත.');
+  }else{
+    alert('Android: Chrome මෙනුව (⋮) > "Install app" හෝ "Add to Home screen" තෝරන්න.\niPhone: Safari හි Share බොත්තම > "Add to Home Screen" තෝරන්න.');
+  }
+};
 let start=0;try{start=+localStorage.getItem('anu_pg')||0}catch(e){}
 go(start>=0&&start<=N+2?start:0);
 </script>
