@@ -1,4 +1,4 @@
-var C='sadisha-7k3q-v2';
+var C='sadisha-7k3q-v3';
 var F=[
   './','index.html','manifest.json',
   'icons/icon-192.png','icons/icon-512.png',
