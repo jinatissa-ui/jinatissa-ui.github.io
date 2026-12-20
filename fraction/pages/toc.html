@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>පටුන — දශම, භාග හා ප්‍රතිශත</title>
+  <style>
+    :root {
+      --ink: #28443f;
+      --muted: #647b75;
+      --paper: #fffdf5;
+      --green: #2f7668;
+      --gold: #c28a16;
+      --blue: #356b8c;
+      --plum: #78527e;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans Sinhala", "Iskoola Pota", system-ui, sans-serif;
+    }
+    .toc {
+      position: relative;
+      width: 420px;
+      height: 580px;
+      padding: 17px 22px 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 216, 77, 0.14), transparent 26%),
+        linear-gradient(180deg, #fffdf5, #fffaf0);
+    }
+    .toc::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 8px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--blue), var(--plum));
+      opacity: 0.8;
+    }
+    header { text-align: center; margin-bottom: 9px; }
+    .eyebrow {
+      margin: 0 0 1px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      margin: 0;
+      color: #245b51;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .hint {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .group {
+      --topic: var(--green);
+      margin-top: 7px;
+    }
+    .group.mixed { --topic: var(--gold); }
+    .group.decimal { --topic: var(--blue); }
+    .group.percent { --topic: var(--plum); }
+    .group h2 {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 4px;
+      color: var(--topic);
+      font-size: 16px;
+      line-height: 1.2;
+    }
+    .group h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.25;
+    }
+    .topics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .topic {
+      width: 100%;
+      min-height: 25px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 5px 2px 7px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.15;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+    .topic::before {
+      content: "";
+      flex: 0 0 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--topic);
+      opacity: 0.75;
+    }
+    .topic .label { flex: 1; min-width: 0; }
+    .topic .page-no {
+      flex: 0 0 auto;
+      min-width: 22px;
+      padding: 1px 4px;
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--topic) 12%, white);
+      color: var(--topic);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .topic:hover,
+    .topic:focus-visible {
+      border-color: color-mix(in srgb, var(--topic) 38%, white);
+      background: #fff;
+      outline: none;
+      transform: translateY(-1px);
+    }
+    .topic:active { transform: translateY(0); }
+    footer {
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(40, 68, 63, 0.12);
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.25;
+      text-align: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .topic { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="toc">
+    <header>
+      <p class="eyebrow">දශම · භාග · ප්‍රතිශත</p>
+      <h1>පටුන</h1>
+      <p class="hint">ඉගෙන ගැනීමට අවශ්‍ය මාතෘකාවක් තෝරන්න</p>
+    </header>
+
+    <section class="group fraction">
+      <h2>භාග</h2>
+      <ul class="topics">
+        <li><button class="topic" type="button" data-page="4"><span class="label">භාග නිරූපණය</span><span class="page-no">4</span></button></li>
+        <li><button class="topic" type="button" data-page="10"><span class="label">තුල්‍ය භාග</span><span class="page-no">10</span></button></li>
+        <li><button class="topic" type="button" data-page="14"><span class="label">භාග සංසන්දනය</span><span class="page-no">14</span></button></li>
+        <li><button class="topic" type="button" data-page="20"><span class="label">භාග එකතු කිරීම</span><span class="page-no">20</span></button></li>
+        <li><button class="topic" type="button" data-page="21"><span class="label">භාග අඩු කිරීම</span><span class="page-no">21</span></button></li>
+      </ul>
+    </section>
+
+    <section class="group mixed">
+      <h2>මිශ්‍ර සංඛ්‍යා හා භාග ගණනය</h2>
+      <ul class="topics">
+        <li><button class="topic" type="button" data-page="30"><span class="label">මිශ්‍ර සංඛ්‍යා</span><span class="page-no">30</span></button></li>
+        <li><button class="topic" type="button" data-page="38"><span class="label">මිශ්‍ර සංඛ්‍යා එකතු කිරීම</span><span class="page-no">38</span></button></li>
+        <li><button class="topic" type="button" data-page="40"><span class="label">මිශ්‍ර සංඛ්‍යා අඩු කිරීම</span><span class="page-no">40</span></button></li>
+        <li><button class="topic" type="button" data-page="46"><span class="label">භාග සුළු කිරීම</span><span class="page-no">46</span></button></li>
+        <li><button class="topic" type="button" data-page="50"><span class="label">භාග ගුණ කිරීම</span><span class="page-no">50</span></button></li>
+        <li><button class="topic" type="button" data-page="52"><span class="label">භාග බෙදීම</span><span class="page-no">52</span></button></li>
+        <li><button class="topic" type="button" data-page="54"><span class="label">ගණිතකර්ම අනුපිළිවෙල</span><span class="page-no">54</span></button></li>
+      </ul>
+    </section>
+
+    <section class="group decimal">
+      <h2>දශම</h2>
+      <ul class="topics">
+        <li><button class="topic" type="button" data-page="59"><span class="label">දශම හඳුනාගැනීම</span><span class="page-no">59</span></button></li>
+        <li><button class="topic" type="button" data-page="68"><span class="label">දශම සංසන්දනය</span><span class="page-no">68</span></button></li>
+        <li><button class="topic" type="button" data-page="70"><span class="label">දශම එකතු කිරීම</span><span class="page-no">70</span></button></li>
+        <li><button class="topic" type="button" data-page="72"><span class="label">දශම අඩු කිරීම</span><span class="page-no">72</span></button></li>
+        <li><button class="topic" type="button" data-page="74"><span class="label">දශම ගුණ කිරීම</span><span class="page-no">74</span></button></li>
+        <li><button class="topic" type="button" data-page="76"><span class="label">දශම බෙදීම</span><span class="page-no">76</span></button></li>
+      </ul>
+    </section>
+
+    <section class="group percent">
+      <h2>ප්‍රතිශත හා ලාභ / අලාභ</h2>
+      <ul class="topics">
+        <li><button class="topic" type="button" data-page="81"><span class="label">ප්‍රතිශත හඳුනාගැනීම</span><span class="page-no">81</span></button></li>
+        <li><button class="topic" type="button" data-page="84"><span class="label">ප්‍රතිශත නිරූපණය</span><span class="page-no">84</span></button></li>
+        <li><button class="topic" type="button" data-page="85"><span class="label">ප්‍රතිශත සෙවීම</span><span class="page-no">85</span></button></li>
+        <li><button class="topic" type="button" data-page="87"><span class="label">ලාභ / අලාභ ප්‍රතිශතය</span><span class="page-no">87</span></button></li>
+        <li><button class="topic" type="button" data-page="88"><span class="label">ලාභ හා අලාභ සෙවීම</span><span class="page-no">88</span></button></li>
+        <li><button class="topic" type="button" data-page="90"><span class="label">ගත් මිල සෙවීම</span><span class="page-no">90</span></button></li>
+      </ul>
+    </section>
+
+    <footer>මාතෘකාවක් තෝරා පිටුවට යන්න · පිටුවල ඇති බටන වෙනස් නොකර භාවිත කරන්න</footer>
+  </main>
+  <script>
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-page]');
+      if (!button) return;
+      var page = Number(button.getAttribute('data-page'));
+      if (page >= 3 && page <= 103) {
+        window.parent.postMessage({ type: 'frac-book', action: 'go', page: page }, '*');
+      }
+    });
+  </script>
+</body>
+</html>
