@@ -1,0 +1,178 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body onmousemove="mmov(event)">
+
+
+
+<p class='div1'>&nbsp; &nbsp; &nbsp; දිගංශය දුරත් සමග කියවමු.</p>
+
+<table><tr><td>
+<svg width='380px' height='360px' id="svg1" style="">
+<circle cx=180 cy=180 r=20 stroke='black' fill='none' />
+<rect x=180 y=150 width=30 height=60 fill='white'  id= "cover1" />
+<rect x=150 y=150 width=30 height=60 fill='white'  id= "cover2" />
+
+<path d='M180,160 A1,1 0 0 1 180,200' fill='none' stroke='black' id='arc1' style='display:none' />  
+
+
+<line fill="none" id="svg_1" stroke="#000" x1="180" x2="180" y1="20" y2="180"/>
+
+<line fill="none" id="svg_1" stroke="#ccc" x1="180" x2="180" y1="180" y2="360"/>
+
+  <line fill="none" id="svg_2" stroke="#ccc" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="0" x2="360" y1="180" y2="180"/>
+  <line fill="none" id="svg_3" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="180.125" x2="176.625" y1="20.25" y2="26.75"/>
+  <line fill="none" id="svg_4" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" x1="180.125" x2="183.625" y1="20.75" y2="26.25"/>
+  <text cy="30" fill="#0000bf" font-family="serif" font-size="20" font-weight="bold" id="svg_5" stroke="#000000" stroke-dasharray="null" stroke-linecap="null" stroke-linejoin="null" stroke-width="0" text-anchor="middle" x="180.125" xml:space="preserve" y="18.75">N</text>
+  
+  <line fill="none" id="lin" stroke="#f00"  x1="180" x2="180" y1="180" y2="40" style="display:none";/>
+  
+  
+  
+  <circle cx="180" cy="40" fill="#000" id="dot" r=2 style="display:none";/>
+  
+ <text  font-family="arial" font-size="16" id="pp"  x="180" y="35"></text>
+  <text  font-family="serif" font-size="16" id="an1"  x="180" y="80"></text>
+ 
+ <circle cx=180 cy=180 r=3 fill="black" />
+
+<text x=165 y=195 font-family="arial">A</text>
+<g id="far" ><text x=175 y=75 font-family="arial"  transform="rotate(-90,175,75)" id="far1" ></text></g>
+<text x=340 y=50 font-family="arial" font-size="30" fill="red" ></text>
+
+<text x=10 y=355  id="nww" fill="red"></text>
+<text x=200 y=355  id="nc" fill="red"></text>
+
+<g id="circ" ></g>
+
+
+</svg>
+</td></tr><tr><th><p id="box"style="text-align:center">අරඹන්න. </p>
+දිගංශය  <input type="text" class="tx" id='txt1' /> <sup>0</sup> <span id="marks" style="font-size:20px;color:red"></span></th></tr>
+
+<tr><th><button class='btn2' id="b1"   style='width:80px' onclick='nxt()'>අරඹන්න</button><button class='btn2' id="b2" disabled style='width:80px' onclick='check()'>හරි වැරදි</button></th></tr>
+</table>
+
+
+
+<script>
+var a=0;var f=0;var n=0;
+var ar=new Array(180,100,140,120,80,160,110,170,90,130);
+var ar1=new Array('70&deg;', '30&deg;','45&deg;','90&deg;','70&deg;','50&deg;','40&deg;','50&deg;','140&deg;','80&deg;');
+var ar2=new Array(70,120,45,90,160,50,140,310,220,80);
+
+
+var ar0=new Array(0,80,40,60,100,20,70,10,90,50);
+
+
+var angx=new Array(200,215,190,205,205,195,180,150,120,190);
+var angy=new Array(140,195,130,160,210,130,220,140,160,160);
+
+var anx=180; var any=80;
+function nxt(){
+n++;if(n>10){n=1}
+b1.innerHTML="වෙනත්";
+b1.disabled=true;b2.disabled=false;
+txt1.focus();
+box.innerHTML="O හි දිගංශය  ඇතුළත් කර  හරි වැරදි බලන්න.";
+
+marks.innerHTML="";txt1.value="";
+anx=180;any=80;
+if(n==1){
+
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+cover1.setAttribute("transform","rotate("+70+",180 ,180)");
+far.setAttribute("transform","translate(-20,10)rotate("+70+",180 ,180)");
+}
+if(n==2){
+cover2.setAttribute("transform","rotate("+90+",180 ,180)");
+cover1.setAttribute("transform","rotate("+120+",180 ,180)");
+far.setAttribute("transform","translate(-60,-10)rotate("+120+",180 ,180)");
+}
+if(n==3){
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+cover1.setAttribute("transform","rotate("+45+",180 ,180)");
+far.setAttribute("transform","translate(-20,15)rotate("+45+",180 ,180)");
+}
+if(n==4){
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+cover1.setAttribute("transform","rotate("+90+",180 ,180)");
+far.setAttribute("transform","translate(-30,0)rotate("+90+",180 ,180)");
+}
+if(n==5){
+cover2.setAttribute("transform","rotate("+90+",180 ,180)");
+cover1.setAttribute("transform","rotate("+160+",180 ,180)");
+far.setAttribute("transform","translate(-40,-40)rotate("+160+",180 ,180)");
+}
+if(n==6){
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+cover1.setAttribute("transform","rotate("+50+",180 ,180)");
+far.setAttribute("transform","translate(-20,10)rotate("+50+",180 ,180)");
+}
+if(n==7){
+cover2.setAttribute("transform","rotate("+0+",180 ,180)");
+cover1.setAttribute("transform","rotate("+(-40)+",180 ,180)");
+far.setAttribute("transform","translate(-20,-20)rotate("+(140)+",180 ,180)");
+}
+if(n==8){
+cover2.setAttribute("transform","rotate("+(-50)+",180 ,180)");
+cover1.setAttribute("transform","rotate("+(0)+",180 ,180)");
+far.setAttribute("transform","translate(-200,-140)rotate("+(130)+",180 ,180)");
+}
+if(n==9){
+cover2.setAttribute("transform","rotate("+(-140)+",180 ,180)");
+cover1.setAttribute("transform","rotate("+(0)+",180 ,180)");
+far.setAttribute("transform","translate(-120,140)rotate("+(40)+",180 ,180)");
+}
+if(n==10){
+cover2.setAttribute("transform","rotate("+(0)+",180 ,180)");
+cover1.setAttribute("transform","rotate("+(80)+",180 ,180)");
+far.setAttribute("transform","translate(-20,0)rotate("+(80)+",180 ,180)");
+}
+far1.innerHTML=ar[n-1]+"m";
+
+lin.style.display='block';
+dot.setAttribute("cy",ar0[n-1]);
+lin.setAttribute("y2",ar0[n-1]);
+pp.setAttribute("y",ar0[n-1]);
+lin.setAttribute("transform","rotate("+ar2[n-1]+",180 ,180)");
+dot.style.display='block';
+dot.setAttribute("transform","rotate("+ar2[n-1]+",180 ,180)");
+pp.innerHTML="O";
+pp.setAttribute("transform","rotate("+ar2[n-1]+",180 ,180)");
+an1.innerHTML=ar1[n-1];
+an1.setAttribute("x",angx[n-1]);
+an1.setAttribute("y",angy[n-1]);
+}
+
+
+var c=0;var w=0;
+function check(){
+b2.disabled=true;b1.disabled=false;
+
+
+if(n==1 && txt1.value=="070"){marks.innerHTML="&check;";c++;}
+else if(n==2 && txt1.value=="120"){marks.innerHTML="&check;";c++;}
+else if(n==3 && txt1.value=="045"){marks.innerHTML="&check;";c++;}
+else if(n==4 && txt1.value=="090"){marks.innerHTML="&check;";c++;}
+else if(n==5 && txt1.value=="160"){marks.innerHTML="&check;";c++;}
+else if(n==6 && txt1.value=="050"){marks.innerHTML="&check;";c++;}
+else if(n==7 && txt1.value=="140"){marks.innerHTML="&check;";c++;}
+else if(n==8 && txt1.value=="310"){marks.innerHTML="&check;";c++;}
+else if(n==9 && txt1.value=="220"){marks.innerHTML="&check;";c++;}
+else if(n==10 && txt1.value=="080"){marks.innerHTML="&check;";c++;}
+
+
+else{marks.innerHTML="&cross;";w++;}
+nww.innerHTML= "වැරදි පිළිතුරු ගණන - "+w;
+nc.innerHTML= "නිවැරදි පිළිතුරු ගණන - "+c;
+}
+</script>
+
+
+</body>

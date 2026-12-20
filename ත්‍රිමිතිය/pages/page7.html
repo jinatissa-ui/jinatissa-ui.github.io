@@ -1,0 +1,177 @@
+﻿
+<head>
+<link rel='stylesheet' href='../css/mystyle.css' />
+<style>
+
+</style>
+<script></script>
+</head>
+<body>
+
+
+
+<p class='div1'>  &nbsp &nbsp &nbsp ප්‍රධාන දිශා හතර අනුව ගමන් කරමු.</p>
+<span id='tx'></span>
+
+
+<svg width='50px' height='60px' style='position:absolute;top:100px;left:270px'>
+<text x=20 y=10 stroke='blue'>උ</text>
+<path d="M25,20 22,30 28,30Z" stroke:'none'/>
+<line x1=25 y1=28 x2=25 y2=50 stroke='black' />
+</svg>
+
+<svg width='200px' height='200px'>
+<rect x=100 y=100 height=20 width=20 fill='pink' stroke='none'/>
+<g id='g1'></g>
+<g id='bt'>
+
+<circle cx=110 cy=110 r=8 fill='gold' stroke='red' style="stroke-width:3"/>
+</g>
+<text x=22 y=54 stroke='red' id='txt1' style='display:none'>25</text>
+<text x=142 y=194 stroke='red' id='txt2' style='display:none'>25</text>
+<text x=02 y=14 stroke='red' id='txt3' style='display:none'>25</text>
+<text x=182 y=94 stroke='red' id='txt4' style='display:none'>25</text>
+
+
+<script>
+for(i=0;i<11;i++){
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",i*20);
+b.setAttribute("y1",0);
+b.setAttribute("x2",i*20);
+b.setAttribute("y2",200);
+b.setAttribute("stroke","gray");
+
+g1.appendChild(b);
+}
+for(i=0;i<11;i++){
+var b=document.createElementNS('http://www.w3.org/2000/svg','line');
+b.setAttribute("x1",0);
+b.setAttribute("y1",i*20);
+b.setAttribute("x2",200);
+b.setAttribute("y2",i*20);
+b.setAttribute("stroke","gray");
+
+g1.appendChild(b);
+}
+</script>
+</svg>
+
+<button style="position:absolute;height:30px;top:160px;left:270px"  onclick='up()' id='bup'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 10px solid black ; 
+   		border-left: 10px solid transparent; 
+		border-right: 10px solid transparent;
+transform:rotate(-180deg);
+"></div></button>
+
+<button style="position:absolute;height:30px;top:190px;left:270px"  onclick='down()' id='bdown'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 10px solid black ; 
+   		border-left: 10px solid transparent; 
+		border-right: 10px solid transparent;
+transform:rotate(0deg);
+"></div></button>
+<button style="position:absolute;height:40px;top:175px;left:235px;width:35px"  onclick='left()' id='bleft'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 10px solid black ; 
+   		border-left: 10px solid transparent; 
+		border-right: 10px solid transparent;
+transform:rotate(90deg);
+"></div></button>
+<button style="position:absolute;height:40px;top:175px;left:305px;width:35px"  onclick='right()' id='bright'><div style="width: 0; 
+   		height: 0; 
+   		border-top: 10px solid black ; 
+   		border-left: 10px solid transparent; 
+		border-right: 10px solid transparent;
+transform:rotate(-90deg);
+"></div></button>
+<span style="position:absolute;top:225px;left:215px;color:blue">ඉහත බටන මගින් පහත දී ඇති ආකාරයට බෝලය නියමිත ස්ථානයට ගෙන යන්න.</span><br><br>
+<table style="font-size:20px"> 
+
+<tr><td>1. උතුරට කොටු 3ක් ගොස් කොටු 4ක් බස්නාහිරට යන්න.</td><td id='box1' >&nbsp</td><td><button class='btn2' onclick='check1(this)'>හරිවැරදි</button></td></tr>
+<tr><td>2. නැගෙනහිරට කොටු 2ක් ගොස් කොටු 4ක් දකුණටට යන්න.</td><td id='box2'>&nbsp</td><td><button class='btn2' onclick='check2(this)'>හරිවැරදි</button></td></tr>
+<tr><td>3. බටහිරට කොටු 5ක් ගොස් කොටු 5ක් උතුරට යන්න.</td><td id='box3'>&nbsp</td><td><button class='btn2' onclick='check3(this)'>හරිවැරදි</button></td></tr>
+<tr><td>4. දකුණට කොටු 1ක් ගොස් කොටු 4ක් නැගෙනහිරට ගොස් කොටු 2ක් උතුරට යන්න.</td><td id='box4'>&nbsp</td><td><button class='btn2' onclick='check4(this)'>හරිවැරදි</button></td></tr>
+</table>
+<span id='mark'style="position:absolute;top:100px;left:325px;color:red;font-size:25px"></span>
+<script>
+
+var c,w; 
+c="<svg width='30px' height='30px'><g transform='translate(5,5)scale(0.5)'><path d='M25,0 Q15,12 12,25' fill='none'  stroke='red' style='stroke-width:2px'/><line x1=12 y1=25 x2=5 y2=10 stroke='red' style='stroke-width:2px'/></g></svg>";
+w="<svg width='30px' height='30px'><g transform='translate(5,5)scale(0.5)'><path d='M25,0 Q15,12 12,25' fill='none' stroke='red' style='stroke-width:2px'/><line x1=10 y1=5 x2=25 y2=25 stroke='red' style='stroke-width:2px'/></g></svg>"
+var upn=0; 
+function up(){
+upn=upn-20;
+bt.setAttribute("transform","translate("+leftn+","+(upn)+")");
+if(upn<(-100)){bt.setAttribute("transform","translate("+leftn+",80)");
+upn=80;
+}
+}
+function down(){
+upn=upn+20;
+bt.setAttribute("transform","translate("+leftn+","+(upn)+")");
+if(upn>(80)){bt.setAttribute("transform","translate("+leftn+",-100)");
+upn=-100;
+}
+}
+var leftn=0;
+function right(){
+leftn=leftn+20;
+bt.setAttribute("transform","translate("+(leftn)+","+(upn)+")");
+if(leftn>(80)){bt.setAttribute("transform","translate(-100,"+(upn)+")");
+leftn=-100;
+}
+}
+function left(){
+leftn=leftn-20;
+bt.setAttribute("transform","translate("+(leftn)+","+(upn)+")");
+if(leftn<-(100)){bt.setAttribute("transform","translate(80,"+(upn)+")");
+leftn=80;
+}
+
+}
+var ma=0;var num=0;
+function check1(me){
+num++;
+me.disabled='true';
+if(upn==(-60) && leftn==(-80)){txt1.style.display='block';
+box1.innerHTML=c;ma=ma+25;
+bt.setAttribute("transform","translate(0,0)");
+upn=0;leftn=0;
+}else{box1.innerHTML=w;}
+if(num==4){mark.innerHTML=ma+"%";}
+}
+
+function check2(me){
+num++;
+me.disabled='true';
+if(upn==(80) && leftn==(40)){txt2.style.display='block';
+box2.innerHTML=c;ma=ma+25;
+bt.setAttribute("transform","translate(0,0)");
+upn=0;leftn=0;
+}else{box2.innerHTML=w;}
+if(num==4){mark.innerHTML=ma+"%";}
+}
+function check3(me){
+num++;
+me.disabled='true';
+if(upn==(-100) && leftn==(-100)){txt3.style.display='block';
+box3.innerHTML=c;ma=ma+25;
+bt.setAttribute("transform","translate(0,0)");
+upn=0;leftn=0;
+}else{box3.innerHTML=w;}
+if(num==4){mark.innerHTML=ma+"%";}
+}
+function check4(me){
+num++;
+me.disabled='true';
+if(upn==(-20) && leftn==(80)){txt4.style.display='block';
+box4.innerHTML=c;ma=ma+25;
+bt.setAttribute("transform","translate(0,0)");
+upn=0;leftn=0;
+}else{box4.innerHTML=w;}
+if(num==4){mark.innerHTML=ma+"%";}
+}
+</script>
+</body>
