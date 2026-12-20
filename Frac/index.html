@@ -132,6 +132,12 @@
     .sound-btn:active { transform: translateY(1px); }
 
     .install-btn[hidden] { display: none; }
+    .install-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+    }
 
     .offline-status {
       margin: 0;
@@ -472,7 +478,6 @@
           <small>සාධක පොත</small>
         </div>
       </div>
-      <button class="sound-btn install-btn" id="installBtn" type="button">දුරකථනයට දාගන්න</button>
     </header>
 
     <div class="book-wrap" id="bookWrap">
@@ -524,6 +529,7 @@
       </div>
       <p class="keyboard-hint">ඉදිරියට හා ආපසු යාමට ← → යතුරු පුවරුව භාවිත කරන්න</p>
       <p class="offline-status" id="offlineStatus" aria-live="polite" hidden></p>
+      <button class="sound-btn install-btn" id="installBtn" type="button">දුරකථනයට දාගන්න</button>
     </section>
 
     <div class="sr-only" id="liveRegion" aria-live="polite"></div>
