@@ -102,7 +102,7 @@ body::after{width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax}
 .nb[disabled]{filter:grayscale(1) opacity(.45);box-shadow:none}
 .nb.toc{background:linear-gradient(#7cf0a8,#1fb862);box-shadow:0 4px 0 #0f7a3c,0 6px 10px rgba(0,0,0,.25)}
 .nb.snd{background:linear-gradient(#8fd3ff,#2ea8ff);box-shadow:0 4px 0 #1673b5,0 6px 10px rgba(0,0,0,.25)}
-.nb.inst{background:linear-gradient(#9cffcb,#22b866);box-shadow:0 4px 0 #08733b,0 6px 10px rgba(0,0,0,.25);color:#fff}
+.nb.inst{flex:0 0 58px;width:58px;padding:0 2px;white-space:nowrap;font-family:inherit;font-size:11px;background:linear-gradient(#9cffcb,#22b866);box-shadow:0 4px 0 #08733b,0 6px 10px rgba(0,0,0,.25);color:#fff}
 .nb.inst.installed{background:linear-gradient(#b7b7c9,#77778a);box-shadow:0 4px 0 #4e4e5a}
 #pg{
   flex:none;min-width:74px;padding:0 6px;height:44px;border-radius:22px;background:#fff;color:var(--violet);
@@ -161,7 +161,7 @@ body::after{width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax}
   <button class="nb" id="bNext" title="ඉදිරියට" aria-label="ඉදිරියට"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button>
   <button class="nb" id="bLast"  title="අගට" aria-label="අගට"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
   <button class="nb snd" id="bSnd" title="හඬ" aria-label="හඬ"><svg viewBox="0 0 24 24" id="sndIco"></svg></button>
-  <button class="nb inst" id="bInstall" title="දුරකථනයට ස්ථාපනය කරන්න" aria-label="දුරකථනයට ස්ථාපනය කරන්න">📲</button>
+  <button class="nb inst" id="bInstall" title="දුරකථනයට ස්ථාපනය කරන්න" aria-label="Install app">Install</button>
 </nav>
 
 <!-- ලඝුගණක වගුව (overlay) -->
@@ -290,11 +290,11 @@ body::after{width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax}
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferredInstallPrompt = e;
-    installButton.textContent = '⬇';
   });
   window.addEventListener('appinstalled', function(){
     deferredInstallPrompt = null;
-    installButton.textContent = '✓';
+    installButton.textContent = 'Installed';
+    installButton.setAttribute('aria-label', 'App installed');
     installButton.classList.add('installed');
   });
   installButton.onclick = function(){
@@ -306,7 +306,8 @@ body::after{width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax}
       return;
     }
     if((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone){
-      installButton.textContent = '✓';
+      installButton.textContent = 'Installed';
+      installButton.setAttribute('aria-label', 'App installed');
       installButton.classList.add('installed');
       window.alert('මෙම පොත දැනටමත් දුරකථනයේ ස්ථාපනය කර ඇත.');
       return;
