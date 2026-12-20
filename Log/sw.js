@@ -1,5 +1,5 @@
 /* ෆෝන් එකේ ඉන්ස්ටෝල් කර නොබැඳිව (offline) භාවිත කිරීමට */
-const CACHE = 'lg-book-v1';
+const CACHE = 'lg-book-v2';
 const FILES = [
  "./",
  "css/kids.css",
@@ -98,9 +98,17 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k.indexOf('lg-book-') === 0 && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(r => r || fetch(e.request).catch(() => caches.match('index.html'))));
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
+  e.respondWith(caches.open(CACHE).then(cache => cache.match(e.request, {ignoreSearch: true}).then(cached => {
+    if (cached) return cached;
+    return fetch(e.request).catch(error => {
+      if (e.request.mode === 'navigate') return cache.match(new URL('index.html', self.registration.scope).href);
+      throw error;
+    });
+  })));
 });
