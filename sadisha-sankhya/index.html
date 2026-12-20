@@ -21,10 +21,8 @@ body{background:#4a2509;font-family:'NSS','Noto Sans Sinhala','Iskoola Pota','Si
 #nav svg{width:24px;height:24px;fill:currentColor}
 #pn{flex:1.1;text-align:center;color:#fff;font-size:1rem;line-height:1.15;font-family:system-ui,sans-serif}
 #pn small{display:block;font-size:.68rem;opacity:.8;font-family:'NSS',system-ui,sans-serif}
-#installApp{position:absolute;top:16px;right:16px;z-index:5;height:42px;border:1px solid #3d1d04;border-radius:11px;background:linear-gradient(#fff7c7,#dcc16d);color:#3d1d04;box-shadow:0 3px 8px rgba(0,0,0,.35);padding:0 12px;font-family:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
-#installApp:active{transform:translateY(1px);filter:brightness(.94)}
 </style></head><body>
-<div id="app"><main id="frame"><button id="installApp" type="button" title="දුරකථනයට Install කරන්න">📲 Install</button><iframe id="pg" title="පොතේ පිටුව"></iframe></main>
+<div id="app"><main id="frame"><iframe id="pg" title="පොතේ පිටුව"></iframe></main>
 <nav id="nav" aria-label="පිටු මාරුව">
 <button id="bf" aria-label="පළමු පිටුව"><svg viewBox="0 0 24 24"><path d="M6 6h2.5v12H6zM20 6v12L10 12z"/></svg></button>
 <button id="bp" aria-label="පෙර පිටුව"><svg viewBox="0 0 24 24"><path d="M16 5v14L6 12z"/></svg></button>
@@ -36,16 +34,6 @@ body{background:#4a2509;font-family:'NSS','Noto Sans Sinhala','Iskoola Pota','Si
 <script>
 
 var N=21,cur=0,pg=document.getElementById('pg'),pn=document.getElementById('pn');
-var deferredInstallPrompt=null,installApp=document.getElementById('installApp');
-function standalone(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstallPrompt=e;installApp.textContent='📲 Install'});
-window.addEventListener('appinstalled',function(){deferredInstallPrompt=null;installApp.textContent='✅ Install කර ඇත';installApp.disabled=true});
-installApp.onclick=function(){
-  if(standalone()){installApp.textContent='✅ Install කර ඇත';installApp.disabled=true;return}
-  if(deferredInstallPrompt){var promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;promptEvent.prompt();promptEvent.userChoice.catch(function(){}) ;return}
-  window.alert('Android: Chrome මෙනුව (⋮) > "Install app" හෝ "Add to Home screen" තෝරන්න.\niPhone: Safari හි Share බටනය > "Add to Home Screen" තෝරන්න.');
-};
-if(standalone()){installApp.textContent='✅ Install කර ඇත';installApp.disabled=true}
 function label(i){if(i===0)return['<span>පිටකවරය</span>',''];if(i===1)return['<span>පටුන</span>',''];if(i===N-1)return['<span>සමාප්තිය</span>',''];return['<span>'+(i-1)+' / 18</span>','<small>පිටුව</small>']}
 function load(i){pg.src='pages/page'+i+'.html';}
 function show(i){i=Math.max(0,Math.min(N-1,i));cur=i;pg.classList.add('fade');setTimeout(function(){load(i);},120);
