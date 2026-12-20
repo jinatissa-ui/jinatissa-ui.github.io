@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+<script src="../js/log.js"></script>
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload="log()">
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66); cursor:pointer;
+	width:25px;transition: background-image 2s,font-size 1s;}
+	.sty2{background-image: -moz-radial-gradient( #ccccff,  #6666ff);
+    background-image: -webkit-radial-gradient( #ccccff,  #6666ff); cursor:pointer;
+	width:25px;transition: background-image 2s,font-size 1s;}
+	.sty1:hover{
+	background-image: -moz-radial-gradient( #ccccff,  #6666ff);
+    background-image: -webkit-radial-gradient( #ccccff,  #6666ff); 
+	}
+	
+	.sty2:hover{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+	background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);   
+	}
+	
+	.col{color:red}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<script>
+var s1='';var s2='';
+window.onload=function (){
+log();
+var ar1=new Array(-4,-3,-2,-1);
+var ar2= new Array(0,1,2,3,4,5,6,7,8,9,'.','C');
+for(i=0;i<4;i++){
+s1+="<input type='button' class='sty1' value="+ar1[i]+" onclick='cal1(this)' \>"; 
+}
+for(i=0;i<12;i++){
+s2+="<input type='button' class='sty2' value="+ar2[i]+" onclick='cal2(this)' \>"; 
+}
+btn.innerHTML='වියුති '+s1+'<br>'+s2;
+
+}
+
+</script>
+
+
+
+
+<h2>අභ්‍යාස.</h2>
+<table border=1  style='font-size:10px;border-collapse: collapse;z-index:-3'>
+<tr style='color:white;border-color:white'><th>iiii</th><th>0000</th><th>0000</th><th>0000</th><th>0000</th>
+<th>0000</th><th>0000</th><th>0000</th><th>0000</th><th>0000</th>
+<th>0000</th><th>0</th><th>0</th><th>00</th><th>00</th>
+<th>00</th><th>00</th><th>00</th><th>00</th><th>00</th></tr>
+<tr><th colspan=11>ලඝුගණක</th><th colspan=9>මධ්‍යන්තර</th></tr>
+<tr>
+<th>&nbsp;</th><th>0</th><th>1</th><th>2</th><th>3</th>
+<th>4</th><th>5</th><th>6</th><th>7</th><th>8</th>
+<th>9</th><th bgcolor='pink'>1</th><th bgcolor='pink'>2</th><th bgcolor='pink'>3</th><th bgcolor='pink'>4</th>
+<th bgcolor='pink'>5</th><th bgcolor='pink'>6</th><th bgcolor='pink'>7</th><th bgcolor='pink'>8</th><th bgcolor='pink'>9 </th>
+</tr>
+<tr><th colspan=22 style='margin:0'>
+</th></tr>
+</table>
+
+<div id='box'style='height:87px;overflow:hidden'></div>
+
+<span style='float:right;color:red;font-size:22px' id='marks'></span>
+
+
+
+
+
+
+<script>
+
+
+
+var ma=0;
+var arr=new Array('A = 12.8 \\times 1.59 \\times 1.35','A = (8.03 \\times 143.7) \\div 25.03','A = 0.458 \\times 0.027 \\times 2.845','A = (5.781)^2 \\times 0.0875','A = 425.9 \\div (0.675)^2','A = (0.145)^3 \\times 5.875','A = \\sqrt{1.789} \\times 85.25','A = 356.9 \\div (0.786)^{\\frac{1}{2}}','A = \\sqrt[3]{0.3423} \\times 12.75','A = \\sqrt{6.76 \\times 0.851}');
+
+var arr1=new Array('lg 12.8 = ','lg 8.03 =','lg 0.458 =','lg 5.781 =','lg 425.9 =','lg 0.145 =','lg 1.789 =','lg 356.9 =','lg 0.3423 =','lg 6.76 =');
+
+var arr2 = new Array('lg 1.59 =','lg 143.7 =','lg 0.027 =','lg 5.781^2 =','lg 0.675 =','lg 0.145^3 =','lg 1.789^{\\frac{1}{2}} =','lg 0.786 =','lg 0.3423^{\\frac{1}{3}} =','lg 0.851 =');
+
+var arr3 = new Array('lg 1.35 =','lg 25.03 =','lg 2.845 =','lg 0.0875 =','lg 0.675^2 =','lg 5.875 =','lg 85.25 =','lg 0.786^{\\frac{1}{2}} =','lg 12.75 =','lg A^2 =');
+var a, a1,a2,a3;
+
+
+var ans1=new Array('1.1072','0.9047','k1.6609','0.7620','2.6294','k1.1614','0.2526','2.5525','k1.5344','0.8299');
+var ans2=new Array('0.2014','2.1573','k2.4314','1.5240','k1.8293','k3.4842','0.1263','k1.8954','k1.8448','k1.9299');
+var ans3=new Array('0.1303','1.3984','1.4541','k2.9420','k1.6586','0.7690','1.9306','k1.9477','1.1056','0.7598');
+var ans4=new Array('1.4389','1.6636','k1.5464','0.4660','2.9708','k2.2532','2.0569','2.6048','0.9504','0.3799');
+var ans5=new Array('27.47','46.08','0.3519','2.924','935','0.01791','114','402.6','8.92','2.398');
+function test2(){
+tab2.style.display='block';
+btn3.innerHTML="වෙනත්";
+btn4.disabled=false;
+btn3.disabled=true;
+
+tx1.innerHTML='';
+tx2.innerHTML='';
+tx3.innerHTML='';
+tx4.innerHTML='';
+tx5.innerHTML='';
+k1.innerHTML='';
+k2.innerHTML='';
+k3.innerHTML='';
+k4.innerHTML='';
+k5.innerHTML='';
+
+t1.innerHTML='';
+t2.innerHTML='';
+t3.innerHTML='';
+t4.innerHTML='';
+t5.innerHTML='';
+mx.innerHTML="";
+msg.innerHTML='';
+
+ma++;if(ma>10){ma=1;}
+numb.innerHTML=ma+'). ';
+a=arr[ma-1] ;
+a1=arr1[ma-1];
+a2=arr2[ma-1];
+a3=arr3[ma-1];
+katex.render(algebra.toTex(a),prob);
+katex.render(algebra.toTex(a1),txt1);
+katex.render(algebra.toTex(a2),txt2);
+katex.render(algebra.toTex(a3),txt3);
+
+
+
+katex.render(algebra.toTex('A = antilog'),txt4);
+katex.render(algebra.toTex('A = '),txt5);
+
+
+}
+var mk=0;
+function check2(){
+btn3.disabled=false;btn4.disabled=true;
+
+if((k1.innerHTML)==ans1[ma-1]){
+katex.render(algebra.toTex('\\checkmark'),t1);
+mk++;
+}else{
+katex.render(algebra.toTex('\\times'),t1);
+}
+if((k2.innerHTML)==ans2[ma-1]){
+katex.render(algebra.toTex('\\checkmark'),t2);
+mk++;
+}else{
+katex.render(algebra.toTex('\\times'),t2);
+}
+if((k3.innerHTML)==ans3[ma-1]){
+katex.render(algebra.toTex('\\checkmark'),t3);
+mk++;
+}else{
+katex.render(algebra.toTex('\\times'),t3);
+}
+if((k4.innerHTML)==ans4[ma-1]){
+katex.render(algebra.toTex('\\checkmark'),t4);
+mk++;
+}else{
+katex.render(algebra.toTex('\\times'),t4);
+}
+if((k5.innerHTML)==ans5[ma-1]){
+katex.render(algebra.toTex('\\checkmark'),t5);
+mk++;
+}else{
+katex.render(algebra.toTex('\\times'),t5);
+}
+
+if(ma==10){
+var marks=mk*2;
+katex.render(algebra.toTex(marks+'\\%'),mx);
+if(marks<30){msg.innerHTML="දුර්වලයි";}
+else if(marks<50){msg.innerHTML="උත්සහ කරන්න";}
+else if(marks<80){msg.innerHTML="හොඳයි";}
+else {msg.innerHTML="ඉතා හොඳයි";}
+ma=0;mk=0;
+}
+}
+//-------------------------------------
+var p=0;
+function put1(){p=1;
+tx1.style.background='#ffaaaa';
+tx2.style.background='#eeeeff';
+tx3.style.background='#eeeeff';
+tx4.style.background='#eeeeff';
+tx5.style.background='#eeeeff';
+}
+function put2(){p=2;
+tx1.style.background='#eeeeff';
+tx2.style.background='#ffaaaa';
+tx3.style.background='#eeeeff';
+tx4.style.background='#eeeeff';
+tx5.style.background='#eeeeff';
+}
+function put3(){p=3;
+tx1.style.background='#eeeeff';
+tx3.style.background='#ffaaaa';
+tx2.style.background='#eeeeff';
+tx4.style.background='#eeeeff';
+tx5.style.background='#eeeeff';
+}
+function put4(){p=4;
+tx1.style.background='#eeeeff';
+tx4.style.background='#ffaaaa';
+tx2.style.background='#eeeeff';
+tx3.style.background='#eeeeff';
+tx5.style.background='#eeeeff';
+}
+function put5(){p=5;
+tx1.style.background='#eeeeff';
+tx5.style.background='#ffaaaa';
+tx2.style.background='#eeeeff';
+tx3.style.background='#eeeeff';
+tx4.style.background='#eeeeff';
+}
+function cal1(me){
+if(p==1 && me.value =='-1'){
+katex.render(algebra.toTex(' \\overline{\\small{1}}'),tx1);
+k1.innerHTML='k1';
+}
+if(p==1 && me.value =='-2'){
+katex.render(algebra.toTex('\\overline{\\small{2}}'),tx1);
+k1.innerHTML='k2';
+}
+if(p==1 && me.value =='-3'){
+katex.render(algebra.toTex('\\overline{\\small{3}}'),tx1);
+k1.innerHTML='k3';
+}
+if(p==1 && me.value =='-4'){
+katex.render(algebra.toTex(' \\overline{\\small{4}}'),tx1);
+k1.innerHTML='k4';
+}
+//-----------
+if(p==2 && me.value =='-1'){
+katex.render(algebra.toTex(' \\overline{\\small{1}}'),tx2);
+k2.innerHTML='k1';
+}
+if(p==2 && me.value =='-2'){
+katex.render(algebra.toTex('\\overline{\\small{2}}'),tx2);
+k2.innerHTML='k2';
+}
+if(p==2 && me.value =='-3'){
+katex.render(algebra.toTex('\\overline{\\small{3}}'),tx2);
+k2.innerHTML='k3';
+}
+if(p==2 && me.value =='-4'){
+katex.render(algebra.toTex(' \\overline{\\small{4}}'),tx2);
+k2.innerHTML='k4';
+}
+//-----------
+if(p==3 && me.value =='-1'){
+katex.render(algebra.toTex(' \\overline{\\small{1}}'),tx3);
+k3.innerHTML='k1';
+}
+if(p==3 && me.value =='-2'){
+katex.render(algebra.toTex('\\overline{\\small{2}}'),tx3);
+k3.innerHTML='k2';
+}
+if(p==3 && me.value =='-3'){
+katex.render(algebra.toTex('\\overline{\\small{3}}'),tx3);
+k3.innerHTML='k3';
+}
+if(p==3 && me.value =='-4'){
+katex.render(algebra.toTex(' \\overline{\\small{4}}'),tx3);
+k3.innerHTML='k4';
+}
+//-----------
+if(p==4 && me.value =='-1'){
+katex.render(algebra.toTex(' \\overline{\\small{1}}'),tx4);
+k4.innerHTML='k1';
+}
+if(p==4 && me.value =='-2'){
+katex.render(algebra.toTex('\\overline{\\small{2}}'),tx4);
+k4.innerHTML='k2';
+}
+if(p==4 && me.value =='-3'){
+katex.render(algebra.toTex('\\overline{\\small{3}}'),tx4);
+k4.innerHTML='k3';
+}
+if(p==4 && me.value =='-4'){
+katex.render(algebra.toTex(' \\overline{\\small{4}}'),tx4);
+k4.innerHTML='k4';
+}
+//-----------
+if(p==5 && me.value =='-1'){
+katex.render(algebra.toTex(' \\overline{\\small{1}}'),tx5);
+k5.innerHTML='k1';
+}
+if(p==5 && me.value =='-2'){
+katex.render(algebra.toTex('\\overline{\\small{2}}'),tx5);
+k5.innerHTML='k2';
+}
+if(p==5 && me.value =='-3'){
+katex.render(algebra.toTex('\\overline{\\small{3}}'),tx5);
+k5.innerHTML='k3';
+}
+if(p==5 && me.value =='-4'){
+katex.render(algebra.toTex(' \\overline{\\small{4}}'),tx5);
+k5.innerHTML='k4';
+}
+
+
+
+}
+function cal2(me){
+
+if(p==1){tx1.innerHTML+=me.value;
+k1.innerHTML+=me.value;
+}
+if(p==1 && me.value=='C'){tx1.innerHTML='';k1.innerHTML='';}
+
+if(p==2){tx2.innerHTML+=me.value;
+k2.innerHTML+=me.value;}
+if(p==2 && me.value=='C'){tx2.innerHTML='';k2.innerHTML='';}
+
+if(p==3){tx3.innerHTML+=me.value;
+k3.innerHTML+=me.value;}
+if(p==3 && me.value=='C'){tx3.innerHTML='';k3.innerHTML='';}
+
+if(p==4){tx4.innerHTML+=me.value;
+k4.innerHTML+=me.value;}
+if(p==4 && me.value=='C'){tx4.innerHTML='';k4.innerHTML='';}
+
+if(p==5){tx5.innerHTML+=me.value;
+k5.innerHTML+=me.value;}
+if(p==5 && me.value=='C'){tx5.innerHTML='';k5.innerHTML='';}
+}
+
+//------------------------
+var t=0;
+function up(){
+t=t+60;if(t>1300){t=1300}
+box.scrollTop=t;
+
+}
+function down(){
+t=t-60;if(t<0){t=0}
+box.scrollTop=t;
+}
+</script>
+
+ලඝුවගුවේ ඉහළ පහළ
+<input type='button' onclick='up()' id='bup' style='cursor:pointer;border-radius:5px'  value='&uArr;' />
+<input type='button'  onclick='down()' id='bdown' style='cursor:pointer;border-radius:5px'  value='&dArr;' />
+<hr>
+<button onclick='test2()' id='btn3'>අරඹන්න</button>
+<button onclick='check2()' id='btn4' disabled=disabled>හරි වැරදි</button><br><br>
+
+
+<table border=0 width='360px'  style='font-size:14px;display:none' id='tab2'>
+
+<tr><td id='btn' colspan=5></td></tr>
+
+<tr><td id='numb'></td><td id='prob' colspan=4></td></tr>
+
+<tr>
+<td>&nbsp;</td>
+<td id='txt1' style='text-align:right'></td>
+<td><div id='tx1' style='text-align:left;font-size:16px;width:100px;height:20px;border:solid thin;background:#eeeeff;border-color:#dddddd;cursor:pointer' onclick='put1()'></div></td>
+<td id='t1' style='color:red'></td>
+<td id='k1' style='color:red;display:none'></td>
+</tr>
+
+<tr>
+<td>&nbsp;</td>
+<td id='txt2' style='text-align:right'></td>
+<td><div id='tx2' style='text-align:left;font-size:16px;width:100px;height:20px;border:solid thin;background:#eeeeff;border-color:#dddddd;cursor:pointer' onclick='put2()'></div></td>
+<td id='t2' style='color:red'></td>
+<td id='k2' style='color:red;display:none'></td>
+</tr>
+
+<tr>
+<td>&nbsp;</td>
+<td id='txt3' style='text-align:right'></td>
+<td><div id='tx3' style='text-align:left;font-size:16px;width:100px;height:20px;border:solid thin;background:#eeeeff;border-color:#dddddd;cursor:pointer' onclick='put3()'></div></td>
+<td id='t3' style='color:red'></td>
+<td id='k3' style='color:red;display:none'></td>
+</tr>
+
+<tr>
+<td>&nbsp;</td>
+<td id='txt4' style='text-align:right'></td>
+<td><div id='tx4' style='text-align:left;font-size:16px;width:100px;height:20px;border:solid thin;background:#eeeeff;border-color:#dddddd;cursor:pointer' onclick='put4()'></div></td>
+<td id='t4' style='color:red'></td>
+<td id='k4' style='color:red;display:none'></td>
+</tr>
+<tr >
+<td>&nbsp;</td>
+<td id='txt5' style='text-align:right;border-top:solid thin'></td>
+<td style='border-top:solid thin'><div id='tx5' style='text-align:left;font-size:16px;width:100px;height:20px;border:solid thin;background:#eeeeff;border-color:#dddddd;cursor:pointer' onclick='put5()'></div></td>
+<td id='t5' style='color:red'></td>
+<td id='k5' style='color:red;display:none'></td>
+</tr>
+</table>
+
+
+
+<span style='float:right;color:red;font-size:20px' id='mx'></span><br>
+<span style='font-size:20px;color:red' id='msg'></span>
+<script>
+	
+</script>
+  </body>

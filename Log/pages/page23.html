@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<center>	<h1>ලඝුගණක</h1></center>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+var s="<table border=1 style='border-collapse: collapse' ><tr>";var s1='</tr><tr>';
+for (i=0; i<11; i++){
+s+="<td bgcolor='#ffffaa'>2<sup>"+i+"</sup></td>";
+
+s1+="<td>"+Math.pow(2,i)+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+}
+
+</script>
+<p>දර්ශක ආකාරයට ලියා ඇති පහත වගුව දෙස බලන්න.</p>
+<div id="box1"></div>
+<p>වගුව භාවිතාකර ගුණකිරීම් හා බෙදීම්වලදී පහසුවෙන් අගය සොයාගත් ආකාරය මෙම උදාහරණ මගින් වටහා ගන්න.</p>
+<button onclick='test()'>උදාහරණ</button>
+<script>
+var num=0;
+function test(){
+var s='';
+num++;
+if(num>5){num=1;}
+if(num==1){ 
+var ex1='1). \\space 64 \\times 16';
+var ex2= ' \\space = 2^6 \\times 2^4 ';
+var ex3= ' \\space \\newline = 2^{6+4} ';
+var ex4= ' \\space \\newline = 2^{10} ';
+var ex5= ' \\space \\newline = 1024 ';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2+ex3+ex4+ex5),box3);
+}
+if(num==2){ 
+var ex1='2). \\space 512 \\div 64';
+var ex2= ' \\space  = 2^9 \\div 2^6 ';
+var ex3= ' \\space \\newline = 2^{9-6} ';
+var ex4= ' \\space \\newline = 2^{3} ';
+var ex5= ' \\space \\newline = 8 ';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2+ex3+ex4+ex5),box3);
+}
+if(num==3){ 
+var ex1='3). \\space \\cfrac {512 }{128}  ';
+var ex2= ' \\space  = \\cfrac {2^9}{2^7} ';
+var ex3= ' \\space \\newline = 2^{9-7} ';
+var ex4= ' \\space \\newline = 2^{2} ';
+var ex5= ' \\space \\newline = 4 ';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2+ex3+ex4+ex5),box3);
+}
+if(num==4){ 
+var ex1='4). \\space \\cfrac {1024 \\times 256} {512} ';
+var ex2= ' \\space  = \\cfrac {2^{10} \\times 2^8 }{ 2^9}';
+var ex3= ' \\space \\newline = 2^{10+8-9} ';
+var ex4= ' \\space \\newline = 2^{9} ';
+var ex5= ' \\space \\newline = 512 ';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2+ex3+ex4+ex5),box3);
+}
+if(num==5){ 
+var ex1='5). \\space \\cfrac {1024 \\times 128} {512 \\times 256}';
+var ex2= ' \\space  = \\cfrac {2^{10} \\times 2^7 }{ 2^9 \\times 2^8}';
+var ex3= ' \\space \\newline = \\cfrac {2^{17} }{ 2^{17} }';
+
+var ex4= ' \\space \\newline = 2^{17-17} ';
+var ex5= ' \\space  = 2^0 ';
+var ex6= ' \\space \\newline = 1 ';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2+ex3+ex4+ex5+ex6),box3);
+} 
+
+}
+
+</script>
+
+<div id='box'  >
+
+</div>
+<table style='font-size:21px'><tr style=''><td id='box2' style='vertical-align:text-top'></td><td id='box3' style='vertical-align:text-top'></td></tr></table>
+
+
+
+
+  </body>

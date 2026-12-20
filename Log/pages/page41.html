@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ලඝුගණක භාවිතයෙන් අගය සොයමු.</h2>
+
+
+<script>
+
+function lod(){
+
+//katex.render(algebra.toTex(alg3+'\\newline' + alg2),box2);
+
+}
+function logtab(){
+window.open("logtable.html","width='540px',height='730px',resizeable=false,z-lock='yes'" )
+}
+
+
+var num1=0;
+
+function test1(me){
+me.innerHTML="නැවතත්"; 
+
+num1++;if(num1>7){num1=1}
+
+var ex1=' = 25.3 \\times 2.47';
+var ex2='\\newline =  lg 25.3 + lg 2.47';
+var ex3='\\newline =  1.4031  + 0.3927';
+var ex4='\\newline =  1.7958 ';
+var ex5='\\newline = antilog 1.7958';
+var ex6='\\newline = \\underline {62.49}';
+
+var e1='\\space 25.3 \\times 2.47';
+var e2='\\newline =  10^{1.4031} \\times 10^{0.3927} ';
+var e3='\\newline =  10^{1.4031 + 0.3927}';
+var e4='\\newline =  10^{1.7958} ';
+var e5='\\newline =  6.249 \\times 10^1';
+var e6='\\newline = \\underline {62.49}';
+
+if(num1==1){
+katex.render(algebra.toTex('1). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('1). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num1==2){
+katex.render(algebra.toTex('1). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num1==3){
+katex.render(algebra.toTex('1). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num1==4){
+katex.render(algebra.toTex('1). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num1==5){
+katex.render(algebra.toTex('1). A \\newline lgA \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num1==6){
+katex.render(algebra.toTex('1). A \\newline lgA \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num1==7){
+
+btn1.style.display='none';
+btn2.style.display='block';
+}
+}
+var num2=0;
+function test2(){
+
+num2++;if(num2>7){num2=1}
+
+var ex1=' = 143 \\div 18.9';
+var ex2='\\newline =  lg 143 - lg 18.9';
+var ex3='\\newline =  2.1553  - 1.2765';
+var ex4='\\newline =  0.8788 ';
+var ex5='\\newline = antilog 0.8788';
+var ex6='\\newline = \\underline {7.565}';
+
+var e1='\\space 143 \\div 18.9';
+var e2='\\newline =  10^{2.1553} \\div 10^{1.2765} ';
+var e3='\\newline =  10^{2.1553 - 1.2765}';
+var e4='\\newline =  10^{0.8788} ';
+var e5='\\newline =  7.565 \\times 10^0';
+var e6='\\newline = \\underline {7.565}';
+
+if(num2==1){
+katex.render(algebra.toTex('2). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('2). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num2==2){
+katex.render(algebra.toTex('2). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num2==3){
+katex.render(algebra.toTex('2). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num2==4){
+katex.render(algebra.toTex('2). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num2==5){
+katex.render(algebra.toTex('2). A \\newline lgA \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num2==6){
+katex.render(algebra.toTex('2). A \\newline lgA \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num2==7){
+
+btn2.style.display='none';
+btn3.style.display='block';
+}
+}
+//---------------
+var num3=0;
+function test3(){
+
+num3++;if(num3>8){num3=1}
+
+var ex1=' = \\frac {84.82 \\times 24.35}{127.4}';
+var ex2='\\newline =  (lg 84.82 + lg 24.35) - lg 127.4';
+var ex3='\\newline =  (1.9285  + 1.3865)- 2.1052';
+var ex4='\\newline =  3.3150 - 2.1052 ';
+var ex5='\\newline =  1.2098';
+var ex6='\\newline = antilog 1.2098';
+var ex7='\\newline = \\underline {16.21}';
+
+var e1='\\frac {84.82 \\times 24.35}{127.4}';
+var e2='\\newline =  \\frac {10^{1.9285} \\times  10^{1.3865}}{10^{2.1052}} ';
+var e3='\\newline =  10^{(1.9285 + 1.3865) - 2.1052}';
+var e4='\\newline =  10^{3.3150 - 2.1052}';
+var e5='\\newline =  10^{1.2098}';
+var e6='\\newline =  1.621 \\times 10^1';
+var e7='\\newline = \\underline {16.21}';
+
+if(num3==1){
+katex.render(algebra.toTex('3). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('3). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num3==2){
+katex.render(algebra.toTex('3). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num3==3){
+katex.render(algebra.toTex('3). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num3==4){
+katex.render(algebra.toTex('3). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num3==5){
+katex.render(algebra.toTex('3). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num3==6){
+katex.render(algebra.toTex('3). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num3==7){
+katex.render(algebra.toTex('3). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num3==8){
+//box3.innerHTML='';
+btn3.style.display='none';
+btn4.style.display='block';
+}
+}
+//---------------
+var num4=0;
+function test4(){
+
+num4++;if(num4>8){num4=1}
+
+var ex1=' = \\frac {837.5}{12.35\\times 8.724}';
+var ex2='\\newline =  lg 837.5 - (lg 12.35 + lg 8.724)';
+var ex3='\\newline =  2.9229  - (1.0917 + 0.9407)';
+var ex4='\\newline =  2.9229 - 2.0324 ';
+var ex5='\\newline =  0.8905';
+var ex6='\\newline = antilog 0.8905';
+var ex7='\\newline = \\underline {7.772}';
+
+var e1='\\frac {837.5}{12.35\\times 8.724}';
+var e2='\\newline =  \\frac {10^{2.9229}}{   10^{1.0917} \\times 10^{0.9407}} ';
+var e3='\\newline =  10^{2.9229 - (1.0917 + 0.9407)}';
+var e4='\\newline =  10^{2.9229 - 2.0324}';
+var e5='\\newline =  10^{0.8905}';
+var e6='\\newline =  7.772 \\times 10^0';
+var e7='\\newline = \\underline {7.772}';
+
+
+if(num4==1){
+katex.render(algebra.toTex('4). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('4). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num4==2){
+katex.render(algebra.toTex('4). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num4==3){
+katex.render(algebra.toTex('4). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num4==4){
+katex.render(algebra.toTex('4). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num4==5){
+katex.render(algebra.toTex('4). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num4==6){
+katex.render(algebra.toTex('4). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num4==7){
+katex.render(algebra.toTex('4). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num4==8){
+
+btn4.style.display='none';
+btn5.style.display='block';
+}
+}
+//------------------
+var num5=0;
+function test5(){
+
+num5++;if(num5>7){num5=1}
+
+var ex1=' = \\frac {35.73 \\times 45.06}{5.358 \\times 12.32}';
+var ex2='\\newline =  (lg 35.73 + lg 45.06) - (lg 5.358 + lg 12.32)';
+var ex3='\\newline =  (1.5531 + 1.6538)  - (0.7290 + 1.0906)';
+var ex4='\\newline =  3.2069 - 1.8196 = 1.3873';
+
+var ex5='\\newline = antilog 1.3873';
+var ex6='\\newline = \\underline {24.39}';
+
+var e1='\\frac {35.73 \\times 45.06}{5.358 \\times 12.32}';
+var e2='\\newline =  \\frac {10^{1.5531} \\times 10^{1.6538}}{   10^{0.7290} \\times 10^{1.0906}} ';
+var e3='\\newline =  10^{(1.5531 + 1.6538) - (0.7290 + 1.0906)}';
+var e4='\\newline =  10^{3.2069 - 1.8196} = 10^{1.3873}';
+
+var e5='\\newline =  2.439 \\times 10^1';
+var e6='\\newline = \\underline {24.39}';
+
+
+if(num5==1){
+katex.render(algebra.toTex('5). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('5). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num5==2){
+katex.render(algebra.toTex('5). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num5==3){
+katex.render(algebra.toTex('5). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num5==4){
+katex.render(algebra.toTex('5). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num5==5){
+katex.render(algebra.toTex('5). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num5==6){
+katex.render(algebra.toTex('5). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+
+if(num5==7){
+
+btn5.style.display='none';
+btn6.style.display='block';
+}
+}
+//--------------------
+var num6=0;
+function test6(){
+
+num6++;if(num6>8){num6=1}
+
+var ex1=' =  {5.87}^2 \\times 1.734';
+var ex2='\\newline =  lg 5.87^2 + lg 1.734';
+var ex3='\\newline =  0.7686 \\times 2 + 0.2390';
+var ex4='\\newline =  1.5372 + 0.2390 ';
+var ex5='\\newline =  1.7762';
+var ex6='\\newline = antilog 1.7762';
+var ex7='\\newline = \\underline {59.74}';
+
+var e1='{5.87}^2 \\times 1.734';
+var e2='\\newline =  10^{0.7686^2} \\times 10^{0.2390}';
+var e3='\\newline =  10^{0.7686 \\times 2 + 0.2390}';
+var e4='\\newline =  10^{1.5372 + 0.2390}';
+var e5='\\newline =  10^{1.7762}';
+var e6='\\newline =  5.974 \\times 10^1';
+var e7='\\newline = \\underline {59.74}';
+
+
+if(num6==1){
+katex.render(algebra.toTex('6). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('6). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num6==2){
+katex.render(algebra.toTex('6). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num6==3){
+katex.render(algebra.toTex('6). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num6==4){
+katex.render(algebra.toTex('6). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num6==5){
+katex.render(algebra.toTex('6). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num6==6){
+katex.render(algebra.toTex('6). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num6==7){
+katex.render(algebra.toTex('6). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num6==8){
+
+btn6.style.display='none';
+btn7.style.display='block';
+}
+}
+var num7=0;
+function test7(){
+
+num7++;if(num7>8){num7=1}
+
+var ex1=' = \\frac{{10.34}^3} {{2.47}^2}';
+var ex2='\\newline =  lg 10.34 \\times 3 - lg 2.47 \\times 2';
+var ex3='\\newline =  1.0145 \\times 3 - 0.3927 \\times 2';
+var ex4='\\newline =  3.0435 - 0.7854 ';
+var ex5='\\newline =  2.2581';
+var ex6='\\newline = antilog 2.2581';
+var ex7='\\newline = \\underline {181.2}';
+
+var e1=' \\frac{{10.34}^3} {{2.47}^2}';
+var e2='\\newline =  10^{1.0145^3} \\div 10^{0.3927^2}';
+var e3='\\newline =  10^{1.0145 \\times 3 - 0.3927 \\times 2}';
+var e4='\\newline =  10^{3.0435 - 0.7854}';
+var e5='\\newline =  10^{2.2581}';
+var e6='\\newline =  1.812 \\times 10^2';
+var e7='\\newline = \\underline {181.2}';
+
+
+if(num7==1){
+katex.render(algebra.toTex('7). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('7). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num7==2){
+katex.render(algebra.toTex('7). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num7==3){
+katex.render(algebra.toTex('7). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num7==4){
+katex.render(algebra.toTex('7). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num7==5){
+katex.render(algebra.toTex('7). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num7==6){
+katex.render(algebra.toTex('7). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num7==7){
+katex.render(algebra.toTex('7). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num7==8){
+
+btn7.style.display='none';
+btn8.style.display='block';
+}
+}
+var num8=0;
+function test8(){
+
+num8++;if(num8>8){num8=1}
+
+var ex1=' = \\frac{{2.357}^2 \\times 438.3} {25.17}';
+var ex2='\\newline =  (lg 2.357 \\times 2 + lg 438.3) - lg 25.17';
+var ex3='\\newline =  (0.3724 \\times 2 + 2.6418) - 1.4009 ';
+var ex4='\\newline =  (0.7448 + 2.6418) - 1.4009 ';
+var ex5='\\newline =  3.3866 - 1.4009 = 1.9857';
+var ex6='\\newline = antilog 1.9857';
+var ex7='\\newline = \\underline {96.76}';
+
+var e1=' \\frac{{2.357}^2 \\times 438.3} {25.17}';
+var e2='\\newline =  (10^{0.3724^2} \\times 10^{2.6418}) \\div 10^{1.4009}';
+var e3='\\newline =  10^{0.3724 \\times 2 + 2.6418 - 1.4009}';
+var e4='\\newline =  10^{0.7448 + 2.6418 - 1.4009}';
+var e5='\\newline =  10^{3.3866- 1.4009} = 10^{1.9857}';
+var e6='\\newline =  9.676 \\times 10^1';
+var e7='\\newline = \\underline {96.76}';
+
+
+if(num8==1){
+katex.render(algebra.toTex('8). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('8). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num8==2){
+katex.render(algebra.toTex('8). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num8==3){
+katex.render(algebra.toTex('8). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num8==4){
+katex.render(algebra.toTex('8). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num8==5){
+katex.render(algebra.toTex('8). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num8==6){
+katex.render(algebra.toTex('8). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num8==7){
+katex.render(algebra.toTex('8). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num8==8){
+
+btn8.style.display='none';
+btn9.style.display='block';
+}
+}
+
+var num9=0;
+function test9(){
+
+num9++;if(num9>8){num9=1}
+
+var ex1=' = {25.78}^{\\frac {1}{2}} \\times 8.37^2 ';
+var ex2='\\newline =  (lg 25.78 \\times \\frac {1}{2} + lg 8.37 \\times 2';
+var ex3='\\newline =  1.4113 \\div 2 + 0.9227 \\times 2';
+var ex4='\\newline =  0.7057 + 1.8454 ';
+var ex5='\\newline =  2.5511';
+var ex6='\\newline = antilog 2.5511';
+var ex7='\\newline = \\underline {355.7}';
+
+var e1=' {25.78}^{\\frac {1}{2}} \\times 8.37^2 ';
+var e2='\\newline =  10^{1.4113^{\\frac {1}{2}}} \\times 10^{0.9227^2} ';
+var e3='\\newline =  10^{1.4113 \\div 2 + 0.9227 \\times 2}';
+var e4='\\newline =  10^{0.7057 + 1.8454 }';
+var e5='\\newline =  10^{2.5511} ';
+var e6='\\newline =  3.557 \\times 10^2';
+var e7='\\newline = \\underline {355.7}';
+
+
+if(num9==1){
+katex.render(algebra.toTex('9). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('9). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num9==2){
+katex.render(algebra.toTex('9). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num9==3){
+katex.render(algebra.toTex('9). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num9==4){
+katex.render(algebra.toTex('9). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num9==5){
+katex.render(algebra.toTex('9). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num9==6){
+katex.render(algebra.toTex('9). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num9==7){
+katex.render(algebra.toTex('9). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num9==8){
+
+btn9.style.display='none';
+btn10.style.display='block';
+}
+}
+
+var num10=0;
+function test10(){
+
+num10++;if(num10>8){num10=1}
+
+var ex1=' = \\frac {\\sqrt {11.34 \\times 123.4}}{5.371}';
+var ex2='\\newline =  (lg 11.34 \\times lg 123.4 \\div 2) \\div lg 5.371 ';
+var ex3='\\newline =  (1.0546 + 2.0913) \\div 2 - 0.7301';
+var ex4='\\newline =  3.1459 \\div 2 - 0.7301 ';
+var ex5='\\newline =  1.5729 - 0.7301 = 0.8428';
+var ex6='\\newline = antilog 0.8428';
+var ex7='\\newline = \\underline {6.963}';
+
+var e1=' \\frac {\\sqrt {11.34 \\times 123.4}}{5.371} ';
+var e2='\\newline =  (10^{1.0546} \\times 10^{2.0913})^{\\frac {1}{2}} \\div 10^{0.7301} ';
+var e3='\\newline =  10^{(1.0546 + 2.0913) \\div 2 - 0.7301}';
+var e4='\\newline =  10^{3.1459 \\div 2  - 0.7301}';
+var e5='\\newline =  10^{1.5729 - 0.7301} = 10^{0.8428} ';
+var e6='\\newline =  6.963 \\times 10^0';
+var e7='\\newline = \\underline {6.963}';
+
+
+if(num10==1){
+katex.render(algebra.toTex('10). A'),box1);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex('10). \\space '),box3);
+katex.render(algebra.toTex(e1),box4);
+
+}
+if(num10==2){
+katex.render(algebra.toTex('10). A \\newline lgA'),box1);
+katex.render(algebra.toTex(ex1+ex2),box2);
+katex.render(algebra.toTex(e1+e2),box4);
+}
+if(num10==3){
+katex.render(algebra.toTex('10). A \\newline lgA \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3),box2);
+katex.render(algebra.toTex(e1+e2+e3),box4);
+}
+if(num10==4){
+katex.render(algebra.toTex('10). A \\newline lgA \\newline \\space \\newline'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4),box4);
+}
+if(num10==5){
+katex.render(algebra.toTex('10). A \\newline lgA \\newline \\space \\newline \\space \\newline '),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5),box4);
+}
+if(num10==6){
+katex.render(algebra.toTex('10). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6),box4);
+}
+if(num10==7){
+katex.render(algebra.toTex('10). A \\newline lgA \\newline \\space \\newline \\space \\newline \\space \\newline A'),box1);
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6+ex7),box2);
+katex.render(algebra.toTex(e1+e2+e3+e4+e5+e6+ex7),box4);
+}
+if(num10==8){
+
+btn10.style.display='none';
+btn1.style.display='block';
+}
+}
+
+
+
+
+</script>
+<button onclick='test1(this)' id='btn1'>අරඹන්න</button>
+<button onclick='test2()' id='btn2' style='display:none'>නැවතත්</button>
+<button onclick='test3()' id='btn3' style='display:none'>නැවතත්</button>
+<button onclick='test4()' id='btn4' style='display:none'>නැවතත්</button>
+<button onclick='test5()' id='btn5' style='display:none'>නැවතත්</button>
+<button onclick='test6()' id='btn6' style='display:none'>නැවතත්</button>
+<button onclick='test7()' id='btn7' style='display:none'>නැවතත්</button>
+<button onclick='test8()' id='btn8' style='display:none'>නැවතත්</button>
+<button onclick='test9()' id='btn9' style='display:none'>නැවතත්</button>
+<button onclick='test10()' id='btn10' style='display:none'>නැවතත්</button>
+
+
+
+<br>
+<font size=4>ලඝු ආකාරයට</font>&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; <span style='width:150px;color:blue;cursor:pointer' onclick='logtab()'><u>ලඝුගණක වගුව</u> </span>
+<table border=0 height='170px'>
+
+<tr><td id='box1' style='vertical-align:text-top;text-align:right'></td><td id='box2' style='vertical-align:text-top'></td></tr>
+</table>
+<font size=4>දර්ශක ආකාරයට</font>
+<table border=0 height='170px'>
+<tr><td id='box3' style='vertical-align:text-top;text-align:right'></td><td id='box4' style='vertical-align:text-top'></td></tr>
+</table>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+</script>
+
+
+
+
+
+  </body>

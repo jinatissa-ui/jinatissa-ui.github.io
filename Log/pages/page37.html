@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<script src="../js/showModalDialog.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>ලඝුගණක වගුව</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+var ar=new Array(2,3,5,7,9,11,12,14,15);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>25</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('25'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+
+
+
+}
+//--------------------
+function logtab1(){
+
+	  spawn(function*() {
+	    var ret = yield window.showModalDialog("pages/logtable.html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+function logtab(){
+window.open("logtable.html","width='540px',height='730px',resizeable=false,z-lock='yes'" )
+}
+
+</script>
+<div style='width:150px;color:blue;cursor:pointer' onclick='logtab()'><u>ලඝුගණක වගුව</u> </div>
+
+<p>ඉලක්කම් 4ක්සහිත සංඛ්‍යාවල ලඝුගණකය සොයන ආකාරය පුහුණු වෙමු.</p>
+<div id="box1"></div>
+මධ්‍යාන්තර
+<div id='box' ></div>
+
+<br>
+<button onclick='test()'>උදාහරණ</button>
+<script>
+var num=0;
+function test(){
+txt.innerHTML="විද්‍යාත්මක අංකනයෙන්";
+var s='';
+num++;
+if(num>10){num=1;}
+if(num==1){ 
+var ex1='1). \\space lg2.573';
+var ex2= ' = 0.(4099+5) \\newline = \\underline {0.4104} ';
+eval('tx'+7).bgColor='#ffaaaa';
+eval('tx'+9).bgColor='#ffffff';
+eval('txt'+3).bgColor='#ffaaaa';
+eval('txt'+9).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg2.573';
+var ex4= ' = lg(2.573 \\times 10^0) \\newline = lg2.573 + lg10^0 \\newline = 0.4104 + 0 \\newline = 0.4104';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+}
+if(num==2){ 
+var ex1='2). \\space lg25.18';
+var ex2= ' = 1.(3997+14) \\newline =\\underline {1.4011} ';
+eval('tx'+1).bgColor='#ffaaaa';
+eval('tx'+7).bgColor='#ffffff';
+eval('txt'+8).bgColor='#ffaaaa';
+eval('txt'+3).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg25.18';
+var ex4= ' = lg(2.518 \\times 10^1) \\newline = lg2.518 + lg10^1 \\newline = 0.4011 + 1 \\newline = 1.4011';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+}
+if(num==3){ 
+var ex1='3). \\space lg2.592';
+var ex2= ' = 0.(4133+3) \\newline = \\underline{0.4136} ';
+eval('tx'+9).bgColor='#ffaaaa';
+eval('tx'+1).bgColor='#ffffff';
+eval('txt'+2).bgColor='#ffaaaa';
+eval('txt'+8).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg2.592';
+var ex4= ' = lg(2.592 \\times 10^0) \\newline = lg2.592 + lg10^0 \\newline = 0.4136 + 0 \\newline = 0.4136';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+}
+if(num==4){ 
+var ex1='4). \\space lg255.6';
+var ex2= ' = 2.(4065+11) \\newline = \\underline{2.4076} ';
+eval('tx'+5).bgColor='#ffaaaa';
+eval('tx'+9).bgColor='#ffffff';
+eval('txt'+6).bgColor='#ffaaaa';
+eval('txt'+2).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg255.6';
+var ex4= ' = lg(2.556 \\times 10^2) \\newline = lg2.556 + lg10^2 \\newline = 0.4076 + 2 \\newline = 2.4076';
+katex.render(algebra.toTex(ex4),box5);
+katex.render(algebra.toTex(ex3),box4);
+}
+if(num==5){ 
+var ex1='5). \\space lg25.07';
+var ex2= ' = 1.(3979+12) \\newline = \\underline{1.3991} ';
+eval('tx'+0).bgColor='#ffaaaa';
+eval('tx'+5).bgColor='#ffffff';
+eval('txt'+7).bgColor='#ffaaaa';
+eval('txt'+6).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg25.07';
+var ex4= ' = lg(2.507 \\times 10^1) \\newline = lg2.507 + lg10^1 \\newline = 0.3991 + 1 \\newline = 1.3991';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+} 
+if(num==6){ 
+var ex1='6). \\space lg2539';
+var ex2= ' = 3.(4031+15) \\newline = \\underline{3.4046} ';
+eval('tx'+3).bgColor='#ffaaaa';
+eval('tx'+0).bgColor='#ffffff';
+eval('txt'+9).bgColor='#ffaaaa';
+eval('txt'+7).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg2539';
+var ex4= ' = lg(2.539 \\times 10^3) \\newline = lg2.539 + lg10^3 \\newline = 0.4046 + 3 \\newline = 3.4046';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+} 
+if(num==7){ 
+var ex1='7). \\space lg25.41';
+var ex2= ' = 1.(4048+2) \\newline = \\underline{1.4050} ';
+eval('tx'+4).bgColor='#ffaaaa';
+eval('tx'+3).bgColor='#ffffff';
+eval('txt'+1).bgColor='#ffaaaa';
+eval('txt'+9).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg25.41';
+var ex4= ' = lg(2.541 \\times 10^1) \\newline = lg2.541 + lg10^1 \\newline = 0.4050 + 1 \\newline = 1.4050';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+} 
+if(num==8){ 
+var ex1='8). \\space lg2.588';
+var ex2= ' = 0.(4116+14) \\newline = \\underline{0.4130} ';
+eval('tx'+8).bgColor='#ffaaaa';
+eval('tx'+4).bgColor='#ffffff';
+eval('txt'+8).bgColor='#ffaaaa';
+eval('txt'+1).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg2.588';
+var ex4= ' = lg(2.588 \\times 10^0) \\newline = lg2.588 + lg10^0 \\newline = 0.4130 + 0 \\newline = 0.4130';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+} 
+if(num==9){ 
+var ex1='9). \\space lg2.513';
+var ex2= ' = 0.(3997+5) \\newline = \\underline{0.4002} ';
+eval('tx'+1).bgColor='#ffaaaa';
+eval('tx'+8).bgColor='#ffffff';
+eval('txt'+3).bgColor='#ffaaaa';
+eval('txt'+8).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg2.513';
+var ex4= ' = lg(2.513 \\times 10^0) \\newline = lg2.513 + lg10^0 \\newline = 0.4002 + 0 \\newline = 0.4002';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+} 
+if(num==10){ 
+var ex1='10). \\space lg256.4';
+var ex2= ' = 2.(4082+7) \\newline = \\underline{2.4089} ';
+eval('tx'+6).bgColor='#ffaaaa';
+eval('tx'+1).bgColor='#ffffff';
+eval('txt'+4).bgColor='#ffaaaa';
+eval('txt'+3).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+var ex3= '\\space lg256.4';
+var ex4= ' = lg(2.564 \\times 10^2) \\newline = lg2.564 + lg10^2 \\newline = 0.4089 + 2 \\newline = 2.4089';
+katex.render(algebra.toTex(ex3),box4);
+katex.render(algebra.toTex(ex4),box5);
+} 
+}
+
+</script>
+
+<br><br>
+<table border=0 style='font-size:18px'><tr style=''><td id='box2' style='vertical-align:text-top'></td><td id='box3' style='vertical-align:text-top'></td></tr>
+<tr><td colspan=2 id='txt'></td></tr>
+<tr style=''><td id='box4' style='vertical-align:text-top;text-align:right'></td><td id='box5' style='vertical-align:text-top'></td></tr>
+
+</table>
+
+
+
+
+  </body></html>

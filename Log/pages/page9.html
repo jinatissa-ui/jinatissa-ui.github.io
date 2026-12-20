@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>වීජීය පද සහිත දර්ශක භාවිතය.</h2>
+<p><i>a, x, y </i>වැනි අගය නොහඳුනන අඥාත පද සහිත දර්ශක දෙස බලන්න.</p>
+
+<script>
+
+function lod(){
+
+//katex.render(algebra.toTex(alg3+'\\newline' + alg2),box2);
+
+}
+
+</script>
+<img src='../images/ind2.gif' width='350px' style='box-shadow:3px 3px 10px #dddddd' />
+<p>මේවා තේරුම් ගන්න.</p>
+
+<div id='box'></div><div id='box2'></div>
+<script>
+var alg1= '2 \\times a = 2a';
+var alg2='3ab^2 = 3 \\times a \\times b \\times b';
+katex.render(algebra.toTex('\\large'+ alg1+'\\newline' + alg2),box2);
+</script>
+  </body>

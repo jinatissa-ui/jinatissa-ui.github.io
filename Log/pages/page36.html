@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<script src="../js/showModalDialog.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>ලඝුගණක වගුව</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+var ar=new Array(2,3,5,7,9,11,12,14,15);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>25</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('25'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+
+eval('tx'+1).bgColor='#ffaaaa';
+eval('txt'+8).bgColor='#ffaaaa';
+}
+//--------------------
+function logtab1(){
+
+	  spawn(function*() {
+	    var ret = yield window.showModalDialog("pages/logtable.html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+function logtab(){
+window.open("logtable.html","width='540px',height='730px',resizeable=false,z-lock='yes'" )
+}
+
+</script>
+<div style='width:150px;color:blue;cursor:pointer' onclick='logtab()'><u>ලඝුගණක වගුව</u> </div>
+
+<p>පහත දැක්වෙන්නේ ලඝුගණක වගුවේ මධ්‍යන්තර කොටසද සහිතවය.</p>
+<div id="box1"></div>
+මධ්‍යාන්තර
+<div id='box' ></div>
+<p>ඉහත වගුවෙන් 25.18 සංඛ්‍යාවේ ලඝුගණකය සොයන ආකාරය බලමු. <br>මෙම සංඛ්‍යාව 10ත් 100ත් අතර නිසා පූර්ණාංශය 1 ලෙසද 25,1 සඳහා 3997  ගෙන 8 සඳහා මධ්‍යන්තර කොටසින්  14ගෙන  3997+14 න් ලැබෙන 4011 දශමාංශය ලෙසද ගනු ලැබේ. </p>
+<p><b>lg25.18 = 1.4011</b></p>
+
+
+
+
+  </body></html>

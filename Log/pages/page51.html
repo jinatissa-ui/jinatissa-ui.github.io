@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<script src="../js/showModalDialog.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66); 
+	width:25px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>ලඝුගණක යොදා අගය සොයමු .</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+var s='';
+window.onload=function (){
+
+var ar= new Array(0,1,2,3,4,5,6,7,8,9,'.','C');
+for(i=0;i<12;i++){
+s+="<input type='button' class='sty1' value="+ar[i]+" onclick='cal(this)' \>"; 
+}
+but1.innerHTML=s;
+}
+//--------------------
+function logtab1(){
+
+	  spawn(function*() {
+	    var ret = yield window.showModalDialog("pages/logtable.html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+function logtab(){
+window.open("logtable.html","width='540px',height='730px',resizeable=false,z-lock='yes'" )
+}
+var a=0;
+function put1(){a=1;}
+function put2(){a=2;}
+function cal(me){
+
+txt1.value+=me.value;
+if(me.value=='C'){txt1.value='';}
+
+
+}
+</script>
+
+
+<p style='color:blue'>
+කැමැති සංඛ්‍යාවක වර්ගමූලය (බාගෙ බලය)ලබා ගනිමු.</p>
+<p>
+&nbsp; &nbsp; සංඛ්‍යා යෙදීමට පළමුව  කොටුවට ක්ලික් කර පහත අංක ඇති බටන මඟින් සංඛ්‍යා යෙදිය හැක. 'C' මඟින්  කොටුවේ සංඛ්‍යා සියල්ල මැකිය හැක.
+
+</p>
+
+<table border=0 width='350px' cellpadding='5px' style='font-size:16px;border-collapse:collapse;border-color:gray'>
+<tr><th style='font-size:16px'>(<input type='text' id='txt1' style='width:80px;font-size:16px;border:solid thin;background:#ddddff' onclick='put1()' value=12.4 />)<sup>&frac12;</sup> </th></tr>
+<tr><th  id='but1'> </th></tr>
+<tr><th ><button onclick='test()' style='width:180px'>අගය සොයන්න</button></th></tr>
+<tr><th>
+<center>
+<table border=1 cellpadding='5px' style='font-size:16px;border-collapse:collapse;border-color:gray'>
+<tr><th>සංඛ්‍යාව</th><th>ලඝුගණකය</th></tr>
+<tr><td id='box1' style='text-align:left;color:blue;border-color:gray'>
+</td>
+<td id='box2' style='text-align:left;color:red;border-color:gray'>
+</td>
+</tr>
+<tr><td id='box3' style='text-align:left;color:blue;border-color:gray'>
+</td>
+<td id='box4' style='text-align:left;color:red;border-color:gray'>
+</td>
+</tr>
+
+<tr><td id='box7' colspan=2 style=''>
+</td>
+
+</tr>
+</table></center>
+</th></tr>
+</table>
+
+<script>
+var n='';
+var n2='';
+
+
+function test(){
+
+var num1=(txt1.value);
+
+var nu1=(Math.log(num1)/Math.log(10)).toFixed(4);
+
+
+var log1=(Math.log(num1)/Math.log(10)).toFixed(4);
+
+
+//----------------
+if(num1>=1){nu1 =(Math.log(num1)/Math.log(10)).toFixed(4);}
+else if(num1 < 1 && num1>= 0.1){nu1='\\overline{1}.'+(((eval(nu1)+1).toFixed(4)).substring(2,6));}
+else if(num1 < 0.1 && num1 >= 0.01){nu1='\\overline{2}.'+(((eval(nu1)+2).toFixed(4)).substring(2,6));}
+else if(num1 < 0.01 && num1 >= 0.001){nu1='\\overline{3}.'+(((eval(nu1)+3).toFixed(4)).substring(2,6));}
+else if(num1 < 0.001 && num1 >= 0.0001){nu1='\\overline{4}.'+(((eval(nu1)+4).toFixed(4)).substring(2,6));}
+
+//------------------
+
+
+
+
+//-------------
+katex.render(algebra.toTex(num1),box1);
+katex.render(algebra.toTex(nu1+ ' \\div 2'),box2);
+
+
+
+
+
+var ex2;
+var ex=(eval(log1)/2).toFixed(4);
+var anti= (eval(log1)/2).toFixed(4);
+
+
+
+if(ex <= 4 && ex > 3){(eval(log1)/2).toFixed(4);
+ex2=Math.pow(10,anti).toFixed(0);
+}
+
+else if(ex <= 3 && ex > 2){(eval(log1)/2).toFixed(4);
+ex2=Math.pow(10,anti).toFixed(1);
+}
+
+
+else if(ex <= 2 && ex > 1){(eval(log1)/2).toFixed(4);
+ex2=Math.pow(10,anti).toFixed(2);
+}
+
+else if(ex <= 1 && ex > 0){(eval(log1)/2).toFixed(4);
+ex2=Math.pow(10,anti).toFixed(3);
+} 
+else if(ex <= 0 && ex > -1){ex = '\\overline{1}.'+(((1+eval(ex)).toFixed(4)).substring(2,6));
+ex2=Math.pow(10,anti).toFixed(4);
+}
+else if(ex <= -1 && ex > -2){ex = '\\overline{2}.'+(((2+eval(ex)).toFixed(4)).substring(2,6));
+ex2=Math.pow(10,anti).toFixed(5);
+}
+else if(ex <= -2 && ex > -3){ex = '\\overline{3}.'+(((3+eval(ex)).toFixed(4)).substring(2,6));
+ex2=Math.pow(10,anti).toFixed(6);
+}
+else if(ex <= -3 && ex > -4){ex = '\\overline{4}.'+(((4+eval(ex)).toFixed(4)).substring(2,6));
+ex2=Math.pow(10,anti).toFixed(7);
+}
+
+var ex3= '\\underline {\\sqrt{'+num1+'} = '+ ex2+'}';
+katex.render(algebra.toTex(ex2),box3);
+
+katex.render(algebra.toTex(ex),box4);
+
+katex.render(algebra.toTex(ex3),box7);
+}
+
+
+
+
+
+
+
+
+
+</script>
+ <span style='width:150px;color:blue;cursor:pointer;float:right' onclick='logtab()'><u>ලඝුගණක වගුව</u> </span>
+
+  </body></html>

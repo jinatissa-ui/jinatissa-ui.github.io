@@ -1,0 +1,49 @@
+/* ළමා-හිතකාමී පෙනුම + ෆෝන් එකට ගැළපෙන සැකසුම් (සියලු පිටු සඳහා) */
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: rgba(255, 140, 0, .25); }
+body {
+  background-color: #fffdf3;
+  background-image: radial-gradient(#ffe9a8 1.5px, transparent 1.6px), radial-gradient(#d8ecff 1.5px, transparent 1.6px);
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 13px 13px;
+  font-family: "Iskoola Pota", "Noto Sans Sinhala", "Nirmala UI", "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+h1, h2, h3 { color: #5a3fd1; text-shadow: 1px 1px 0 #fff; }
+h2 { border-bottom: 4px dotted #ffb703; padding-bottom: 4px; }
+h2::before { content: "★ "; color: #ff7b00; }
+p { width: auto; max-width: 100%; }
+img { max-width: 100%; }
+
+/* බටන් — සැරසිලි තීන්ත පැහැ */
+button {
+  width: auto !important; min-width: 104px; height: auto !important; min-height: 42px;
+  padding: 4px 16px !important; font-size: 19px !important; text-transform: none !important;
+  font-family: inherit; color: #fff !important; text-shadow: 1px 1px 0 rgba(0,0,0,.25) !important;
+  background: linear-gradient(#ffa24c, #ff6a3d) !important;
+  border: 0 !important; border-bottom: 5px solid #c4471d !important; border-radius: 26px !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,.25) !important;
+  transition: transform .08s, filter .15s;
+  touch-action: manipulation; cursor: pointer;
+}
+button:hover { filter: brightness(1.08); background: linear-gradient(#ffb066, #ff7a4d) !important; border-bottom: 5px solid #c4471d !important; }
+button:active { transform: translateY(3px) scale(.97); border-bottom-width: 2px !important; margin-bottom: 3px; }
+button:disabled { filter: grayscale(.8) opacity(.55); cursor: default; transform: none; }
+button[onclick*="check"], button[id^="ch"], button[id="btn2"], button[id="btn4"] {
+  background: linear-gradient(#52d681, #1fa65a) !important; border-bottom-color: #137a42 !important;
+}
+input[type=button] { touch-action: manipulation; }
+input[type=button]:active { transform: scale(.9); }
+.but { min-width: 0 !important; width: 34px !important; min-height: 34px !important; padding: 2px !important; font-size: 16px !important; border-radius: 10px !important; border-bottom-width: 4px !important; }
+.bt { min-height: 36px; }
+
+/* ලිවීමේ කොටු — iOS zoom එක වළක්වන්න 16px+ */
+input[type=text], input:not([type]), select { font-size: 18px; font-family: inherit; border-radius: 8px; }
+input[type=text] { min-width: 30px; }
+input[type=text]:focus, select:focus { outline: 3px solid #ffb703; background: #fffbe0 !important; }
+select { min-height: 34px; }
+
+/* වගු — ෆෝන් එකේ පිටතට යා නොදීම */
+table { max-width: 100%; }
+.katex { font-size: 1.08em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }

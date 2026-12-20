@@ -1,0 +1,17 @@
+{
+  "name": "දර්ශක හා ලඝුගණක",
+  "short_name": "ලඝුගණක",
+  "description": "6 – 11 ශ්‍රේණි ගණිතය — දර්ශක හා ලඝුගණක ක්‍රියාකාරකම් සහ අභ්‍යාස",
+  "lang": "si",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#5a3fd1",
+  "theme_color": "#5a3fd1",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

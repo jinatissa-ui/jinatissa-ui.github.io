@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#ffaaaa 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#ffaaaa 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	.bt{width:100px;background:white}
+	input{width:20px;font-size:14px;background:#ffffaa;border:solid thin gray}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>දර්ශක නීති 5.</h2>
+<div id='box' style='border:double; padding:10px;width:280px;font-size:22px' class='sty1'></div>
+<p style='color:blue'><i>බලයක බලයක් ඇති විට බල ගුණ වේ.</i></p>
+
+<script>
+
+function lod(){
+var ex=" \\space \\space (a^m)^n  = a^{m \\times n} = a^{mn}";
+katex.render(algebra.toTex(ex ),box);
+
+box1.innerHTML=q1.innerHTML+"<br><br> &nbsp; &nbsp;= <i>x</i><sup><input type='text' id='t1' value='?' /></sup>&nbsp; <span id='cw1'></span><br><br><button class='bt' onclick='check1()' id='ch1'>හරි වැරදි</button>";
+}
+var num=0;
+function test1(){
+btn1.innerHTML='වෙනත්';
+btn1.style.display='none';
+mark.style.display='none';
+num++;if(num>4){
+num=-1;box1.innerHTML='';
+mark.style.display='block';
+mark.innerHTML=m+'%';
+m=0;
+btn1.style.display='block';
+btn1.innerHTML='නැවත';
+}
+
+if(num==0){box1.innerHTML=q1.innerHTML+"<br><br> &nbsp; &nbsp;= <i>x</i><sup><input type='text' id='t1' value='?' /></sup>&nbsp; <span id='cw1'></span><br><br><button class='bt' onclick='check1()' id='ch1'>හරි වැරදි</button>";}
+if(num==1){box1.innerHTML=q2.innerHTML+"<br><br> &nbsp; &nbsp;= (<i>x</i> <sup>3</sup>)<sup>2</sup> &divide; <i>x</i><sup><input type='text' id='t2' value='?' /></sup>&nbsp; <sup id='cw2'></sup><br>&nbsp; &nbsp;= <i>x</i><sup><input type='text' id='t3' value='?' /></sup><sub id='cw3'></sub><br><button class='bt' onclick='check2()' id='ch2'>හරි වැරදි</button>"}
+if(num==2){box1.innerHTML=q3.innerHTML+"<br><br> &nbsp; &nbsp; = <input type='text' id='t4' value='?' style='font-size:18px' /></sub><i>x</i><sup><input type='text' id='t5' value='?' /></sup><sup id='cw5' ></sup><br>&nbsp; &nbsp; &nbsp; <sub id='cw4' ><br><button class='bt' onclick='check3()' id='ch3'>හරි වැරදි</button>"}
+
+if(num==3){box1.innerHTML=q4.innerHTML+"<br><br> &nbsp; &nbsp; = <input type='text' id='t6' value='?' style='font-size:18px' /></sub><i>p</i><sup><input type='text' id='t7' value='?' /></sup><sup id='cw7' ></sup><br>&nbsp; &nbsp; &nbsp; <sub id='cw6' ><br><button class='bt' onclick='check4()' id='ch4'>හරි වැරදි</button>"}
+
+if(num==4){box1.innerHTML=q5.innerHTML+"<br> <br> &nbsp; &nbsp; = <input type='text' id='t8' value='?' style='font-size:18px'  /><i>a</i><sup><input type='text' id='t9' value='?' /></sup><i>b</i><sup><input type='text' id='t10' value='?' /></sup><br>&nbsp; &nbsp; &nbsp;&nbsp;<sup id='cw8'></sup> &nbsp; <sup id='cw9'></sup> &nbsp;  &nbsp; &nbsp; <sup id='cw10'></sup><br><button class='bt' onclick='check5()' id='ch5'>හරි වැරදි</button>"}
+}
+//---------------
+var m=0;
+function check1(){
+ch1.style.display='none';
+
+if(t1.value==10){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw1);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw1);
+}
+btn1.style.display='block';
+}
+function check2(){
+ch2.style.display='none';
+if(t2.value==0){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw2);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw2);
+}
+if(t3.value==6){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw3);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw3);
+}
+btn1.style.display='block';
+}
+
+function check3(){
+ch3.style.display='none';
+if(t4.value==2){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw4);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw4);
+}
+if(t5.value==10){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw5);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw5);
+}
+btn1.style.display='block';
+}
+
+function check4(){
+ch4.style.display='none';
+if(t6.value==4){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw6);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw6);
+}
+if(t7.value==10){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw7);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw7);
+}
+btn1.style.display='block';
+}
+
+function check5(){
+ch5.style.display='none';
+if(t8.value==8){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw8);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw8);
+}
+if(t9.value==6){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw9);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw9);
+}
+if(t10.value==4){m+=10;
+katex.render(algebra.toTex("\\color{#FF0000}\\checkmark"),cw10);
+}else{
+katex.render(algebra.toTex("\\color{#FF0000}\\times "),cw10);
+}
+btn1.style.display='block';
+}
+
+
+</script>
+<p>හිස්තැන් පුරවන්න.</p>
+<span id='mark' style='font-size:30px;color:red;border:solid thin ;border-radius:40px;padding-top:12px;padding-bottom:12px;padding-left:5px;padding-right:5px;float:right;display:none;'></span>
+<div id='box1' style='font-size:22px;'></div>
+<span id='q1' style='display:none'>
+
+
+</span>
+
+<span id='q2' style='display:none'>
+</span>
+<span id='q3' style='display:none'>
+
+
+</span>
+
+<span id='q4' style='display:none'>
+
+
+</span>
+<span id='q5' style='display:none'>
+
+
+</span>
+<script>
+var ex1="1). \\space (x^5)^2 ";
+katex.render(algebra.toTex(ex1),q1);
+
+var ex2="2). \\space (x^3)^2 \\div (x^{-2} \\times x^2)^2";
+katex.render(algebra.toTex(ex2),q2);
+
+var ex3="3). \\space \\cfrac {(2x^2)^3 \\times (x^0)^2}{(2x^{-2})^2}";
+katex.render(algebra.toTex(ex3),q3);
+
+var ex4="4). \\space \\cfrac {(p^3 \\times 2p^{-3})^2 \\times (2p^2)^2}{4(p^2)^{-3} }";
+katex.render(algebra.toTex(ex4),q4);
+
+var ex5="5). \\space \\cfrac {8(a^2b^3)^{2} \\times (2b^2)^{-2}\\times (2a^0)^3}{2(a^2b^2)^{2}\\times ((ab)^{-2})^3}";
+katex.render(algebra.toTex(ex5),q5);
+</script>
+<br><button onclick='test1()' id='btn1' style='display:none'>වෙනත්</button>
+  </body>

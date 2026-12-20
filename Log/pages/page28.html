@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	.col{color:red}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<script>
+
+</script>
+
+
+
+<script>
+var num1=0;var num2=1; var n1=''; var n2=''; var n3='';
+function test(){
+marks.innerHTML='';
+tab.style.display='block';
+tx2.focus();
+tx2.value=''; 
+cw2.innerHTML='';
+btn1.innerHTML="වෙනත්";
+btn2.disabled=false;
+btn1.disabled=true;
+var s='';
+num1++;
+if(num1>10){num1=1;}
+cap.innerHTML="("+num1+")";
+
+var ar1 = new Array('log<sub>2</sub> 16','log<sub>3</sub> 27','log<sub>10</sub> 10000',' log<sub>5</sub> 1','log<sub>10</sub> 10','10 පාදයට 100 ලඝුගණකය','log<sub>4</sub> 64','log<sub>3</sub> 81','log<sub>5</sub> 125','log<sub>2</sub> 0.5');
+var ar2 = new Array(4,3,4,0,1,2,3,4,3,-1);
+
+n1=(ar1[num1-1]);
+n2=(ar2[num1-1]);
+
+box1.innerHTML=n1+" = &nbsp ";
+//katex.render(algebra.toTex(ans4),box);
+
+}
+var mar=0;
+function check(){
+btn1.disabled=false;btn2.disabled=true;
+if(tx2.value==n2){mar+=2;
+katex.render(algebra.toTex('\\checkmark'),cw2);
+}else{katex.render(algebra.toTex('\\times'),cw2);}
+
+if(num1==10){marks.innerHTML=(mar*5)+'%';mar=0;}
+}
+</script>
+<h2>අභ්‍යාස.</h2><span style='float:right;color:red;font-size:24px' id='marks'></span>
+<p>
+හිස්තැන් පුරවා හරි වැරදි බලන්න.
+</p>
+<center>
+
+<table border=0 width='' cellpadding=0 cellspacing=0 id='tab' style='display:none'>
+<caption  id='cap' style='font-size:20px;text-align:left'></caption>
+
+<tr>
+<td style='text-align:center;font-size:26px' id='box1'></td>
+<td><input type='text' id='tx2' style='font-size:24px;width:40px;border:solid thin;background:#eeeeff;border-color:#dddddd'/></td>
+<td>&nbsp;</td>
+<td style='text-align:left;font-size:20px;color:red' id='cw2' ></td>
+</tr>
+</table>
+</center><br>
+<button onclick='test()' id='btn1'>අරඹන්න</button>
+<button onclick='check()' id='btn2' disabled=disabled>හරි වැරදි</button>
+<hr>
+<script>
+var m=0;
+var arr1=new Array('log_2 128 = x','log_{10} 1000 = x','log_2 x = 6','log_4 x = 3','log_5 x = 0','log_x 100 = 2','log_{10} \\frac{1}{100} = x','log_2 0.5 = x','log_x 0.01 = -2','log_5 x = 1');
+var arr2 = new Array(7,3,64,64,1,10,-2,-1,10,5);
+var a1,a2;
+function test2(){
+tab2.style.display='block';
+btn3.innerHTML="වෙනත්";
+btn4.disabled=false;
+btn3.disabled=true;
+txt2.focus();
+txt2.value='';
+txt3.innerHTML='';
+mx.innerHTML="";
+msg.innerHTML='';
+bx.style.display='none';
+m++;if(m>10){m=1;}
+numb.innerHTML=m+'). &nbsp; &nbsp;';
+a1=arr1[m-1] ;
+a2=arr2[m-1]
+
+katex.render(algebra.toTex(a1),txt1);
+
+
+}
+var mk=0;
+function check2(){
+btn3.disabled=false;btn4.disabled=true;
+if(txt2.value==a2){
+katex.render(algebra.toTex('\\checkmark'),txt3);
+mk++;
+
+}else{
+katex.render(algebra.toTex('\\times'),txt3);
+}
+if(m==10){
+var marks=mk*10;
+katex.render(algebra.toTex(marks+'\\%'),mx);
+if(marks<30){msg.innerHTML="දුර්වලයි";}
+else if(marks<50){msg.innerHTML="උත්සහ කරන්න";}
+else if(marks<80){msg.innerHTML="හොඳයි";}
+else {msg.innerHTML="ඉතා හොඳයි";}
+bx.style.display='block';m=0;mk=0;
+}
+}
+</script>
+
+
+
+<p><i>x</i> හි අගය සොයා හිස්තැනට යොදන්න.</p>
+<button onclick='test2()' id='btn3'>අරඹන්න</button>
+<button onclick='check2()' id='btn4' disabled=disabled>හරි වැරදි</button><br><br>
+<table border=0 style='font-size:22px;display:none' id='tab2'>
+<tr>
+<td id='numb'></td>
+<td id='txt1' colspan=2></td>
+<td>&nbsp;</td>
+
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td style='text-align:right'><i>x</i> = </td>
+<td > &nbsp; &nbsp;<input type='text' id='txt2' style='text-align:left;font-size:22px;width:60px;border:solid thin;background:#eeeeff;border-color:#dddddd' /></td>
+<td id='txt3' style='color:red'></td>
+</tr>
+</table><br><div style='width:80px;height:60px;color:red;font-size:24px;border:solid thin;border-radius:40px;padding-top:12px;padding-left:8px;display:none' id='bx' ><span id='mx' ></span></div>
+<span style='float:right;font-size:30px;color:red' id='msg'></span>
+  </body>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<script src="../js/showModalDialog.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>1ට අඩු සංඛ්‍යා සහිත ප්‍රකාශන .</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+
+}
+//--------------------
+function logtab1(){
+
+	  spawn(function*() {
+	    var ret = yield window.showModalDialog("pages/logtable.html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+function logtab(){
+window.open("logtable.html","width='540px',height='730px',resizeable=false,z-lock='yes'" )
+}
+
+</script>
+
+
+<p>
+ලඝුගණක සුළුකරන ආකාරය හොඳින් බලන්න.
+
+</p>
+
+<br>
+
+
+
+<table border=0 width='' style='font-size:14px'>
+<tr style=''><td id='box2' style='vertical-align:text-top;text-align:right'>
+</td><td id='box3' style='vertical-align:text-top'>
+</td><td>&nbsp;</td> </tr>
+
+<tr style=''><td id='box4' style='vertical-align:text-top;text-align:right'>
+</td><td id='box5' style='vertical-align:text-top'>
+</td><td>&nbsp; &nbsp; <span  style='color:blue;cursor:pointer' onclick='help1()'><u>උදව්</u></span></td> </tr>
+
+<tr style=''><td id='box6' style='vertical-align:text-top;text-align:right'>
+</td><td id='box7' style='vertical-align:text-top'>
+</td><td></td> </tr>
+</table>
+
+<script>
+var ex1='0.573 ^2 \\newline lg0.573 \\times 2 \\newline \\overline{1}.7582 \\times 2 \\newline  \\overline{1}.5164 \\newline antilog \\overline{1}.5164 \\newline \\underline {0.3284} ';
+
+katex.render(algebra.toTex('4). \\space A= \\newline lg A =\\space \\newline = \\space \\newline = \\newline A = \\space \\newline =\\space'),box2);
+katex.render(algebra.toTex(ex1),box3);
+var ex2='(0.573) ^ {\\frac 1 2} \\newline lg0.573 \\div 2 \\newline \\overline{1}.7582 \\div 2 \\newline  \\overline{2}+1.7582 \\div 2 = \\overline{1}.8791 \\newline antilog \\overline{1}.8791 \\newline \\underline {0.757} ';
+
+katex.render(algebra.toTex('5). \\space A= \\newline lg A =\\space \\newline = \\space \\newline = \\newline A = \\space \\newline =\\space'),box4);
+katex.render(algebra.toTex(ex2),box5);
+
+var ex3='\\sqrt[3]{0.00573} \\newline  lg0.00573 \\div 3 \\newline \\overline{3}.7582 \\div 3  \\newline \\overline{1}.2527 \\newline antilog \\overline{1}.2527 \\newline \\underline {0.1789} ';
+
+katex.render(algebra.toTex('6). \\space A= \\newline lg A =\\space \\newline = \\space \\newline = \\newline A = \\space \\newline =\\space'),box6);
+katex.render(algebra.toTex(ex3),box7);
+
+
+function help1(){alert("-1, 2න් බෙදූවිට ඍණ ශේෂ ඇතිවන නිසා -1 වෙනුවට -2+1 යොදා සකස් කර 2න් බෙදා  ඇත.")}
+
+
+</script>
+ <span style='width:150px;color:blue;cursor:pointer;float:right' onclick='logtab()'><u>ලඝුගණක වගුව</u> </span>
+
+  </body></html>

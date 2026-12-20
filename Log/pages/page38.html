@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<script src="../js/showModalDialog.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>ලඝුගණක වගු භාවිතය පුහුණුව</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+
+}
+//--------------------
+function logtab(){
+
+	  spawn(function*() {
+	    var ret = yield parent.window.showModalDialog("pages/log.html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+
+
+</script>
+<div style='width:250px;color:blue;cursor:pointer' onclick='logtab()'><u>පුහුණුව සඳහා ලඝුගණක වගුව</u> </div>
+
+<p>&nbsp; &nbsp; &nbsp; පුහුණුව සඳහා ඇති  ඉහතින් ලැබෙන වගුව භාවිතා කර  සංඛ්‍යාවල ලඝුගණකය සොයන ආකාරය පිළිබඳ  හොඳ පුහුණුවක් ලබා ගන්න. <u>එහි ලඝුගණකය දශමස්ථාන 5කින් දක්වා ඇත.</u></p>
+
+<div id="box1"><p>තව දුරටත් පහත උදාහරණ අනුව වගුව භාවිත කර ඇති  ආකාරය හොඳින් ඉගෙන ගන්න.</p></div>
+<span id='log2' ></span>
+<div id='box' ></div>
+
+<br>
+<button onclick='test()'>උදාහරණ</button><br><br>
+<b><span style='font-size:16px' id='msg1'></span></b><br>
+<b><span style='font-size:16px' id='msg2'></b></span>
+<script>
+var num=0;
+function test(){
+log2.innerHTML="මධ්‍යන්තර";
+var s='';
+num++;
+if(num>5){num=1;}
+if(num==1){ 
+var ar=new Array(3,	7,	10,	14,	18,	21,	24,	27,	31);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>12</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('12'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='1). \\space  lg 1.2';
+var ex2= '  = \\underline {0.0792} ';
+eval('tx'+0).bgColor='#ffaaaa';
+eval('tx'+5).bgColor='#ffffff';
+//eval('txt'+3).bgColor='#ffaaaa';
+eval('txt'+8).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+
+msg1.innerHTML=" සංඛ්‍යාව 1ත් 10ත් අතර නිසා  පූර්ණාංශය 0 විය යුතු ය.";
+msg2.innerHTML="12, 0 නිසා දශමාංශය 0792   .";
+}
+if(num==2){ 
+var ar=new Array(2,	4,	6,	9,	11,	12,	14,	16,	18);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>20</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('20'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='2). \\space lg 20.04 ';
+var ex2= '   = \\underline {1.3019} ';
+eval('tx'+0).bgColor='#ffaaaa';
+//eval('tx'+9).bgColor='#ffffff';
+eval('txt'+4).bgColor='#ffaaaa';
+//eval('txt'+9).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="සංඛ්‍යාව 10ත් 100ත් අතර නිසා පූර්ණාංශය 1 විය යුතු ය.";
+msg2.innerHTML="20, 0, 4   නිසා දශමාංශය 3010 + 9  .";
+}
+if(num==3){ 
+var ar=new Array(1,	2,	3,	3,	4,	5,	6,	7,	8);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>47</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('47'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='3). \\space lg 476.5 ';
+var ex2= '   = \\underline {2.6780} ';
+eval('tx'+6).bgColor='#ffaaaa';
+eval('tx'+0).bgColor='#ffffff';
+eval('txt'+5).bgColor='#ffaaaa';
+eval('txt'+4).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="සංඛ්‍යාව 100ත් 1000ත් අතර නිසා  පූර්ණාංශය 2 විය යුතු ය.";
+msg2.innerHTML=" 47, 6, 5 නිසා දශමාංශය 6776 + 4 .";
+}
+if(num==4){ 
+var ar=new Array(1,	2,	2,	3,	3,	4,	5,	5,	6);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>72</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('72'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='4). \\space lg 7.246 ';
+var ex2= '    = \\underline {0.8601} ';
+eval('tx'+4).bgColor='#ffaaaa';
+eval('tx'+6).bgColor='#ffffff';
+eval('txt'+6).bgColor='#ffaaaa';
+eval('txt'+5).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML=" සංඛ්‍යාව 1ත් 10ත් අතර නිසා පූර්ණාංශය 0 විය යුතු ය.";
+msg2.innerHTML="72, 4, 6   නිසා දශමාංශය 8597 + 4 .";
+}
+if(num==5){ 
+var ar=new Array(1,	2,	3,	3,	5,	5,	6,	7,	7);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>50</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('50'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='5). \\space lg 5058 ';
+var ex2= '    = \\underline {3.7040} ';
+eval('tx'+5).bgColor='#ffaaaa';
+eval('tx'+4).bgColor='#ffffff';
+eval('txt'+8).bgColor='#ffaaaa';
+eval('txt'+6).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="සංඛ්‍යාව 1000ත් 10000ත් අතර නිසා  පූර්ණාංශය 3 විය යුතු ය.";
+msg2.innerHTML="50, 5, 8 නිසා දශමාංශය 7033 + 7  .";
+} 
+
+}
+
+
+
+</script>
+
+<br><br>
+<table border=0 style='font-size:18px'><tr style=''><td id='box2' style='vertical-align:text-top'></td><td id='box3' style='vertical-align:text-top'></td></tr>
+
+
+</table>
+
+
+
+
+  </body></html>

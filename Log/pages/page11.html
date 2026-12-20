@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ඍණ පදයක බල.</h2>
+<p>ඔත්තේ බලයකදී අගය ඍණ වන බවත්  ඉරට්ට බලයකදී අගය ධන වන බවත් දැක ගන්න.</p>
+
+<script>
+
+function lod(){
+
+//katex.render(algebra.toTex(alg3+'\\newline' + alg2),box2);
+
+}
+var s='';
+var i=0;var j=0;var k=0;var n=0;var m=0;
+var a=0; var b=0; var c ='';var d ='';var e ='';
+var num='';var num2='';
+function test1(me){
+me.innerHTML="නැවතත්"; 
+box1.setAttribute('class','sty1');
+i++;
+num=-1;s='';
+
+num2='('+num+')'+'<sup>'+i+'</sup><br> = ';
+s=num;
+for(t=0;t<i-1;t++){
+s+='&times;'+num;
+}
+s+='<br > = '+Math.pow(num, i);
+box1.innerHTML=num2+s;
+//----------
+if (i==6) {box1.innerHTML='';}
+
+if(i>6){j++;
+num=-2;s='';
+num2='('+num+')'+'<sup>'+j+'</sup><br> = ';
+s=num;
+for(t=0;t<j-1;t++){
+s+='&times;'+num;
+}
+s+='<br> = '+Math.pow(num, j);
+box1.innerHTML=num2+s;
+
+}
+//--------
+if (j==6) {box1.innerHTML='';}
+if(j>6){k++;
+num=-3;s='';
+num2='('+num+')'+'<sup>'+k+'</sup><br> = ';
+s=num;
+for(t=0;t<k-1;t++){
+s+='&times;'+num;
+}
+s+='<br> = '+Math.pow(num, k);
+box1.innerHTML=num2+s;
+}
+//--------
+if (k==6) {box1.innerHTML='';}
+if(k>6){n++;
+num=-4;s='';
+num2='('+num+')'+'<sup>'+n+'</sup><br> = ';
+s=num;
+for(t=0;t<n-1;t++){
+s+='&times;'+num;
+}
+s+='<br> = '+Math.pow(num, n);
+box1.innerHTML=num2+s;
+}
+//--------
+if (n==6) {box1.innerHTML='';}
+if(n>6){m++;
+num=-5;s='';
+num2='('+num+')'+'<sup>'+m+'</sup><br> = ';
+s=num;
+for(t=0;t<m-1;t++){
+s+='&times;'+num;
+}
+s+='<br> = '+Math.pow(num, m);
+box1.innerHTML=num2+s;
+}
+//--------
+if (m==6) {box1.innerHTML='';}
+if(m>6){a++;
+
+num='(-<i>y</i>)';s='';
+num2=num+'<sup>'+a+'</sup><br> = ';
+s=num;
+for(t=0;t<a-1;t++){
+s+='&times;'+num;
+}
+if(a%2==1){d='-(<i>y</i>)<sup>'+a+'</sup>'}else{d='<i>y</i><sup>'+a+'</sup>'}
+s+='<br> = '+ d;
+box1.innerHTML=num2+s;
+}
+//--------
+if (a==6) {box1.innerHTML='';}
+if(a>6){b++;
+
+num='(-2<i>p</i>)';s='';
+num2=num+'<sup>'+b+'</sup><br> = ';
+s=num;
+for(t=0;t<b-1;t++){
+s+='&times;'+num;
+}
+e = Math.pow(2, b);
+if(b%2==1){c='-('+e+'<i>p</i>)<sup>'+b+'</sup>'}else{c=e+'<i>p</i><sup>'+b+'</sup>'}
+s+='<br> = '+ c;
+box1.innerHTML=num2+s;
+}
+//--------
+
+if(b==5){
+box1.innerHTML='';
+i=0;j=0;k=0;n=0;m=0;a=0;b=0;c='';d='';e='';
+}
+//---------
+}
+function change1(){
+if(sel1.selectedIndex==2){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt1);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt1);}
+}
+function change2(){
+if(sel2.selectedIndex==3){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt2);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt2);}
+}
+function change3(){
+if(sel3.selectedIndex==2){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt3);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt3);}
+}
+function change4(){
+if(sel4.selectedIndex==1){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt4);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt4);}
+}
+function change5(){
+if(sel5.selectedIndex==1){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt5);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt5);}
+}
+
+</script>
+<button onclick='test1(this)'>අරඹන්න</button>
+<div id='box1' style='position:absolute;top:130px;left:170px;font-size:18px;padding:10px'></div>
+<br><br><br><br><br><hr>
+<p>සමාන පදය තෝරන්න.</p>
+<table style='font-size:20px' width='330px' height='200px'>
+<tr>
+<td>(-3)<sup>2</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change1()' id='sel1' >
+<option>?</option>
+<option>-9</option>
+<option>9</option>
+<option>-6</option>
+</select>
+</td>
+<td id='txt1'></td>
+</tr>
+<tr>
+<td>(-<i>x</i>)<sup>3</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change2()' id='sel2'>
+<option>?</option>
+<option>x&times; x&times; x</option>
+<option><i>x</i>&sup3 </option>
+<option>-<i>x</i>&sup3 </option>
+</option>
+</select></td>
+<td id='txt2'></td>
+</tr>
+<tr><td>(-2)&times;(-2)</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change3()' id='sel3'>
+<option>?</option>
+<option>-4  </option>
+<option>(-2)&sup2  </option>
+<option>-(2)&sup2 </option>
+</select>
+</td>
+<td id='txt3'></td></tr>
+
+<tr><td>(-2<i>xy</i>)<sup>2</sup></td>
+<td>=</td>
+<td><select class='opt' onchange='change4()' id='sel4'>
+<option>?</option>
+<option>4x&sup2 y&sup2  </option>
+<option>-2x&sup2 y&sup2  </option>
+<option>4xy </option>
+</select></td><td id='txt4'></td></tr>
+
+<tr><td>(-<i>x</i>)<sup>3</sup>&times;(-<i>y</i>)<sup>2</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change5()' id='sel5'>
+<option>?</option>
+<option>-x&sup3 y&sup2  </option>
+<option>-xy&sup3  </option>
+<option>x&sup3 y&sup2</option>
+</select>
+</td><td id='txt5'></td></tr>
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+</script>
+
+
+
+
+
+  </body>

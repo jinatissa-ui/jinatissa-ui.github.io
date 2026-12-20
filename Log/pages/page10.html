@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#aaaaff 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#aaaaff 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ගුණිතයක බල.</h2>
+<p>ගුණිතයක බලයක් බලයන්ගේ ගුණිතයක් ලෙස ලියමු.</p>
+
+<script>
+
+function lod(){
+
+//katex.render(algebra.toTex(alg3+'\\newline' + alg2),box2);
+
+}
+var ar1= new Array(" 1). (2 &times; 3)<sup>2</sup>"," = 2 &times; 3 &times;2 &times; 3","<span style='border-bottom-style:double'> = 2<sup>2</sup> &times; 3<sup>2</sup></span>");
+var ar2= new Array(" 2). (4 &times; 5)<sup>2</sup>"," = 4 &times; 5 &times;4 &times; 5","<span style='border-bottom-style:double'> = 4<sup>2</sup> &times; 5<sup>2</sup></span>");
+var ar3= new Array(" 3). (3 &times; <i>x</i>)<sup>3</sup>"," = 3 &times; <i>x</i> &times;3 &times; <i>x</i> &times;3 &times; <i>x</i>","<span style='border-bottom-style:double'> = 3<sup>3</sup> &times; <i>x</i><sup>3</sup></span>");
+var ar4= new Array(" 4). (2<i>y</i>)<sup>2</sup>"," = 2 &times; <i>y</i> &times;2 &times; <i>y</i>","<span style='border-bottom-style:double'> = 2<sup>2</sup> &times; <i>y</i><sup>2</sup></span>");
+var ar5= new Array(" 5). (<i>ab</i>)<sup>3</sup>"," = <i>a</i> &times; <i>b</i> &times; <i>a</i> &times; <i>b</i> &times;  <i>a</i>   &times; <i>b</i>","<span style='border-bottom-style:double'> = <i>a</i><sup>3</sup> &times; <i>b</i><sup>3</sup></span>");
+var it=0;var jt=0;var kt=0;var nt=0;var mt=0;
+var at=''; var bt=''; var ct ='';var dt ='';var et ='';
+
+function test1(me){
+me.innerHTML="නැවතත්"; 
+box1.setAttribute('class','sty1');
+it++;
+at+=ar1[it-1]+'<br>';
+box1.innerHTML=at;
+
+if (it==4) {box1.innerHTML='';}
+
+if(it>4){jt++;
+bt+=ar2[jt-1]+'<br>';
+box1.innerHTML=bt;}
+
+if (jt==4) {box1.innerHTML='';}
+
+if(jt>4){kt++;
+ct+=ar3[kt-1]+'<br>';
+box1.innerHTML=ct;}
+
+if (kt==4) {box1.innerHTML='';}
+
+if(kt>4){nt++;
+dt+=ar4[nt-1]+'<br>';
+box1.innerHTML=dt;}
+
+if (nt==4) {box1.innerHTML='';}
+
+if(nt>4){mt++;
+et+=ar5[mt-1]+'<br>';
+box1.innerHTML=et;}
+
+
+if(mt==4){
+box1.innerHTML='';
+it=0;jt=0;kt=0;nt=0;mt=0;at='';bt='';ct='';dt='';et='';}
+}
+
+function change1(){
+if(sel1.selectedIndex==2){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt1);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt1);}
+}
+function change2(){
+if(sel2.selectedIndex==3){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt2);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt2);}
+}
+function change3(){
+if(sel3.selectedIndex==2){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt3);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt3);}
+}
+function change4(){
+if(sel4.selectedIndex==1){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt4);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt4);}
+}
+function change5(){
+if(sel5.selectedIndex==1){
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),txt5);}else{
+katex.render(algebra.toTex('\\color{#FF0000}\\times'),txt5);}
+}
+
+</script>
+<button onclick='test1(this)'>අරඹන්න</button>
+<div id='box1' style='position:absolute;top:110px;left:170px;font-size:18px;padding:10px'></div>
+<br><br><br><br><br><hr>
+<p>සමාන පදය තෝරන්න.</p>
+<table style='font-size:20px' width='330px' height='200px'>
+<tr>
+<td>(3 &times; 5)<sup>2</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change1()' id='sel1' >
+<option>?</option>
+<option>3 &times; 5&sup2 </option>
+<option>3&sup2 &times; 5&sup2 </option>
+<option>15</option>
+</select>
+</td>
+<td id='txt1'></td>
+</tr>
+<tr>
+<td>(2<i>y</i>)<sup>3</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change2()' id='sel2'>
+<option>?</option>
+<option>6y&sup3 </option>
+<option>2 &times; y &times; y &times; y
+<option>2&sup3 &times; y&sup3 </option>
+</option>
+</select></td>
+<td id='txt2'></td>
+</tr>
+<tr><td>5<sup>2</sup>&times;<i>a</i><sup>2</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change3()' id='sel3'>
+<option>?</option>
+<option>5a&sup2  </option>
+<option>(5a)&sup2  </option>
+<option>5(a)&sup2 </option>
+</select>
+</td>
+<td id='txt3'></td></tr>
+
+<tr><td><i>x</i><sup>3</sup><i>y</i><sup>3</sup></td>
+<td>=</td>
+<td><select class='opt' onchange='change4()' id='sel4'>
+<option>?</option>
+<option>(xy)&sup3  </option>
+<option>xy&sup3  </option>
+<option>x&sup3y </option>
+</select></td><td id='txt4'></td></tr>
+
+<tr><td>(2<i>a</i><i>b</i>)<sup>2</sup></td>
+<td>=</td>
+<td>
+<select class='opt' onchange='change5()' id='sel5'>
+<option>?</option>
+<option>4a&sup2b&sup2  </option>
+<option>2&sup2ab  </option>
+<option>4ab&sup2 </option>
+</select>
+</td><td id='txt5'></td></tr>
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+
+</script>
+
+
+
+
+
+  </body>

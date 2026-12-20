@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ඍණ දර්ශක.</h2>
+<p>මෙහි දී ලවයේ ඇති ඍණ දර්ශක සහිත  පදය හරයට ගෙන ධණ දර්ශකයක් ලෙස තබන  බවත් හරයේ  ඇති ඍණ දර්ශක සහිත  පදය ලවයට ගෙන ධණ දර්ශකයක් ලෙස තබන  බවත් බලන්න.</p>
+
+<script>
+
+function lod(){
+
+//katex.render(algebra.toTex(alg3+'\\newline' + alg2),box2);
+
+}
+var num1=0;
+
+function test1(me){
+me.innerHTML="නැවතත්"; 
+
+num1++;if(num1>6){num1=1}
+var a = new Expression("x").pow(2);
+var b = new Expression("x").pow(3);
+var c = new Expression("x").pow(1);
+var ex1='1). \\space '+a+'\\div '+b +' = x^{-1}';
+var ex2= '\\cfrac {\\bcancel {x} \\times \\bcancel{x}}{\\bcancel {x}\\times \\bcancel {x}  \\times x} = \\cfrac {1}{x}';
+var ex3='\\therefore \\space x^{-1} =  \\cfrac {1}{x}';
+
+
+if(num1==1){katex.render(algebra.toTex(ex1),box1);}
+if(num1==2){katex.render(algebra.toTex(ex1+"\\newline  ="+ex2),box1);}
+if(num1==3){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline " + "\\boxed {"+ex3+"}"),box1);}
+
+if(num1==5){
+//box1.innerHTML='';
+btn1.style.display='none';
+btn2.style.display='block';
+}
+}
+var num2=0;
+function test2(){
+
+num2++;if(num2>5){num2=1}
+var a = new Expression("y").pow(2);
+var b = new Expression("y").pow(3);
+var d = new Expression("y").pow(2);
+var c = new Expression("y").pow(2+(3+2));
+var ex1='2). \\space \\cfrac {'+a+'}{'+b +'\\times ' +d+'} = \\cfrac {y^2}{y^5} = y^{-3}' ;
+
+var ex2= '\\cfrac{\\bcancel y \\times \\bcancel y}{\\bcancel y\\times \\bcancel y\\times  y\\times  y\\times  y} = \\cfrac {1}{y^3}';
+var ex3='\\newline \\therefore \\space y^{-3} =  \\cfrac {1}{y^3}';
+
+
+if(num2==1){katex.render(algebra.toTex(ex1),box1);}
+if(num2==2){katex.render(algebra.toTex(ex1+"\\newline ="+ex2),box1);}
+
+if(num2==3){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline \\boxed {"+ex3+"}"),box1);}
+if(num2==4){
+//box2.innerHTML='';
+btn2.style.display='none';
+btn3.style.display='block';
+}
+}
+//---------------
+var num3=0;
+function test3(){
+
+num3++;if(num3>6){num3=1}
+
+var ex1='3). \\space x^2 \\div x^{-3}';
+var ex2= ' x^{2-(-3)}';
+var ex3='\\newline =  x^{2+3}';
+var ex5='\\newline = x^5';
+var ex4="\\newline \\therefore \\space x^2 \\div x^{-3} = x^2 \\times x^3";
+
+if(num3==1){katex.render(algebra.toTex(ex1),box1);}
+if(num3==2){katex.render(algebra.toTex(ex1+"\\newline ="+ex2),box1);}
+if(num3==3){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline " +ex3),box1);}
+if(num3==4){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline  " +ex3+'\\space \\space '+ex5),box1);}
+if(num3==5){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline " +ex3+'\\space \\space '+ex5+"\\newline \\boxed {"+ex4+"}"),box1);}
+if(num3==6){
+//box3.innerHTML='';
+btn3.style.display='none';
+btn4.style.display='block';
+}
+}
+//---------------
+var num4=0;
+function test4(){
+
+num4++;if(num4>7){num4=1}
+
+var ex1='4). \\space \\cfrac {a^3}{a^{-1}}';
+var ex2= ' a^3 \\div a^{-1}';
+var ex3='\\newline =  a^3 \\div \\cfrac {1}{a^1}';
+var ex4='\\newline =  a^3 \\times \\cfrac {a^1}{1}';
+var ex5=' = a^4';
+var ex6="\\newline \\therefore \\space \\cfrac {a^3}{a^{-1}} = a^3 \\times a^1";
+
+if(num4==1){katex.render(algebra.toTex(ex1),box1);}
+if(num4==2){katex.render(algebra.toTex(ex1+"\\newline ="+ex2),box1);}
+if(num4==3){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline " +ex3),box1);}
+if(num4==4){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline " +ex3 +ex4),box1);}
+
+if(num4==5){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline  " +ex3+'\\space \\space '+ex4 +ex5),box1);}
+if(num4==6){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline " +ex3+'\\space '+ex4+'\\space '+ex5+"\\newline \\boxed {"+ex6+"}"),box1);}
+if(num4==7){
+
+btn4.style.display='none';
+btn5.style.display='block';
+}
+}
+//------------------
+var num5=0;
+function test5(){
+
+num5++;if(num5>7){num5=1}
+
+var ex1='5). \\cfrac {x^{-3}}{x^{-5}}';
+var ex2= 'x^{-3}\\div x^{-5}';
+var ex3='\\newline = \\cfrac {1}{x^{3}}\\div \\cfrac {1}{x^5}';
+var ex4='\\newline = \\cfrac {1}{x^{3}}\\times \\cfrac {x^5}{1}';
+var ex5='\\newline = x^2';
+var ex6="\\newline \\boxed {\\therefore \\space \\cfrac {x^{-3}}{x^{-5}} = \\cfrac {x^{5}}{x^{3}}}";
+
+if(num5==1){katex.render(algebra.toTex(ex1),box1);}
+if(num5==2){katex.render(algebra.toTex(ex1+"\\newline ="+ex2),box1);}
+if(num5==3){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline  " +ex3),box1);}
+if(num5==4){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline  " +ex3+"\\newline  " +ex4),box1);}
+if(num5==5){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline  " +ex3+ ex4+ '\\space \\space '+ ex5 ),box1);}
+if(num5==6){katex.render(algebra.toTex(ex1+"\\newline ="+ex2+"\\newline  " +ex3+ ex4+ '\\space \\space '+ ex5 + ex6),box1);}
+if(num5==7){
+box1.innerHTML='';
+btn5.style.display='none';
+btn1.style.display='block';
+}
+}
+
+</script>
+<button onclick='test1(this)' id='btn1'>අරඹන්න</button>
+<button onclick='test2()' id='btn2' style='display:none'>නැවතත්</button>
+<button onclick='test3()' id='btn3' style='display:none'>නැවතත්</button>
+<button onclick='test4()' id='btn4' style='display:none'>නැවතත්</button>
+<button onclick='test5()' id='btn5' style='display:none'>නැවතත්</button>
+<br>
+
+<div id='box1' style='font-size:20px'></div>
+<div id='box2' style=''></div>
+<div id='box3' style=''></div>
+<div id='box4' style=''></div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+</script>
+
+
+
+
+
+  </body>

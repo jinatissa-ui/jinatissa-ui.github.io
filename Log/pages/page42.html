@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>1ට අඩු සංඛ්‍යාවල ලඝුගණක</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+var s="<table border=1 width='350px' style='border-collapse: collapse' ><tr><td>දර්ශක ආකාරය</td>";
+var ss='</tr><tr><td>ධන දර්ශක ආකාරය</td>';
+var sss='</tr><tr><td>භාග සංඛ්‍යාව</td>';
+var s1='</tr><tr><td>දශම සංඛ්‍යාව</td>';
+
+var s2='</tr><tr><td>ලඝුගණකය</td>';
+for (i=-4; i<1; i++){
+
+s+="<td bgcolor='#ffffaa'>10<sup>"+i+"</sup></td>";
+ss+="<td bgcolor='#ffffaa' id='t"+(i*-1)+"'></td>";
+sss+="<td ' id='tt"+(i*-1)+"'></td>";
+s1+="<td>"+Math.pow(10,i)+"</td>";
+
+
+s2+="<td bgcolor='#ffaaaa'>"+i+"</td>";
+
+}
+box1.innerHTML=s+ss+sss+s1+s2+"</tr></table>";
+katex.render(algebra.toTex('\\frac{1}{10^4}'), eval('t4'));
+katex.render(algebra.toTex('\\frac{1}{10^3}'), eval('t3'));
+katex.render(algebra.toTex('\\frac{1}{10^2}'), eval('t2'));
+katex.render(algebra.toTex('\\frac{1}{10^1}'), eval('t1'));
+katex.render(algebra.toTex('1'), eval('t0'));
+
+katex.render(algebra.toTex('\\frac{1}{10000}'), eval('tt4'));
+katex.render(algebra.toTex('\\frac{1}{1000}'), eval('tt3'));
+katex.render(algebra.toTex('\\frac{1}{100}'), eval('tt2'));
+katex.render(algebra.toTex('\\frac{1}{10}'), eval('tt1'));
+katex.render(algebra.toTex('1'), eval('tt0'));
+}
+
+</script>
+<p>පහත වගුව දෙස බලන්න.</p>
+<div id="box1"></div>
+<p>
+lg 1 = 0  ;
+ 
+lg 0.1 = -1 ;
+
+lg 0.01= -2  ;
+lg 0.001 = -3 ;
+
+lg 0.0001= -4  ;
+
+මේ අනුව <br> 
+<span  id='box2' style='font-size:16px'></span>
+</p>
+<p>දශමාංශය හැම විටම ධන අගයකි. ඍණ ලකුණ අයත්වන්නේ පූර්ණාංශයට පමණි.  එය <b>වියුති </b>ලෙස හඳුන්වයි. <br><b>0.251 හි ලඝුගණකය වියුති 1 දශම 3997 වේ.</b></p>
+<script>
+var ex='lg 2.51 = 0.3997 \\newline lg 0.251 = \\overline{1}.3997 \\newline lg 0.0251 = \\overline{2}.3997 \\newline lg 0.00251 = \\overline{3}.3997 \\newline lg 0.000251 = \\overline{4}.3997'
+katex.render(algebra.toTex(ex), box2);
+</script>
+
+
+
+
+
+  </body></html>

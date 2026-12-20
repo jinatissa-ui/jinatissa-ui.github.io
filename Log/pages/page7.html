@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	.col{color:red}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<script>
+
+</script>
+
+
+
+<script>
+var ar= new Array(8,12,18,24,16,36,54,72,108,324);
+var num=0; var a=8;
+var s='';var nm='2';
+function test2(){
+box2.innerHTML='';
+box3.innerHTML='';box3.style.display='none';
+num++;if(num>9){num=0}
+a=ar[num];
+txt.innerHTML=a;
+box.innerHTML='';s='';n=2;
+s="<tr><td>"+n+"</td><td style='border-left:solid thin;border-bottom:solid thin'>"+a+"</td></tr>";
+box2.innerHTML=2;
+box2.style.display='none';
+bt1.disabled=false;nm='2';
+}
+var n=2;
+var t1=1;var t2=0;
+function    test1(){ 
+box2.style.display='block';
+if(a%2==0){a=a/2;if(a==1){n=''; //num++;
+
+}
+
+if(a%2==1){n=3;if(a==1)n='';
+
+}
+
+s+="<tr><td>"+n+"</td><td style='border-left:solid thin;border-bottom:solid thin'>"+a+"</td></tr>";
+//box2.innerHTML+= '&times;'+n;
+ }
+else if(a%3==0){a=a/3;
+if(a%3==1){n=''}
+
+s+="<tr><td>"+n+"</td><td style='border-left:solid thin;border-bottom:solid thin'>"+a+"</td></tr>";
+//box2.innerHTML+= '&times;'+n;
+if(a==1){n=''; //num++;
+
+}
+
+}
+if(a==1){
+nm+= " = " +ar[num];
+bt1.disabled=true;
+var x2=2+'<sup>'+t1+'</sup> ';
+var x3=3+'<sup>'+(t2)+'</sup>';
+if(t1==0){x2=''}else if(t1==1){x2=2}
+if(t2==0){x3=''}else if(t2==1){x3=3}
+var x='&times;';if(x3==''){x=''}
+box3.style.display='block';
+box3.innerHTML=ar[num] +' = '+x2+x+x3;
+t1=1;t2=0;
+}else{
+
+nm+='&times'+n;
+if(n==2){t1++;}
+if(n==3){t2++;}
+}
+
+
+box.innerHTML=s;
+box2.innerHTML=nm;
+}
+
+//katex.render(algebra.toTex(ans4),box);
+</script>
+<h2>සංඛ්‍යාවක් දර්ශක ආකාරයට ලියමු.</h2>
+<button onclick='test2()'> සංඛ්‍යාවක් </button>
+<center><span id='txt' style='font-size:30px'></span></center> <br><br>
+<button onclick='test1()' disabled=disabled id='bt1' > අරඹන්න </button> 
+  
+<center>
+
+        
+ 
+<br> 
+<table id='box' border=0 style='font-size:20px'></table>
+</center>
+<p id='box2'></p>
+<p style='color:red;font-size:26px;border-bottom: double;width:160px;display:none' id='box3'></p>
+  </body>

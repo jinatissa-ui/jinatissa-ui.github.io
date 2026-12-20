@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	.col{color:red}
+	input{width:20px;font-size:16px}
+	select{font-size:24px}
+	.but{font-size:16px;width:30px;border-radius:5px}
+	p{position:absolute;top:30px;display:none;border:solid thin;background:#ddffdd;padding:10px;width:80%}
+	.bt={font-size:16px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<script>
+function lod(){
+for(i=1;i<=10;i++){
+box.innerHTML+="&nbsp;<button class='but' disabled=disabled id='bt"+i+"' onclick='q(this)'>"+i+"</button>";
+}
+bt1.disabled=false;
+
+//katex.render(algebra.toTex(x1),ans3);
+
+}
+
+</script>
+
+
+
+<script>
+var n=0;
+function q(me){
+n++;
+me.disabled=true;
+if(n==10){
+qx10.style.display='block';
+qx9.style.display='none'
+}
+if(n<10)eval('bt'+(n+1)).disabled=false;
+eval('qx'+(n)).style.display='block';
+if(n>1)eval('qx'+(n-1)).style.display='none';
+
+}
+
+
+
+var m=0;
+function tes(){
+
+
+}
+</script>
+<h2>අභ්‍යාස පත්‍රය.</h2>
+<span style='font-size:18px'>
+ගැටළු 10 ලබා ගෙන පිළිතුරු සපයන්න.
+</span><br>
+<span id='box'></span>
+<span id='marks' style='font-size:30px;color:red;float:right' ></span>
+<br><br>
+<span id='answer'></span>
+
+<br>
+<p id='qx1'><span id='qxx1'></span>සුළුකරන්න. <i>x</i><sup><input type='text' id='ans1' autofocus /></sup><br><br>
+<button class='bt' onclick="answer.innerHTML=qxx1.innerHTML +'සුළුකරන්න.&nbsp;&nbsp;<i>x</i><sup>'+ans1.value+'</sup><span id=cw1 ></span>'+'<br>';qx1.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx2'><span id='qxx2'></span> සුළුකරන්න. <i> a</i><sup><input type='text' id='ans2' autofocus /></sup>
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx2.innerHTML +'සුළුකරන්න.&nbsp;&nbsp;<i>a</i><sup>'+ans2.value+'</sup><span id=cw2 ></span>'+'<br>';qx2.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx3'><span id='qxx3'></span>සුළුකරන්න.
+<i>x</i><sup><input type='text' id='ans3' autofocus /></sup>
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx3.innerHTML +'සුළුකරන්න.&nbsp; &nbsp; <i>x</i><sup>'+ans3.value+'</sup><span id=cw3 ></span>'+'<br>';qx3.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx4'><span id='qxx4'></span> <br>සුළුකරන්න.<i>p</i><sup><input type='text' id='ans4' autofocus /></sup>
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx4.innerHTML +'සුළුකරන්න.&nbsp; &nbsp; <i>p</i><sup>'+ans4.value+'</sup><span id=cw4 ></span>'+'<br>';qx4.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx5'><span id='qxx5'></span> සුළුකරන්න.<i>a</i><sup><input type='text' id='ans5' autofocus /></sup>
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx5.innerHTML +'සුළුකරන්න.&nbsp; &nbsp;<i>a</i><sup>'+ans5.value+'</sup><span id=cw5 ></span>'+'<br>';qx5.style.display='none'" >ලියා අවසන්</button>
+</p>
+<p id='qx6'><span id='qxx6'></span>අගය සොයන්න.<input type='text' id='ans6' autofocus />
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx6.innerHTML +'අගය සොයන්න.&nbsp; &nbsp;'+ans6.value+'<span id=cw6 ></span>'+'<br>';qx6.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx7'><span id='qxx7'></span><br>අගය සොයන්න. <input type='text' id='ans7' autofocus /><br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx7.innerHTML +'අගය සොයන්න.&nbsp; &nbsp;'+ans7.value+'<span id=cw7 ></span>'+'<br>';qx7.style.display='none'" >ලියා අවසන්</button>
+</p>
+<p id='qx8'><span id='qxx8'></span><br>සුළුකරන්න. <i>a</i><sup><input type='text' id='ans8' autofocus /></sup><br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx8.innerHTML +'සුළුකරන්න.&nbsp; &nbsp;<i>a</i><sup>'+ans8.value+'</sup><span id=cw8 ></span>'+'<br>';qx8.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx9'><span id='qxx9'></span> සුළුකරන්න. <input type='text' id='ans9' autofocus /><br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx9.innerHTML +'සුළුකරන්න.&nbsp; &nbsp;'+ans9.value+'<span id=cw9 ></span>'+'<br>';qx9.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx10'><span id='qxx10'></span>සුළුකරන්න. <i>x</i><sup><input type='text' id='ans10' autofocus /></sup><br><br>
+<button class='bt' onclick="last()" >ලියා අවසන්</button>
+</p>
+
+<script>
+var ar= new Array(7,2,2,4,5,4,16,3,1,2);
+var ma=0;
+function last(){
+answer.innerHTML+=qxx10.innerHTML +"සුළුකරන්න.&nbsp; &nbsp;<i>x</i><sup>"+ans10.value+"</sup><span id='cw10'></span>";
+this.disabled=true;
+qx10.style.display='none';
+
+for(i=1;i<11;i++){
+if(eval('ans'+i).value==ar[i-1]){ma++;
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),eval('cw'+i));
+}else{
+katex.render(algebra.toTex('\\large\\color{#FF0000}\\times'),eval('cw'+i));
+}
+
+}
+marks.innerHTML=(ma*10)+'%';
+}
+
+
+</script>
+<script>
+var ex1= ' 1). \\space  x^2 \\times x^3 \\times x^2 \\space \\space '
+katex.render(algebra.toTex(ex1),qxx1);
+var ex2= ' 2). \\space a^5 \\div a^2 \\div a \\space \\space '
+katex.render(algebra.toTex(ex2),qxx2);
+var ex3= ' 3). \\space \\cfrac {(x^3)^2 \\times x^2 }{(x^2)^3}\\space \\space '
+katex.render(algebra.toTex(ex3),qxx3);
+var ex4= ' 4). \\space \\cfrac {(p^{-2})^2 \\times (p^2)^4 }{(p^0)^2}\\space \\space'
+katex.render(algebra.toTex(ex4),qxx4);
+var ex5= ' 5). \\space (a^{-2})^{-3} \\div a \\space \\space'
+katex.render(algebra.toTex(ex5),qxx5);
+var ex6= ' 6). \\space \\cfrac {2^0 \\times 2^{-2}}{(2^{-2})^2} \\space \\space '
+katex.render(algebra.toTex(ex6),qxx6);
+var ex7= ' 7). \\space \\cfrac {(4^{-1})^3 \\times 2^{-2}}{(2^{-3})^4} \\space \\space '
+katex.render(algebra.toTex(ex7),qxx7);
+var ex8= ' 8). \\space \\cfrac {(2a^3)^2}{a^{-1}} \\times \\cfrac {a^{-2} }{(2a)^2}\\space \\space '
+katex.render(algebra.toTex(ex8),qxx8);
+var ex9= ' 9). \\space \\{(x^2)^0\\}^{-3} \\space \\space'
+katex.render(algebra.toTex(ex9),qxx9);
+var ex10= ' 10). \\space (x^3)^{-2} \\times (x^2)^3 \\div x^{-2} \\space \\space '
+katex.render(algebra.toTex(ex10),qxx10);
+</script>
+
+  </body>

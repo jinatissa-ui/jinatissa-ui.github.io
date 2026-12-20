@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+	.col{color:red}
+	input{width:50px;font-size:24px}
+	select{font-size:24px}
+	.but{font-size:16px;width:30px;border-radius:5px}
+	p{position:absolute;top:30px;display:none;border:solid thin;background:#ddffdd;padding:10px;width:80%}
+	.bt={font-size:14px}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<script>
+function lod(){
+for(i=1;i<=10;i++){
+box.innerHTML+="&nbsp;<button class='but' disabled=disabled id='bt"+i+"' onclick='q(this)'>"+i+"</button>";
+}
+bt1.disabled=false;
+
+//katex.render(algebra.toTex(x1),ans3);
+
+}
+
+</script>
+
+
+
+<script>
+var n=0;
+function q(me){
+n++;
+me.disabled=true;
+if(n==10){
+qx10.style.display='block';
+qx9.style.display='none'
+}
+if(n<10)eval('bt'+(n+1)).disabled=false;
+eval('qx'+(n)).style.display='block';
+if(n>1)eval('qx'+(n-1)).style.display='none';
+
+}
+
+
+
+var m=0;
+function tes(){
+
+
+}
+</script>
+<h2>අභ්‍යාස පත්‍රය.</h2>
+<span style='font-size:18px'>
+ගැටළු 10 ලබා ගෙන පිළිතුරු සපයන්න.
+</span><br>
+<span id='box'></span>
+<span id='marks' style='font-size:30px;color:red;float:right' ></span>
+<br>
+<span id='answer'></span>
+
+<br>
+<p id='qx1'><span id='qxx1'>1). 8<sup>3</sup> මෙහි දර්ශකය කුමක්ද? &nbsp; </span> <input type='text' id='ans1' autofocus /><br><br>
+<button class='bt' onclick="answer.innerHTML=qxx1.innerHTML +ans1.value+'<span id=cw1 ></span>'+'<br>';qx1.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx2'><span id='qxx2'>2). 3<sup>5</sup>මෙහි පාදය කුමක්ද?&nbsp; </span><input type='text' id='ans2' autofocus />
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx2.innerHTML +ans2.value+'<span id=cw2 ></span>'+'<br>';qx2.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx3'><span id='qxx3'>3). 3<sup>2</sup>&times;4ට සමාන අගය දක්වන්න. &nbsp; </span>
+<input type='text' id='ans3' autofocus />
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx3.innerHTML +ans3.value+'<span id=cw3 ></span>'+'<br>';qx3.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx4'><span id='qxx4'>4). 3<sup>2</sup>&times;5<sup>2</sup>ට සමාන අගය ලියන්න.&nbsp; </span><input type='text' id='ans4' autofocus />
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx4.innerHTML +ans4.value+'<span id=cw4 ></span>'+'<br>';qx4.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx5'><span id='qxx5'>5). 2<sup>2</sup>&times;5<sup>2</sup>&times;3<sup>2</sup> අගය කුමක්ද?&nbsp; </span><input type='text' id='ans5' autofocus />
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx5.innerHTML +ans5.value+'<span id=cw5 ></span>'+'<br>';qx5.style.display='none'" >ලියා අවසන්</button>
+</p>
+<p id='qx6'><span id='qxx6'>6). 125 = 5<sup>---</sup>හිස් තැනට ගැළපෙන අගය කුමක්ද?&nbsp; </span><input type='text' id='ans6' autofocus />
+<br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx6.innerHTML +ans6.value+'<span id=cw6 ></span>'+'<br>';qx6.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx7'><span id='qxx7'>7). 343 = ---<sup>3</sup>හිස් තැනට ගැළපෙන අගය කුමක්ද?&nbsp; </span> <input type='text' id='ans7' autofocus /><br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx7.innerHTML +ans7.value+'<span id=cw7 ></span>'+'<br>';qx7.style.display='none'" >ලියා අවසන්</button>
+</p>
+<p id='qx8'><span id='qxx8'>8). 256 සංඛ්‍යාව 4හි කුමන බලයක්ද? &nbsp; </span> <input type='text' id='ans8' autofocus /><br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx8.innerHTML +ans8.value+'<span id=cw8 ></span>'+'<br>';qx8.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx9'><span id='qxx9'>9). 2<sup>2</sup>&times; 2<sup>3</sup>  මෙහි අගය කුමක්ද? &nbsp; </span> <input type='text' id='ans9' autofocus /><br><br>
+<button class='bt' onclick="answer.innerHTML+=qxx9.innerHTML +ans9.value+'<span id=cw9 ></span>'+'<br>';qx9.style.display='none'" >ලියා අවසන්</button>
+</p>
+
+<p id='qx10'><span id='qxx10'>10). <br>2<br>
+2 &times; 2<br>
+2 &times; 2 &times; 2<br>
+
+මෙම රටාවේ පස්වන පදයේ දැක්වෙන දර්ශකය තෝරන්න. &nbsp; </span> <select id='ans10'>
+<option>?</option>
+<option>පහේ දෙවන බලය</option>
+<option>දෙකේ පස්වන බලය</option>
+<option>දෙකේ දෙවන බලය</option>
+</select><br><br>
+<button class='bt' onclick="last()" >ලියා අවසන්</button>
+</p>
+
+<script>
+var ar= new Array('3','3','36','225','900','3','7','4','32','දෙකේ පස්වන බලය');
+var ma=0;
+function last(){
+answer.innerHTML+=qxx10.innerHTML +ans10.value+"<span id='cw10'></span>";
+this.disabled=true;
+qx10.style.display='none';
+
+for(i=1;i<11;i++){
+if(eval('ans'+i).value==ar[i-1]){ma++;
+katex.render(algebra.toTex('\\color{#FF0000}\\checkmark'),eval('cw'+i));
+}else{
+katex.render(algebra.toTex('\\large\\color{#FF0000}\\times'),eval('cw'+i));
+}
+
+}
+marks.innerHTML=(ma*10)+'%';
+}
+
+
+</script>
+
+
+  </body>

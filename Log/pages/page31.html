@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ffffcc,  #ffff66);
+    background-image: -webkit-radial-gradient( #ffffcc 40%,  #ffff66 );}
+	
+	
+	}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+	<h2>ලඝුගණක නීති.</h2>
+<table width='360px' style='fon-size:22px' cellpadding='15px'>
+<tr>	
+<td id='box1' bgcolor='ccffcc'></td>
+</tr>
+<tr>
+<td id='box3'  bgcolor='ffcccc'></td></tr></table>
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+var ex = 'log _2 2^3 = log_2 8 \\newline log_2 8 = log_2 2 + log_2 2 + log_2 2 \\newline log_2 8 =  3 \\space log_2 2';
+katex.render(algebra.toTex(ex), box1);
+
+var ex3 = '\\underline { \\therefore log _2 2^3 = 3 \\space log_2 2 } '; 
+katex.render(algebra.toTex(ex3), box3);
+
+
+
+var n=0;
+function test(){
+n++;if(n>10){n=1}
+var ex1='log_2 2^3 \\newline = 3 log_2 2 \\newline = 3 \\times 1 \\newline = 3';
+var ex2='log_2 2^4 - log_2 2^3 \\newline = 4log_2 2 - 3log_2 2 \\newline = 4 - 3 \\newline = 1'
+var ex3='log_2 2^5 + log_2 8 - log_2 2^4 \\newline = 5log_2 2 + log_2 8 - 4log_2 2 \\newline = 5 + 3 - 4 \\newline = 4';
+
+var ex4='log_3 2^3 - log_3 2^2 \\newline = 3log_3 2 - 2log_3 2  \\newline =  log_3 2';
+
+var ex5='log_a 2^3 + log_a 3^3 \\newline = 3log_a 2 + 3log_a 3 \\newline = 3(log_a 2 \\times 3) \\newline = 3log_a 6 ';
+
+var ex6='log_2 8^2 \\newline = 2log_2 8 \\newline = 2 \\times 3 \\newline = 6 ';
+
+var ex7='log_3 (\\frac{3}{4})^2 + log_3 4^2 \\newline = 2log_3 \\frac{3}{4} + 2log_3 4 \\newline = 2(log_3 \\frac{3}{4} \\times 4) \\newline = 2(log_3 3)  = 2';
+
+var ex8='log_{10} 250 - 2log_{10} 5 \\newline = log_{10} (250 \\div 5^2) \\newline = log_{10} (250 \\div 25) \\newline = log_{10} 10 \\newline = 1';
+
+var ex9='2log_{10} 50 - 5(log_{10} 5 + log_{10} 1) \\newline = log_{10} \\frac{50^2} {log_{10} (5^5 \\times 1^5)} \\newline = log_{10} \\frac{2500} {25\\times 1}\\newline = log_{10} 100  = 2';
+var ex10='2log_{10} 5 + 2log_{10}(\\frac 1 5) \\newline = log_{10} 5^2 + log_{10}(\\frac {1^2} {5^2}) \\newline = log_{10} (25 \\times  \\frac  {1}{25})\\newline = log_{10} 1 = 0';
+katex.render(algebra.toTex(eval('ex'+n)),txt);
+num.innerHTML=n+').';
+}
+
+</script>
+
+<div  style='border:double; padding:10px;font-size:22px;width:332px' class='sty1' id='box'></div>
+
+<script>
+var ex4 = ' log_a (m)^n = n \\space log_a m '; 
+katex.render(algebra.toTex(ex4),box);
+
+</script>
+
+
+<p>3. සංඛ්‍යාවේ බලයක් ඇති විට  ලඝුගණකය බලයෙන් ගුණ වේ.</p>
+
+<button onclick='test()'>නිදසුන්</button>
+<table border=0>
+<tr><td style='text-align:right;vertical-align:top'><div id='num'></div></td><td id='txt'></td></tr>
+</table>
+
+  </body>

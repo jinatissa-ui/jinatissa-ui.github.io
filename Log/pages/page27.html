@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>ලඝුගණක සහිත ප්‍රකාශන හා සමීකරණ.</h2>
+<p>ප්‍රකාශනවල අගය සොයන ආකාරය දැක ගන්න.</p>
+<button onclick='tes1(this)' id='bt1'>අරඹන්න</button>
+<button onclick='tes2()' id='bt2' style='display:none'>නැවතත්</button>
+<button onclick='tes3()' id='bt3' style='display:none'>නැවතත්</button>
+<button onclick='tes4()' id='bt4' style='display:none'>නැවතත්</button>
+<button onclick='tes5()' id='bt5' style='display:none'>නැවතත්</button><br><br>
+<div id='bx' style='font-size:22px'></div>
+<script>
+
+var nm1=0;
+function tes1(me){
+box1.innerHTML="";box2.innerHTML="";
+txt.innerHTML='';
+me.innerHTML="නැවතත්"; 
+nm1++;if(nm1>4){nm1=1}
+
+var ex1='1). \\space log_2 \\space 64';
+var ex2= "\\newline = log_2 \\space 2^6";
+var ex3= "\\newline \\space \\underline{log_2 \\space 64 = 6}";
+
+if(nm1==1){
+katex.render(algebra.toTex(ex1),bx);
+}
+if(nm1==2){
+katex.render(algebra.toTex(ex1+ex2),bx);
+}
+if(nm1==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),bx);
+}
+
+
+if(nm1==4){
+bt1.style.display='none';
+bt2.style.display='block';
+}
+}
+var nm2=0;
+function tes2(){
+box1.innerHTML="";box2.innerHTML="";
+txt.innerHTML='';
+nm2++;if(nm2>4){nm2=1}
+
+var ex1='2). \\space log_{10} \\space 1000';
+var ex2= "\\newline = log_{10} \\space 10^3";
+var ex3= "\\newline \\space \\underline{log_{10} \\space 1000 = 3}";
+
+if(nm2==1){
+katex.render(algebra.toTex(ex1),bx);
+}
+if(nm2==2){
+katex.render(algebra.toTex(ex1+ex2),bx);
+}
+if(nm2==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),bx);
+}
+
+
+if(nm2==4){
+bt2.style.display='none';
+bt3.style.display='block';
+}
+}
+var nm3=0;
+function tes3(){
+box1.innerHTML="";box2.innerHTML="";
+txt.innerHTML='';
+nm3++;if(nm3>5){nm3=1}
+
+var ex1='3). \\space log_{5} \\space (\\frac{1}{125})';
+var ex2= "\\newline = log_{5} \\space (\\frac{1}{5^3})";
+var ex3= "\\newline = log_{5} \\space5^{-3}";
+var ex4= "\\newline \\space \\underline{log_{5} \\space (\\frac{1}{125}) = -3}";
+if(nm3==1){
+katex.render(algebra.toTex(ex1),bx);
+}
+if(nm3==2){
+katex.render(algebra.toTex(ex1+ex2),bx);
+}
+if(nm3==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),bx);
+}
+if(nm3==4){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),bx);
+}
+
+if(nm3==5){
+bt3.style.display='none';
+bt4.style.display='block';
+}
+}
+
+var nm4=0;
+function tes4(){
+box1.innerHTML="";box2.innerHTML="";
+txt.innerHTML='';
+nm4++;if(nm4>6){nm4=1}
+
+var ex1='4). \\space log_{2} \\space (0.25)';
+var ex2= "\\newline = log_{2} \\space (\\frac{1}{4})";
+var ex3= "\\newline = log_{2} \\space (\\frac{1}{2^{2}})";
+var ex4= "\\newline = log_{2} \\space 2^{-2}";
+var ex5= "\\newline \\space \\underline{log_{2} \\space (0.25) = -2}";
+if(nm4==1){
+katex.render(algebra.toTex(ex1),bx);
+}
+if(nm4==2){
+katex.render(algebra.toTex(ex1+ex2),bx);
+}
+if(nm4==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),bx);
+}
+if(nm4==4){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),bx);
+}
+if(nm4==5){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),bx);
+}
+if(nm4==6){
+bt4.style.display='none';
+bt5.style.display='block';
+}
+}
+var nm5=0;
+function tes5(){
+box1.innerHTML="";box2.innerHTML="";
+txt.innerHTML='';
+nm5++;if(nm5>5){nm5=1}
+
+var ex1='5). \\space log_{2} \\space (8^2)';
+var ex2= "\\newline = log_{2} \\space (2^3)^2";
+var ex3= "\\newline = log_{2} \\space 2^6";
+
+var ex4= "\\newline \\space \\underline{log_{2} \\space (8^2) = 6}";
+if(nm5==1){
+katex.render(algebra.toTex(ex1),bx);
+}
+if(nm5==2){
+katex.render(algebra.toTex(ex1+ex2),bx);
+}
+if(nm5==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),bx);
+}
+if(nm5==4){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),bx);
+}
+
+if(nm5==5){
+bt5.style.display='none';
+bt1.style.display='block';
+}
+}
+
+
+
+//--------2
+var num1=0;
+function test1(me){
+bx.innerHTML="";
+me.innerHTML="නැවතත්"; 
+num1++;if(num1>5){num1=1}
+
+var ex1='1). \\space log_2 \\space 32';
+var exx1=' = x';
+var ex2= "\\newline 2^x";
+var exx2= "\\newline = 32";
+var ex3= "\\newline 2^x";
+var exx3= "\\newline = 2^5";
+var ex4= "\\newline \\therefore x";
+var exx4= "\\newline = 5";
+
+
+if(num1==1){
+katex.render(algebra.toTex(ex1),box1);
+katex.render(algebra.toTex(exx1),box2);
+}
+if(num1==2){
+katex.render(algebra.toTex(ex1+ex2),box1);
+katex.render(algebra.toTex(exx1+exx2),box2);
+}
+if(num1==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3),box2);
+}
+if(num1==4){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3+exx4),box2);
+}
+
+if(num1==5){
+//box1.innerHTML='';
+btn1.style.display='none';
+btn2.style.display='block';
+}
+}
+var num2=0;
+function test2(){
+bx.innerHTML="";
+num2++;if(num2>4){num2=1}
+
+var ex1='2). \\space log_2 \\space x';
+var exx1=' = 5';
+var ex2= "\\newline x";
+var exx2= "\\newline = 2^5";
+var ex3= "\\newline \\therefore x";
+var exx3= "\\newline = 32";
+
+
+if(num2==1){
+katex.render(algebra.toTex(ex1),box1);
+katex.render(algebra.toTex(exx1),box2);
+}
+if(num2==2){
+katex.render(algebra.toTex(ex1+ex2),box1);
+katex.render(algebra.toTex(exx1+exx2),box2);
+}
+if(num2==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3),box2);
+}
+
+if(num2==4){
+//box2.innerHTML='';
+btn2.style.display='none';
+btn3.style.display='block';
+}
+}
+//---------------
+var num3=0;
+function test3(){
+bx.innerHTML="";
+num3++;if(num3>5){num3=1}
+
+var ex1='3). \\space log_x \\space 32';
+var exx1=' = 5';
+var ex2= "\\newline x^5";
+var exx2= "\\newline = 32";
+var ex3= "\\newline x^5";
+var exx3= "\\newline = 2^5";
+var ex4= "\\newline \\therefore x";
+var exx4= "\\newline = 2";
+
+
+if(num3==1){
+katex.render(algebra.toTex(ex1),box1);
+katex.render(algebra.toTex(exx1),box2);
+}
+if(num3==2){
+katex.render(algebra.toTex(ex1+ex2),box1);
+katex.render(algebra.toTex(exx1+exx2),box2);
+}
+if(num3==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3),box2);
+}
+if(num3==4){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3+exx4),box2);
+}
+
+if(num3==5){
+//box3.innerHTML='';
+btn3.style.display='none';
+btn4.style.display='block';
+}
+}
+//---------------
+var num4=0;
+function test4(){
+bx.innerHTML="";
+num4++;if(num4>6){num4=1}
+
+var ex1='4). \\space log_x \\space 100';
+var exx1=' = 2';
+var ex2= "\\newline x^2";
+var exx2= "\\newline = 100";
+var ex3= "\\newline x^2";
+var exx3= "\\newline = 10^2";
+var ex4= "\\newline x";
+var exx4= "\\newline = \\pm 10";
+var ex5= "\\newline \\therefore x";
+var exx5= "\\newline = 10";
+
+
+if(num4==1){
+katex.render(algebra.toTex(ex1),box1);
+katex.render(algebra.toTex(exx1),box2);
+}
+if(num4==2){
+katex.render(algebra.toTex(ex1+ex2),box1);
+katex.render(algebra.toTex(exx1+exx2),box2);
+}
+if(num4==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3),box2);
+}
+if(num4==4){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3+exx4),box2);
+}
+if(num4==5){
+katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3+exx4+exx5),box2);
+
+txt.innerHTML="ලඝුගණක පාදය ඍණ සංඛ්‍යාවක් නොවන නිසා +10 පමණක් යෙදේ";
+}
+if(num4==6){
+
+btn4.style.display='none';
+btn5.style.display='block';
+txt.innerHTML='';
+}
+}
+//------------------
+var num5=0;
+function test5(){
+bx.innerHTML="";
+num5++;if(num5>4){num5=1}
+
+var ex1='5). \\space log_3 \\space x';
+var exx1=' = 4';
+var ex2= "\\newline x";
+var exx2= "\\newline = 3^4";
+var ex3= "\\newline \\therefore x";
+var exx3= "\\newline = 81";
+
+
+if(num5==1){
+katex.render(algebra.toTex(ex1),box1);
+katex.render(algebra.toTex(exx1),box2);
+}
+if(num5==2){
+katex.render(algebra.toTex(ex1+ex2),box1);
+katex.render(algebra.toTex(exx1+exx2),box2);
+}
+if(num5==3){
+katex.render(algebra.toTex(ex1+ex2+ex3),box1);
+katex.render(algebra.toTex(exx1+exx2+exx3),box2);
+}
+
+if(num5==4){
+box1.innerHTML='';box2.innerHTML='';
+btn5.style.display='none';
+btn1.style.display='block';
+}
+}
+
+</script>
+
+<p><i>x</i> හි අගය සෙවීම සඳහා සමීකරණ විසඳන ආකාරය බලන්න.</p>
+<button onclick='test1(this)' id='btn1'>අරඹන්න</button>
+<button onclick='test2()' id='btn2' style='display:none'>නැවතත්</button>
+<button onclick='test3()' id='btn3' style='display:none'>නැවතත්</button>
+<button onclick='test4()' id='btn4' style='display:none'>නැවතත්</button>
+<button onclick='test5()' id='btn5' style='display:none'>නැවතත්</button>
+<br><br>
+<table style='font-size:22px'>
+<tr>
+<td id='box1' style='text-align:right'></td><td id='box2'></td>
+</tr></table>
+<span id='txt'></span>
+
+
+
+
+
+
+
+
+<script>
+
+
+</script>
+
+
+
+
+
+  </body>

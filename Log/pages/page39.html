@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<script src="../js/showModalDialog.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ccffcc,  #66ff66);
+    background-image: -webkit-radial-gradient( #ccffcc,  #66ff66);}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+<h2>ප්‍රතිලඝු සෙවීම</h2>
+
+
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+var ar=new Array(2,3,5,7,9,11,12,14,15);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>25</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('25'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+
+eval('tx'+1).bgColor='#ffaaaa';
+eval('txt'+7).bgColor='#ffaaaa';
+katex.render(algebra.toTex('\\boxed {antilog 1.4009 = 25.17}'), tx);
+}
+//--------------------
+function logtab(){
+
+	  spawn(function*() {
+	    var ret = yield parent.window.showModalDialog("pages/log.html",'',  "dialogTop:10px;dialogWidth:1000px;dialogHeight:620px");
+	    
+	  });
+	
+  
+}
+function logtab1(){
+window.open("logtable.html","width='540px',height='730px',resizeable=false,z-lock='yes'" )
+}
+
+</script>
+<p>ලඝුගණකයට හිමි සංඛ්‍යාව සෙවීමය.</p>
+
+
+<p style='font-size:18px'>
+1.4009  හි සංඛ්‍යාව සොයමු.  4009  වගුවේ නැත. එයට ආසන්න අඩු අගය  3997 ඇත්තේ වගුවේ 25 , 1 තීරයේය.  වෙනස 4009 - 3997 = 12 . එය මධ්‍යන්තර 7තීරුවේ ඇත. පූර්ණාංශය 1 නිසා එය 100ත් 100ත් අතරය. එම සංඛ්‍යාව<b> 25.17 </b>වේ.</p>
+
+<p style='font-size:18px' id='tx'> </p>
+<div id="box1"></div>
+මධ්‍යන්තර
+<div id='box' ></div><br>
+<button onclick='test()'>උදාහරණ</button><br><br>
+
+<b><span style='font-size:16px' id='msg2'></span></b><br>
+<b><span style='font-size:16px' id='msg1'></b></span>
+
+<script>
+var num=0;
+function test(){
+
+var s='';
+num++;
+if(num>5){num=1;}
+if(num==1){ 
+var ar=new Array(3,	7,	10,	14,	18,	21,	24,	27,	31);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>12</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('12'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='1). \\space antilog 0.0792';
+var ex2= '  = \\underline {1.2} ';
+eval('tx'+0).bgColor='#ffaaaa';
+eval('tx'+5).bgColor='#ffffff';
+//eval('txt'+3).bgColor='#ffaaaa';
+eval('txt'+8).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+
+msg1.innerHTML="පූර්ණාංශය 0 නිසා සංඛ්‍යාව 1ත් 10ත් අතර විය යුතු ය.";
+msg2.innerHTML="දශමාංශය 0792  නිසා 12, 0.";
+}
+if(num==2){ 
+var ar=new Array(2,	4,	6,	9,	11,	12,	14,	16,	18);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>20</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('20'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='2). \\space antilog 1.3019';
+var ex2= '   \\newline = \\underline {20.04} ';
+eval('tx'+0).bgColor='#ffaaaa';
+//eval('tx'+9).bgColor='#ffffff';
+eval('txt'+4).bgColor='#ffaaaa';
+//eval('txt'+9).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="පූර්ණාංශය 1 නිසා සංඛ්‍යාව 10ත් 100ත් අතර විය යුතු ය.";
+msg2.innerHTML="දශමාංශය 3010 + 9  නිසා 20, 0, 4.";
+}
+if(num==3){ 
+var ar=new Array(1,	2,	3,	3,	4,	5,	6,	7,	8);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>47</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('47'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='3). \\space antilog 2.6780';
+var ex2= '   \\newline = \\underline {476.5} ';
+eval('tx'+6).bgColor='#ffaaaa';
+eval('tx'+0).bgColor='#ffffff';
+eval('txt'+5).bgColor='#ffaaaa';
+eval('txt'+4).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="පූර්ණාංශය 2 නිසා සංඛ්‍යාව 100ත් 1000ත් අතර විය යුතු ය.";
+msg2.innerHTML="දශමාංශය 6776 + 4 නිසා 47, 6, 5.";
+}
+if(num==4){ 
+var ar=new Array(1,	2,	2,	3,	3,	4,	5,	5,	6);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>72</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('72'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='4). \\space antilog 0.8601';
+var ex2= '   \\newline = \\underline {7.246} ';
+eval('tx'+4).bgColor='#ffaaaa';
+eval('tx'+6).bgColor='#ffffff';
+eval('txt'+6).bgColor='#ffaaaa';
+eval('txt'+5).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="පූර්ණාංශය 0 නිසා සංඛ්‍යාව 1ත් 10ත් අතර විය යුතු ය.";
+msg2.innerHTML="දශමාංශය 8597 + 4 නිසා 72, 4, 6.";
+}
+if(num==5){ 
+var ar=new Array(1,	2,	3,	3,	5,	5,	6,	7,	7);
+var s="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr><td>&nbsp;</td>";var s1='</tr><tr><th>50</th>';
+for (i=0; i<10; i++){
+s+="<th bgcolor='#ffffaa'>"+i+"</th>";
+
+s1+="<td id='tx"+i+"'>"+(Math.log('50'+i)/Math.log(10)).toFixed(4).substring(2,7);+"</td>";
+}
+box1.innerHTML=s+s1+"</tr></table>";
+
+var s2="<table border=1 style='border-collapse: collapse;font-size:14px' ><tr>";var s3='</tr><tr>';
+for (j=1; j<10; j++){
+s2+="<th bgcolor='#ffffaa'>"+j+"</th>";
+
+s3+="<td id='txt"+j+"'>"+ar[j-1]+"</td>";
+}
+box.innerHTML=s2+s3+"</tr></table>";
+//------------------
+var ex1='5). \\space antilog 3.7040';
+var ex2= '   \\newline = \\underline {5058} ';
+eval('tx'+5).bgColor='#ffaaaa';
+eval('tx'+4).bgColor='#ffffff';
+eval('txt'+8).bgColor='#ffaaaa';
+eval('txt'+6).bgColor='#ffffff';
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+msg1.innerHTML="පූර්ණාංශය 3 නිසා සංඛ්‍යාව 1000ත් 10000ත් අතර විය යුතු ය.";
+msg2.innerHTML="දශමාංශය 7033 + 7 නිසා 50, 5, 8.";
+} 
+
+}
+
+</script>
+
+<br>
+<table border=0 style='font-size:18px'><tr style=''><td id='box2' style='vertical-align:text-top'></td><td id='box3' style='vertical-align:text-top'></td></tr>
+
+
+</table>
+
+
+
+
+  </body></html>

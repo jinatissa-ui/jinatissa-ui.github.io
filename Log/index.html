@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a3fd1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ලඝුගණක">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>දර්ශක හා ලඝුගණක</title>
+<style>
+:root{
+  --ink:#2b2350; --violet:#5a3fd1; --orange:#ff8a1f; --green:#22b866; --sky:#2ea8ff; --pink:#ff4f8b; --sun:#ffd23f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  font-family:"Iskoola Pota","Noto Sans Sinhala","Nirmala UI","Segoe UI",Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#5a3fd1 0%,#2e86ff 55%,#25c7b0 100%);
+  display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+/* soft floating bubbles on the frame background */
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;opacity:.18;background:#fff}
+body::before{width:46vmax;height:46vmax;left:-18vmax;top:-14vmax}
+body::after{width:34vmax;height:34vmax;right:-12vmax;bottom:-10vmax}
+
+#stage{flex:1;min-height:0;padding:8px 8px 6px;display:flex}
+#paper{
+  position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;border-radius:20px;background:#fffdf3;
+  border:4px solid #fff;box-shadow:0 8px 28px rgba(15,10,60,.45);
+}
+#paper::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 3px #ffd23f;pointer-events:none;z-index:5}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:block}
+
+/* ---------- inner page frame ---------- */
+#frameBox{position:absolute;left:50%;top:0;transform-origin:top center;background:#fffdf3}
+#pageFrame{display:block;width:100%;height:100%;border:0;background:#fffdf3}
+.slideL{animation:slL .28s ease-out}
+.slideR{animation:slR .28s ease-out}
+@keyframes slL{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+@keyframes slR{from{opacity:0;translate:-40px 0}to{opacity:1;translate:0 0}}
+
+/* ---------- cover ---------- */
+#cover{
+  background:
+    radial-gradient(circle at 20% 15%,#ffe27a 0 9%,transparent 9.5%),
+    linear-gradient(170deg,#7a4dff 0%,#3b6bff 48%,#19c3b0 100%);
+  color:#fff;text-align:center;overflow:hidden;
+}
+#cover .float{position:absolute;font-weight:bold;opacity:.9;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18);animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+#cover .inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 22px;gap:14px}
+#cover .tag{background:#ffd23f;color:#5a3fd1;font-weight:bold;border-radius:30px;padding:4px 18px;font-size:clamp(15px,4.2vw,20px);box-shadow:0 4px 0 #d49a00}
+#cover h1{margin:0;font-size:clamp(40px,13vw,76px);line-height:1.12;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#cover h1 small{display:block;font-size:.5em;color:#ffe27a}
+#cover .formula{white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:clamp(16px,5vw,30px);background:rgba(255,255,255,.18);border:3px dashed rgba(255,255,255,.7);border-radius:22px;padding:6px 14px}
+#cover .formula sup{font-size:.65em}
+#cover p{margin:0;max-width:420px;font-size:clamp(16px,4.4vw,21px);line-height:1.5}
+#cover .by{font-weight:bold;font-size:clamp(18px,5vw,24px);color:#ffe27a}
+.big{
+  font-family:inherit;font-size:clamp(20px,6vw,28px);font-weight:bold;color:#fff;border:0;cursor:pointer;
+  padding:10px 34px 12px;border-radius:40px;background:linear-gradient(#ff9a3c,#ff4f8b);
+  box-shadow:0 6px 0 #b3225a,0 10px 18px rgba(0,0,0,.3);animation:pulse 1.6s ease-in-out infinite;
+}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 #b3225a;animation:none}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* ---------- contents ---------- */
+#toc{background:#fffdf3;display:none;flex-direction:column;padding:10px 10px 8px}
+#toc.on{display:flex}
+#toc h2{margin:0 0 6px;text-align:center;color:var(--violet);font-size:clamp(22px,6vw,30px);text-shadow:1px 1px 0 #fff}
+#toc h2 span{color:var(--orange)}
+#tocGrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(40px,auto);gap:5px;overflow:auto;align-content:stretch}
+#tocGrid .sec{grid-column:1/-1;font-weight:bold;color:#fff;border-radius:12px;padding:2px 12px;font-size:clamp(15px,4vw,18px);display:flex;align-items:center;min-height:28px}
+#tocGrid .s1{background:var(--violet)} #tocGrid .s2{background:#e8590c}
+.item{
+  display:flex;align-items:center;gap:7px;min-height:40px;padding:2px 7px;text-align:left;cursor:pointer;
+  font-family:inherit;font-size:clamp(13px,3.6vw,16px);line-height:1.15;color:var(--ink);
+  background:#fff;border:2px solid #e3dcff;border-radius:14px;box-shadow:0 3px 0 #d3c9ff;
+}
+.item b{flex:none;min-width:30px;height:28px;border-radius:14px;color:#fff;display:grid;place-items:center;font-size:13px}
+.item.c1 b{background:var(--violet)} .item.c2 b{background:#e8590c}
+.item:active{transform:translateY(3px);box-shadow:0 0 0 #d3c9ff}
+.item.cur{background:#fff3c4;border-color:#ffb703}
+
+/* ---------- bottom navigation ---------- */
+#nav{
+  flex:none;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px 8px;
+}
+.nb{
+  flex:1;max-width:64px;height:48px;border:0;border-radius:16px;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(#ffd23f,#ffa800);box-shadow:0 4px 0 #b87800,0 6px 10px rgba(0,0,0,.25);color:#5a3fd1;
+  transition:transform .08s;touch-action:manipulation;
+}
+.nb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.nb:active{transform:translateY(4px);box-shadow:0 0 0 #b87800}
+.nb[disabled]{filter:grayscale(1) opacity(.45);box-shadow:none}
+.nb.toc{background:linear-gradient(#7cf0a8,#1fb862);box-shadow:0 4px 0 #0f7a3c,0 6px 10px rgba(0,0,0,.25)}
+.nb.snd{background:linear-gradient(#8fd3ff,#2ea8ff);box-shadow:0 4px 0 #1673b5,0 6px 10px rgba(0,0,0,.25)}
+.nb.inst{background:linear-gradient(#9cffcb,#22b866);box-shadow:0 4px 0 #08733b,0 6px 10px rgba(0,0,0,.25);color:#fff}
+.nb.inst.installed{background:linear-gradient(#b7b7c9,#77778a);box-shadow:0 4px 0 #4e4e5a}
+#pg{
+  flex:none;min-width:74px;padding:0 6px;height:44px;border-radius:22px;background:#fff;color:var(--violet);
+  display:grid;place-items:center;font-weight:bold;font-size:17px;box-shadow:inset 0 0 0 3px #ffd23f;
+}
+
+/* ---------- log-table overlay ---------- */
+#tool{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:#fffdf3;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#tool.on{display:flex}
+#toolBar{flex:none;display:flex;align-items:center;justify-content:space-between;background:var(--violet);color:#fff;padding:6px 10px;font-weight:bold;font-size:17px}
+#toolBar button{font:inherit;font-weight:bold;border:0;border-radius:20px;padding:6px 16px;background:#ff4f8b;color:#fff;box-shadow:0 3px 0 #b3225a;cursor:pointer}
+#toolFrame{flex:1;min-height:0;width:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="paper">
+    <!-- page 1 : cover -->
+    <section id="cover" class="view">
+      <span class="float" style="left:7%;top:9%;font-size:34px;animation-delay:0s">10²</span>
+      <span class="float" style="right:8%;top:12%;font-size:30px;animation-delay:.7s">lg</span>
+      <span class="float" style="left:10%;bottom:12%;font-size:36px;animation-delay:1.3s">2³</span>
+      <span class="float" style="right:9%;bottom:14%;font-size:32px;animation-delay:.4s">log</span>
+      <span class="float" style="left:44%;top:3%;font-size:26px;animation-delay:2s">★</span>
+      <span class="float" style="left:80%;top:48%;font-size:28px;animation-delay:1.7s">★</span>
+      <span class="float" style="left:4%;top:50%;font-size:28px;animation-delay:2.4s">★</span>
+      <div class="inner">
+        <div class="tag">6 – 11 ශ්‍රේණි ගණිතය</div>
+        <h1>දර්ශක<small>හා</small>ලඝුගණක</h1>
+        <div class="formula">10<sup>3</sup> = 1000 &nbsp;⇒&nbsp; lg 1000 = 3</div>
+        <p>ලඝුගණක පාඩම් සඳහා ක්‍රියාකාරකම් හා අභ්‍යාස ඇතුළත් කර ඇත.</p>
+        <div class="by">උපාලි ජිනතිස්ස</div>
+        <button class="big" id="startBtn">පටන් ගමු! ▶</button>
+      </div>
+    </section>
+
+    <!-- page 2 : contents -->
+    <section id="toc" class="view">
+      <h2><span>★</span> පටුන <span>★</span></h2>
+      <div id="tocGrid"></div>
+    </section>
+
+    <!-- pages 3.. : lessons -->
+    <section id="lesson" class="view">
+      <div id="frameBox"><iframe id="pageFrame" title="පිටුව" allow="autoplay"></iframe></div>
+    </section>
+  </div>
+</div>
+
+<nav id="nav" aria-label="පොත පිරික්සන්න">
+  <button class="nb" id="bFirst" title="මුලට" aria-label="මුලට"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button>
+  <button class="nb" id="bBack"  title="ආපසු" aria-label="ආපසු"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button>
+  <button class="nb toc" id="bToc" title="පටුන" aria-label="පටුන"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div id="pg" aria-live="polite">1 / 54</div>
+  <button class="nb" id="bNext" title="ඉදිරියට" aria-label="ඉදිරියට"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button>
+  <button class="nb" id="bLast"  title="අගට" aria-label="අගට"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button>
+  <button class="nb snd" id="bSnd" title="හඬ" aria-label="හඬ"><svg viewBox="0 0 24 24" id="sndIco"></svg></button>
+  <button class="nb inst" id="bInstall" title="දුරකථනයට ස්ථාපනය කරන්න" aria-label="දුරකථනයට ස්ථාපනය කරන්න">📲</button>
+</nav>
+
+<!-- ලඝුගණක වගුව (overlay) -->
+<div id="tool">
+  <div id="toolBar"><span id="toolTitle">ලඝුගණක වගුව</span><button id="toolClose">✕ වසන්න</button></div>
+  <iframe id="toolFrame" title="ලඝුගණක වගුව"></iframe>
+</div>
+
+<script src="js/kids.js"></script>
+<script>
+(function(){
+  'use strict';
+  var TOTAL = 54;                       // 1 = කවරය, 2 = පටුන, 3..54 = පාඩම්
+  var CONTENTS = [
+    ['දර්ශක',null],
+    [3,'දර්ශක හඳුනා ගනිමු'],[5,'අගය සොයමු'],[7,'දර්ශක ආකාරයට ලියමු'],[9,'වීජ පද සහිත දර්ශක'],
+    [10,'ගුණිතයක බල'],[11,'ඍණ පදයක බල'],[13,'දර්ශක නීති 1'],[15,'දර්ශක නීති 2'],
+    [17,'දර්ශක නීති 3'],[19,'දර්ශක නීති 4'],[21,'දර්ශක නීති 5'],[22,'දර්ශක අභ්‍යාසය'],
+    ['ලඝුගණක',null],
+    [23,'ලඝුගණක'],[29,'ලඝුගණක නීති'],[33,'10 පාද ලඝුගණක'],[35,'ලඝුගණක වගුව භාවිතය'],
+    [38,'වගු භාවිත පුහුණුව'],[39,'ප්‍රතිලඝු සෙවීම'],[40,'අභ්‍යාස'],[41,'ලඝුගණක භාවිතකිරීම'],
+    [42,'1ට අඩු සංඛ්‍යාවල ලඝුගණක'],[46,'අභ්‍යාස'],[47,'ලඝුගණක යොදා අගය සොයමු']
+  ];
+  var $ = function(id){return document.getElementById(id)};
+  var cover=$('cover'), toc=$('toc'), lesson=$('lesson'), frame=$('pageFrame'), box=$('frameBox'), paper=$('paper');
+  var cur = 1, ready = false;
+
+  /* ---- contents ---- */
+  var grid = $('tocGrid'), sec = 0, html = '';
+  CONTENTS.forEach(function(c){
+    if(c[1]===null){ sec++; html += '<div class="sec s'+sec+'">'+c[0]+'</div>'; }
+    else html += '<button class="item c'+sec+'" data-p="'+c[0]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></button>';
+  });
+  grid.innerHTML = html;
+  grid.addEventListener('click', function(e){
+    var b = e.target.closest('.item'); if(!b) return;
+    go(parseInt(b.getAttribute('data-p'),10), 1);
+  });
+
+  /* ---- scaling of the lesson page (fixed 440px wide “page”, scaled to fit the phone) ---- */
+  var LW = 440;
+  function fit(){
+    var w = paper.clientWidth, h = paper.clientHeight;
+    if(!w || !h) return;
+    var s = Math.max(0.8, Math.min(w / LW, h / 600, 1.7));
+    var lw = LW, lh = Math.ceil(h / s);
+    if (w / s > LW + 4) { lw = Math.min(Math.floor(w / s), 560); }   // use extra width on wide screens
+    box.style.width = lw + 'px'; box.style.height = lh + 'px';
+    box.style.transform = 'scale(' + s + ')';
+    box.style.marginLeft = (-lw / 2) + 'px';
+    box.style.left = '50%';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 200); });
+
+  /* ---- navigation ---- */
+  function show(n){
+    cover.classList.toggle('on', n === 1);
+    toc.classList.toggle('on', n === 2);
+    lesson.classList.toggle('on', n >= 3);
+  }
+  function go(n, dir, silent){
+    n = Math.max(1, Math.min(TOTAL, n|0));
+    var changed = n !== cur || !ready;
+    cur = n; ready = true;
+    show(n);
+    if(n >= 3){
+      fit();
+      frame.src = 'pages/page' + n + '.html';
+      box.classList.remove('slideL','slideR'); void box.offsetWidth;
+      box.classList.add(dir < 0 ? 'slideR' : 'slideL');
+    }
+    if(n === 2){
+      var items = grid.querySelectorAll('.item');
+      for(var i=0;i<items.length;i++) items[i].classList.toggle('cur', parseInt(items[i].getAttribute('data-p'),10) === lastLesson);
+    }
+    if(n >= 3) lastLesson = n;
+    $('pg').textContent = n + ' / ' + TOTAL;
+    $('bFirst').disabled = $('bBack').disabled = (n === 1);
+    $('bNext').disabled = $('bLast').disabled = (n === TOTAL);
+    try { localStorage.setItem('lgBookPage', String(n)); } catch(e){}
+    try { history.replaceState(null, '', '#p=' + n); } catch(e){}
+    if(changed && !silent) KidsSound.play('swish');
+  }
+  var lastLesson = 0;
+  $('bFirst').onclick = function(){ KidsSound.play('pop'); go(1, -1); };
+  $('bBack').onclick  = function(){ KidsSound.play('pop'); go(cur - 1, -1); };
+  $('bNext').onclick  = function(){ KidsSound.play('pop'); go(cur + 1, 1); };
+  $('bLast').onclick  = function(){ KidsSound.play('pop'); go(TOTAL, 1); };
+  $('bToc').onclick   = function(){ KidsSound.play('pop'); go(2, cur > 2 ? -1 : 1); };
+  $('startBtn').onclick = function(){ KidsSound.play('great'); go(2, 1, true); };
+  document.addEventListener('keydown', function(e){
+    if(e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key === 'ArrowRight') go(cur + 1, 1);
+    else if(e.key === 'ArrowLeft') go(cur - 1, -1);
+  });
+
+  /* ---- sound button ---- */
+  var ICON_ON  = '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>';
+  var ICON_OFF = '<path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/>';
+  function snd(){ $('sndIco').innerHTML = KidsSound.isMuted() ? ICON_OFF : ICON_ON; $('bSnd').title = KidsSound.isMuted() ? 'හඬ නැත' : 'හඬ ඇත'; }
+  $('bSnd').onclick = function(){ var m = !KidsSound.isMuted(); KidsSound.setMuted(m); snd(); if(!m) KidsSound.play('good'); };
+  snd();
+
+  /* ---- log-table overlay (called from lesson pages) ---- */
+  window.openTool = function(name){
+    if(!name) return;
+    $('toolFrame').src = 'pages/' + name;
+    $('toolTitle').textContent = /^logtable/i.test(name) ? 'ලඝුගණක වගුව' : 'පුහුණුව සඳහා ලඝුගණක වගුව';
+    $('tool').classList.add('on');
+  };
+  window.showModalDialog = function(url){ window.openTool((String(url).match(/([^\/\\]+\.html)/)||[])[1]); return Promise.resolve(); };
+  $('toolClose').onclick = function(){ $('tool').classList.remove('on'); $('toolFrame').src = 'about:blank'; };
+
+  /* ---- start ---- */
+  var start = 1, m = location.hash.match(/p=(\d+)/);
+  if(m) start = parseInt(m[1], 10);
+  else { try { start = parseInt(localStorage.getItem('lgBookPage'), 10) || 1; } catch(e){} }
+  fit();
+  go(start, 1, true);
+  setTimeout(fit, 60);
+
+  /* ---- PWA ---- */
+  var deferredInstallPrompt = null;
+  var installButton = $('bInstall');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installButton.textContent = '⬇';
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredInstallPrompt = null;
+    installButton.textContent = '✓';
+    installButton.classList.add('installed');
+  });
+  installButton.onclick = function(){
+    if(deferredInstallPrompt){
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      promptEvent.prompt();
+      promptEvent.userChoice.catch(function(){});
+      return;
+    }
+    if((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone){
+      installButton.textContent = '✓';
+      installButton.classList.add('installed');
+      window.alert('මෙම පොත දැනටමත් දුරකථනයේ ස්ථාපනය කර ඇත.');
+      return;
+    }
+    window.alert('Android: Chrome මෙනුවෙන් "Install app" හෝ "Add to Home screen" තෝරන්න.\n iPhone: Safari හි Share බටනයෙන් "Add to Home Screen" තෝරන්න.');
+  };
+  if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>

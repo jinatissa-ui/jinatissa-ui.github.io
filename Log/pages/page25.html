@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' >
+<style>
+.sty1{background-image: -moz-radial-gradient( #ffffcc,  #ffff66);
+    background-image: -webkit-radial-gradient( #ffffcc 40%,  #ffff66 );}
+	
+	
+	}
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+	<h2>දර්ශක ආකාරය හා ලඝුගණක ආකාරය.</h2>
+<p>දර්ශක ආකාරය.</p>
+<div style='border:double; padding:10px;width:200px;font-size:30px' class='sty1'><i>a<sup>x</sup> = N </i></div>
+<p>ලඝුගණක ආකාරය</p>
+<div style='border:double; padding:10px;width:200px;font-size:30px' class='sty1'>log<sub><i>a</sub>N = x </i></div>
+<script>
+//var a1 = new Expression('5').pow(2);
+//var a2 = new Expression(5);
+//a2 = a2.multiply(5);
+//katex.render(algebra.toTex(a2+'= 5 \\times 5'+' = '+a1), box1);
+
+
+
+
+
+window.onload=function (){
+
+}
+
+</script>
+<p>දර්ශක ආකාරයට හා ලඝුගණක ආකාරයට ලියා ඇති අකාරය බලන්න.</p>
+
+<button onclick='test()'>උදාහරණ</button>
+<script>
+var n=-1;var m=2;
+function test(){
+
+n++;
+if(n>5){n=0;m++;
+if(m>10){m=2;n=0;}
+}
+
+var p1 = Math.pow(m,n);
+var ex1= '\\space '+m+'^'+n+' = '+p1
+var ex2= '\\space log _{'+m+'}\\space '+p1+ ' = '+(n);
+katex.render(algebra.toTex(ex1),box2);
+katex.render(algebra.toTex(ex2),box3);
+
+}
+
+</script>
+
+<div id='box'  >
+
+</div>
+<br>
+<table border=1 width='350px'style='font-size:21px;border-collapse: collapse;'><tr><th bgcolor='#ffaaaa'>දර්ශක ආකාරය</th><th bgcolor='#aaffaa'>ලඝුගණක ආකාරය</th></tr><tr style=''><td id='box2' style='vertical-align:text-top' bgcolor='#ffcccc'></td><td id='box3' style='vertical-align:text-top' bgcolor='#ccffcc'></td></tr></table>
+
+
+
+
+  </body>

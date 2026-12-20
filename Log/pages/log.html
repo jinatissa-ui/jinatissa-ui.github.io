@@ -1,0 +1,489 @@
+<html oncontextmenu="return false">
+<head>       
+<title>Log</title>  
+   <link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+<style type="text/css">
+
+</style> 
+<script language="javascript" > 
+
+
+var rw="";
+var colma="";var t="";var colmb="";
+var colmc="";var colmd="";var colme="";var colmf="";
+var colmg="";var colmh="";var colml="";var colmm="";
+var colaaa="";var colbbb="";var colccc="";var colddd="";var coleee="";var colfff="";var colggg="";var colhhh="";var collll="";
+var me="";var inme="";var meee="";
+
+
+
+var first2, second1,end1, firs2, secon1,en1;
+function clickme(){
+var x =prompt("සංඛ්‍යාවක් යොදන්න",2);
+if(x>=1){
+var intg=parseInt(x);
+
+var num=x.replace(".","")
+if(num.length==1){first2=(num +"0");second1=0;end1=0;}
+if(num.length==2){first2=(num);second1=0;end1=0;}
+if(num.length==3){first2=(num.substring(0,2));second1=(num.substring(2,3));end1=0;}
+if(num.length>3){first2=(num.substring(0,2));second1=(num.substring(2,3));end1=(num.substring(3,4));}
+
+//alert(first2+", "+second1+", "+end1)
+//-----------------
+var log;var lg;
+
+t=first2;
+me=second1;
+
+
+rw.bgColor="white";
+rw=eval("r"+ t);
+rw.bgColor="skyblue";
+
+inme.bgColor="white";
+colma.bgColor="white";
+colmb.bgColor="white";
+colmc.bgColor="white";
+colmd.bgColor="white";
+colme.bgColor="white";
+colmf.bgColor="white";
+colmg.bgColor="white";
+colmh.bgColor="white";
+colml.bgColor="white";
+colmm.bgColor="white";
+
+
+inme=eval("cm"+me);
+inme.bgColor="skyblue";
+
+if(me==0){cls();
+colma.bgColor="white";
+colma =eval("coa"+t);
+colma.bgColor="yellow";log=(colma.innerHTML);}
+if(me==1){cls();
+colmb.bgColor="white";
+colmb =eval("cob"+t);
+colmb.bgColor="yellow";log=(colmb.innerHTML);}
+if(me==2){cls();
+colmc.bgColor="white";
+colmc =eval("coc"+t);
+colmc.bgColor="yellow";log=(colmc.innerHTML);}
+if(me==3){cls();
+colmd.bgColor="white";
+colmd =eval("cod"+t);
+colmd.bgColor="yellow";log=(colmd.innerHTML);}
+if(me==4){cls();
+colme.bgColor="white";
+colme =eval("coe"+t);
+colme.bgColor="yellow";log=(colme.innerHTML);}
+if(me==5){cls();
+colmf.bgColor="white";
+colmf =eval("cof"+t);
+colmf.bgColor="yellow";log=(colmf.innerHTML);}
+if(me==6){cls();
+colmg.bgColor="white";
+colmg =eval("cog"+t);
+colmg.bgColor="yellow";log=(colmg.innerHTML);}
+if(me==7){cls();
+colmh.bgColor="white";
+colmh =eval("coh"+t);
+colmh.bgColor="yellow";log=(colmh.innerHTML);}
+if(me==8){cls();
+colml.bgColor="white";
+colml =eval("col"+t);
+colml.bgColor="yellow";log=(colml.innerHTML);}
+if(me==9){cls();
+colmm.bgColor="white";
+colmm =eval("com"+t);
+colmm.bgColor="yellow";log=(colmm.innerHTML);}
+
+
+
+meee=end1;
+
+if(meee==1){
+colaaa.bgColor="#ffcocb";
+colaaa =eval("comaaa"+t);
+colaaa.bgColor="yellow";lg=eval(colaaa.innerHTML);}
+if(meee==2){
+colbbb.bgColor="#ffcocb";
+colbbb =eval("combbb"+t);
+colbbb.bgColor="yellow";lg=eval(colbbb.innerHTML);}
+if(meee==3){
+colccc.bgcolor="#ffcocb";
+colccc =eval("comccc"+t);
+colccc.bgColor="yellow";lg=eval(colccc.innerHTML);}
+if(meee==4){
+colddd.bgColor="#ffcocb";
+colddd =eval("comddd"+t);
+colddd.bgColor="yellow";lg=eval(colddd.innerHTML);}
+if(meee==5){
+coleee.bgColor="#ffcocb";
+coleee =eval("comeee"+t);
+coleee.bgColor="yellow";lg=eval(coleee.innerHTML);}
+if(meee==6){
+colfff.bgColor="#ffcocb";
+colfff =eval("comfff"+t);
+colfff.bgColor="yellow";lg=eval(colfff.innerHTML);}
+if(meee==7){
+colggg.bgColor="pink";
+colggg =eval("comggg"+t);
+colggg.bgColor="yellow";lg=eval(colggg.innerHTML);}
+if(meee==8){
+colhhh.bgColor="pink";
+colhhh =eval("comhhh"+t);
+colhhh.bgColor="yellow";lg=eval(colhhh.innerHTML);}
+if(meee==9){
+collll.bgColor="pink";
+collll =eval("comlll"+t);
+collll.bgColor="yellow";lg=eval(collll.innerHTML);}
+//------------------------------------
+if(intg<10){txt.innerHTML="0"}
+else if(intg<100){txt.innerHTML="1"}
+else if(intg<1000){txt.innerHTML="2"  }
+else if(intg<10000){txt.innerHTML="3"  }
+else if(intg<100000){txt.innerHTML="4"  }
+else if(intg<1000000){txt.innerHTML="5"  }
+else if(intg<10000000){txt.innerHTML="6"  }
+tx.innerHTML=x;
+var abc=parseInt(log,10);
+
+if(end1==0){txt2.innerHTML= abc;txt5.innerHTML= "."+(abc);end1="";lg=""}else{txt2.innerHTML= abc+lg;txt5.innerHTML= "."+(abc+lg);
+}
+if((txt2.innerHTML).length==4){txt2.innerHTML="0"+txt2.innerHTML;txt5.innerHTML="."+txt2.innerHTML;}
+if((txt2.innerHTML).length==3){txt2.innerHTML="00"+txt2.innerHTML;txt5.innerHTML="."+txt2.innerHTML;}
+if((txt2.innerHTML).length==2){txt2.innerHTML="000"+txt2.innerHTML;txt5.innerHTML="."+txt2.innerHTML;}
+
+
+
+txt3.innerHTML="";
+txt4.innerHTML= txt.innerHTML;
+
+de0.innerHTML=first2;
+de1.innerHTML=second1;
+de2.innerHTML=end1;
+dec1.innerHTML=log;
+dec2.innerHTML=lg;
+decall.innerHTML=txt2.innerHTML;
+numb.innerHTML=x;
+if(second1==0)second1="";
+numbs.innerHTML=first2+second1+end1;
+}
+
+if(x<1){
+var intg2=(x.substring(2,10));
+var num2=parseInt(intg2,10);
+var st =new String(num2);
+
+if(st.length<1){firs2=(st +"0");secon1=0;en1=0}
+if(st.length==1){firs2=(st +"0");secon1=0;en1=0}
+if(st.length==2){firs2=(st);secon1=0;en1=0}
+if(st.length>2){firs2=(st.substring(0,2));secon1=(st.substring(2,3));en1=(st.substring(3,4));}
+
+
+//-----------------
+var log2,lg2;
+
+t=firs2;
+me=secon1;
+
+
+rw.bgColor="white";
+rw=eval("r"+ t);
+rw.bgColor="skyblue";
+
+inme.bgColor="white";
+colma.bgColor="white";
+colmb.bgColor="white";
+colmc.bgColor="white";
+colmd.bgColor="white";
+colme.bgColor="white";
+colmf.bgColor="white";
+colmg.bgColor="white";
+colmh.bgColor="white";
+colml.bgColor="white";
+colmm.bgColor="white";
+
+
+inme=eval("cm"+me);
+inme.bgColor="skyblue";
+
+if(me==0){cls();
+colma.bgColor="white";
+colma =eval("coa"+t);
+colma.bgColor="yellow";log2=colma.innerHTML;}
+if(me==1){cls();
+colmb.bgColor="white";
+colmb =eval("cob"+t);
+colmb.bgColor="yellow";log2=colmb.innerHTML;}
+if(me==2){cls();
+colmc.bgColor="white";
+colmc =eval("coc"+t);
+colmc.bgColor="yellow";log2=colmc.innerHTML;}
+if(me==3){cls();
+colmd.bgColor="white";
+colmd =eval("cod"+t);
+colmd.bgColor="yellow";log2=colmd.innerHTML;}
+if(me==4){cls();
+colme.bgColor="white";
+colme =eval("coe"+t);
+colme.bgColor="yellow";log2=colme.innerHTML;}
+if(me==5){cls();
+colmf.bgColor="white";
+colmf =eval("cof"+t);
+colmf.bgColor="yellow";log2=colmf.innerHTML;}
+if(me==6){cls();
+colmg.bgColor="white";
+colmg =eval("cog"+t);
+colmg.bgColor="yellow";log2=colmg.innerHTML;}
+if(me==7){cls();
+colmh.bgColor="white";
+colmh =eval("coh"+t);
+colmh.bgColor="yellow";log2=colmh.innerHTML;}
+if(me==8){cls();
+colml.bgColor="white";
+colml =eval("col"+t);
+colml.bgColor="yellow";log2=colml.innerHTML;}
+if(me==9){cls();
+colmm.bgColor="white";
+colmm =eval("com"+t);
+colmm.bgColor="yellow";log2=colmm.innerHTML;}
+
+
+
+meee=en1;
+if(meee==0){
+colaaa.bgColor="#ffcocb";
+colaaa =eval("comaaa"+t);
+colaaa.bgColor="yellow";lg2=0;}
+if(meee==1){
+colaaa.bgColor="#ffcocb";
+colaaa =eval("comaaa"+t);
+colaaa.bgColor="yellow";lg2=eval(colaaa.innerHTML);}
+if(meee==2){
+colbbb.bgColor="#ffcocb";
+colbbb =eval("combbb"+t);
+colbbb.bgColor="yellow";lg2=eval(colbbb.innerHTML);}
+if(meee==3){
+colccc.bgcolor="#ffcocb";
+colccc =eval("comccc"+t);
+colccc.bgColor="yellow";lg2=eval(colccc.innerHTML);}
+if(meee==4){
+colddd.bgColor="#ffcocb";
+colddd =eval("comddd"+t);
+colddd.bgColor="yellow";lg2=eval(colddd.innerHTML);}
+if(meee==5){
+coleee.bgColor="#ffcocb";
+coleee =eval("comeee"+t);
+coleee.bgColor="yellow";lg2=eval(coleee.innerHTML);}
+if(meee==6){
+colfff.bgColor="#ffcocb";
+colfff =eval("comfff"+t);
+colfff.bgColor="yellow";lg2=eval(colfff.innerHTML);}
+if(meee==7){
+colggg.bgColor="pink";
+colggg =eval("comggg"+t);
+colggg.bgColor="yellow";lg2=eval(colggg.innerHTML);}
+if(meee==8){
+colhhh.bgColor="pink";
+colhhh =eval("comhhh"+t);
+colhhh.bgColor="yellow";lg2=eval(colhhh.innerHTML);}
+if(meee==9){
+collll.bgColor="pink";
+collll =eval("comlll"+t);
+collll.bgColor="yellow";lg2=eval(collll.innerHTML);}
+
+
+
+
+
+
+var min;
+
+if(x<0.00001){txt.innerHTML="-6 " ; min=6;}
+else if(x<0.0001){txt.innerHTML="-5 " ; min=5; }
+else if(x<0.001){txt.innerHTML="-4 "  ; min=4;}
+else if(x<0.01){txt.innerHTML="-3 "  ; min=3;}
+else if(x<(0.1)){txt.innerHTML="-2 " ; min=2; }
+else if(x<1){txt.innerHTML="-1 " ; min=1; }
+
+//------------------
+tx.innerHTML=x;
+var abcd=parseInt(log2,10);
+
+if(en1==0){txt2.innerHTML= abcd;txt5.innerHTML= "."+(abcd);en1=0}else{txt2.innerHTML= abcd+lg2;txt5.innerHTML= "."+(abcd+lg2);
+}
+if((txt2.innerHTML).length==4){txt2.innerHTML="0"+txt2.innerHTML;txt5.innerHTML="."+txt2.innerHTML;}
+if((txt2.innerHTML).length==3){txt2.innerHTML="00"+txt2.innerHTML;txt5.innerHTML="."+txt2.innerHTML;}
+if((txt2.innerHTML).length==2){txt2.innerHTML="000"+txt2.innerHTML;txt5.innerHTML="."+txt2.innerHTML;}
+
+
+
+txt3.innerHTML="_ ";
+txt4.innerHTML= min;
+
+//alert(firs2+", "+secon1 +", "+en1)
+
+//----------------------
+de0.innerHTML=firs2;
+de1.innerHTML=secon1;
+de2.innerHTML=en1;
+dec1.innerHTML=log2;
+dec2.innerHTML=lg2;
+decall.innerHTML=txt2.innerHTML;
+numb.innerHTML=x;
+if(secon1==0)secon1="";
+numbs.innerHTML=firs2+secon1+en1;
+
+}
+
+}
+
+//-------------------------------------onload
+var lg="" ; 
+var s="";var i;
+function log(){
+
+lg +="<table border=1 style='border-collapse: collapse'><tr><th>&nbsp &nbsp</th>"
+for(j=0;j<10;j++){
+lg +="<th onclick='col(this)' id='cm"+j+"'>"+j+"</th>"
+
+}for(j=1;j<10;j++){
+lg +="<th id='end"+j+"' bgcolor='pink'>"+j+"</th>"
+
+}
+lg +="</tr>";
+for(i=10;i<100;i++){
+
+var a =(Math.log(i+'0')/Math.log(10)).toFixed(5).substring(2,7);
+var b =(Math.log(i+'1')/Math.log(10)).toFixed(5).substring(2,7);
+var c =(Math.log(i+'2')/Math.log(10)).toFixed(5).substring(2,7);
+var d =(Math.log(i+'3')/Math.log(10)).toFixed(5).substring(2,7);
+var e =(Math.log(i+'4')/Math.log(10)).toFixed(5).substring(2,7);
+var f =(Math.log(i+'5')/Math.log(10)).toFixed(5).substring(2,7);
+var g =(Math.log(i+'6')/Math.log(10)).toFixed(5).substring(2,7);
+var h =(Math.log(i+'7')/Math.log(10)).toFixed(5).substring(2,7);
+var l =(Math.log(i+'8')/Math.log(10)).toFixed(5).substring(2,7);
+var m =(Math.log(i+'9')/Math.log(10)).toFixed(5).substring(2,7);
+
+
+var aa =(Math.log(i+'0'+'1')/Math.log(10)).toFixed(5).substring(2,7);
+var bb =(Math.log(i+'1'+'2')/Math.log(10)).toFixed(5).substring(2,7);
+var cc =(Math.log(i+'2'+'3')/Math.log(10)).toFixed(5).substring(2,7);
+var dd =(Math.log(i+'3'+'4')/Math.log(10)).toFixed(5).substring(2,7);
+var ee =(Math.log(i+'4'+'5')/Math.log(10)).toFixed(5).substring(2,7);
+var ff =(Math.log(i+'5'+'6')/Math.log(10)).toFixed(5).substring(2,7);
+var gg =(Math.log(i+'6'+'7')/Math.log(10)).toFixed(5).substring(2,7);
+var hh =(Math.log(i+'7'+'8')/Math.log(10)).toFixed(5).substring(2,7);
+var ll =(Math.log(i+'8'+'9')/Math.log(10)).toFixed(5).substring(2,7);
+
+var aaa=aa-a;
+var bbb=bb-b;
+var ccc=cc-c;
+var ddd=dd-d;
+var eee=ee-e;
+var fff=ff-f;
+var ggg=gg-g;
+var hhh=hh-h;
+var lll=ll-l;
+lg +="<tr id='r"+i+"'><th onclick='test(this)'>"+i+"</th><td id='coa"+i+"'>"+a+"</td><td id='cob"+i+"'>"+b+"</td><td id='coc"+i+"'>"+c+"</td><td id='cod"+i+"'>"+d+"</td><td id='coe"+i+"'>"+e+"</td><td id='cof"+i+"'>"+f+"</td><td id='cog"+i+"'>"+g+"</td><td id='coh"+i+"'>"+h+"</td><td id='col"+i+"'>"+l+"</td><td id='com"+i+"'>"+m+"</td><td bgcolor='pink' id='comaaa"+i+"'>"+aaa+"</td><td bgcolor='pink' id='combbb"+i+"'>"+bbb+"</td><td bgcolor='pink' id='comccc"+i+"'>"+ccc+"</td><td bgcolor='pink' id='comddd"+i+"'>"+ddd+"</td><td bgcolor='pink' id='comeee"+i+"'>"+eee+"</td><td bgcolor='pink' id='comfff"+i+"'>"+fff+"</td><td bgcolor='pink' id='comggg"+i+"'>"+ggg+"</td><td bgcolor='pink' id='comhhh"+i+"'>"+hhh+"</td><td bgcolor='pink' id='comlll"+i+"'>"+lll+"</td></tr>"
+}
+
+lg +="</table>";
+
+box.innerHTML=lg;
+}
+
+function cls(){
+var trall1,trall2,trall3,trall4,trall5,trall6,trall7,trall8,trall9,trall10;
+var tall1,tall2,tall3,tall4,tall5,tall6,tall7,tall8,tall9,tall10;
+
+for(n=10;n<100;n++){
+trall1 =eval("coa"+n);
+trall2 =eval("cob"+n);
+trall3 =eval("coc"+n);
+trall4 =eval("cod"+n);
+trall5 =eval("coe"+n);
+trall6 =eval("cof"+n);
+trall7 =eval("cog"+n);
+trall8 =eval("coh"+n);
+trall9 =eval("col"+n);
+trall10 =eval("com"+n);
+trall1.bgColor="white";
+trall2.bgColor="white";
+trall3.bgColor="white";
+trall4.bgColor="white";
+trall5.bgColor="white";
+trall6.bgColor="white";
+trall7.bgColor="white";
+trall8.bgColor="white";
+trall9.bgColor="white";
+trall10.bgColor="white";
+
+tall1 =eval("comaaa"+n);
+tall2 =eval("combbb"+n);
+tall3 =eval("comccc"+n);
+tall4 =eval("comddd"+n);
+tall5 =eval("comeee"+n);
+tall6 =eval("comfff"+n);
+tall7 =eval("comggg"+n);
+tall8 =eval("comhhh"+n);
+tall9 =eval("comlll"+n);
+
+tall1.bgColor="pink";
+tall2.bgColor="pink";
+tall3.bgColor="pink";
+tall4.bgColor="pink";
+tall5.bgColor="pink";
+tall6.bgColor="pink";
+tall7.bgColor="pink";
+tall8.bgColor="pink";
+tall9.bgColor="pink";
+
+
+}
+}
+
+
+
+
+function abc(){
+var poorna=txt.innerHTML; 
+if(poorna<0){poorna=" වියුති  " +poorna;}
+
+var dasama=txt2.innerHTML.split("");
+var Obj = new ActiveXObject("Sapi.SpVoice");
+Obj.Speak(poorna+ " දශම " + dasama , 1 )
+}
+
+function first(){
+alert("සංඛ්‍යාවේ අගය  \n 9999 සහ 1000 සහ ඒ  අතර පූර්ණාංශය  3 \n 999 සහ 100 සහ ඒ අතර පූර්ණාංශය  2\n 99 සහ 10 සහ ඒ අතර පූර්ණාංශය  1 \n 9 සහ 1 සහ  ඒ අතර පූර්ණාංශය  0  \n 0.9 සහ  0.1 සහ ඒ  අතර පූර්ණාංශය  -1 \n 0.09 සහ  0.01 සහ ඒ අතර පූර්ණාංශය   -2\n 0.009 සහ  0.001 සහ ඒ අතර පූර්ණාංශය   -3")
+
+}
+
+</script>           
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>                
+<body onload="log()" >   
+         
+<h2>දහය පාදයට සංඛ්‍යාවක ලඝු ගණකය සොයමු.</h2> 
+
+<table style="float:left; border-collapse: collapse" border=1 height=150 borderColor="gray" cellspacing=0 >
+<tr><td><button onclick='clickme()' style="font-size:20">සංඛ්‍යාව</button></td><th id="numb">&nbsp</th><td style='border-width:0'>&nbsp</td><th>මුලට බිංදු හැර ඉලක්කම්</th> <th id="numbs">&nbsp</th></tr>  
+<tr><td rowspan=2>මුල් ඉලක්කම් දෙක</td><td>තෙවන ඉලක්කම</td><td style='border-width:0'>&nbsp</td><td>හතරවන ඉලක්කම</td> <td>&nbsp</td></tr>  
+<tr><th bgcolor="skyblue" id='de1'>&nbsp</th><th style='border-width:0'>&nbsp</th><th bgcolor="pink" id='de2'>&nbsp</th> <th>දශමාංශය</th></tr> 
+<tr><th id='de0' bgcolor="skyblue">&nbsp</th><th id='dec1' bgcolor="yellow">&nbsp</th><th style='border-width:0'>+</th><th bgcolor="yellow" id='dec2' >&nbsp</th> <th id='decall' style='color:red'>&nbsp </th></tr> 
+</table>  <span style="float:left">&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp</span>
+<table border=1 height=150 borderColor="gray" cellspacing=0 style="border-collapse: collapse">
+<tr><th style="font-size:25">සංඛ්‍යාව</th><th style="font-size:25;" colspan=2 >ලඝු ගණකය</th></tr>
+<tr><th rowspan=4 id="tx">&nbsp</th><th style='cursor:pointer' onclick="first()">පූර්ණාංශය</th><th>දශමාංශය</th></tr>
+<tr><th id="txt">&nbsp</th><th id="txt2">&nbsp </th></tr>
+<tr height=3><td style="border-width:0;color:red;text-align:right;font-size:20;" id="txt3">&nbsp</td><td style="border-width:0">&nbsp</td></tr>
+<tr><td style="border-width:0;text-align:right;color:red;font-size:20"id="txt4">&nbsp</td><td style="border-width:0;color:red;font-size:20"id="txt5">&nbsp </td></tr>
+
+</table
+ <br><hr color="gray">
+<span id=box></span>jinatissa 2013.02.03   <span id="box2"></span>  
+</body>           
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+
+    <script src="../js/algebra-0.2.6.min.js"></script>
+<script src="../katex/katex.min.js"></script>
+<link type ='text/css' rel= 'stylesheet' href='../katex/katex.min.css'>
+<link type ='text/css' rel= 'stylesheet' href='../css/mycss2.css'>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../css/kids.css"><script src="../js/kids.js"></script>
+</head>
+
+  <body style='margin:20px' onload='lod()'>
+<style>
+.sty1{ background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px;
+    background-image: -webkit-radial-gradient(#aaffaa 5%, white);border-radius:50px}
+	th{text-align:left;border-bottom:solid thin;font-size:18px}
+	
+	.opt{font-family:Cataneo BT;font-size:18px}
+	
+</style>
+    <script>
+var Fraction = algebra.Fraction;
+var Expression = algebra.Expression;
+var Equation = algebra.Equation;
+    </script>
+
+<h2>බලයක බලයක්.</h2>
+<p>බලයක බලයක් ඇති අවස්ථාවේ සුලුකිරීමේදී බලයන් දෙක ගුණවෙන බව දැක ගන්න.</p>
+
+<script>
+
+function lod(){
+
+//katex.render(algebra.toTex(alg3+'\\newline' + alg2),box2);
+
+}
+var num1=0;
+
+function test1(me){
+me.innerHTML="නැවතත්"; 
+
+num1++;if(num1>6){num1=1}
+var a = new Expression("x").pow(2);
+var b = a.pow(2);
+
+var ex1='1). \\space (x^2)^2';
+var ex2= "\\newline  = x^2 \\times x^2";
+var ex3= "\\newline  = \\underline {x \\times x} \\times \\underline {x \\times x}";
+var ex4= "\\newline  = "+b;
+var ex5='\\newline \\boxed { \\therefore \\space (x^2)^2 =  x^{2\\times 2}}';
+
+if(num1==1){katex.render(algebra.toTex(ex1),box1);}
+if(num1==2){katex.render(algebra.toTex(ex1+ex2),box1);}
+if(num1==3){katex.render(algebra.toTex(ex1+ex2+ex3),box1);}
+if(num1==4){katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);}
+if(num1==5){katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box1);}
+if(num1==6){
+//box1.innerHTML='';
+btn1.style.display='none';
+btn2.style.display='block';
+}
+}
+var num2=0;
+function test2(){
+
+num2++;if(num2>6){num2=1}
+
+var ex1='2). \\space \\cfrac{(xy^2)^2}{(x^2y)^2}' ;
+var ex2=  '  = \\cfrac{xy^2 \\times xy^2}{x^2y \\times x^2y}';
+var ex3= '\\newline = \\cfrac{ x^2y^4}{x^4y^2}';
+var ex4 = " = \\cfrac{ y^2}{x^2}";
+
+var ex5='\\newline \\boxed { \\therefore \\space \\cfrac{(xy^2)^2}{(x^2y)^2} =  \\cfrac{x^{1\\times 2}y^{2\\times 2}}{x^{2\\times 2}y^{1\\times 2}}}';
+
+
+if(num2==1){katex.render(algebra.toTex(ex1),box1);}
+if(num2==2){katex.render(algebra.toTex(ex1+ex2),box1);}
+
+if(num2==3){katex.render(algebra.toTex(ex1+ex2+ex3),box1);}
+if(num2==4){katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);}
+if(num2==5){katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box1);}
+if(num2==6){
+//box2.innerHTML='';
+btn2.style.display='none';
+btn3.style.display='block';
+}
+}
+//---------------
+var num3=0;
+function test3(){
+
+num3++;if(num3>6){num3=1}
+
+var ex1='3). \\space  (2^2a^3)^3 ';
+var ex2= ' \\newline =  2^2a^3 \\times 2^2a^3 \\times 2^2a^3';
+var ex3= ' \\newline =  2^{2+2+2}a^{3+3+3}';
+var ex4='\\newline = 2^6a^9';
+
+var ex5="\\newline \\boxed {\\therefore \\space (2^2a^3)^3 = 2^{2 \\times 3}a^{3 \\times 3}}";
+
+if(num3==1){katex.render(algebra.toTex(ex1),box1);}
+if(num3==2){katex.render(algebra.toTex(ex1+ex2),box1);}
+if(num3==3){katex.render(algebra.toTex(ex1+ex2+ex3),box1);}
+if(num3==4){katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);}
+if(num3==5){katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5),box1);}
+
+if(num3==6){
+//box3.innerHTML='';
+btn3.style.display='none';
+btn4.style.display='block';
+}
+}
+//---------------
+var num4=0;
+function test4(){
+
+num4++;if(num4>7){num4=1}
+
+var ex1='4). \\space \\cfrac {(x^2y^2)^3}{(x^2y^2)^3}';
+var ex2= ' \\newline =  \\cfrac {x^2y^2 \\times  x^2y^2 \\times  x^2y^2} {x^2y^2 \\times  x^2y^2 \\times  x^2y^2}';
+var ex3= ' \\newline =  \\cfrac {x^6y^6}{x^6y^6}';
+var ex4=' = x^0y^0';
+var ex5='\\newline = 1';
+var ex6="\\newline \\therefore \\space \\boxed { \\cfrac {(x^2y^2)^3}{(x^2y^2)^3} = \\cfrac {x^{2 \\times 3}y^{2 \\times 3}}{x^{2 \\times 3}y^{2 \\times 3}}}  ";
+
+if(num4==1){katex.render(algebra.toTex(ex1),box1);}
+if(num4==2){katex.render(algebra.toTex(ex1+ex2),box1);}
+if(num4==3){katex.render(algebra.toTex(ex1+ex2+ex3),box1);}
+if(num4==4){katex.render(algebra.toTex(ex1+ex2+ex3 +ex4),box1);}
+
+if(num4==5){katex.render(algebra.toTex(ex1+ex2+ex3+ex4 +ex5),box1);}
+if(num4==6){katex.render(algebra.toTex(ex1+ex2+ex3+ex4+ex5+ex6),box1);}
+if(num4==7){
+
+btn4.style.display='none';
+btn5.style.display='block';
+}
+}
+//------------------
+var num5=0;
+function test5(){
+
+num5++;if(num5>6){num5=1}
+
+var ex1='5). \\big ( \\small {\\frac {a^2}{b^3}} \\big )^3';
+var ex2= ' = \\cfrac {a^2}{b^3} \\times \\cfrac {a^2}{b^3} \\times \\cfrac {a^2}{b^3}';
+var ex3=' \\newline = \\cfrac {a^{2+2+2}}{b^{3+3+3}}';
+var ex4=' \\newline = \\cfrac {a^6}{b^9}';
+
+var ex5=" \\newline \\boxed {\\therefore \\space \\big (  \\frac {a^2}{b^3} \\big )^3 = \\frac {a^{2 \\times 3}}{b^{3 \\times 3}}}";
+
+if(num5==1){katex.render(algebra.toTex(ex1),box1);}
+if(num5==2){katex.render(algebra.toTex(ex1+ex2),box1);}
+if(num5==3){katex.render(algebra.toTex(ex1+ex2+ex3),box1);}
+if(num5==4){katex.render(algebra.toTex(ex1+ex2+ex3+ex4),box1);}
+if(num5==5){katex.render(algebra.toTex(ex1+ex2+ex3+ ex4+ ex5 ),box1);}
+
+if(num5==6){
+box1.innerHTML='';
+btn5.style.display='none';
+btn1.style.display='block';
+}
+}
+
+</script>
+<button onclick='test1(this)' id='btn1'>අරඹන්න</button>
+<button onclick='test2()' id='btn2' style='display:none'>නැවතත්</button>
+<button onclick='test3()' id='btn3' style='display:none'>නැවතත්</button>
+<button onclick='test4()' id='btn4' style='display:none'>නැවතත්</button>
+<button onclick='test5()' id='btn5' style='display:none'>නැවතත්</button>
+<br><br>
+
+<div id='box1' style='font-size:24px'></div>
+<div id='box2' style=''></div>
+<div id='box3' style=''></div>
+<div id='box4' style=''></div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+</script>
+
+
+
+
+
+  </body>
