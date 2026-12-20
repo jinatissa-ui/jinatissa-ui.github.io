@@ -28,9 +28,8 @@
     .round { width:42px; height:42px; border:0; border-radius:50%; background:#fff; color:#4338ca; box-shadow:0 3px 0 #c7d2fe,0 5px 12px rgba(30,41,59,.1); font-size:21px; cursor:pointer; }
     .round:active,.nav:active { transform:translateY(3px); box-shadow:none; }
     .round.on { background:#dcfce7; color:#166534; box-shadow:0 3px 0 #86efac; }
-    .install { display:inline-flex; width:auto; padding:0 12px; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:white; font-size:13px; font-weight:800; box-shadow:0 3px 0 #3730a3; }
     .stage { min-height:0; flex:1; width:min(100%,620px); margin:0 auto; display:flex; align-items:center; justify-content:center; }
-    .card { width:100%; height:100%; max-height:calc(100dvh - 150px); border-radius:22px; overflow:hidden; background:var(--paper); border:3px solid rgba(255,255,255,.95); box-shadow:0 16px 38px rgba(30,41,59,.18),0 3px 0 rgba(148,163,184,.28); position:relative; }
+    .card { width:100%; height:100%; max-height:calc(100dvh - 178px); border-radius:22px; overflow:hidden; background:var(--paper); border:3px solid rgba(255,255,255,.95); box-shadow:0 16px 38px rgba(30,41,59,.18),0 3px 0 rgba(148,163,184,.28); position:relative; }
     .pagebox { width:100%; height:100%; position:relative; overflow:hidden; background:white; }
     iframe { border:0; width:400px; height:570px; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(var(--scale,1)); transform-origin:center center; background:white; }
     .cover { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px; background:linear-gradient(145deg,#eff6ff,#fff7ed 48%,#fdf2f8); }
@@ -43,20 +42,22 @@
     .toc-grid button { width:100%; min-height:48px; display:flex; align-items:center; gap:10px; text-align:left; border:1.5px solid #e2e8f0; border-radius:14px; padding:8px 12px; background:white; color:#1e293b; font:700 14px "Noto Sans Sinhala",sans-serif; box-shadow:0 3px 0 #dbeafe; cursor:pointer; }
     .toc-grid button:active { transform:translateY(2px); box-shadow:none; }
     .toc-num { width:28px; height:28px; flex:none; display:grid; place-items:center; border-radius:50%; background:#4f46e5; color:white; font-size:12px; }
-    .bottom { height:66px; flex:none; max-width:620px; width:100%; margin:0 auto; display:grid; grid-template-columns:64px 1fr 64px; align-items:center; gap:8px; }
+    .bottom { height:84px; flex:none; max-width:620px; width:100%; margin:0 auto; display:grid; grid-template-columns:64px 1fr 64px; grid-template-rows:56px 20px; align-items:center; gap:4px 8px; }
     .nav { height:58px; border:0; border-radius:18px; background:white; color:#3730a3; box-shadow:0 5px 0 #c7d2fe,0 8px 18px rgba(30,41,59,.12); cursor:pointer; font-size:26px; }
     .nav:disabled { opacity:.38; box-shadow:0 3px 0 #e2e8f0; cursor:default; }
     .progress { height:58px; border-radius:18px; background:rgba(255,255,255,.92); display:flex; flex-direction:column; justify-content:center; gap:7px; padding:8px 12px; box-shadow:0 5px 14px rgba(30,41,59,.10); }
     .progress-row { display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#475569; }
     .track { height:8px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
     .bar { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#22c55e,#38bdf8,#ec4899); transition:width .25s ease; }
+    .install { grid-column:2; grid-row:2; justify-self:center; min-width:82px; height:22px; padding:0 10px; border:1px solid #a5b4fc; border-radius:999px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:white; font:700 11px "Noto Sans Sinhala",sans-serif; line-height:1; box-shadow:0 2px 0 #3730a3; cursor:pointer; }
+    .install:active { transform:translateY(2px); box-shadow:none; }
     .install-help { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:20px; background:rgba(15,23,42,.58); }
     .install-help[hidden] { display:none; }
     .install-card { width:min(100%,380px); padding:22px; border:3px solid white; border-radius:22px; background:linear-gradient(145deg,#fff,#eff6ff); box-shadow:0 18px 50px rgba(15,23,42,.28); text-align:center; }
     .install-card h2 { margin:0 0 10px; color:#312e81; font-size:20px; }
     .install-card p { margin:0 0 18px; color:#334155; line-height:1.7; font-size:15px; }
     .install-close { min-height:42px; padding:0 22px; border:0; border-radius:14px; background:#4f46e5; color:white; font:700 14px "Noto Sans Sinhala",sans-serif; box-shadow:0 3px 0 #3730a3; }
-    @media (orientation:portrait) and (max-height:650px) { .top { height:52px; } .brand-badge { width:34px;height:34px; } .bottom { height:58px; } .nav { height:52px; } .progress { height:52px; } }
+    @media (orientation:portrait) and (max-height:650px) { .top { height:52px; } .brand-badge { width:34px;height:34px; } .bottom { height:72px; grid-template-rows:48px 20px; } .nav { height:48px; } .progress { height:48px; } }
   </style>
 </head>
 <body>
@@ -69,7 +70,6 @@
       </div>
       <div class="actions">
         <button id="sound" class="round on" aria-label="හඬ" title="හඬ">🔊</button>
-        <button id="install" class="round install" aria-label="දුරකථනයට Install කරන්න">Install</button>
       </div>
     </header>
     <section class="stage">
@@ -79,6 +79,7 @@
       <button id="back" class="nav" aria-label="පෙර පිටුව">‹</button>
       <div class="progress"><div class="progress-row"><span id="pagename">ආරම්භය</span><span id="pagecount">1 / 68</span></div><div class="track"><div id="bar" class="bar"></div></div></div>
       <button id="next" class="nav" aria-label="මීළඟ පිටුව">›</button>
+      <button id="install" class="install" aria-label="දුරකථනයට Install කරන්න">Install</button>
     </nav>
   </main>
   <div id="installHelp" class="install-help" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
