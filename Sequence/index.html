@@ -48,23 +48,39 @@
 		height:30px;
 	}
 }
+.install-footer {
+	display:flex;
+	justify-content:center;
+	padding:4px 8px;
+}
 .install-link {
 	display:inline-flex;
 	align-items:center;
 	justify-content:center;
-	min-height:34px;
-	margin-left:6px;
-	padding:5px 10px;
+	min-height:26px;
+	margin:0 auto;
+	padding:3px 8px;
 	border:1px solid #6b93c5;
 	border-radius:18px;
 	background:#eef6ff;
 	color:#1d4ed8;
-	font-size:12px;
+	font-size:10px;
 	font-weight:bold;
 	text-decoration:none;
 	cursor:pointer;
 	vertical-align:middle;
 	touch-action:manipulation;
+}
+@media (max-width:768px) {
+	.install-footer {
+		position:fixed;
+		z-index:1000;
+		right:0;
+		bottom:max(6px, env(safe-area-inset-bottom));
+		left:0;
+		pointer-events:none;
+	}
+	.install-link { pointer-events:auto; }
 }
 
 
@@ -236,7 +252,11 @@ function installSequenceBook(){
   alert('මෙම පොත දැනටමත් ස්ථාපනය කර ඇත.');
   return;
  }
- window.location.href='https://jinatissa-ui.github.io/Sequence/';
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
+  alert('Safari හි Share බොත්තම තට්ටු කර “Add to Home Screen” තෝරන්න.');
+ }else{
+  alert('Chrome මෙනුව (⋮) විවෘත කර “Install app” හෝ “Add to Home screen” තෝරන්න.');
+ }
 }
 window.addEventListener('beforeinstallprompt',function(event){
  event.preventDefault();
@@ -250,7 +270,9 @@ window.addEventListener('appinstalled',function(){
  if(link)link.textContent='✅ ස්ථාපනය කළා';
 });
 if('serviceWorker' in navigator && window.isSecureContext){
- navigator.serviceWorker.register('./service-worker.js').catch(function(){});
+ navigator.serviceWorker.register('./service-worker.js').catch(function(error){
+  console.error('Could not register offline book support:',error);
+ });
 }
 
 function addPageSwipe(){
@@ -347,14 +369,14 @@ document.addEventListener('keydown',function(e){
 <img src='images/last.png'  class='imgbtn' onclick='last()' title='අගට' />
 <img src='images/first.png'  class='imgbtn' onclick='test()'title='අළුත් පොතක්' />
 <img src='images/sound2.gif' style='width:27px' onclick='fsound2()'  class='imgbtn' title='හඬ නැතිව'  id='s2'/><span id='snd' style='width:0;height:0'></span>
-<a id='installSequenceLink' class='install-link' href='https://jinatissa-ui.github.io/Sequence/' onclick='installSequenceBook();return false;' title='සමාන්තර ශ්‍රේඪි - ජංගම දුරකථනයට Install කරන්න'>📲 සමාන්තර ශ්‍රේඪි Install</a>
 </th>
 </tr>
 
-<tr><th>
-
-</th></tr></table>
+</table>
 </center>
+</div>
+<div class='install-footer'>
+<a id='installSequenceLink' class='install-link' href='https://jinatissa-ui.github.io/Sequence/' onclick='installSequenceBook();return false;' title='සමාන්තර ශ්‍රේඪි - ජංගම දුරකථනයට Install කරන්න'>📲 සමාන්තර ශ්‍රේඪි Install</a>
 </div>
 
 </body>
